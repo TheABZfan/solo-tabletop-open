@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "name": "New Campaign",
+  "system": "pf2e-remaster",
+  "template": "blank",
+  "currentScene": "start",
+  "rules": {
+    "diagonals": "5-10-5"
+  },
+  "day": 1
+}

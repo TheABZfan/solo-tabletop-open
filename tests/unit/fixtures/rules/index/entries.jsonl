@@ -1,0 +1,8 @@
+{"name": "Glimmer Bolt", "kind": "spell", "book": "SRD", "pdfPage": 1, "path": "srd/spells/glimmer-bolt.md", "summary": "Level 1 Evocation (Wizard). A test spell for the unit tests."}
+{"name": "Glimmer Bolt", "kind": "spell", "book": "PHB", "pdfPage": 200, "pdfPages": "200-200", "summary": "L1 evocation \u00b7 action \u00b7 60 ft \u00b7 V,S \u00b7 instant", "srd": "srd/spells/glimmer-bolt.md"}
+{"name": "Mist Ward", "kind": "spell", "book": "XGE", "pdfPage": 160, "pdfPages": "160-160", "summary": "L2 abjuration \u00b7 action \u00b7 self \u00b7 V,S \u00b7 conc, up to 10 minutes \u00b7 a test spell outside the SRD", "srd": null}
+{"name": "Prone", "kind": "condition", "book": "SRD", "pdfPage": 2, "path": "srd/rules/prone.md", "summary": "A test condition."}
+{"name": "Sneaky", "kind": "rule", "book": "SRD", "pdfPage": 3, "path": "srd/../secret.md", "summary": "Points outside the srd folder."}
+{"name": "Ghoul", "kind": "monster", "book": "SRD", "pdfPage": 300, "path": "srd/monsters/ghoul.md", "summary": "Medium Undead, Chaotic Evil; CR 1 (XP 200)"}
+{"name": "Ogre", "kind": "monster", "book": "SRD", "pdfPage": 330, "path": "srd/monsters/ogre.md", "summary": "Large Giant, Chaotic Evil; CR 2 (XP 450)"}
+{"name": "Aarakocra Skirmisher", "kind": "monster", "book": "MM", "pdfPage": 13, "summary": "CR 1/4 · Medium m Elemental · AC 12 · HP 11 · 20 ft"}

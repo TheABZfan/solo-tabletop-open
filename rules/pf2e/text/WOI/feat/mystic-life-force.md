@@ -1,0 +1,9 @@
+# Mystic Life Force
+
+**Feat 20**  
+Traits: uncommon, mythic  
+Source: WOI lines 14115-14134 (printed page 140)
+
+Prerequisites Wildspell Dedication Magic energy sustains you, supporting your form far beyond the capabilities of mere flesh. You can’t die except due to old age as long as you’re under the effects of an ongoing spell or within your spellsurge aura; if your dying or doomed condition would increase to a high enough value to kill you, it doesn’t increase, and any effect that would instantly kill you instead just reduces you to 0 Hit Points.
+
+If you die for any reason, you transform into a magical font attached to an allied creature of your choice within 1 mile. This creature gains knowledge of the embodied font ritual (see below) to return you to your corporeal state. Until you’re restored, once per hour, you can cast spellsurge, centered on the chosen creature. You still make all choices for the spellsurge and can take actions allowed by the spell, though you can take no other actions.

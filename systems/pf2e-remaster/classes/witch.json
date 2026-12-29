@@ -1,0 +1,370 @@
+{
+ "system": "pf2e",
+ "id": "witch",
+ "name": "Witch",
+ "book": "PC",
+ "page": 181,
+ "keyAttribute": [
+  "int"
+ ],
+ "hp": 6,
+ "initial": {
+  "ranks": {
+   "perception": 1,
+   "fort": 1,
+   "ref": 1,
+   "will": 2,
+   "simple": 1,
+   "unarmed": 1,
+   "unarmored": 1,
+   "spell": 1,
+   "class_dc": 1
+  },
+  "skills": [],
+  "extraSkills": 3,
+  "skillNote": "Plus the skill your patron grants."
+ },
+ "schedule": {
+  "classFeat": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "skillFeat": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "generalFeat": [
+   3,
+   7,
+   11,
+   15,
+   19
+  ],
+  "ancestryFeat": [
+   1,
+   5,
+   9,
+   13,
+   17
+  ],
+  "skillIncrease": [
+   3,
+   5,
+   7,
+   9,
+   11,
+   13,
+   15,
+   17,
+   19
+  ],
+  "boosts": [
+   5,
+   10,
+   15,
+   20
+  ]
+ },
+ "spellcasting": {
+  "tradition": "choice",
+  "kind": "prepared",
+  "attribute": "int",
+  "table": "full",
+  "cantrips": 5
+ },
+ "focus": {
+  "start": 1
+ },
+ "choice": {
+  "name": "Patron",
+  "options": [
+   {
+    "name": "Faith's Flamekeeper",
+    "tradition": "divine",
+    "skills": [
+     "religion"
+    ],
+    "text": "Your patron contacted you in a moment your willpower was close to sputtering out. Their reassuring presence was like breath and kindling bringing an ember back aflame, their magic giving you the strength to carry on and bring others to your cause. Your patron is likely a divine being like an angel or aeon acting covertly, though the possibility exists they might be a more sinister entity, using you to unknown ends.\n\nSpell List divine; Patron Skill Religion\n\nLesson of Fervor’s Grasp Your patron has taught you that nothing can seize the heart like faith, whether used to inspire or direct. You gain the stoke the heart hex cantrip and your familiar learns command.\n\nFamiliar of Restored Spirit Your familiar is pleasantly warm and soft, seeming to wash away worries with its mere presence. When you Cast or Sustain a hex, one willing creature within 15 feet of your familiar gains temporary Hit Points equal to 2 + half your level, which last until the start of your next turn.",
+    "ref": "PC p. 185"
+   },
+   {
+    "name": "The Inscribed One",
+    "tradition": "arcane",
+    "skills": [
+     "arcana"
+    ],
+    "text": "No words passed your patron’s lips in the moment you met; instead, words and glyphs danced across their skin while symbols and numbers swam in the depths of their eyes, spelling out their will in a torrent of words and wisdom. Your patron might be a powerful archmage, or even one of their abandoned artifacts, searching for a successor.\n\nSpell List arcane; Patron Skill Arcana\n\nLesson of Glyph’s Supremacy Your patron teaches that the written word can accomplish so much more than it seems. You gain the discern secrets hex and your familiar learns runic weapon.\n\nPatron’s Presence 14\n\nPatron’s Truth 20\n\nQuickened Casting 10\n\nReach Spell 1\n\nReflect Spell 14\n\nRites of Convocation 4\n\nRites of Transfiguration 14\n\nSiphon Power 16\n\nSpirit Familiar 8\n\nSplit Hex 18\n\nSteady Spellcasting 6\n\nStitched Familiar 8\n\nSympathetic Strike 4\n\nWiden Spell 1\n\nWitch’s Armaments 1\n\nWitch’s Bottle 8\n\nWitch’s Broom 12\n\nWitch’s Charge 6\n\nWitch’s Communion 10\n\nWitch’s Hut 20\n\nFamiliar of Flowing Script Your familiar is covered in a pattern that looks similar to letters in an unknown language, one that seems to draw attention even as it eludes understanding. When you Cast or Sustain a hex, the letters begin to rapidly change, causing a distraction. (more in the book)",
+    "ref": "PC p. 185"
+   },
+   {
+    "name": "The Resentment",
+    "tradition": "occult",
+    "skills": [
+     "occultism"
+    ],
+    "text": "A single feeling radiated from your patron in the moment you met them, as palpable as heat from a fire: the desire to see every tall poppy felled and every proud nail hammered down, whether to righteously bring justice for small folk or the base urge to see the powerful defeated. Your patron is likely far from the upper echelons of its kind, such as a hag ousted from its coven or a quasi-divinity or a lower-rank demon. This leaves it only subtler and weaker tools to see its ends met: curses, hexes, and you.\n\nSpell List occult; Patron Skill Occultism\n\nLesson of Strength’s Impermanence Your patron has taught you that power can be taken much more easily that it can be built. You gain the evil eye hex cantrip and your familiar learns enfeeble.\n\nFamiliar of Ongoing Misery Your familiar seems hostile to all creatures other than you, hissing at them if they get too near. When you Cast or Sustain a hex, your familiar can curse a creature within 15 feet of it, prolonging the duration of any negative conditions affecting it by 1 round. This is a curse effect. This prolongs only conditions with a timed duration (such as “1 round” or “until the end of your next turn”) and doesn’t prevent conditions from being removed by other means.",
+    "ref": "PC p. 185"
+   },
+   {
+    "name": "Silence in Snow",
+    "tradition": "primal",
+    "skills": [
+     "nature"
+    ],
+    "text": "Bitter cold heralded your patron’s appearance, in the depths of the winter solstice or on a frozen peak at the end of the world. Your patron might be a winter hag, ice yai, or other spirit of the cold, but one thing is clear as ice—their power is not to be underestimated.\n\nSpell List primal; Patron Skill Nature\n\nLesson of Winter’s Chill Your patron taught you the power of winter firsthand by subjecting you to frost and snow. You learn the clinging ice hex cantrip and your familiar learns gust of wind.\n\nFamiliar of Freezing Rime Your familiar is cold to the touch, its breath always visible. When you Cast or Sustain a hex, you can cause ice to form in a 5-foot burst centered on a square of your familiar’s space. Those squares are difficult terrain until the start of your next turn.",
+    "ref": "PC p. 186"
+   },
+   {
+    "name": "Spinner of Threads",
+    "tradition": "occult",
+    "skills": [
+     "occultism"
+    ],
+    "text": "You met your patron in a memory of an encounter yet to come or a premonition of something long since passed, as they untangled and re-spun the tapestry of time and fate. Was your patron a norn? Could it even be a single individual appearing at three or more points in its timeline—multiple versions of the same being, parallel threads converging on a single moment? Spell List occult; Patron Skill Occultism\n\nLesson of Fate’s Vicissitudes Your patron’s harsh lesson is that fate spares no one, rising and falling in turn for all. You gain the nudge fate hex cantrip and your familiar learns sure strike.\n\nFamiliar of Balanced Luck Your familiar has a spot on its body that looks like a good luck charm or a bad omen, depending on the angle. When you Cast or Sustain a hex, one creature within 15 feet of your familiar gets your choice of either a +1 status bonus to its AC or a –1 status penalty to its AC until the start of your next turn.",
+    "ref": "PC p. 186"
+   },
+   {
+    "name": "Starless Shadow",
+    "tradition": "occult",
+    "skills": [
+     "occultism"
+    ],
+    "text": "Your patron first contacted you at the witching hour, as your body lay paralyzed by sleep while your mind had yet to escape the waking world. Your patron might be a creature of the Netherworld or a long-forgotten spirit of twilight—all you remember of them are haunting eyes of moonlight, offering you power from the darkness.\n\nSpell List occult; Patron Skill Occultism\n\nLesson of Night’s Terrors Your patron taught you that the darkness can hide all manner of things best left unseen. You gain the shroud of night hex cantrip, and your familiar learns fear.\n\nFamiliar of Stalking Night Your familiar is dark of fur or feather, and light seems to disappear into it. When you Cast or Sustain a hex, and your familiar is adjacent to an enemy to which it’s concealed, hidden, or undetected, the enemy becomes frightened 1.",
+    "ref": "PC p. 186"
+   },
+   {
+    "name": "Wilding Steward",
+    "tradition": "primal",
+    "skills": [
+     "nature"
+    ],
+    "text": "When your patron appeared before you, they moved with the grace and ferocity of the wilderness, their voice the creaking of trees and the sound of hoof against unspoiled earth. They might have been a dryad queen or a primeval beast, but it seemed all of nature was theirs to defend. Spell List primal; Patron Skill Nature\n\nLesson of Wild Speech Your patron has taught you the complexities of nonverbal speech, letting you influence and call animals and plants to you. You gain the wilding word hex cantrip and your familiar learns your choice of summon animal or summon plant or fungus.\n\nFamiliar of Keen Senses Your familiar has glinting eyes, twitching ears, or some other sign of a beast’s powerful senses. When you Cast or Sustain a hex, your familiar gains your choice of an imprecise scent, tremorsense, or wavesense, with a range of 60 feet until the start of your next turn, and it can immediately Point Out as a free action.",
+    "ref": "PC p. 186"
+   }
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "features": [
+    {
+     "name": "Patron",
+     "text": "Your patron (chosen when you build the character; its text is on your sheet).",
+     "ref": "PC"
+    },
+    {
+     "name": "Familiar",
+     "text": "Your patron has sent you a familiar, a mystical creature that teaches you magic and facilitates your spells. This familiar follows the rules beginning on page 212, though as it’s a direct conduit between you and your patron, it’s more powerful than typical familiars. Your familiar gains two additional familiar abilities: one of these is a unique ability based on your patron and is always selected, and the other is an additional familiar ability that can be selected daily as normal. Your familiar gains another extra ability at 6th, 12th, and 18th levels. Spells: Your familiar is the source and repository of the spells your patron has bestowed upon you, and you must commune with your familiar to prepare your spells each day using your witch spellcasting. Your familiar starts off knowing 10 cantrips, five 1st-rank spells, and one additional spell determined by your patron’s initial lesson. You choose these spells from the common spells of the tradition determined by your patron or from other spells of that tradition you gain access to. (more in the book)",
+     "ref": "PC"
+    },
+    {
+     "name": "Witch spellcasting",
+     "text": "Using your familiar as a conduit, your patron provides you the power to cast spells. You are a spellcaster, and you can cast spells of your patron’s tradition using the Cast a Spell activity. As a witch, when you cast spells, your incantations might rhyme, your gestures might be as simple as an ominous pointing finger or a complex folk sign, and your familiar might even echo your words or movements slightly as your patron’s magic surges.\n\nAt 1st level, you can prepare up to two 1st-rank spells and five cantrips each morning from the spells your familiar knows (see page 181). Prepared spells remain available to you until you cast them or until you prepare your spells again. The number of spells you can prepare each day is called your spell slots.\n\nAs you increase in level as a witch, the number of spells you can prepare each day increases, as does the highest rank of spell you can cast, as shown in the Witch Spells per Day table on page 181.\n\nSome of your spells require you to attempt a spell attack to see how effective they are, or have your enemies roll against your spell DC (typically by attempting a saving throw). Since your key attribute is Intelligence, your spell attack modifier and spell DC use your Intelligence modifier. Details on calculating these statistics appear on page 403.\n\nHeightening Spells (more in the book)",
+     "ref": "PC p. 181"
+    },
+    {
+     "name": "Hexes",
+     "text": "Your patron teaches you hexes, short-term focus spells. You start with a focus pool of 1 Focus Point and your patron's hex cantrip; you can cast only one hex each turn. Refocus by tending your familiar for 10 minutes.",
+     "ref": "PC"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "features": []
+  },
+  {
+   "level": 3,
+   "features": []
+  },
+  {
+   "level": 4,
+   "features": []
+  },
+  {
+   "level": 5,
+   "ranks": {
+    "fort": 2
+   },
+   "features": [
+    {
+     "name": "Magical fortitude",
+     "text": "Your patron’s power boosts your physical resiliency. Your proficiency rank for Fortitude saves increases to expert.",
+     "ref": "PC p. 184"
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "features": [
+    {
+     "name": "Familiar ability",
+     "text": "Your familiar gains one more familiar or master ability.",
+     "ref": "PC"
+    }
+   ]
+  },
+  {
+   "level": 7,
+   "ranks": {
+    "spell": 2
+   },
+   "features": [
+    {
+     "name": "Expert spellcaster",
+     "text": "You’ve learned to better control the power your patron has granted you. Your proficiency ranks for spell attack modifier and spell DC increase to expert.",
+     "ref": "PC p. 184"
+    }
+   ]
+  },
+  {
+   "level": 8,
+   "features": []
+  },
+  {
+   "level": 9,
+   "ranks": {
+    "ref": 2
+   },
+   "features": [
+    {
+     "name": "Reflex expertise",
+     "text": "Your reflexes are lightning fast, helping you avoid danger. Your proficiency rank for Reflex saves increases to expert.",
+     "ref": "PC p. 184"
+    }
+   ]
+  },
+  {
+   "level": 10,
+   "features": []
+  },
+  {
+   "level": 11,
+   "ranks": {
+    "perception": 2,
+    "simple": 2,
+    "unarmed": 2
+   },
+   "features": [
+    {
+     "name": "Perception expertise",
+     "text": "You remain alert to threats around you. Your proficiency rank for Perception increases to expert.",
+     "ref": "PC p. 184"
+    },
+    {
+     "name": "Weapon expertise",
+     "text": "Through sheer experience, you’ve improved your technique with your weapons. Your proficiency ranks for simple weapons and unarmed attacks increase to expert.",
+     "ref": "PC p. 184"
+    }
+   ]
+  },
+  {
+   "level": 12,
+   "features": [
+    {
+     "name": "Familiar ability",
+     "text": "Familiar ability: an improvement of a feature you already have."
+    }
+   ]
+  },
+  {
+   "level": 13,
+   "ranks": {
+    "unarmored": 2
+   },
+   "features": [
+    {
+     "name": "Defensive robes",
+     "text": "The flow of magic through your spellcasting and your defensive training combine to help you get out of the way before an attack. Your proficiency rank in unarmored defense increases to expert.",
+     "ref": "PC p. 184"
+    },
+    {
+     "name": "Weapon specialization",
+     "text": "You can inflict greater injuries with the weapons you know. You deal 2 additional damage with weapons and unarmed attacks in which you are an expert. This damage increases to 3 if you’re a master and 4 if you’re legendary.",
+     "ref": "PC p. 184"
+    }
+   ]
+  },
+  {
+   "level": 14,
+   "features": []
+  },
+  {
+   "level": 15,
+   "ranks": {
+    "spell": 3
+   },
+   "features": [
+    {
+     "name": "Master spellcaster",
+     "text": "You’ve achieved mastery over your patron’s magic. Your proficiency ranks for spell attack modifier and spell DC increase to master.",
+     "ref": "PC p. 184"
+    }
+   ]
+  },
+  {
+   "level": 16,
+   "features": []
+  },
+  {
+   "level": 17,
+   "ranks": {
+    "will": 3
+   },
+   "features": [
+    {
+     "name": "Will of the pupil",
+     "text": "Communion with your familiar has steeled your mental fortitude. Your proficiency rank for Will saves increases to master. When you roll a success on a Will save, you get a critical success instead.",
+     "ref": "PC p. 184"
+    }
+   ]
+  },
+  {
+   "level": 18,
+   "features": [
+    {
+     "name": "Familiar ability",
+     "text": "Familiar ability: an improvement of a feature you already have."
+    }
+   ]
+  },
+  {
+   "level": 19,
+   "ranks": {
+    "spell": 4
+   },
+   "features": [
+    {
+     "name": "Legendary spellcaster",
+     "text": "You’ve perfected your command of the magic your patron provides. Your proficiency ranks for spell attack modifier and spell DC increase to legendary.",
+     "ref": "PC p. 184"
+    },
+    {
+     "name": "Patron’s gift",
+     "text": "Your patron grants you the power to command\n\nincredible works of magic. You gain a single 10th-rank spell slot and can prepare a spell in that slot using witch spellcasting. Unlike with other spell slots, you can’t use KEY TERMS\n\nYou’ll see these key terms in many witch class features. Hex: A hex is a spell caused by your patron’s direct attention and intervention. Your patron does not take well to being disturbed repeatedly, so you can cast only one spell that has the hex trait each turn; attempts to use a second automatically fail and usually cause your familiar to hiss in displeasure as your patron rejects your call. Spellshape: Actions with the spellshape trait tweak the properties of your spells. These actions usually come from spellshape feats. You must use a spellshape action directly before Casting the Spell you want to alter. If you use any action (including free actions and reactions) other than Cast a Spell directly after, you waste the benefits of the spellshape action. Any additional effects added by a spellshape action are part of the spell’s effect, not of the spellshape action itself.\n\n10th-rank slots with abilities that give you more spell slots or that let you cast spells without expending spell slots. You don’t gain more 10th-rank spells as you level up, but you can take the Patron’s Truth feat (page 191) to gain a second slot.",
+     "ref": "PC p. 184"
+    }
+   ]
+  },
+  {
+   "level": 20,
+   "features": []
+  }
+ ]
+}

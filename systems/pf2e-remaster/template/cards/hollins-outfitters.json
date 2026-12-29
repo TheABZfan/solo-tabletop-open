@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "name": "Hollin's Outfitters",
+  "subtitle": "Lantern Row, Millbrook",
+  "mood": "A narrow shop that smells of tallow, oiled leather and cedar shavings. Every wall is shelved to the ceiling with coils of rope, lanterns, packs and bundled arrows. Hollin peers over a counter scarred by a lifetime of coins and buckles.",
+  "art": {
+    "layout": "shop-inside",
+    "time": "dusk",
+    "parts": [
+      { "part": "barrel", "side": "left", "depth": "front" },
+      { "part": "crate", "side": "right", "depth": "front", "count": 2 }
+    ]
+  },
+  "npcs": ["hollin"],
+  "things": ["A rack of second-hand bows behind the counter, not for sale (\"they're spoken for\")."],
+  "ambience": "hearth",
+  "music": null,
+  "shop": {
+    "name": "Hollin's wares",
+    "note": "Prices are fair. Hollin will haggle a little if you're polite.",
+    "wares": [
+      { "id": "arrows", "name": "Arrows", "price": "1 gp", "bundle": 20, "ammo": "Arrows", "weight": 1, "description": "A bundle of twenty, fletched with goose feathers.", "rules": "Arrows" },
+      { "id": "rope", "name": "Rope (50 feet)", "price": "1 gp", "stock": 4, "weight": 5, "rules": "Rope" },
+      { "id": "rations", "name": "Rations (1 day)", "price": "5 sp", "weight": 2, "rules": "Rations" },
+      { "id": "torch", "name": "Torch", "price": "1 cp", "weight": 1, "rules": "Torch" },
+      { "id": "oil", "name": "Oil (flask)", "price": "1 sp", "weight": 1, "rules": "Oil" },
+      { "id": "lantern", "name": "Lantern, Hooded", "price": "5 gp", "stock": 2, "weight": 2, "rules": "Lantern, Hooded" },
+      { "id": "bedroll", "name": "Bedroll", "price": "1 gp", "weight": 7, "rules": "Bedroll" },
+      { "id": "waterskin", "name": "Waterskin", "price": "2 sp", "weight": 5, "rules": "Waterskin" },
+      { "id": "tinderbox", "name": "Tinderbox", "price": "5 sp", "weight": 1, "rules": "Tinderbox" },
+      { "id": "healers-kit", "name": "Healer's Kit", "price": "5 gp", "stock": 1, "weight": 3, "rules": "Healer's Kit" },
+      { "id": "potion", "name": "Potion of Healing", "price": "50 gp", "stock": 1, "weight": 0.5, "description": "Regain 2d4 + 2 HP.", "rules": "Potion of Healing" },
+      { "id": "hidden-map", "name": "Old map of the Greyback Hills", "price": "10 gp", "stock": 1, "hidden": true, "description": "Shows the watchtower." }
+    ]
+  },
+  "gmNotes": "If the player asks about the watchtower, Hollin brings out the hidden map (unhide it in the card)."
+}

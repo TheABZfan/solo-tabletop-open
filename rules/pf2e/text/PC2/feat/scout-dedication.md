@@ -1,0 +1,9 @@
+# Scout Dedication
+
+**Feat 2**  
+Traits: archetype, dedication  
+Source: PC2 p. 213-213
+
+Prerequisites trained in Stealth and Survival
+
+You are a highly skilled scout, capable of guiding your allies, detecting imminent threats, and avoiding the attention of dangerous enemies. You can perform the Scout exploration activity at the same time as the Avoid Notice exploration activity. The bonus to initiative you grant when you Scout is +2 instead of +1.

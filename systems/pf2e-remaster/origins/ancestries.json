@@ -1,0 +1,1256 @@
+{
+ "ancestries": [
+  {
+   "id": "dwarf",
+   "name": "Dwarf",
+   "book": "PC",
+   "page": 44,
+   "hp": 10,
+   "size": "medium",
+   "speed": 20,
+   "boosts": [
+    "con",
+    "wis",
+    "free"
+   ],
+   "flaws": [
+    "cha"
+   ],
+   "languages": [
+    "Common",
+    "Dwarven"
+   ],
+   "moreLanguages": "Additional languages equal to your Intelligence modifier (if it’s positive). Choose from Gnomish, Goblin, Jotun, Orcish, Petran, Sakvroth, and any other languages to which you have access (such as the languages prevalent in your region).",
+   "traits": [
+    "Dwarf",
+    "Humanoid"
+   ],
+   "senses": "darkvision",
+   "abilities": [
+    {
+     "name": "Darkvision",
+     "text": "You can see in darkness and dim light just as well as you can see in bright light, though your vision in darkness is in black and white."
+    },
+    {
+     "name": "Clan Dagger",
+     "text": "You get one clan dagger (page 277) for free, as it was given to you at birth. Selling this clan dagger is a terrible taboo and earns you the disdain of other dwarves."
+    }
+   ],
+   "heritages": [
+    {
+     "id": "ancient-blooded-dwarf",
+     "name": "Ancient-Blooded Dwarf",
+     "text": "Dwarven heroes of old could shrug off their enemies’ magic, and some of that resistance manifests in you. You gain the Call on Ancient Blood reaction.\n\nCall on Ancient Blood [reaction] Trigger You attempt a saving throw against a magical effect, but you haven’t rolled yet; Effect Your ancestors’ innate resistance to magic surges before slowly ebbing down. You gain a +1 circumstance bonus to saving throws on the triggering save and other saves against magical effects until the end of this turn.",
+     "ref": "PC p. 44"
+    },
+    {
+     "id": "death-warden-dwarf",
+     "name": "Death Warden Dwarf",
+     "text": "Your ancestors were tomb guardians, and their power to ward off death passed on to you. If you roll a success on a saving throw against an effect that has the void trait or was created by an undead creature, you get a critical success instead.",
+     "ref": "PC p. 44"
+    },
+    {
+     "id": "forge-dwarf",
+     "name": "Forge Dwarf",
+     "text": "You have a remarkable adaptation to hot environments. This grants you fire resistance equal to half your level (minimum 1), and you treat environmental heat effects as if they were one step less extreme (incredible heat becomes extreme, extreme heat becomes severe, and so on).",
+     "ref": "PC p. 44"
+    },
+    {
+     "id": "rock-dwarf",
+     "name": "Rock Dwarf",
+     "text": "Your ancestors lived and worked among the ancient stones of the mountains or the depths of the earth. This makes you solid as a rock when you plant your feet. You gain a +2 circumstance bonus to your Fortitude or Reflex DC against attempts to Reposition, Shove, or Trip you. This bonus also applies to saving throws against spells or effects that attempt to force you to move or knock you prone. In addition, if any effect would force you to move 10 feet or more, you are moved only half the distance.",
+     "ref": "PC p. 44"
+    },
+    {
+     "id": "strong-blooded-dwarf",
+     "name": "Strong-Blooded Dwarf",
+     "text": "Your blood runs hearty and strong, and you can shake off toxins. You gain poison resistance equal to half your level (minimum 1), and each of your successful saving throws against a poison affliction reduces its stage by 2, or by 1 for a virulent poison. Each critical success against an ongoing poison reduces its stage by 3, or by 2 for a virulent poison.",
+     "ref": "PC p. 44"
+    }
+   ]
+  },
+  {
+   "id": "elf",
+   "name": "Elf",
+   "book": "PC",
+   "page": 48,
+   "hp": 6,
+   "size": "medium",
+   "speed": 30,
+   "boosts": [
+    "dex",
+    "int",
+    "free"
+   ],
+   "flaws": [
+    "con"
+   ],
+   "languages": [
+    "Common",
+    "Elven"
+   ],
+   "moreLanguages": "Additional languages equal to your Intelligence modifier (if it’s positive). Choose from Draconic, Empyrean, Fey, Gnomish, Goblin, Kholo, Orcish, and any other languages to which you have access (such as the languages prevalent in your region).",
+   "traits": [
+    "Elf",
+    "Humanoid"
+   ],
+   "senses": "low-light vision",
+   "abilities": [
+    {
+     "name": "Low-Light Vision",
+     "text": "You can see in dim light as though it were bright light, so you ignore the concealed condition due to dim light."
+    }
+   ],
+   "heritages": [
+    {
+     "id": "ancient-elf",
+     "name": "Ancient Elf",
+     "text": "In your long life, you’ve dabbled in many paths and many styles. A typical ancient elf is at least 100 years old, though you might be younger at the GM’s discretion. Choose a class other than your own. You gain the multiclass dedication feat for that class, even though you don’t meet its level prerequisite (page 215). You must still meet its other prerequisites to gain the feat.",
+     "ref": "PC p. 48"
+    },
+    {
+     "id": "arctic-elf",
+     "name": "Arctic Elf",
+     "text": "You dwell deep in the frozen north and have gained incredible resilience against cold environments, granting you cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on).",
+     "ref": "PC p. 48"
+    },
+    {
+     "id": "cavern-elf",
+     "name": "Cavern Elf",
+     "text": "You were born or spent many years in underground tunnels or caverns where light is scarce. You gain darkvision.",
+     "ref": "PC p. 48"
+    },
+    {
+     "id": "seer-elf",
+     "name": "Seer Elf",
+     "text": "You have an inborn ability to detect and understand magical phenomena. You can cast the detect magic cantrip as an arcane innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. In addition, you gain a +1 circumstance bonus to checks to Identify Magic and to Decipher Writing of a magical nature. These skill actions typically use the Arcana, Nature, Occultism, or Religion skill.",
+     "ref": "PC p. 48"
+    },
+    {
+     "id": "whisper-elf",
+     "name": "Whisper Elf",
+     "text": "Your ears are finely tuned, able to detect even the slightest whispers of sound. You gain a +2 circumstance bonus when using the Seek action to find hidden or undetected creatures within 30 feet of you. When you target an opponent that is concealed from you or hidden from you, reduce the DC of the flat check to 3 for a concealed target or 9 for a hidden one. This benefit doesn’t apply if you can’t hear or if the creature is incapable of making sound (for example, if it’s affected by a silence spell).",
+     "ref": "PC p. 48"
+    },
+    {
+     "id": "woodland-elf",
+     "name": "Woodland Elf",
+     "text": "You’re adapted to life in the forest, the deep jungle, or a similar environment, and you know how to climb trees and use foliage to your advantage. When Climbing trees, vines, and other foliage, you move at half your Speed on a success and at full Speed on a critical success (and you move at full Speed on a success if you have Quick Climb). This doesn’t affect you if you’re using a climb Speed.\n\nYou can always use the Take Cover action when you are within forest terrain to gain cover, even if you’re not next to an obstacle you can Take Cover behind.",
+     "ref": "PC p. 48"
+    }
+   ]
+  },
+  {
+   "id": "gnome",
+   "name": "Gnome",
+   "book": "PC",
+   "page": 52,
+   "hp": 8,
+   "size": "small",
+   "speed": 25,
+   "boosts": [
+    "con",
+    "cha",
+    "free"
+   ],
+   "flaws": [
+    "str"
+   ],
+   "languages": [
+    "Common",
+    "Fey",
+    "Gnomish"
+   ],
+   "moreLanguages": "Additional languages equal to your Intelligence modifier (if it’s positive). Choose from Draconic, Dwarven, Elven, Goblin, Jotun, Orcish, and any other languages to which you have access (such as the languages prevalent in your region).",
+   "traits": [
+    "Gnome",
+    "Humanoid"
+   ],
+   "senses": "low-light vision",
+   "abilities": [
+    {
+     "name": "Low-Light Vision",
+     "text": "You can see in dim light as though it were bright light, and you ignore the concealed condition due to dim light."
+    }
+   ],
+   "heritages": [
+    {
+     "id": "chameleon-gnome",
+     "name": "Chameleon Gnome",
+     "text": "You can slowly change the vibrancy and the exact color, and the coloration can be different across your body, allowing you to create patterns or other colorful designs. It takes a single action for minor localized shifts and up to an hour for dramatic shifts throughout your body. While you’re asleep, the colors shift on their own in tune with your dreams, giving you an unusual coloration each morning. When you’re in an area where your coloration is roughly similar to the environment (for instance, forest green in a forest), you can use the single action to make minor localized shifts designed to help you blend into your surroundings. This grants you a +2 circumstance bonus to\n\nStealth checks until your surroundings shift in coloration or pattern.",
+     "ref": "PC p. 52"
+    },
+    {
+     "id": "fey-touched-gnome",
+     "name": "Fey-touched Gnome",
+     "text": "The blood of the fey flows through your veins, saturating you with their magic and making you truly one of them. You gain the fey trait, in addition to the gnome and humanoid traits. Choose one cantrip from the primal spell list (page 311). You can cast this spell as a primal innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.",
+     "ref": "PC p. 52"
+    },
+    {
+     "id": "sensate-gnome",
+     "name": "Sensate Gnome",
+     "text": "You see all colors as brighter, hear all sounds as richer, and especially smell all scents with incredible detail. You gain a special sense: imprecise scent with a range of 30 feet. This means you can use your sense of smell to determine the exact location of a creature (as explained on page 434). The GM will usually double the range if you’re downwind from the creature or halve the range if you’re upwind.\n\nIn addition, you gain a +2 circumstance bonus to Perception checks whenever you’re trying to locate an undetected creature that is within the range of your scent.",
+     "ref": "PC p. 52"
+    },
+    {
+     "id": "umbral-gnome",
+     "name": "Umbral Gnome",
+     "text": "Whether from a connection to dark or shadowy fey, from the underground gnomes known as drathnelar, or from another source, you can see in complete darkness. You gain darkvision.",
+     "ref": "PC p. 52"
+    },
+    {
+     "id": "wellspring-gnome",
+     "name": "Wellspring Gnome",
+     "text": "Some other source of magic has a greater hold on you than the primal magic of your fey lineage does. This connection might come from an occult plane or an ancient occult song; a deity, celestial, or fiend; magical effluent left behind by a mage war; or ancient rune magic.\n\nChoose arcane, divine, or occult. You gain one cantrip from that magical tradition’s spell list (pages 304–309). You can cast this spell as an innate spell at will, as a spell of your chosen tradition. A cantrip is heightened to a spell rank equal to half your level rounded up. Whenever you gain a primal innate spell from a gnome ancestry feat, change its tradition from primal to your chosen tradition.\n\nHIT POINTS\n\n8\n\nSIZE\n\nSmall\n\nSPEED\n\n25 feet\n\nATTRIBUTE BOOSTS\n\nConstitution\n\nCharisma\n\nFree\n\nATTRIBUTE FLAW\n\nStrength\n\nLANGUAGES\n\nCommon\n\nFey\n\nGnomish\n\nAdditional languages equal to your\n\nIntelligence modifier (if it’s positive).\n\nChoose from Draconic, Dwarven, Elven, Goblin, Jotun, Orcish, and any other\n\nlanguages to which you have access\n\n(such as the languages prevalent in\n\nyour region).\n\nTRAITS\n\nGnome\n\nHumanoid\n\nLOW-LIGHT VISION\n\nYou can see in dim light as though it\n\nwere bright light, and you ignore the\n\nconcealed condition due to dim light.",
+     "ref": "PC p. 52"
+    }
+   ]
+  },
+  {
+   "id": "goblin",
+   "name": "Goblin",
+   "book": "PC",
+   "page": 56,
+   "hp": 6,
+   "size": "small",
+   "speed": 25,
+   "boosts": [
+    "dex",
+    "cha",
+    "free"
+   ],
+   "flaws": [
+    "wis"
+   ],
+   "languages": [
+    "Common",
+    "Goblin"
+   ],
+   "moreLanguages": "Additional languages equal to your Intelligence modifier (if it’s positive). Choose from Draconic, Dwarven, Gnomish, Halfling, Kholo, Orcish, and any other languages to which you have access (such as the languages prevalent in your region).",
+   "traits": [
+    "Goblin",
+    "Humanoid"
+   ],
+   "senses": "darkvision",
+   "abilities": [
+    {
+     "name": "Darkvision",
+     "text": "You can see in darkness and dim light just as well as you can see in bright light, though your vision in darkness is in black and white."
+    }
+   ],
+   "heritages": [
+    {
+     "id": "charhide-goblin",
+     "name": "Charhide Goblin",
+     "text": "Your ancestors have always had a connection to fire and a thicker skin, which allows you to resist burning. You gain fire resistance equal to half your level minimum 1). You can also recover from being on fire more easily. Your flat check to remove persistent fire damage is DC 10 instead of DC 15, which is reduced to DC 5 if another creature uses a particularly appropriate action to help.",
+     "ref": "PC p. 56"
+    },
+    {
+     "id": "irongut-goblin",
+     "name": "Irongut Goblin",
+     "text": "You can subsist on food that most folks would consider spoiled. You can keep yourself fed with poor meals in a settlement as long as garbage is readily available, without using the Subsist downtime activity. You can eat and drink things when you are sickened.\n\nYou gain a +2 circumstance bonus to saving throws against afflictions, against gaining the sickened condition, and to remove the sickened condition. When you roll a success on a Fortitude save affected by this bonus, you get a critical success instead. All these benefits apply only when the affliction or condition resulted from something you ingested.",
+     "ref": "PC p. 56"
+    },
+    {
+     "id": "razortooth-goblin",
+     "name": "Razortooth Goblin",
+     "text": "Your family’s teeth are formidable weapons. You gain a jaws unarmed attack that deals 1d6 piercing damage. Your jaws are in the brawling group and have the finesse and unarmed traits.",
+     "ref": "PC p. 56"
+    },
+    {
+     "id": "snow-goblin",
+     "name": "Snow Goblin",
+     "text": "You are acclimated to living in frigid lands and have skin ranging from sky blue to navy in color, as well as blue fur. You gain cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on).",
+     "ref": "PC p. 56"
+    },
+    {
+     "id": "unbreakable-goblin",
+     "name": "Unbreakable Goblin",
+     "text": "You’re able to bounce back from injuries easily due to an exceptionally thick skull, cartilaginous bones, or some other mixed blessing. You gain 10 Hit Points from your ancestry instead of 6. When you fall, reduce the falling damage you take as though you had fallen half the distance.",
+     "ref": "PC p. 56"
+    }
+   ]
+  },
+  {
+   "id": "halfling",
+   "name": "Halfling",
+   "book": "PC",
+   "page": 60,
+   "hp": 6,
+   "size": "small",
+   "speed": 25,
+   "boosts": [
+    "dex",
+    "wis",
+    "free"
+   ],
+   "flaws": [
+    "str"
+   ],
+   "languages": [
+    "Common",
+    "Halfling"
+   ],
+   "moreLanguages": "Additional languages equal to your Intelligence modifier (if it’s positive). Choose from Dwarven, Elven, Gnomish, Goblin, and any other languages to which you have access (such as the languages prevalent in your region).",
+   "traits": [
+    "Halfling",
+    "Humanoid"
+   ],
+   "senses": "",
+   "abilities": [
+    {
+     "name": "Keen Eyes",
+     "text": "Your eyes are sharp, allowing you to make out small details about concealed or even invisible creatures that others might miss. You gain a +2 circumstance bonus when using the Seek action to find hidden or undetected creatures within 30 feet of you. When you target an opponent that is concealed from you or hidden from you, reduce the DC of the flat check to 3 for a concealed target or 9 for a hidden one."
+    }
+   ],
+   "heritages": [
+    {
+     "id": "gutsy-halfling",
+     "name": "Gutsy Halfling",
+     "text": "Your family line is known for keeping a level head and staving off fear when the chips were down. When you roll a success on a saving throw against an emotion effect, you get a critical success instead.",
+     "ref": "PC p. 60"
+    },
+    {
+     "id": "hillock-halfling",
+     "name": "Hillock Halfling",
+     "text": "Accustomed to a calm life in the hills, your people find rest and relaxation especially replenishing, particularly when indulging in creature comforts. When you regain Hit Points overnight, add your level to the Hit Points regained. When anyone uses the Medicine skill to Treat your Wounds, you can eat a snack to add your level to the Hit Points you regain from their treatment.",
+     "ref": "PC p. 60"
+    },
+    {
+     "id": "jinxed-halfling-uncommon",
+     "name": "Jinxed Halfling (Uncommon)",
+     "text": "You were born with a strange blessing: bereft of the typical halfling luck, you can instead manipulate the fortunes of others. You can never take the Halfling Luck feat, and you gain the Jinx action.\n\nJinx [two-actions] (curse, occult) Frequency once per day; Effect You can curse another creature with clumsiness. This curse has a range of 30 feet, and you must be able to see your target. The target gets a Will saving throw against your class DC or spell DC, whichever is higher.\n\nSuccess The target is unaffected and temporarily immune for 24 hours.\n\nFailure The target is clumsy 1 for 1 minute.\n\nCritical Failure The target is clumsy 2 for 1 minute.",
+     "ref": "PC p. 60"
+    },
+    {
+     "id": "nomadic-halfling",
+     "name": "Nomadic Halfling",
+     "text": "Your ancestors have traveled from place to place for generations, never content to settle down. You gain two additional languages of your choice, chosen from among the common and uncommon languages available to you, and every time you take the Multilingual feat, you gain another new language.",
+     "ref": "PC p. 60"
+    },
+    {
+     "id": "twilight-halfling",
+     "name": "Twilight Halfling",
+     "text": "Your ancestors performed many secret acts under the concealing cover of dusk, whether for good or ill, and over time they developed the ability to see in twilight beyond even the usual keen sight of halflings. You gain low-light vision.",
+     "ref": "PC p. 60"
+    },
+    {
+     "id": "wildwood-halfling",
+     "name": "Wildwood Halfling",
+     "text": "You hail from deep within a jungle or forest, and you’ve learned how to use your small size to wriggle through undergrowth and other obstacles. You ignore any difficult terrain caused by plants and fungi, such as bushes, vines, and undergrowth.",
+     "ref": "PC p. 60"
+    }
+   ]
+  },
+  {
+   "id": "human",
+   "name": "Human",
+   "book": "PC",
+   "page": 64,
+   "hp": 8,
+   "size": "medium",
+   "speed": 25,
+   "boosts": [
+    "free",
+    "free"
+   ],
+   "flaws": [],
+   "languages": [
+    "Common"
+   ],
+   "moreLanguages": "Additional languages equal to 1 + your Intelligence modifier (if it’s positive). Choose from the list of common languages and any other languages to which you have access (such as the languages prevalent in your region).",
+   "traits": [
+    "Human",
+    "Humanoid"
+   ],
+   "senses": "",
+   "abilities": [],
+   "heritages": [
+    {
+     "id": "skilled-human",
+     "name": "Skilled Human",
+     "text": "Your ingenuity allows you to train in a wide variety of skills. You become trained in one skill of your choice. At 5th level, you become an expert in the chosen skill.",
+     "ref": "PC p. 64"
+    },
+    {
+     "id": "versatile-human",
+     "name": "Versatile Human",
+     "text": "Humanity’s versatility and ambition have fueled its ascendance to be the most common ancestry in most nations throughout the world. Select a general feat of your choice for which you meet the prerequisites (as with your ancestry feat, you can select this general feat at any point during character creation).",
+     "ref": "PC p. 64"
+    }
+   ]
+  },
+  {
+   "id": "leshy",
+   "name": "Leshy",
+   "book": "PC",
+   "page": 68,
+   "hp": 8,
+   "size": "small",
+   "speed": 25,
+   "boosts": [
+    "con",
+    "wis",
+    "free"
+   ],
+   "flaws": [
+    "int"
+   ],
+   "languages": [
+    "Common",
+    "Fey"
+   ],
+   "moreLanguages": "Additional languages equal to your Intelligence modifier (if it’s positive). Choose from Draconic, Elven, Gnomish, Goblin, Halfling, Sakvroth, and any other languages to which you have access (such as the languages prevalent in your region).",
+   "traits": [
+    "Leshy",
+    "Plant"
+   ],
+   "senses": "low-light vision",
+   "abilities": [
+    {
+     "name": "Low-Light Vision",
+     "text": "You can see in dim light as though it were bright light, and you ignore the concealed condition due to dim light."
+    },
+    {
+     "name": "Plant Nourishment",
+     "text": "You gain nourishment in the same way that the plants or fungi that match your body type normally do, through some combination of photosynthesis, absorbing minerals with your roots, or scavenging decaying matter. You typically do not need to pay for food. If you normally rely on photosynthesis and go without sunlight for 1 week, you begin to starve. You can derive nourishment from specially formulated bottles of sunlight instead of natural sunlight, but these bottles cost 10 times as much as standard rations (or 40 sp)."
+    }
+   ],
+   "heritages": [
+    {
+     "id": "cactus-leshy",
+     "name": "Cactus Leshy",
+     "text": "Spines cover your body. You gain a spine unarmed attack that deals 1d6 piercing damage. Your spines are in the brawling group and have the finesse and unarmed traits.",
+     "ref": "PC p. 68"
+    },
+    {
+     "id": "fruit-leshy",
+     "name": "Fruit Leshy",
+     "text": "Your body continually produces small fruits imbued with primal magic. At dawn each day, a new fruit ripens. You or an ally can remove this fruit as an Interact action. If a living creature that can derive sustenance from fruit consumes it as an Interact action within the next hour, they regain 1d8 Hit Points, plus an additional 1d8 Hit Points for every 2 of your levels beyond 1st. This effect has the healing and vitality traits.",
+     "ref": "PC p. 68"
+    },
+    {
+     "id": "fungus-leshy",
+     "name": "Fungus Leshy",
+     "text": "Your body was made from fungi that grows in the shade of caves and trees, and you are at home in dark caverns and warrens. You gain darkvision. You lose the plant trait and gain the fungus trait.",
+     "ref": "PC p. 68"
+    },
+    {
+     "id": "gourd-leshy",
+     "name": "Gourd Leshy",
+     "text": "You have a large gourd for a skull, and since you don’t have a physical brain, you can use the space inside your head. You can store a collection of up to 1\n\nBulk of objects within your head. The DC of checks to Steal objects from inside your head increases by 4. Additionally, if you store only one object within your head, you can draw it effortlessly into your hand as part of another action to use the object. Drawing the item grants this other action the manipulate trait.",
+     "ref": "PC p. 68"
+    },
+    {
+     "id": "leaf-leshy",
+     "name": "Leaf Leshy",
+     "text": "Your body is made mostly from natural foliage, and like a leaf tumbling from a tree, you land from falls with particular grace. You take no damage from falling, regardless of the distance you fall.",
+     "ref": "PC p. 68"
+    },
+    {
+     "id": "lotus-leshy",
+     "name": "Lotus Leshy",
+     "text": "You effortlessly float on the surface of water. You can walk on the surface of still water and other non-damaging liquids, moving at half your normal Speed. You can also attempt to Balance to move across the surface of flowing water, using the DC of a Swim check to move through the water. When you do this, you can’t move faster than half your Speed, and if you fail or critically fail, you fall into the water rather than the normal effects.",
+     "ref": "PC p. 68"
+    },
+    {
+     "id": "root-leshy",
+     "name": "Root Leshy",
+     "text": "Your body is made from hardy roots that attach you firmly to the ground. You gain 10 Hit Points from your ancestry instead of 8. You can go without sunlight for 2 weeks before you begin to starve. You gain a +2 circumstance bonus to your Fortitude or Reflex DC against attempts to Reposition, Shove, or Trip you. This bonus also applies to saving throws against spells or effects that attempt to move you or knock you prone.",
+     "ref": "PC p. 68"
+    },
+    {
+     "id": "seaweed-leshy",
+     "name": "Seaweed Leshy",
+     "text": "Your body is made from woven seaweed, and you’re just as comfortable underwater as on land. You gain a swim Speed of 20 feet, and you can always breathe underwater. However, your land Speed is reduced by 5 feet (to 20 feet for most seaweed leshies).\n\nHIT POINTS\n\n8\n\nSIZE\n\nSmall\n\nSPEED\n\n25 feet\n\nATTRIBUTE BOOSTS\n\nConstitution\n\nWisdom\n\nFree\n\nATTRIBUTE FLAW\n\nIntelligence\n\nLANGUAGES\n\nCommon\n\nFey\n\nAdditional languages equal to your\n\nIntelligence modifier (if it’s positive).\n\nChoose from Draconic, Elven, Gnomish, Goblin, Halfling, Sakvroth, and any\n\nother languages to which you have\n\naccess (such as the languages prevalent\n\nin your region).\n\nTRAITS\n\nLeshy\n\nPlant\n\nLOW-LIGHT VISION\n\nYou can see in dim light as though it\n\nwere bright light, and you ignore the\n\nconcealed condition due to dim light.\n\nPLANT NOURISHMENT\n\nYou gain nourishment in the same way\n\nthat the plants or fungi that match\n\nyour body type normally do, through\n\nsome combination of photosynthesis, absorbing minerals with your roots, or scavenging decaying matter. You\n\ntypically do not need to pay for food.\n\nIf you normally rely on photosynthesis\n\nand go without sunlight for 1 week, you begin to starve. You can derive\n\nnourishment from specially formulated\n\nbottles of sunlight instead of natural\n\nsunlight, but these bottles cost 10\n\ntimes as much as standard rations (or\n\n40 sp).",
+     "ref": "PC p. 68"
+    },
+    {
+     "id": "vine-leshy",
+     "name": "Vine Leshy",
+     "text": "Your prehensile vines grant you unmatched skill at climbing. You do not need to have any hands free to Climb. Additionally, if you roll a success on an Athletics check to Climb, you get a critical success instead.",
+     "ref": "PC p. 69"
+    }
+   ]
+  },
+  {
+   "id": "orc",
+   "name": "Orc",
+   "book": "PC",
+   "page": 72,
+   "hp": 10,
+   "size": "medium",
+   "speed": 25,
+   "boosts": [
+    "free",
+    "free"
+   ],
+   "flaws": [],
+   "languages": [
+    "Common",
+    "Orcish"
+   ],
+   "moreLanguages": "Additional languages equal to your Intelligence modifier (if it’s positive). Choose from Goblin, Jotun, Petran, Sakvroth, and any other languages to which you have access (such as the languages prevalent in your region).",
+   "traits": [
+    "Orc",
+    "Humanoid"
+   ],
+   "senses": "darkvision",
+   "abilities": [
+    {
+     "name": "Darkvision",
+     "text": "You can see in darkness and dim light just as well as you can see in bright light, though your vision in darkness is in black and white."
+    }
+   ],
+   "heritages": [
+    {
+     "id": "badlands-orc",
+     "name": "Badlands Orc",
+     "text": "You come from sun-scorched badlands, where long legs and an ability to withstand the elements helped you thrive. You can Hustle twice as long while exploring before you have to stop, and you treat environmental heat effects as if they were one step less extreme (incredible heat becomes extreme, extreme heat becomes severe, and so on).",
+     "ref": "PC p. 72"
+    },
+    {
+     "id": "battle-ready-orc",
+     "name": "Battle-Ready Orc",
+     "text": "You descend from a line of terrifying battlefield commanders. You become trained in Intimidation, and you gain the Intimidating Glare skill feat.",
+     "ref": "PC p. 72"
+    },
+    {
+     "id": "deep-orc",
+     "name": "Deep Orc",
+     "text": "Your calloused hands and red eyes speak to a life spent in the deep darkness of mountain caverns, where you learned to battle on rocky cliffs and survive with minimal resources. You gain the Terrain Expertise skill feat for underground terrain and the Combat Climber skill feat.",
+     "ref": "PC p. 72"
+    },
+    {
+     "id": "grave-orc",
+     "name": "Grave Orc",
+     "text": "You were exposed to powerful necromantic energies that should have killed you—but you survived. Your skin is cold, clammy, and gray. You gain resistance to void damage equal to half your level (minimum 1). You also gain a +1 circumstance bonus to saving throws against effects with the death or void trait.",
+     "ref": "PC p. 72"
+    },
+    {
+     "id": "hold-scarred-orc",
+     "name": "Hold-Scarred Orc",
+     "text": "You are part of an orc community that participates in ritual scarification or tattooing. The marks on your skin show your exceptional hardiness and vitality. You gain 12 Hit Points from your ancestry instead of 10. You also gain the Diehard feat.",
+     "ref": "PC p. 72"
+    },
+    {
+     "id": "rainfall-orc",
+     "name": "Rainfall Orc",
+     "text": "You were born in a rain forest with only tangles of trees providing protection from torrential rainstorms and flash floods. You’ve learned to move adeptly through jungle terrain and resist the various ailments common in humid environs. You gain a +2 circumstance bonus to Athletics checks to Climb or Swim and a +1 circumstance bonus to saving throws against diseases.",
+     "ref": "PC p. 72"
+    },
+    {
+     "id": "winter-orc",
+     "name": "Winter Orc",
+     "text": "Your ancestors survived in cold climates. You become trained in Survival, and you treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on). HIT POINTS\n\n10\n\nSIZE\n\nMedium\n\nSPEED\n\n25 feet\n\nATTRIBUTE BOOSTS\n\nTwo free attribute boosts\n\nLANGUAGES\n\nCommon\n\nOrcish\n\nAdditional languages equal to your\n\nIntelligence modifier (if it’s positive).\n\nChoose from Goblin, Jotun, Petran, Sakvroth, and any other languages to\n\nwhich you have access (such as the\n\nlanguages prevalent in your region).\n\nTRAITS\n\nOrc\n\nHumanoid\n\nDARKVISION\n\nYou can see in darkness and dim light\n\njust as well as you can see in bright\n\nlight, though your vision in darkness is\n\nin black and white.",
+     "ref": "PC p. 72"
+    }
+   ]
+  },
+  {
+   "id": "catfolk",
+   "name": "Catfolk",
+   "book": "PC2",
+   "page": 10,
+   "hp": 8,
+   "size": "medium",
+   "speed": 25,
+   "boosts": [
+    "dex",
+    "cha",
+    "free"
+   ],
+   "flaws": [
+    "wis"
+   ],
+   "languages": [
+    "Amurrun",
+    "Common"
+   ],
+   "moreLanguages": "Additional languages equal to your Intelligence modifier (if it’s positive). Choose from Draconic, Elven, Gnomish, Goblin, Halfling, Iruxi, Jotun, Fey, and any other languages to which you have access (such as the languages prevalent in your region).",
+   "traits": [
+    "Catfolk",
+    "Humanoid"
+   ],
+   "senses": "low-light vision",
+   "abilities": [
+    {
+     "name": "Low-Light Vision",
+     "text": "You can see in dim light as though it were bright light, so you ignore the concealed condition due to dim light."
+    },
+    {
+     "name": "Land On Your Feet",
+     "text": "When you fall, you take only half the normal damage and don’t land prone."
+    }
+   ],
+   "heritages": [
+    {
+     "id": "clawed-catfolk",
+     "name": "Clawed Catfolk",
+     "text": "Your family has particularly long, sharp claws capable of delivering bleeding wounds with a wicked swipe. You gain a claw unarmed attack that deals 1d6 slashing damage. Your claws are in the brawling group and have the agile, finesse, and unarmed traits.",
+     "ref": "PC2 p. 10"
+    },
+    {
+     "id": "hunting-catfolk",
+     "name": "Hunting Catfolk",
+     "text": "You come from a long line of skilled hunters and trackers and have a particularly keen sense of smell. You gain imprecise scent with a range of 30 feet. This means you can use your sense of smell to determine a creature’s location, as explained on page 433 of Player Core. The GM will usually double the range if you’re downwind from the creature or halve the range if you’re upwind.\n\nIn addition, you gain a +2 circumstance bonus to Track a creature or object if you’ve smelled it before.",
+     "ref": "PC2 p. 10"
+    },
+    {
+     "id": "jungle-catfolk",
+     "name": "Jungle Catfolk",
+     "text": "You’re descended from jungle stalkers and can move swiftly through scrub and underbrush. You ignore difficult terrain from undergrowth, and greater difficult terrain from undergrowth is only difficult terrain for you.",
+     "ref": "PC2 p. 10"
+    },
+    {
+     "id": "liminal-catfolk",
+     "name": "Liminal Catfolk",
+     "text": "You’ve inherited a closeness to the far corners of the world, where the boundaries between dimensions grow thin. You can cast the detect magic cantrip as an occult innate spell at will. A cantrip is heightened to half your level rounded up. You also gain a +1 circumstance bonus to Occultism checks to Recall Knowledge about creatures that originated on planes other than the Universe.",
+     "ref": "PC2 p. 10"
+    },
+    {
+     "id": "nine-lives-catfolk",
+     "name": "Nine Lives Catfolk",
+     "text": "Your family has always seems to bounce back from disaster, not through physical hardiness or specialized skill, but from sheer luck. Other catfolk whisper that you have nine lives. While you’re dying, you don’t add your dying value to the DC of your recovery checks (this means the DC is typically 10). In addition, you gain the Diehard general feat.",
+     "ref": "PC2 p. 10"
+    },
+    {
+     "id": "sharp-eared-catfolk",
+     "name": "Sharp-Eared Catfolk",
+     "text": "You were born with big, expressive ears that move with your moods and perk up at any unexpected sound. You gain a +2 circumstance bonus to locate undetected creatures that you could hear within 30 feet with a Seek action. As long as you’re aware of a creature via sound, once per round, your ears can help you Point Out the creature to all allies as a free action.",
+     "ref": "PC2 p. 10"
+    },
+    {
+     "id": "winter-catfolk",
+     "name": "Winter Catfolk",
+     "text": "You have a thick coat of fur that protects you from the cold. You gain cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on).",
+     "ref": "PC2 p. 10"
+    }
+   ]
+  },
+  {
+   "id": "hobgoblin",
+   "name": "Hobgoblin",
+   "book": "PC2",
+   "page": 14,
+   "hp": 8,
+   "size": "medium",
+   "speed": 25,
+   "boosts": [
+    "con",
+    "int",
+    "free"
+   ],
+   "flaws": [
+    "wis"
+   ],
+   "languages": [
+    "Common",
+    "Goblin"
+   ],
+   "moreLanguages": "Additional languages equal to your Intelligence modifier (if it’s positive). Choose from Draconic, Dwarven, Jotun, Halfling, Kholo, Orcish, and any other languages to which you have access (such as the languages prevalent in your region).",
+   "traits": [
+    "Hobgoblin",
+    "Humanoid"
+   ],
+   "senses": "darkvision",
+   "abilities": [
+    {
+     "name": "Darkvision",
+     "text": "You can see in darkness and dim light just as well as you can see in bright light, though your vision in darkness is in black and white."
+    }
+   ],
+   "heritages": [
+    {
+     "id": "elfbane-hobgoblin",
+     "name": "Elfbane Hobgoblin",
+     "text": "Hobgoblins were engineered long ago from the unreliable and fecund goblins to be used as an army against the elves. Although the elves ultimately freed the hobgoblins from their bondage, some hobgoblins retain ancestral resistance to magic, which they refer to as “elf magic.” You gain the Resist Elf Magic reaction.\n\nResist Elf Magic [reaction] Trigger You attempt a saving throw against a magical effect but haven’t rolled yet; Effect Your ancestral resistance to magic protects you. You gain a +1 circumstance bonus to the triggering saving throw. If the triggering effect is arcane, you gain a +2 circumstance bonus instead.",
+     "ref": "PC2 p. 14"
+    },
+    {
+     "id": "runtboss-hobgoblin",
+     "name": "Runtboss Hobgoblin",
+     "text": "You come from a long line of hobgoblins who commanded goblins. You are smaller than other hobgoblins, but goblins still listen to any commands you bellow. You gain the Group Coercion skill feat. If you roll a success on an Intimidation check to Coerce a goblin, you get a critical success instead; if you roll a critical failure, you get a failure instead.",
+     "ref": "PC2 p. 14"
+    },
+    {
+     "id": "shortshanks-hobgoblin",
+     "name": "Shortshanks Hobgoblin",
+     "text": "You have a longer torso and broader shoulders than most hobgoblins, making your legs seem short by comparison. This gives you a strong, muscular core and lowers your center of gravity—features that assist you in riding and climbing—and you’ve trained at riding in a saddle from an extremely early age. You gain the Ride feat. Additionally, you are not offguard while you Climb.",
+     "ref": "PC2 p. 14"
+    },
+    {
+     "id": "smokeworker-hobgoblin",
+     "name": "Smokeworker Hobgoblin",
+     "text": "Your family have been alchemists, engineers, and scientists for generations, laboring on projects that bring smoke and fire to the field of battle. You gain fire resistance equal to half your level (minimum 1). You automatically succeed at the DC 5 flat check to target a concealed creature if that creature is concealed only by smoke.",
+     "ref": "PC2 p. 14"
+    },
+    {
+     "id": "warmarch-hobgoblin",
+     "name": "Warmarch Hobgoblin",
+     "text": "You come from a line of wandering mercenaries constantly on the march and scavenging food on the trail. If you fail, but don’t critically fail, to Subsist in the wilderness, you can still keep yourself fed with poor meals. When exploring, you can Hustle twice as long before you have to stop.",
+     "ref": "PC2 p. 14"
+    },
+    {
+     "id": "warrenbred-hobgoblin",
+     "name": "Warrenbred Hobgoblin",
+     "text": "Your ancestors lived underground. Your ears are larger than those of other hobgoblins and sensitive to echoes. While you’re underground, when you target an opponent that is concealed from you or hidden from you, reduce the DC of the flat check to 3 for a concealed target or 9 for a hidden one. In addition, if you roll a success on an Acrobatics check to Squeeze, you get a critical success instead.",
+     "ref": "PC2 p. 14"
+    }
+   ]
+  },
+  {
+   "id": "kholo",
+   "name": "Kholo",
+   "book": "PC2",
+   "page": 18,
+   "hp": 8,
+   "size": "medium",
+   "speed": 25,
+   "boosts": [
+    "str",
+    "int",
+    "free"
+   ],
+   "flaws": [
+    "wis"
+   ],
+   "languages": [
+    "Common",
+    "Kholo"
+   ],
+   "moreLanguages": "Additional languages equal to your Intelligence modifier (if it’s positive). Choose from Draconic, Elven, Fey, Iruxi, Necril, Orcish, and any other languages to which you have access (such as the languages prevalent in your region).",
+   "traits": [
+    "Kholo",
+    "Humanoid"
+   ],
+   "senses": "low-light vision",
+   "abilities": [
+    {
+     "name": "Bite",
+     "text": "Your sharp teeth and powerful jaws are fearsome weapons. You have a jaws unarmed attack that deals 1d6 piercing damage. Your jaws are in the brawling group."
+    },
+    {
+     "name": "Low-Light Vision",
+     "text": "You can see in dim light as though it were bright light, and you ignore the concealed condition due to dim light."
+    }
+   ],
+   "heritages": [
+    {
+     "id": "ant-kholo",
+     "name": "Ant Kholo",
+     "text": "You’re a sharp-featured, big-eared kholo about 3 feet tall. Many are skeptical that you are in fact a kholo. Your size is Small instead of Medium. You are trained in Deception (or another skill if you were already trained in Deception). You gain a +1 circumstance bonus to Deception checks to Lie when specifically claiming innocence, to Deception DCs against Sense Motive checks to uncover such lies, and to initiative checks when you roll Deception for initiative.",
+     "ref": "PC2 p. 18"
+    },
+    {
+     "id": "cave-kholo",
+     "name": "Cave Kholo",
+     "text": "Storytellers spin ancient tales claiming that kholo lived in caves and underground before most of your kind ventured into the light. You’re a throwback to these ancients, with a broad chest and markings that resemble short black slashes instead of spots. Your eyes are developed to see perfectly in the dark, a valuable advantage to your clan. You gain darkvision.",
+     "ref": "PC2 p. 18"
+    },
+    {
+     "id": "dog-kholo",
+     "name": "Dog Kholo",
+     "text": "You’re a nimble-bodied kholo with a prehistoric, almost dog-like build. Though you typically move like a quadruped, you can still stand and fight like a biped, allowing you to use all equipment normally. If you have both hands free, you can increase your Speed to 30 feet as you run on all fours.",
+     "ref": "PC2 p. 18"
+    },
+    {
+     "id": "great-kholo",
+     "name": "Great Kholo",
+     "text": "You’re an imposing, powerful kholo, with tawny fur and brown spots on your hide. You gain 10 Hit Points from your ancestry instead of 8 and gain a +1 circumstance bonus to Athletics checks to Reposition, Shove, or Trip.",
+     "ref": "PC2 p. 18"
+    },
+    {
+     "id": "sweetbreath-kholo",
+     "name": "Sweetbreath Kholo",
+     "text": "You’re a striped, pale-furred kholo with oddly pleasant breath, which you can use to entrance your prey. You are trained in Diplomacy (or another skill if you were already trained in Diplomacy). You also gain a +1 circumstance bonus to checks to Make an Impression if the target can smell your breath.",
+     "ref": "PC2 p. 18"
+    },
+    {
+     "id": "winter-kholo",
+     "name": "Winter Kholo",
+     "text": "You’re a hardy kholo covered in thick, tufted fur that makes you able to survive in the harsh winters of the colder territories. You gain cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on).",
+     "ref": "PC2 p. 18"
+    },
+    {
+     "id": "witch-kholo",
+     "name": "Witch Kholo",
+     "text": "You’re a shaggy, dark-furred kholo capable of making some truly uncanny sounds. You can cast the figment cantrip as an occult innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. In addition, you gain a +1 circumstance bonus to checks to Create a Diversion and Impersonate when using only your voice.",
+     "ref": "PC2 p. 18"
+    }
+   ]
+  },
+  {
+   "id": "kobold",
+   "name": "Kobold",
+   "book": "PC2",
+   "page": 22,
+   "hp": 6,
+   "size": "small",
+   "speed": 25,
+   "boosts": [
+    "dex",
+    "cha",
+    "free"
+   ],
+   "flaws": [
+    "con"
+   ],
+   "languages": [
+    "Common",
+    "Sakvroth"
+   ],
+   "moreLanguages": "Additional languages equal to your Intelligence modifier (if it’s positive). Choose from Aklo, Diabolic, Draconic, Dwarven, Empyrean, Fey, Gnomish, and Petran, and any other languages to which you have access (such as the languages prevalent in your region).",
+   "traits": [
+    "Humanoid",
+    "Kobold"
+   ],
+   "senses": "darkvision",
+   "abilities": [
+    {
+     "name": "Darkvision",
+     "text": "You can see in darkness and dim light just as well as you can see in bright light, though your vision in darkness is in black and white."
+    }
+   ],
+   "heritages": [
+    {
+     "id": "cavernstalker-kobold",
+     "name": "Cavernstalker Kobold",
+     "text": "You hatched in a warren with narrow tunnels that was also home to a being of primal earth energy, which has made you limber and flexible. When Climbing rock walls, stalactites, and other natural stone features, you move at half your Speed on a success and at full Speed on a critical success (and you move at full Speed on a success if you have Quick Climb). This doesn’t affect you if you’re using a climb Speed. If you roll a success on an Acrobatics check to Squeeze, you get a critical success instead.",
+     "ref": "PC2 p. 22"
+    },
+    {
+     "id": "dragonscaled-kobold",
+     "name": "Dragonscaled Kobold",
+     "text": "Thanks to your warren’s association with a dragon, your scales are sturdier than other kobolds’. You gain 10 Hit Points from your ancestry instead of 6. You gain a +1 circumstance bonus to saves against dragon breath, effects with the sleep trait, and effects that would make you paralyzed.",
+     "ref": "PC2 p. 22"
+    },
+    {
+     "id": "elementheart-kobold",
+     "name": "Elementheart Kobold",
+     "text": "When you hatched, you imprinted on a creature strongly associated with one of the Elemental Planes, such as an elemental or genie. Choose air, earth, fire, metal, water, or wood for your elemental benefactor. You gain resistance equal to half your level (minimum 1) to the damage type associated with your elemental benefactor: cold for air, electricity for earth, fire for fire, sonic for metal, acid for water, or poison for wood.",
+     "ref": "PC2 p. 22"
+    },
+    {
+     "id": "spellhorn-kobold",
+     "name": "Spellhorn Kobold",
+     "text": "Since hatching in the vicinity of a powerful source of magic, a trace of it flows through your veins. Choose one common cantrip from the arcane spell list (238, Player Core 304–307). You can Cast this Spell as an arcane innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. You are trained in the spell attack modifier and spell DC statistics, and your key spellcasting ability is Charisma.",
+     "ref": "PC2 p. 22"
+    },
+    {
+     "id": "strongjaw-kobold",
+     "name": "Strongjaw Kobold",
+     "text": "Your warren is noted for their powerful jaws and sharp teeth, either to help protect against natural predators or due to reverence of a mighty beast. You gain a jaws unarmed attack that deals 1d6 piercing damage. Your jaws are in the brawling group and have the finesse and unarmed traits.",
+     "ref": "PC2 p. 22"
+    },
+    {
+     "id": "tunnelflood-kobold",
+     "name": "Tunnelflood Kobold",
+     "text": "You grew up in a warren crisscrossed by underwater passages, whether natural or excavated, and were influenced by a powerful aquatic entity or being of primal water. You gain a swim Speed of 15 feet.",
+     "ref": "PC2 p. 22"
+    },
+    {
+     "id": "venomtail-kobold",
+     "name": "Venomtail Kobold",
+     "text": "Thanks to the proximity of a venomous creature to your warren, you were born with a vestigial spur in your tail that secretes deadly venom. You gain the Tail Toxin action.\n\nTail Toxin [one-action] (manipulate) Frequency once per day; Requirements You are wielding a piercing or slashing weapon; Effect You apply your tail’s venom to a piercing or slashing weapon. If your next Strike with that weapon before the end of your next turn hits and deals damage, you deal persistent poison damage equal to your level to the target.\n\nRARITY\n\nUncommon\n\nHIT POINTS\n\n6\n\nSIZE\n\nSmall\n\nSPEED\n\n25 feet\n\nATTRIBUTE BOOSTS\n\nDexterity\n\nCharisma\n\nFree\n\nATTRIBUTE FLAW\n\nConstitution\n\nLANGUAGES\n\nCommon\n\nSakvroth\n\nAdditional languages equal to your\n\nIntelligence modifier (if it’s positive).\n\nChoose from Aklo, Diabolic, Draconic, Dwarven, Empyrean, Fey, Gnomish, and Petran, and any other languages\n\nto which you have access (such as the\n\nlanguages prevalent in your region).\n\nTRAITS\n\nHumanoid\n\nKobold\n\nDARKVISION\n\nYou can see in darkness and dim light\n\njust as well as you can see in bright\n\nlight, though your vision in darkness is\n\nin black and white.",
+     "ref": "PC2 p. 22"
+    }
+   ]
+  },
+  {
+   "id": "lizardfolk",
+   "name": "Lizardfolk",
+   "book": "PC2",
+   "page": 26,
+   "hp": 8,
+   "size": "medium",
+   "speed": 25,
+   "boosts": [
+    "str",
+    "wis",
+    "free"
+   ],
+   "flaws": [
+    "int"
+   ],
+   "languages": [
+    "Common",
+    "Iruxi"
+   ],
+   "moreLanguages": "Additional Boggard, Draconic, Elven, Fey, Jotun, Thalassic, and any other languages to which you have access (such as the languages prevalent in your region).",
+   "traits": [
+    "Lizardfolk",
+    "Humanoid"
+   ],
+   "senses": "",
+   "abilities": [
+    {
+     "name": "Claws",
+     "text": "Your sharp claws offer an alternative to the fists other humanoids bring to a fight. You have a claw unarmed attack that deals 1d4 slashing damage, is in the brawling group, and has the agile and finesse traits."
+    },
+    {
+     "name": "Aquatic Adaptation",
+     "text": "Your reptilian biology allows you to hold your breath for a long time. You gain the Breath Control general feat as a bonus feat."
+    }
+   ],
+   "heritages": [
+    {
+     "id": "cliffscale-lizardfolk",
+     "name": "Cliffscale Lizardfolk",
+     "text": "Your toes are adapted for gripping and climbing. You gain the Combat Climber feat as a bonus feat, and as long as you aren’t wearing footwear, you can use the sticky pads on your feet to climb, leaving your hands free. Additionally, if you roll a success on an Athletics check to climb, you get a critical success instead.",
+     "ref": "PC2 p. 26"
+    },
+    {
+     "id": "cloudleaper-lizardfolk",
+     "name": "Cloudleaper Lizardfolk",
+     "text": "Your body is light with flaps of skin along your limbs that catch the air that passes beneath you. As long as you can act and have enough room, you can open the flaps to slow any fall just enough to avoid taking damage (whether you have the room to do so depends on the GM’s discretion).",
+     "ref": "PC2 p. 26"
+    },
+    {
+     "id": "frilled-lizardfolk",
+     "name": "Frilled Lizardfolk",
+     "text": "You can flare your neck frill and flex your dorsal spines, Demoralizing your foes. When you do, Demoralize loses the auditory trait and gains the visual trait, and you don’t take a penalty when you attempt to Demoralize a creature that doesn’t understand your language. You also gain the Threatening Approach action.\n\nThreatening Approach [two-actions] Effect You Stride to be adjacent to a foe and Demoralize that foe. If you succeed, the foe is frightened 2 instead of frightened 1.",
+     "ref": "PC2 p. 26"
+    },
+    {
+     "id": "sandstrider-lizardfolk",
+     "name": "Sandstrider Lizardfolk",
+     "text": "Your thick scales help you retain water and combat the sun’s glare. You gain fire resistance equal to half your level (minimum 1). Environmental heat effects are one step less extreme for you, and you can go 10 times as long as normal before you are affected by starvation or thirst. However, unless you wear protective gear or take shelter, environmental cold effects are one step more extreme for you.",
+     "ref": "PC2 p. 26"
+    },
+    {
+     "id": "unseen-lizardfolk",
+     "name": "Unseen Lizardfolk",
+     "text": "You can change your skin color to blend in with your surroundings, making minor shifts with a single action and dramatic changes over the course of an hour. When you’re in an area where your coloration is roughly similar to the environment (for instance, forest green in a forest), you can use the minor, single-action application of this ability to make localized changes that help you blend into your surroundings, gaining a +2 circumstance bonus to\n\nStealth checks until your surroundings change in coloration or pattern.",
+     "ref": "PC2 p. 26"
+    },
+    {
+     "id": "wetlander-lizardfolk",
+     "name": "Wetlander Lizardfolk",
+     "text": "Your family is descended from the most common lizardfolk heritage, and you are accustomed to aquatic environments. You gain a 15-foot swim Speed.",
+     "ref": "PC2 p. 26"
+    },
+    {
+     "id": "woodstalker-lizardfolk",
+     "name": "Woodstalker Lizardfolk",
+     "text": "You move easily through thick forest and jungle, using every branch or bush. You can always use the Take Cover action when in forest or jungle terrain to gain cover, even if you’re not next to an obstacle you would normally be able to Take Cover behind. You gain the Terrain Stalker feat, even if you’re not trained in Stealth, and you must choose underbrush as your chosen terrain.",
+     "ref": "PC2 p. 26"
+    }
+   ]
+  },
+  {
+   "id": "ratfolk",
+   "name": "Ratfolk",
+   "book": "PC2",
+   "page": 30,
+   "hp": 6,
+   "size": "small",
+   "speed": 25,
+   "boosts": [
+    "dex",
+    "int",
+    "free"
+   ],
+   "flaws": [
+    "str"
+   ],
+   "languages": [
+    "Common",
+    "Ysoki"
+   ],
+   "moreLanguages": "Additional languages equal to your Intelligence modifier (if it’s positive). Choose from Aklo, Draconic, Dwarven, Gnomish, Goblin, Halfling, Kholo, Orcish, Sakvroth, or any other languages to which you have access (such as the languages prevalent in your region).",
+   "traits": [
+    "Humanoid",
+    "Ratfolk"
+   ],
+   "senses": "low-light vision",
+   "abilities": [
+    {
+     "name": "Low-Light Vision",
+     "text": "You can see in dim light as though it were bright light, and you ignore the concealed condition due to dim light."
+    },
+    {
+     "name": "Sharp Teeth",
+     "text": "Your prominent incisors offer an alternative to the fists other humanoids bring to a fight. You have a jaws unarmed attack that deals 1d4 piercing damage, is in the brawling group, and has the agile and finesse traits."
+    }
+   ],
+   "heritages": [
+    {
+     "id": "deep-rat",
+     "name": "Deep Rat",
+     "text": "Your ancestors lived deeper underground than other ratfolk, granting you the ability to see in the dark. You gain darkvision.",
+     "ref": "PC2 p. 30"
+    },
+    {
+     "id": "desert-rat",
+     "name": "Desert Rat",
+     "text": "You are native to arid plains and likely grew up traveling the roads. If you have both hands free, you can increase your Speed to 30 feet as you run on all fours. In addition, environmental heat effects are one step less extreme for you, and you can go 10 times longer than normal before you are affected by starvation or thirst. However, unless you wear protective gear or take shelter, environmental cold effects are one step more extreme for you.",
+     "ref": "PC2 p. 30"
+    },
+    {
+     "id": "longsnout-rat",
+     "name": "Longsnout Rat",
+     "text": "Your long snout gives you a keener sense of smell than most ratfolk. You gain imprecise scent with a range of 30 feet. This means you can use your sense of smell to determine a creature’s location, as explained on page 433 of the Player Core. The GM will usually double the range if you’re downwind from the creature or halve the range if you’re upwind. In addition, you gain a +2 circumstance bonus to Perception checks to Seek a creature or object within the range of your scent.",
+     "ref": "PC2 p. 30"
+    },
+    {
+     "id": "sewer-rat",
+     "name": "Sewer Rat",
+     "text": "You come from a long line of ratfolk with a community based in the sewers beneath a large settlement. You are immune to the disease putrid plague. You gain a +1 circumstance bonus to saving throws against diseases and poisons. If you roll a success on a saving throw against a disease or poison, you get a critical success instead. If you have a different ability that would improve the save in this way (such as the battle hardened fighter class feature), if you roll a critical failure on the save you get a failure instead.",
+     "ref": "PC2 p. 30"
+    },
+    {
+     "id": "shadow-rat",
+     "name": "Shadow Rat",
+     "text": "Your ancestors lived in dark spaces underground, granting you dark fur and a vaguely unnatural mien. You gain the trained proficiency rank in Intimidation and can use Intimidation to Coerce animals. When you Demoralize an animal, you don’t take a penalty for not sharing a language with it. If you would automatically become trained in Intimidation (from your background or class, for example), you become trained in another skill of your choice. Animals’ attitudes toward you begin one degree worse than normal, usually starting at unfriendly instead of indifferent for domesticated animals, and hostile instead of unfriendly for wild animals.",
+     "ref": "PC2 p. 30"
+    },
+    {
+     "id": "snow-rat",
+     "name": "Snow Rat",
+     "text": "You have a thicker coat and bulkier frame to defend against the cold, granting you cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on).",
+     "ref": "PC2 p. 30"
+    },
+    {
+     "id": "tunnel-rat",
+     "name": "Tunnel Rat",
+     "text": "You can easily compress your body and squeeze through gaps. You gain the Quick Squeeze feat as a bonus feat, even if you aren’t trained in Acrobatics. Tight spaces not tight enough to require the Squeeze action aren’t difficult terrain for you. RARITY\n\nUncommon\n\nHIT POINTS\n\n6\n\nSIZE\n\nSmall\n\nSPEED\n\n25 feet\n\nATTRIBUTE BOOSTS\n\nDexterity\n\nIntelligence\n\nFree\n\nATTRIBUTE FLAW\n\nStrength\n\nLANGUAGES\n\nCommon\n\nAdditional languages equal to your\n\nIntelligence modifier (if it’s positive).\n\nChoose from Aklo, Draconic, Dwarven, Gnomish, Goblin, Halfling, Kholo, Orcish, Sakvroth, or any other\n\nlanguages to which you have access\n\n(such as the languages prevalent in\n\nyour region).\n\nTRAITS\n\nHumanoid\n\nRatfolk\n\nLOW-LIGHT VISION\n\nYou can see in dim light as though it\n\nwere bright light, and you ignore the\n\nconcealed condition due to dim light.\n\nSHARP TEETH\n\nYour prominent incisors offer an\n\nalternative to the fists other humanoids\n\nbring to a fight. You have a jaws\n\nunarmed attack that deals 1d4 piercing\n\ndamage, is in the brawling group, and\n\nhas the agile and finesse traits.",
+     "ref": "PC2 p. 30"
+    }
+   ]
+  },
+  {
+   "id": "tengu",
+   "name": "Tengu",
+   "book": "PC2",
+   "page": 34,
+   "hp": 6,
+   "size": "medium",
+   "speed": 25,
+   "boosts": [
+    "dex",
+    "free"
+   ],
+   "flaws": [],
+   "languages": [
+    "Common",
+    "Tengu"
+   ],
+   "moreLanguages": "Additional languages equal to your Intelligence modifier (if positive). Choose from Dwarven, Elven, Halfling, Gnomish, Goblin, Fey, and any other languages to which you have access (such as the languages prevalent in your region).",
+   "traits": [
+    "Humanoid",
+    "Tengu"
+   ],
+   "senses": "low-light vision",
+   "abilities": [
+    {
+     "name": "Low-Light Vision",
+     "text": "You can see in dim light as though it were bright light, and you ignore the concealed condition due to dim light."
+    },
+    {
+     "name": "Sharp Beak",
+     "text": "With your sharp beak, you are never without a weapon. You have a beak unarmed attack that deals 1d6 piercing damage. Your beak is in the brawling weapon group and has the finesse and unarmed traits."
+    }
+   ],
+   "heritages": [
+    {
+     "id": "dogtooth-tengu",
+     "name": "Dogtooth Tengu",
+     "text": "In addition to a beak, your mouth also features a number of vicious, pointed teeth. Some legends claim your powerful jaws can even bite through steel. While you aren’t that strong yet, your fangs can still leave terrible wounds. Your beak unarmed attack gains the deadly d8 trait.",
+     "ref": "PC2 p. 34"
+    },
+    {
+     "id": "jinxed-tengu",
+     "name": "Jinxed Tengu",
+     "text": "Your lineage has been exposed to curse after curse, and now they slide off your feathers like rain. If you succeed at a saving throw against a curse or misfortune effect, you get a critical success instead. When you would gain the doomed condition, attempt a DC 17 flat check. On a success, reduce the value of the doomed condition you would gain by 1.",
+     "ref": "PC2 p. 34"
+    },
+    {
+     "id": "mountainkeeper-tengu",
+     "name": "Mountainkeeper Tengu",
+     "text": "You can cast the vitality lash cantrip as a primal innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. Each time you cast a spell from a tengu heritage or ancestry feat, you can decide whether it’s a divine or primal spell.",
+     "ref": "PC2 p. 34"
+    },
+    {
+     "id": "skyborn-tengu",
+     "name": "Skyborn Tengu",
+     "text": "Your bones may be especially light, you may be a rare tengu with wings, or your connection to the spirits of wind and sky might be stronger than most, slowing your descent through the air. You take no damage from falling, regardless of the distance you fall.",
+     "ref": "PC2 p. 34"
+    },
+    {
+     "id": "stormtossed-tengu",
+     "name": "Stormtossed Tengu",
+     "text": "You gain electricity resistance equal to half your level (minimum 1). You automatically succeed at the flat check to target a concealed creature if that creature is concealed only by rain or fog.",
+     "ref": "PC2 p. 34"
+    },
+    {
+     "id": "taloned-tengu",
+     "name": "Taloned Tengu",
+     "text": "Your talons are every bit as sharp and strong as your beak. You gain a talons unarmed attack that deals 1d4 slashing damage. Your talons are in the brawling group and have the agile, finesse, unarmed, and versatile P traits.",
+     "ref": "PC2 p. 34"
+    },
+    {
+     "id": "wavediver-tengu",
+     "name": "Wavediver Tengu",
+     "text": "You’re one of the rare tengu who can cut through water like a bird through air, and you often lurk in rivers or oceans where few expect you. You gain a swim Speed of 15 feet.",
+     "ref": "PC2 p. 34"
+    }
+   ]
+  },
+  {
+   "id": "tripkee",
+   "name": "Tripkee",
+   "book": "PC2",
+   "page": 38,
+   "hp": 6,
+   "size": "small",
+   "speed": 25,
+   "boosts": [
+    "dex",
+    "wis",
+    "free"
+   ],
+   "flaws": [
+    "str"
+   ],
+   "languages": [
+    "Common",
+    "Tripkee"
+   ],
+   "moreLanguages": "Additional languages equal to your Intelligence modifier (if it’s positive). Choose from Boggard, Chthonian, Draconic, Elven, Fey, Iruxi, Thalassic, and any other languages to which you have access (such as the languages prevalent in your region).",
+   "traits": [
+    "Tripkee",
+    "Humanoid"
+   ],
+   "senses": "low-light vision",
+   "abilities": [
+    {
+     "name": "Low-Light Vision",
+     "text": "You can see in dim light as though it were bright light, and you ignore the concealed condition due to dim light."
+    },
+    {
+     "name": "Natural Climber",
+     "text": "You gain a +2 circumstance bonus to Athletics checks to Climb."
+    }
+   ],
+   "heritages": [
+    {
+     "id": "poisonhide-tripkee",
+     "name": "Poisonhide Tripkee",
+     "text": "You may be small, but the poison glands concealed across your body hide a deadly defense. You gain the Toxic Skin reaction.\n\nToxic Skin [reaction] (poison) Frequency once per hour; Trigger A creature touches you, such as by Grappling you, successfully hitting you with an unarmed attack, or using a touchrange spell against you; Effect You exude a deadly toxin. The triggering creature takes 1d4 poison damage (basic Fortitude save using your class DC or spell DC, whichever is higher). At 3rd level and every 2 levels thereafter, the damage increases by 1d4.",
+     "ref": "PC2 p. 38"
+    },
+    {
+     "id": "riverside-tripkee",
+     "name": "Riverside Tripkee",
+     "text": "Your ancestors live in and on the water. You gain a 15-foot swim Speed.",
+     "ref": "PC2 p. 38"
+    },
+    {
+     "id": "snaptongue-tripkee",
+     "name": "Snaptongue Tripkee",
+     "text": "Your tongue is especially long, and you can launch it with extraordinary range and precision. You can use your tongue to deliver spells with a range of touch and perform extremely simple Interact actions, such as opening some types of unlocked doors. Your tongue can’t perform actions that require fingers or significant manual dexterity, including any action that would require a check to accomplish, and you can’t use it to hold items.",
+     "ref": "PC2 p. 38"
+    },
+    {
+     "id": "stickytoe-tripkee",
+     "name": "Stickytoe Tripkee",
+     "text": "Your hands and feet exude a film that helps them adhere to surfaces. You gain a +2 circumstance bonus to your Fortitude and Reflex DC against attempts to Disarm, Shove, Reposition, or Trip you. When ascending trees, vines, and other foliage, if you roll a success on the Athletics check to Climb, you get a critical success instead.",
+     "ref": "PC2 p. 38"
+    },
+    {
+     "id": "thickskin-tripkee",
+     "name": "Thickskin Tripkee",
+     "text": "Your thick leathery skin resembles that of a toad. You gain 8 Hit Points from your ancestry instead of 6. You gain a +1 circumstance bonus to saves against diseases and poisons.",
+     "ref": "PC2 p. 38"
+    },
+    {
+     "id": "windweb-tripkee",
+     "name": "Windweb Tripkee",
+     "text": "Tough webbing along your hands and toes can slow any fall. As long as you have one hand free, you take no falling damage, regardless of the distance you fall.",
+     "ref": "PC2 p. 38"
+    }
+   ]
+  }
+ ],
+ "versatileHeritages": [
+  {
+   "id": "changeling",
+   "name": "Changeling",
+   "rarity": "uncommon",
+   "text": "Your mother was a hag. Your eyes’ heterochromia is the most obvious signifier of this parentage, but you likely also have a slighter build, paler skin, and darker hair than most members of your other parent’s ancestry. You gain the changeling trait. You also gain low-light vision, or you gain darkvision if your ancestry already has lowlight vision. You can select from changeling feats and feats from your other parent’s ancestry whenever you gain an ancestry feat.",
+   "ref": "PC p. 77",
+   "trait": "changeling"
+  },
+  {
+   "id": "nephilim",
+   "name": "Nephilim",
+   "rarity": "uncommon",
+   "text": "Your nature is influenced by celestials, fiends, or monitors. This manifests as a combination of features that belie your heritage, such as golden eyes, a halo, horns, or a tail. You gain the nephilim trait, in addition to the traits from your ancestry. You gain low-light vision, or you gain darkvision if your ancestry already has low-light vision. You can choose from nephilim feats and feats from your ancestry whenever you gain an ancestry feat.",
+   "ref": "PC p. 80",
+   "trait": "nephilim"
+  },
+  {
+   "id": "aiuvarin",
+   "name": "Aiuvarin",
+   "rarity": "common",
+   "text": "You have elves, or possibly other aiuvarins, in your family tree. You have pointed ears and other telltale signs of elf heritage. You gain the elf trait, the aiuvarin trait, and lowlight vision. In addition, when you gain an ancestry feat, you can choose from aiuvarin and elf feats in addition to those from your ancestry.",
+   "ref": "PC p. 83",
+   "trait": "aiuvarin",
+   "ancestries": [
+    "human"
+   ]
+  },
+  {
+   "id": "dromaar",
+   "name": "Dromaar",
+   "rarity": "common",
+   "text": "Orcish strength emboldens your\n\nbloodline. You have a green tinge\n\nto your skin and other indicators\n\nof orc heritage. You gain the orc\n\ntrait, the dromaar trait, and low-light\n\nvision. When you gain an ancestry feat, you\n\ncan choose from dromaar and orc feats in addition to those from your ancestry.",
+   "ref": "PC p. 84",
+   "trait": "dromaar",
+   "ancestries": [
+    "human"
+   ]
+  },
+  {
+   "id": "dhampir",
+   "name": "Dhampir",
+   "rarity": "uncommon",
+   "text": "You are the scion of a vampire, half living and half undead, gifted with uncanny charm and grace, a bloodless pallor, and elongated incisors. You gain the dhampir trait, in addition to the traits from your ancestry. You have the void healing ability, which means you are harmed by vitality damage and healed by void effects as if you were undead. You also gain low-light vision, or you gain darkvision if your ancestry already has low-light vision. You can select from dhampir feats and feats from your ancestry whenever you gain an ancestry feat.",
+   "ref": "PC2 p. 43",
+   "trait": "dhampir"
+  },
+  {
+   "id": "dragonblood",
+   "name": "Dragonblood",
+   "rarity": "uncommon",
+   "text": "You’re descended in some way from a dragon. Your physical features might show this outwardly, with a pair of draconic horns, patches of scaly skin, or even a tail, or you might develop an internal reserve of draconic power. You gain the dragonblood trait, in addition to the traits from your ancestry. Add Draconic to your ancestry’s list of additional languages (allowing you to choose it as a language if your Intelligence modifier is positive). When you roll a success on a saving throw against a fear effect, you get a critical success instead. You can choose from dragonblood feats and feats from your ancestry whenever you gain an ancestry feat.",
+   "ref": "PC2 p. 45",
+   "trait": "dragonblood"
+  },
+  {
+   "id": "duskwalker",
+   "name": "Duskwalker",
+   "rarity": "uncommon",
+   "text": "You gain the duskwalker trait. You also gain low-light vision, or you gain darkvision if your ancestry already has low-light vision. Neither your body nor your spirit can ever become undead. You can select from duskwalker feats and feats from your ancestry whenever you gain an ancestry feat.",
+   "ref": "PC2 p. 49",
+   "trait": "duskwalker"
+  },
+  {
+   "id": "ardande",
+   "name": "Ardande",
+   "rarity": "uncommon",
+   "text": "You descend from wood elementals or have some other heritage influenced by the elemental Plane of Wood. You might have green, mossy skin, vines that grow from your head instead of hair, or thin appendages that resemble twigs. You gain the ardande trait, in addition to the traits from your ancestry. You also gain low-light vision, or you gain darkvision if your ancestry already has low-light vision.\n\nArdande Ancestry Feats\n\nAt 1st level, you gain one ancestry feat, and you gain an additional ancestry feat every 4 levels thereafter (at 5th, 9th, 13th, and 17th levels). As an ardande, you can choose from among the following feats in addition to those available from your ancestry and geniekin feats.",
+   "ref": "ROE p. 47",
+   "trait": "ardande"
+  },
+  {
+   "id": "talos",
+   "name": "Talos",
+   "rarity": "uncommon",
+   "text": "Your physical features reflect the influence a zuhra or other metal elemental has had over your bloodline. Your skin likely has a metallic sheen, ranging from the dull luster of raw ore to the gleaming polish of a new blade, with the wear of age or hardship taking the form of tarnish, rust, or scouring. Your hair might resemble spun gold, coiled steel, copper wiring, or braided chains. You gain the talos trait, in addition to the traits from your ancestry. You gain resistance to electricity equal to half your level (minimum 1). You can cast the detect metal cantrip (page 142) as an arcane innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. You can choose from talos feats, geniekin feats (Ancestry Guide 99), and feats from your ancestry whenever you gain an ancestry feat. Talos Ancestry Feats\n\nAt 1st level, you gain one ancestry feat, and you gain an additional ancestry feat every 4 levels thereafter (at 5th, 9th, 13th, and 17th levels). As a talos, you can choose from among the following feats in addition to those available from your ancestry and geniekin feats.",
+   "ref": "ROE p. 52",
+   "trait": "talos"
+  }
+ ]
+}

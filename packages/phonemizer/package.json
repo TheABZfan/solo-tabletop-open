@@ -1,0 +1,9 @@
+{
+  "name": "phonemizer",
+  "version": "1.2.1",
+  "description": "Stands in for the npm package phonemizer, which holds eSpeak NG (GPL-3.0). The app downloads the real one when the player switches the narrator voice on.",
+  "type": "module",
+  "exports": { "types": "./index.d.ts", "import": "./index.js", "require": "./index.cjs" },
+  "types": "./index.d.ts",
+  "license": "MIT"
+}

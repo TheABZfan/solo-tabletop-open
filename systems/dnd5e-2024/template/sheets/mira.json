@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "mira",
+  "name": "Mira",
+  "kind": "companion",
+  "subtitle": "Scout (Medium Humanoid). Companion, run by the GM",
+  "values": {
+    "level": 1,
+    "str": 11,
+    "dex": 14,
+    "con": 12,
+    "int": 11,
+    "wis": 13,
+    "cha": 11,
+    "prof_nature": 2,
+    "prof_perception": 2,
+    "prof_stealth": 2,
+    "prof_survival": 2,
+    "ac": 13,
+    "speed": "30 ft.",
+    "senses": "Passive Perception 15",
+    "languages": "Common, Elvish",
+    "cr": "1/2 (XP 100; PB +2)"
+  },
+  "hp": { "current": 16, "max": 16, "temp": 0 },
+  "resources": [
+    { "id": "arrows", "name": "Arrows", "kind": "ammo", "current": 20, "max": 20, "reset": "none" },
+    { "id": "hit-dice", "name": "Hit dice", "kind": "hitdie", "die": "d8", "current": 3, "max": 3, "reset": "long" }
+  ],
+  "actions": [
+    { "id": "shortsword", "name": "Shortsword", "effect": "slash", "kind": "melee", "attack": 4, "damage": "1d6+2", "damageType": "piercing", "range": "5 ft." },
+    { "id": "longbow", "name": "Longbow", "effect": "arrow", "kind": "ranged", "attack": 4, "damage": "1d8+2", "damageType": "piercing", "range": "150/600 ft.", "ammo": "arrows" }
+  ],
+  "features": [
+    { "id": "multiattack", "name": "Multiattack", "kind": "action", "text": "Mira makes two attacks, using Shortsword and Longbow in any combination." }
+  ],
+  "inventory": [
+    { "id": "leather-armor", "name": "Leather Armor", "qty": 1, "equipped": true },
+    { "id": "longbow-item", "name": "Longbow", "qty": 1, "equipped": true },
+    { "id": "shortsword-item", "name": "Shortsword", "qty": 1, "equipped": true }
+  ],
+  "notes": "Stat block: Scout, from the SRD 5.2.",
+  "gmNotes": "Loyal to the Hero, but owes Dellan a favour she hasn't mentioned."
+}

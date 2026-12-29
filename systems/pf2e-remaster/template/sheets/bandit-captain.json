@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "id": "bandit-captain",
+  "name": "Captain Vessa Rook",
+  "kind": "npc",
+  "shown": false,
+  "subtitle": "Creature 2: bandit captain (human, Medium)",
+  "values": {
+    "level": 2,
+    "creature_traits": "human, humanoid",
+    "size": "Medium",
+    "str": 3,
+    "dex": 4,
+    "con": 2,
+    "int": 1,
+    "wis": 1,
+    "cha": 2,
+    "speed": "25 feet",
+    "senses": "",
+    "languages": "Common, thieves' cant",
+    "prof_athletics": 1,
+    "prof_deception": 1,
+    "prof_intimidation": 1,
+    "prof_stealth": 1
+  },
+  "overrides": {
+    "ac": 18,
+    "fort": 8,
+    "ref": 11,
+    "will": 6,
+    "perception": 7,
+    "initiative": 7,
+    "skill_athletics": 8,
+    "skill_deception": 8,
+    "skill_intimidation": 8,
+    "skill_stealth": 10
+  },
+  "hp": {
+    "current": 32,
+    "max": 32,
+    "temp": 0
+  },
+  "actions": [
+    {
+      "id": "scimitar",
+      "name": "Scimitar",
+      "kind": "melee",
+      "attack": 10,
+      "damage": "1d6+5",
+      "damageType": "slashing",
+      "range": "reach 5 feet",
+      "notes": "Forceful, sweep."
+    },
+    {
+      "id": "pistol",
+      "name": "Hand crossbow",
+      "kind": "ranged",
+      "attack": 10,
+      "damage": "1d6+2",
+      "damageType": "piercing",
+      "range": "60 feet",
+      "notes": "Reload 1."
+    }
+  ],
+  "features": [
+    {
+      "id": "parry",
+      "name": "Riposte",
+      "kind": "reaction",
+      "text": "Trigger: a creature within reach critically fails a Strike against her. She makes a scimitar Strike against it."
+    },
+    {
+      "id": "dirty-trick",
+      "name": "Cheap shot",
+      "kind": "action",
+      "text": "[one-action] Athletics against Fortitude DC of an adjacent foe: on a success it is off-guard until the end of her next turn."
+    }
+  ],
+  "inventory": [
+    {
+      "id": "scimitar-item",
+      "name": "Scimitar",
+      "qty": 1,
+      "equipped": true
+    },
+    {
+      "id": "crossbow-item",
+      "name": "Hand crossbow",
+      "qty": 1,
+      "equipped": true
+    },
+    {
+      "id": "studded-leather",
+      "name": "Studded leather armor",
+      "qty": 1,
+      "equipped": true
+    }
+  ],
+  "notes": "",
+  "gmNotes": "The app's own stat block (level 2, built with GM Core's creature-building numbers). Waiting in the kitchen; wants the Lantern's cellar ledger."
+}

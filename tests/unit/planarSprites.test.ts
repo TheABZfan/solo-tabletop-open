@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest'
+import { matchCreature } from '../../src/shared/creatureArt'
+import { autoRecipe } from '../../src/shared/spriteRules'
+
+describe('celestial, fiend, elemental and undead sprites', () => {
+  it('picks the family template, kind and colours from the monster name (and 1 more)', () => {
+    // picks the family template, kind and colours from the monster name
+    expect(matchCreature('Planetar')).toEqual({ template: 'angel', preset: 'planetar', options: { wings: 2 } })
+    expect(matchCreature('Solar')).toMatchObject({ template: 'angel', options: { wings: 3 } })
+    expect(matchCreature('Erinyes')).toMatchObject({ template: 'angel', preset: 'fallen' })
+    expect(matchCreature('Couatl')?.template).toBe('couatl')
+    expect(matchCreature('Marilith')).toMatchObject({ template: 'demon', options: { kind: 'marilith' } })
+    expect(matchCreature('Vrock 2')).toMatchObject({ template: 'demon', options: { kind: 'vrock' } })
+    expect(matchCreature('Balor')?.template).toBe('balor')
+    expect(matchCreature('Pit Fiend')).toMatchObject({ template: 'devil', options: { kind: 'pit', weapon: 'mace' } })
+    expect(matchCreature('Lemure')).toMatchObject({ template: 'devil', options: { kind: 'lemure' } })
+    expect(matchCreature('Merregon')).toMatchObject({ template: 'devil', options: { kind: 'legion' } })
+    expect(matchCreature('Nalfeshnee')).toMatchObject({ template: 'demon', options: { kind: 'nalfeshnee' } })
+    expect(matchCreature('Incubus')).toMatchObject({ template: 'demon', options: { kind: 'succubus' } })
+    expect(matchCreature('Arcanaloth')).toMatchObject({ template: 'mercenary-fiend', options: { kind: 'jackal' } })
+    expect(matchCreature('Nycaloth')).toMatchObject({ template: 'mercenary-fiend', options: { kind: 'winged' } })
+    expect(matchCreature('Hound Archon')).toMatchObject({ template: 'angel', options: { form: 'hound' } })
+    expect(matchCreature('Ophanim')).toMatchObject({ template: 'angel', options: { form: 'wheel' } })
+    expect(matchCreature('Seraph')).toMatchObject({ template: 'angel', options: { form: 'seraph' } })
+    expect(matchCreature('Lammasu')).toMatchObject({ template: 'winged-lion', options: { head: 'man' } })
+    expect(matchCreature('Empyrean')).toMatchObject({ template: 'giant', preset: 'empyrean' })
+    expect(matchCreature('Bone Devil')).toMatchObject({ template: 'devil', options: { kind: 'bone', wings: true } })
+    expect(matchCreature('Ice Devil')).toMatchObject({ template: 'devil', options: { kind: 'ice', weapon: 'spear', wings: false } })
+    expect(matchCreature('Quasit')).toMatchObject({ template: 'imp', options: { kind: 'quasit' } })
+    expect(matchCreature('Steam Mephit')).toMatchObject({ template: 'imp', preset: 'steam', options: { kind: 'mephit' } })
+    expect(matchCreature('Water Elemental')).toMatchObject({ template: 'elemental', options: { kind: 'water' } })
+    expect(matchCreature('Efreeti')).toMatchObject({ template: 'genie', options: { kind: 'efreeti', weapon: true } })
+    expect(matchCreature('Xorn')?.template).toBe('xorn')
+    expect(matchCreature('Salamander')?.template).toBe('salamander')
+    expect(matchCreature('Banshee')).toMatchObject({ template: 'spirit', options: { kind: 'banshee' } })
+    expect(matchCreature('Shadow')).toMatchObject({ template: 'spirit', options: { kind: 'shadow' } })
+    expect(matchCreature('Shadow Mastiff')?.template).toBe('animal')
+    expect(matchCreature('Flameskull')?.template).toBe('flameskull')
+    expect(matchCreature("Will-o'-Wisp")?.template).toBe('wisp')
+    expect(matchCreature('Bone Naga')).toMatchObject({ template: 'naga', options: { kind: 'bone' } })
+    expect(matchCreature('Unicorn')).toMatchObject({ template: 'animal', options: { kind: 'horse', horns: 'unicorn' } })
+    expect(matchCreature('Pegasus')).toMatchObject({ template: 'animal', options: { kind: 'horse', wings: true } })
+
+    // gives unnamed celestials, fiends and elementals their family look, and ghosts a spirit
+    expect(autoRecipe({ name: 'Lumen', type: 'celestial' })).toMatchObject({ template: 'angel', baseShape: 'square' })
+    expect(['devil', 'demon']).toContain(autoRecipe({ name: 'Vorgrim', type: 'fiend' }).template)
+    expect(autoRecipe({ name: 'Galeb Duhr Stone', type: 'elemental' })).toMatchObject({ template: 'elemental', options: { kind: 'earth' } })
+    expect(autoRecipe({ name: 'Ghost 3' })).toMatchObject({ template: 'spirit', options: { kind: 'ghost' } })
+    expect(autoRecipe({ name: 'Zombie 2' })).toMatchObject({ template: 'corpse' })
+  })
+})

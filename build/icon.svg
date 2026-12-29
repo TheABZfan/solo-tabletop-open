@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<!-- Solo Tabletop V1.0: a d20 above an open book. Used from 48 px up; icon-small.svg is the simpler drawing for 32 px and below. After a change run scripts/render-icon.js. --><defs>
+<linearGradient id="brassU" gradientUnits="userSpaceOnUse" x1="60" y1="20" x2="450" y2="490"><stop offset="0" stop-color="#fff0b8"/><stop offset=".25" stop-color="#e8bf5e"/><stop offset=".5" stop-color="#a8752a"/><stop offset=".7" stop-color="#e8c066"/><stop offset="1" stop-color="#7a5019"/></linearGradient>
+<filter id="b14" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7e7bf"/><stop offset=".7" stop-color="#efd9a6"/><stop offset="1" stop-color="#a87e46"/></linearGradient>
+<linearGradient id="pr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ecd7a6"/><stop offset=".7" stop-color="#e2c78f"/><stop offset="1" stop-color="#94693a"/></linearGradient>
+<linearGradient id="lea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a3320"/><stop offset="1" stop-color="#3f130c"/></linearGradient>
+<radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3b0" stop-opacity="1"/><stop offset=".5" stop-color="#ffb733" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a00" stop-opacity="0"/></radialGradient></defs>
+<circle cx="256" cy="206" r="205" fill="url(#gl)" opacity=".75"/>
+<path d="M10 296L18 454Q130 432 236 482Q256 494 276 482Q382 432 494 454L502 296Z" fill="url(#lea)" stroke="#1d0805" stroke-width="12" stroke-linejoin="round"/>
+<path d="M34 436Q150 414 256 466Q362 414 478 436" fill="none" stroke="#b48d54" stroke-width="8"/>
+<path d="M34 428Q150 406 256 458Q362 406 478 428" fill="none" stroke="#e8cf98" stroke-width="8"/>
+<path d="M34 420Q150 398 256 450Q362 398 478 420" fill="none" stroke="#b48d54" stroke-width="8"/>
+<path d="M30 270Q150 246 256 306V452Q150 398 34 418Z" fill="url(#pl)" stroke="#3a2010" stroke-width="7" stroke-linejoin="round"/>
+<path d="M482 270Q362 246 256 306V452Q362 398 478 418Z" fill="url(#pr)" stroke="#3a2010" stroke-width="7" stroke-linejoin="round"/>
+<g fill="none" stroke="#8a6433" stroke-width="6" stroke-linecap="round" opacity=".75">
+<path d="M62 314Q150 306 224 346"/>
+<path d="M450 314Q362 306 288 346"/>
+<path d="M62 339Q150 331 224 371"/>
+<path d="M450 339Q362 331 288 371"/>
+<path d="M62 364Q150 356 224 396"/>
+<path d="M450 364Q362 356 288 396"/>
+<path d="M62 389Q150 381 224 421"/>
+<path d="M450 389Q362 381 288 421"/></g>
+<ellipse cx="256" cy="318" rx="150" ry="42" fill="#fff0a8" opacity=".85" filter="url(#b14)"/>
+<polygon points="256.0,20.0 119.2,99.0 119.2,257.0 256.0,336.0 392.8,257.0 392.8,99.0" fill="none" stroke="#0b1a1c" stroke-width="20" stroke-linejoin="round" /><defs>
+<linearGradient id="t0" gradientUnits="userSpaceOnUse" x1="236" y1="80" x2="276" y2="227"><stop offset="0" stop-color="#78e0c6"/><stop offset="1" stop-color="#25a497"/></linearGradient>
+<linearGradient id="t1" gradientUnits="userSpaceOnUse" x1="236" y1="80" x2="276" y2="227"><stop offset="0" stop-color="#c8ffe4"/><stop offset="1" stop-color="#64d8be"/></linearGradient>
+<linearGradient id="t2" gradientUnits="userSpaceOnUse" x1="151" y1="227" x2="191" y2="336"><stop offset="0" stop-color="#12827d"/><stop offset="1" stop-color="#0a484e"/></linearGradient>
+<linearGradient id="t3" gradientUnits="userSpaceOnUse" x1="321" y1="80" x2="361" y2="227"><stop offset="0" stop-color="#43c7b0"/><stop offset="1" stop-color="#138882"/></linearGradient>
+<linearGradient id="t4" gradientUnits="userSpaceOnUse" x1="236" y1="20" x2="276" y2="99"><stop offset="0" stop-color="#c8ffe4"/><stop offset="1" stop-color="#6edcc2"/></linearGradient>
+<linearGradient id="t5" gradientUnits="userSpaceOnUse" x1="151" y1="99" x2="191" y2="257"><stop offset="0" stop-color="#61d7bd"/><stop offset="1" stop-color="#1c998f"/></linearGradient>
+<linearGradient id="t6" gradientUnits="userSpaceOnUse" x1="151" y1="227" x2="191" y2="336"><stop offset="0" stop-color="#117b78"/><stop offset="1" stop-color="#09444a"/></linearGradient>
+<linearGradient id="t7" gradientUnits="userSpaceOnUse" x1="321" y1="227" x2="361" y2="336"><stop offset="0" stop-color="#08373d"/><stop offset="1" stop-color="#062a30"/></linearGradient>
+<linearGradient id="t8" gradientUnits="userSpaceOnUse" x1="321" y1="99" x2="361" y2="257"><stop offset="0" stop-color="#0b555a"/><stop offset="1" stop-color="#062a30"/></linearGradient>
+<linearGradient id="t9" gradientUnits="userSpaceOnUse" x1="236" y1="20" x2="276" y2="99"><stop offset="0" stop-color="#88e6cc"/><stop offset="1" stop-color="#2cac9c"/></linearGradient></defs>
+<polygon points="256.0,80.4 171.5,226.8 340.5,226.8" fill="url(#t0)" opacity="1"/>
+<polygon points="256.0,80.4 119.2,99.0 171.5,226.8" fill="url(#t1)" opacity="1"/>
+<polygon points="171.5,226.8 256.0,336.0 340.5,226.8" fill="url(#t2)" opacity="1"/>
+<polygon points="340.5,226.8 392.8,99.0 256.0,80.4" fill="url(#t3)" opacity="1"/>
+<polygon points="256.0,80.4 256.0,20.0 119.2,99.0" fill="url(#t4)" opacity="1"/>
+<polygon points="171.5,226.8 119.2,99.0 119.2,257.0" fill="url(#t5)" opacity="1"/>
+<polygon points="171.5,226.8 119.2,257.0 256.0,336.0" fill="url(#t6)" opacity="1"/>
+<polygon points="340.5,226.8 256.0,336.0 392.8,257.0" fill="url(#t7)" opacity="1"/>
+<polygon points="340.5,226.8 392.8,257.0 392.8,99.0" fill="url(#t8)" opacity="1"/>
+<polygon points="256.0,80.4 392.8,99.0 256.0,20.0" fill="url(#t9)" opacity="1"/>
+<g stroke="#04282c" stroke-width="11" stroke-linecap="round" >
+<path d="M256.0 80.4L171.5 226.8"/>
+<path d="M171.5 226.8L340.5 226.8"/>
+<path d="M340.5 226.8L256.0 80.4"/>
+<path d="M256.0 80.4L256.0 20.0"/>
+<path d="M256.0 80.4L119.2 99.0"/>
+<path d="M256.0 80.4L392.8 99.0"/>
+<path d="M171.5 226.8L119.2 99.0"/>
+<path d="M171.5 226.8L119.2 257.0"/>
+<path d="M171.5 226.8L256.0 336.0"/>
+<path d="M340.5 226.8L256.0 336.0"/>
+<path d="M340.5 226.8L392.8 257.0"/>
+<path d="M340.5 226.8L392.8 99.0"/></g>
+<g stroke="url(#brassU)" stroke-width="5.5" stroke-linecap="round" >
+<path d="M256.0 80.4L171.5 226.8"/>
+<path d="M171.5 226.8L340.5 226.8"/>
+<path d="M340.5 226.8L256.0 80.4"/>
+<path d="M256.0 80.4L256.0 20.0"/>
+<path d="M256.0 80.4L119.2 99.0"/>
+<path d="M256.0 80.4L392.8 99.0"/>
+<path d="M171.5 226.8L119.2 99.0"/>
+<path d="M171.5 226.8L119.2 257.0"/>
+<path d="M171.5 226.8L256.0 336.0"/>
+<path d="M340.5 226.8L256.0 336.0"/>
+<path d="M340.5 226.8L392.8 257.0"/>
+<path d="M340.5 226.8L392.8 99.0"/></g>
+<polygon points="256.0,20.0 119.2,99.0 119.2,257.0 256.0,336.0 392.8,257.0 392.8,99.0" fill="none" stroke="url(#brassU)" stroke-width="10" stroke-linejoin="round" />
+<path d="M222.2 173.1H218.6V163.6Q222.2 162.6 225.7 162Q229.2 161.5 232.8 161.5Q241.1 161.5 245.8 164.9Q250.5 168.3 250.5 174.4Q250.5 178.7 247.9 182.2Q245.3 185.6 238.1 190.3L225.9 198.3H246.6V193.2H250.6V206H218.3V198.9L224.7 194.4Q233 188.7 235.8 184.6Q238.5 180.6 238.5 175.3Q238.5 170.2 236.4 167.5Q234.3 164.9 230.3 164.9Q226.9 164.9 224.8 167Q222.7 169.1 222.2 173.1ZM276.9 203.4Q280.4 203.4 281.7 200.2Q283 197 283 184.2Q283 171.4 281.7 168.1Q280.4 164.9 276.9 164.9Q273.4 164.9 272.1 168.1Q270.8 171.3 270.8 184.2Q270.8 197 272.1 200.2Q273.4 203.4 276.9 203.4ZM276.9 206.8Q268.1 206.8 263.5 201Q258.8 195.2 258.8 184.2Q258.8 173.2 263.5 167.3Q268.1 161.5 276.9 161.5Q285.6 161.5 290.3 167.3Q294.9 173.2 294.9 184.2Q294.9 195.2 290.3 201Q285.6 206.8 276.9 206.8Z" fill="#fff3c4" stroke="#063236" stroke-width="10" stroke-linejoin="round" paint-order="stroke"/></svg>

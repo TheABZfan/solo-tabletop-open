@@ -1,0 +1,20 @@
+{
+  "name": "Smugglers' strongbox",
+  "note": "A battered iron-bound box under the den's table, its lock already forced.",
+  "place": { "scene": "under-cellar", "cell": "W16" },
+  "hidden": true,
+  "items": [
+    { "id": "shortsword", "name": "Shortsword", "qty": 2, "weight": 2, "value": "10 gp" },
+    { "id": "arrows", "name": "Arrows", "qty": 14, "weight": 0.05, "value": "1 gp per 20", "ammo": "Arrows" },
+    { "id": "potion-of-healing", "name": "Potion of Healing", "qty": 1, "weight": 0.5, "value": "50 gp", "notes": "A red liquid that glimmers when shaken." },
+    { "id": "rope", "name": "Rope", "qty": 1, "weight": 5, "value": "1 gp", "notes": "50 feet of hempen rope." },
+    {
+      "id": "tarnished-ring",
+      "name": "Tarnished silver ring",
+      "qty": 1,
+      "notes": "Cold to the touch, with a band of tiny engraved shields.",
+      "secret": { "name": "Ring of Protection", "notes": "+1 bonus to AC and saving throws while worn.", "value": "3,500 gp", "rules": "Ring of Protection", "attunement": true }
+    }
+  ],
+  "coins": { "gp": 23, "sp": 41, "cp": 60 }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "name": "The Drowned Lantern",
+  "subtitle": "A riverside tavern in Millbrook",
+  "mood": "Low beams, a roaring hearth and the hum of a dozen conversations. Tobin works the bar with a rag over one shoulder, and the floorboards tilt gently toward the river as if the whole place is slowly sliding in.",
+  "art": {
+    "layout": "tavern-inside",
+    "time": "night",
+    "crowd": "thin"
+  },
+  "npcs": [
+    "tobin",
+    "mira"
+  ],
+  "things": [
+    "A corner table with a good view of the door.",
+    "A stair down to the cellar, behind the bar."
+  ],
+  "ambience": "tavern",
+  "music": "tavern"
+}

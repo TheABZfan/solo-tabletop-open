@@ -1,0 +1,9 @@
+# Mounted Shield
+
+**Feat 6**  
+Traits: archetype  
+Source: PC2 p. 194-194
+
+Prerequisites Cavalier Dedication
+
+You’ve trained with your shield to defend both yourself and your mount. When you Raise a Shield while mounted, both you and your mount gain the shield’s circumstance bonus to AC. If you have the Shield Block reaction, you can use it when your mount would take physical damage, as long as you’re riding your mount. If you do, the shield prevents your mount from taking damage instead of preventing you from taking damage, following the normal rules for Shield Block.

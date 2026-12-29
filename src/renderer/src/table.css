@@ -1,0 +1,911 @@
+/*
+ * The fight screen (turn strip along the top, action bar along the bottom, the pop-up after an attack roll),
+ * the "GM is thinking" sign, the Settings window, and the cards the GM puts in front of the player.
+ */
+.keep-scroll {
+  display: contents;
+}
+
+.turn-strip,
+.action-bar,
+.attack-popup,
+.gm-sign,
+.more-panel {
+  background: var(--leather);
+  border: 1px solid var(--brass-dark);
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 0 0 3px rgba(184, 145, 63, 0.18), 0 4px 14px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------------------------------------------------------------- the turn strip */
+.turn-strip {
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  /* Beside the tools (MapPane says how wide they are), and clear of the side panels' column. */
+  left: calc(var(--tools-w, 280px) + 16px);
+  right: 270px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+}
+.turn-strip.with-pips {
+  height: 116px;
+}
+/* The open list lies over what sits below the strip. */
+.turn-strip.open {
+  z-index: 10;
+}
+.strip-statuses {
+  position: absolute;
+  top: calc(100% + 4px);
+  padding: 7px 9px 9px;
+  background: var(--leather);
+  border: 1px solid var(--brass-dark);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+}
+.strip-statuses b {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--accent);
+}
+.strip-round {
+  flex: none;
+  padding-right: 9px;
+  border-right: 1px solid rgba(184, 145, 63, 0.35);
+  font-family: var(--display);
+  font-variant: small-caps;
+  color: var(--accent);
+  text-align: center;
+  line-height: 1.15;
+}
+.strip-round b {
+  display: block;
+  font-size: 24px;
+}
+.strip-faces {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.strip-slot {
+  position: relative;
+  flex: 0 0 82px;
+}
+.strip-face {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 86px;
+  padding: 3px 2px 2px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.strip-face:hover {
+  background: rgba(184, 145, 63, 0.14);
+}
+.strip-face.now {
+  background: #3d3412;
+  border-color: #f2c94c;
+  box-shadow: 0 0 12px rgba(242, 201, 76, 0.45);
+}
+.strip-face.down {
+  opacity: 0.5;
+}
+.strip-face img,
+.face-letters {
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+.face-letters {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 1px 2px #000;
+}
+.face-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 15px;
+}
+.face-hp {
+  width: 62px;
+  height: 5px;
+  margin-top: 2px;
+  border-radius: 3px;
+  background: #2a0f0a;
+  overflow: hidden;
+}
+.face-hp i {
+  display: block;
+  height: 100%;
+  background: #4caf7a;
+}
+.face-hp i.half {
+  background: #d9a32e;
+}
+.face-hp i.low {
+  background: #c8452f;
+}
+.face-hurt {
+  font-size: 11px;
+  line-height: 12px;
+  color: var(--muted);
+}
+.face-hurt.bloodied,
+.face-hurt.badly,
+.face-hurt.down {
+  color: #f0927c;
+}
+.face-hurt.hurt {
+  color: #e2b08c;
+}
+.face-status {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  max-width: 74px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 5px;
+  border-radius: 7px;
+  font-size: 10.5px;
+  line-height: 14px;
+  box-shadow: none;
+  background: #235046;
+  border: 1px solid #59a48c;
+  color: #d9f3e8;
+}
+.face-status:hover {
+  background: #2f6a5d;
+  color: #fff;
+}
+.face-status.cond {
+  background: #2d3a6b;
+  border-color: #7f93d6;
+  color: #e3e8ff;
+}
+.face-status.cond:hover {
+  background: #3b4b8a;
+}
+/* What usually sits just under the toolbar moves below the strip. */
+.fighting .ruler-panel,
+.fighting .shapes-panel {
+  top: 164px;
+}
+.fighting .stage-bar,
+.fighting .gm-sign,
+.fighting .aim-banner {
+  top: 164px;
+}
+/* 2e's strip is taller by its row of actions. */
+.fighting:has(.turn-strip.with-pips) :is(.ruler-panel, .shapes-panel, .stage-bar, .gm-sign, .aim-banner) {
+  top: 180px;
+}
+
+/* A folded panel keeps its whole title however full the column is. */
+.side-panels > .panel.folded {
+  flex: none;
+}
+
+/* ---------------------------------------------------------------- the action bar */
+.action-bar {
+  position: absolute;
+  z-index: 9;
+  left: 8px;
+  right: 270px;
+  bottom: 8px;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+}
+.fighting .bottom-dock {
+  bottom: 86px;
+}
+.fighting .table-label[data-kind='battlemap'] {
+  bottom: 86px;
+}
+.act-you {
+  flex: none;
+  font-family: var(--display);
+  font-variant: small-caps;
+  font-size: 18px;
+  line-height: 1.15;
+  max-width: 170px;
+}
+.act-you .mine {
+  color: #f2c94c;
+}
+.act-you small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-variant: normal;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.act-group {
+  min-width: 0;
+  padding-left: 11px;
+  border-left: 1px solid rgba(184, 145, 63, 0.35);
+}
+.act-group h5,
+.more-panel h5 {
+  margin: 0 0 3px;
+  font: 600 12px var(--serif);
+  color: var(--muted);
+}
+.act-row {
+  display: flex;
+  gap: 6px;
+  /* One row: what doesn't fit is under More. */
+  flex-wrap: wrap;
+  max-height: 44px;
+  overflow: hidden;
+}
+.act-btn {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 7px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.act-btn small {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.act-more {
+  align-self: flex-end;
+}
+.act-end {
+  flex: none;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.act-next {
+  flex: none;
+}
+.more-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 8px);
+  max-height: 55vh;
+  overflow: auto;
+  padding: 10px 14px 14px;
+}
+.more-panel p {
+  margin: 0 0 8px;
+}
+.more-cols {
+  columns: 220px;
+  column-gap: 18px;
+}
+.more-cols section {
+  margin-bottom: 12px;
+}
+.more-row {
+  display: flex;
+  gap: 4px;
+  break-inside: avoid;
+  margin-bottom: 3px;
+}
+.more-pin {
+  padding: 0 6px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: var(--muted);
+  font-size: 16px;
+}
+.more-pin.on {
+  color: var(--accent);
+}
+.more-use {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+}
+.more-use small {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- after an attack roll */
+.attack-popup {
+  position: absolute;
+  z-index: 9;
+  left: calc(50% - 131px);
+  bottom: 100px;
+  transform: translateX(-50%);
+  min-width: 300px;
+  padding: 12px 16px;
+  animation: dock-in-centre 0.2s ease-out;
+}
+.attack-popup h4 {
+  margin: 0;
+  font: 600 17px var(--display);
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+.attack-popup p {
+  margin: 4px 0 10px;
+  font-size: 15px;
+}
+.attack-popup .total {
+  font-size: 26px;
+  color: #f2c94c;
+}
+.attack-popup .verdict {
+  margin-left: 6px;
+  color: #8fd19e;
+}
+.attack-popup.crit .verdict {
+  color: #ffcf5a;
+}
+.attack-popup.miss .verdict,
+.attack-popup.unknown .verdict {
+  color: #d8b9a0;
+  font-weight: 400;
+}
+.popup-buttons {
+  display: flex;
+  gap: 8px;
+}
+@keyframes dock-in-centre {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+/* The narration and the pop-up never share the same place. */
+.stage-area:has(.attack-popup) .bottom-dock {
+  bottom: 230px;
+}
+
+/* ---------------------------------------------------------------- the GM is thinking */
+.gm-sign {
+  position: absolute;
+  z-index: 6;
+  top: 56px;
+  left: calc(50% - 131px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 16px;
+  border-radius: 16px;
+  color: var(--text);
+  font-style: italic;
+  white-space: nowrap;
+  animation: sign-in 0.4s ease-out;
+}
+.gm-sign.waiting {
+  font-style: normal;
+  font-size: 14px;
+}
+.gm-sign .quill {
+  color: var(--accent);
+  font-style: normal;
+}
+.gm-sign .dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.gm-sign .dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: dot-breathe 1.4s ease-in-out infinite;
+}
+.gm-sign .dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.gm-sign .dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes dot-breathe {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+@keyframes sign-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- pages end above the narration */
+.on-page .notes-view {
+  bottom: var(--dock-h, 0px);
+}
+.table-view .scene-card {
+  padding-bottom: var(--dock-h, 0px);
+}
+.log-filter {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0 10px;
+}
+
+/* ---------------------------------------------------------------- text sizes and the Settings window */
+.narration,
+.narration-lines {
+  font-size: var(--narration-size, 16px);
+}
+.dialog:has(.settings) {
+  width: min(860px, 94vw);
+  max-width: none;
+}
+.settings {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 24px;
+  min-height: min(470px, 70vh);
+}
+.settings-nav {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+.settings-nav button {
+  padding: 8px 12px;
+  text-align: left;
+}
+.settings h3 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-variant: small-caps;
+  color: var(--accent);
+}
+.settings p {
+  margin: 0 0 6px;
+}
+.settings .set-hint {
+  margin: 8px 0 14px;
+}
+.settings .set-row {
+  margin: 0;
+  padding: 9px 0;
+  border-top: 1px solid rgba(184, 153, 95, 0.4);
+}
+.settings .set-row small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.settings .set-check {
+  margin: 0;
+  padding: 7px 0;
+}
+.theme-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.theme-tiles button {
+  display: grid;
+  gap: 6px;
+  padding: 6px;
+  font-size: 14px;
+}
+.theme-tiles button.active {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 1px;
+}
+.theme-swatch {
+  display: grid;
+  grid-template: 18px 1fr / 1fr 26px;
+  height: 74px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+.theme-swatch .bar {
+  grid-column: 1 / 3;
+  border-bottom: 2px solid;
+}
+.theme-swatch .side {
+  border-left: 2px solid;
+}
+.theme-swatch .words {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 9px;
+}
+.theme-swatch b {
+  height: 4px;
+  width: 85%;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: 0.35;
+}
+.theme-swatch b:first-child {
+  height: 6px;
+  width: 60%;
+  opacity: 1;
+}
+.set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.set-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.set-step b {
+  min-width: 24px;
+  text-align: center;
+}
+.set-check {
+  display: block;
+  margin-bottom: 6px;
+}
+.keys {
+  margin: 0;
+  columns: 2;
+  column-gap: 28px;
+}
+.keys div {
+  break-inside: avoid;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.keys dt {
+  flex: 0 0 170px;
+}
+.keys dd {
+  margin: 0;
+}
+kbd {
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--panel-2);
+  font: 600 12.5px var(--serif);
+}
+
+/* ---------------------------------------------------------------- right-click a square, the GM's roll card */
+.square-menu,
+.roll-card,
+.handout-side {
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: linear-gradient(#2c1f14, #1a110a);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65);
+  color: var(--text);
+}
+.square-menu {
+  position: absolute;
+  z-index: 40;
+  width: 270px;
+  display: grid;
+  gap: 7px;
+  padding: 12px 14px;
+}
+.square-menu > button,
+.send-who button {
+  text-align: left;
+}
+.square-menu h4,
+.roll-card h4,
+.handout-side h4 {
+  margin: 0;
+  color: var(--accent);
+  font: 600 18px var(--display);
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+.notes-page .send-who {
+  max-height: none;
+}
+.square-menu p,
+.roll-card p,
+.handout-side p {
+  margin: 0;
+}
+.square-menu input,
+.send-who input {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid #6b4c22;
+  border-radius: 6px;
+  background: #100a06;
+  color: var(--text);
+  font: 14px var(--serif);
+  box-sizing: border-box;
+}
+.hint {
+  font-size: 12.5px;
+}
+.send-who {
+  display: grid;
+  gap: 4px;
+  max-height: 200px;
+  overflow: auto;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent);
+}
+.roll-card {
+  position: absolute;
+  z-index: 45;
+  left: calc((100% - 260px) / 2);
+  bottom: calc(var(--dock-h, 0px) + 24px);
+  transform: translateX(-50%);
+  width: min(600px, calc(100% - 300px));
+  box-sizing: border-box;
+  display: grid;
+  gap: 12px;
+  padding: 16px 18px;
+}
+.fighting .roll-card {
+  bottom: calc(max(var(--dock-h, 0px), 84px) + 16px);
+}
+.on-page .roll-card {
+  left: 50%;
+}
+.roll-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.roll-card-head p {
+  margin-top: 3px;
+  font-size: 15px;
+}
+.roll-bonus {
+  flex: none;
+  min-width: 62px;
+  height: 62px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  color: #f2c94c;
+  font: 700 30px var(--display);
+}
+.roll-others {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-height: 170px;
+  overflow: auto;
+}
+.roll-others p {
+  width: 100%;
+}
+.roll-others .chip {
+  padding: 4px 10px;
+  border: 1px solid #6b4c22;
+  background: #35241a;
+  color: var(--text);
+}
+.roll-others .chip:hover {
+  border-color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- letters and papers */
+.handout-back {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  background: rgba(10, 6, 3, 0.66);
+}
+.handout-scroll {
+  flex: 0 1 660px;
+  min-width: 0;
+  max-height: 100%;
+  overflow: auto;
+  padding: 14px;
+}
+.handout-side {
+  flex: none;
+  width: 250px;
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+}
+/* Two papers side by side, to compare the hands. */
+.handout-back.two .handout-scroll {
+  flex: 1 1 0;
+  max-width: 660px;
+}
+.paper-room {
+  min-width: 0;
+}
+.paper-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.page-head:has(.compare-with) {
+  flex-wrap: wrap;
+}
+.paper-pair .paper {
+  padding: 44px 40px;
+}
+.paper-pair h4 {
+  margin: 0 0 8px;
+}
+.compare-with {
+  padding: 7px 9px;
+  border: 1px solid #6b4c22;
+  border-radius: 6px;
+  background: #100a06;
+  color: var(--text);
+  font: 14px var(--serif);
+}
+.notes-item.gone {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+/* People: sprites under the place they live in */
+.face {
+  display: inline-flex;
+  flex: none;
+}
+.face svg,
+.face img {
+  width: 100%;
+  height: 100%;
+}
+.npc-filters label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+}
+.npc-group-title {
+  margin: 18px 0 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #b8995f;
+  font-size: 18px;
+}
+.npc-group-title .small {
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* Buy / Sell and Maps / Places */
+.shop-tabs {
+  display: inline-flex;
+  margin-bottom: 8px;
+}
+.shop-tabs button {
+  border-radius: 0;
+  min-width: 72px;
+}
+.shop-tabs button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.shop-tabs button:last-child {
+  border-radius: 0 4px 4px 0;
+  border-left: none;
+}
+.shop-tabs button.active {
+  background: var(--oxblood);
+  color: #f6ecd2;
+}
+.sell-buttons {
+  white-space: nowrap;
+  text-align: right;
+}
+.sell-buttons button + button {
+  margin-left: 4px;
+}
+
+/* The album of places */
+.album {
+  padding: 16px 24px 40px;
+  overflow: auto;
+}
+.album-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.album-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 8px;
+  text-align: left;
+}
+
+/* Lowering initiative (house rules): who acts when, and whom to go after. */
+.initiative-card p {
+  margin: 0;
+}
+.initiative-lines {
+  display: grid;
+  gap: 2px;
+  max-height: 46vh;
+  overflow-y: auto;
+}
+.initiative-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+.initiative-line > b:first-child {
+  flex: none;
+  width: 28px;
+  text-align: right;
+}
+.initiative-line.mine {
+  border-color: var(--accent);
+}
+.initiative-line button {
+  flex: none;
+  max-width: 60%;
+  margin-left: auto;
+}
+/* On the bar it opens above the button. */
+.action-bar .initiative-card {
+  left: auto;
+  right: 8px;
+  bottom: calc(100% + 8px);
+  transform: none;
+  width: min(560px, calc(100% - 16px));
+}

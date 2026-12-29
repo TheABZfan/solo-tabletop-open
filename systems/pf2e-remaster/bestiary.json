@@ -1,0 +1,3504 @@
+{
+ "_about": "2e fantasy (ORC) habitats and families for draw_encounter (own tags from the books' lore; names are lowercase).",
+ "habitats": {
+  "arbiter": [
+   "Planar"
+  ],
+  "axiomite": [
+   "Planar"
+  ],
+  "akhana": [
+   "Planar"
+  ],
+  "pleroma": [
+   "Planar"
+  ],
+  "ugothol": [
+   "Underwater",
+   "Coastal",
+   "Underdark"
+  ],
+  "vidileth": [
+   "Underwater",
+   "Coastal",
+   "Underdark"
+  ],
+  "cassisian": [
+   "Planar"
+  ],
+  "choral": [
+   "Planar"
+  ],
+  "balisse": [
+   "Planar"
+  ],
+  "animated broom": [
+   "Underdark",
+   "Urban"
+  ],
+  "animated armor": [
+   "Underdark",
+   "Urban"
+  ],
+  "animated statue": [
+   "Underdark",
+   "Urban"
+  ],
+  "giant animated statue": [
+   "Underdark",
+   "Urban"
+  ],
+  "ankhrav": [
+   "Grassland",
+   "Hill",
+   "Desert"
+  ],
+  "ankhrav hive mother": [
+   "Grassland",
+   "Hill",
+   "Desert"
+  ],
+  "giant ant": [
+   "Grassland",
+   "Forest",
+   "Underdark"
+  ],
+  "army ant swarm": [
+   "Grassland",
+   "Forest",
+   "Underdark"
+  ],
+  "aolaz": [
+   "Desert",
+   "Underdark"
+  ],
+  "gorilla": [
+   "Forest"
+  ],
+  "megaprimatus": [
+   "Forest"
+  ],
+  "arboreal warden": [
+   "Forest"
+  ],
+  "awakened tree": [
+   "Forest"
+  ],
+  "arboreal regent": [
+   "Forest"
+  ],
+  "zoaem": [
+   "Planar"
+  ],
+  "qarna": [
+   "Planar"
+  ],
+  "aesra": [
+   "Planar"
+  ],
+  "rekhep": [
+   "Planar"
+  ],
+  "giylea": [
+   "Planar"
+  ],
+  "athamaru hunter": [
+   "Underwater",
+   "Coastal"
+  ],
+  "azarketi crab catcher": [
+   "Coastal",
+   "Underwater",
+   "Urban"
+  ],
+  "azarketi tide tamer": [
+   "Coastal",
+   "Underwater",
+   "Urban"
+  ],
+  "lyrakien": [
+   "Planar"
+  ],
+  "gancanagh": [
+   "Planar"
+  ],
+  "kanya": [
+   "Planar"
+  ],
+  "aeolaeka": [
+   "Planar"
+  ],
+  "bandersnatch": [
+   "Forest",
+   "Planar"
+  ],
+  "banshee": [
+   "Underdark",
+   "Swamp",
+   "Urban"
+  ],
+  "barghest": [
+   "Hill",
+   "Forest",
+   "Urban"
+  ],
+  "basilisk": [
+   "Underdark",
+   "Mountain",
+   "Desert"
+  ],
+  "vampire bat swarm": [
+   "Underdark",
+   "Forest",
+   "Mountain"
+  ],
+  "giant bat": [
+   "Underdark",
+   "Forest",
+   "Mountain"
+  ],
+  "grizzly bear": [
+   "Forest",
+   "Hill",
+   "Mountain"
+  ],
+  "cave bear": [
+   "Underdark",
+   "Mountain"
+  ],
+  "flash beetle": [
+   "Forest",
+   "Underdark",
+   "Grassland"
+  ],
+  "giant stag beetle": [
+   "Forest",
+   "Underdark",
+   "Grassland"
+  ],
+  "boar": [
+   "Forest",
+   "Hill",
+   "Swamp"
+  ],
+  "daeodon": [
+   "Forest",
+   "Hill",
+   "Swamp"
+  ],
+  "boggard scout": [
+   "Swamp"
+  ],
+  "boggard warrior": [
+   "Swamp"
+  ],
+  "boggard swampseer": [
+   "Swamp"
+  ],
+  "bogwid": [
+   "Swamp"
+  ],
+  "bugbear prowler": [
+   "Forest",
+   "Hill",
+   "Underdark"
+  ],
+  "bugbear tormentor": [
+   "Forest",
+   "Hill",
+   "Underdark"
+  ],
+  "caligni dancer": [
+   "Underdark"
+  ],
+  "caligni skulker": [
+   "Underdark"
+  ],
+  "caligni hunter": [
+   "Underdark"
+  ],
+  "leopard": [
+   "Forest",
+   "Grassland"
+  ],
+  "lion": [
+   "Grassland"
+  ],
+  "tiger": [
+   "Forest"
+  ],
+  "smilodon": [
+   "Grassland",
+   "Forest"
+  ],
+  "catfolk pouncer": [
+   "Any"
+  ],
+  "cauthooj": [
+   "Grassland",
+   "Hill"
+  ],
+  "cave worm": [
+   "Underdark"
+  ],
+  "benthic worm": [
+   "Underwater"
+  ],
+  "magma worm": [
+   "Underdark",
+   "Mountain"
+  ],
+  "centaur herbalist": [
+   "Grassland",
+   "Forest"
+  ],
+  "giant centipede": [
+   "Forest",
+   "Underdark",
+   "Swamp"
+  ],
+  "centipede swarm": [
+   "Forest",
+   "Underdark",
+   "Swamp"
+  ],
+  "changeling exile": [
+   "Any"
+  ],
+  "charnel creation": [
+   "Underdark",
+   "Urban"
+  ],
+  "chimera": [
+   "Hill",
+   "Mountain"
+  ],
+  "chupacabra": [
+   "Desert",
+   "Hill"
+  ],
+  "clay effigy": [
+   "Underdark",
+   "Desert"
+  ],
+  "quetz coatl": [
+   "Forest",
+   "Planar"
+  ],
+  "cockatrice": [
+   "Grassland",
+   "Hill",
+   "Forest"
+  ],
+  "con rit": [
+   "Swamp",
+   "Underwater"
+  ],
+  "crawling hand": [
+   "Underdark",
+   "Urban",
+   "Swamp"
+  ],
+  "giant crawling hand": [
+   "Underdark",
+   "Urban",
+   "Swamp"
+  ],
+  "crocodile": [
+   "Swamp",
+   "Coastal"
+  ],
+  "deinosuchus": [
+   "Swamp",
+   "Coastal"
+  ],
+  "cyclops": [
+   "Hill",
+   "Coastal",
+   "Mountain"
+  ],
+  "great cyclops": [
+   "Hill",
+   "Coastal",
+   "Mountain"
+  ],
+  "cacodaemon": [
+   "Planar"
+  ],
+  "venedaemon": [
+   "Planar"
+  ],
+  "leukodaemon": [
+   "Planar"
+  ],
+  "astradaemon": [
+   "Planar"
+  ],
+  "pusk": [
+   "Planar"
+  ],
+  "brimorak": [
+   "Planar"
+  ],
+  "succubus": [
+   "Planar"
+  ],
+  "omox": [
+   "Planar"
+  ],
+  "seraptis": [
+   "Planar"
+  ],
+  "shemhazian": [
+   "Planar"
+  ],
+  "vrolikai": [
+   "Planar"
+  ],
+  "dero stalker": [
+   "Underdark"
+  ],
+  "dero strangler": [
+   "Underdark"
+  ],
+  "dero magister": [
+   "Underdark"
+  ],
+  "ort": [
+   "Planar"
+  ],
+  "vordine": [
+   "Planar"
+  ],
+  "coarti": [
+   "Planar"
+  ],
+  "sarglagon": [
+   "Planar"
+  ],
+  "phistophilus": [
+   "Planar"
+  ],
+  "gylou": [
+   "Planar"
+  ],
+  "nessari": [
+   "Planar"
+  ],
+  "dezullon": [
+   "Forest",
+   "Swamp"
+  ],
+  "dhampir wizard": [
+   "Any"
+  ],
+  "compsognathus": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "velociraptor": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "deinonychus": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "pachycephalosaurus": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "hadrosaurid": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "ankylosaurus": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "stegosaurus": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "triceratops": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "brontosaurus": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "tyrannosaurus": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "guard dog": [
+   "Urban"
+  ],
+  "riding dog": [
+   "Urban",
+   "Grassland"
+  ],
+  "bottlenose dolphin": [
+   "Underwater",
+   "Coastal"
+  ],
+  "orca": [
+   "Underwater",
+   "Arctic"
+  ],
+  "rhu-chalik": [
+   "Planar",
+   "Underdark"
+  ],
+  "xoarian": [
+   "Planar",
+   "Underdark"
+  ],
+  "jah-tohl": [
+   "Planar",
+   "Underdark"
+  ],
+  "gosreg": [
+   "Planar",
+   "Underdark"
+  ],
+  "young adamantine dragon": [
+   "Mountain",
+   "Underdark"
+  ],
+  "adult adamantine dragon": [
+   "Mountain",
+   "Underdark"
+  ],
+  "ancient adamantine dragon": [
+   "Mountain",
+   "Underdark"
+  ],
+  "young conspirator dragon": [
+   "Urban",
+   "Forest"
+  ],
+  "adult conspirator dragon": [
+   "Urban",
+   "Forest"
+  ],
+  "ancient conspirator dragon": [
+   "Urban",
+   "Forest"
+  ],
+  "young diabolic dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "adult diabolic dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "ancient diabolic dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "young empyreal dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "adult empyreal dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "ancient empyreal dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "young fortune dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "adult fortune dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "ancient fortune dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "young horned dragon": [
+   "Forest",
+   "Swamp",
+   "Hill"
+  ],
+  "adult horned dragon": [
+   "Forest",
+   "Swamp",
+   "Hill"
+  ],
+  "ancient horned dragon": [
+   "Forest",
+   "Swamp",
+   "Hill"
+  ],
+  "young mirage dragon": [
+   "Desert"
+  ],
+  "adult mirage dragon": [
+   "Desert"
+  ],
+  "ancient mirage dragon": [
+   "Desert"
+  ],
+  "young omen dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "adult omen dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "ancient omen dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "dragon turtle": [
+   "Underwater",
+   "Coastal"
+  ],
+  "fey dragonet": [
+   "Forest",
+   "Planar"
+  ],
+  "river drake": [
+   "Swamp",
+   "Coastal"
+  ],
+  "flame drake": [
+   "Mountain"
+  ],
+  "jungle drake": [
+   "Forest"
+  ],
+  "wyvern": [
+   "Mountain",
+   "Hill"
+  ],
+  "frost drake": [
+   "Arctic",
+   "Mountain"
+  ],
+  "desert drake": [
+   "Desert"
+  ],
+  "dullahan": [
+   "Grassland",
+   "Hill",
+   "Underdark"
+  ],
+  "dwarf warrior": [
+   "Mountain",
+   "Hill",
+   "Urban"
+  ],
+  "dwarf stonecaster": [
+   "Mountain",
+   "Hill",
+   "Urban"
+  ],
+  "dybbuk": [
+   "Urban",
+   "Underdark"
+  ],
+  "eagle": [
+   "Mountain",
+   "Hill"
+  ],
+  "giant eagle": [
+   "Mountain",
+   "Hill"
+  ],
+  "electric eel": [
+   "Underwater",
+   "Swamp"
+  ],
+  "giant moray eel": [
+   "Underwater",
+   "Swamp"
+  ],
+  "elananx": [
+   "Forest",
+   "Grassland",
+   "Planar"
+  ],
+  "zephyr hawk": [
+   "Planar"
+  ],
+  "living whirlwind": [
+   "Planar"
+  ],
+  "phade": [
+   "Planar"
+  ],
+  "elemental hurricane": [
+   "Planar"
+  ],
+  "sod hound": [
+   "Planar",
+   "Underdark"
+  ],
+  "living landslide": [
+   "Planar",
+   "Underdark"
+  ],
+  "stone mauler": [
+   "Planar",
+   "Underdark"
+  ],
+  "elemental avalanche": [
+   "Planar",
+   "Underdark"
+  ],
+  "cinder rat": [
+   "Planar"
+  ],
+  "living wildfire": [
+   "Planar"
+  ],
+  "firewyrm": [
+   "Planar"
+  ],
+  "elemental inferno": [
+   "Planar"
+  ],
+  "air scamp": [
+   "Planar"
+  ],
+  "earth scamp": [
+   "Planar"
+  ],
+  "fire scamp": [
+   "Planar"
+  ],
+  "water scamp": [
+   "Planar"
+  ],
+  "brine shark": [
+   "Underwater",
+   "Planar"
+  ],
+  "living waterfall": [
+   "Planar",
+   "Underwater"
+  ],
+  "quatoid": [
+   "Planar",
+   "Underwater"
+  ],
+  "elemental tsunami": [
+   "Planar",
+   "Underwater"
+  ],
+  "elephant": [
+   "Grassland",
+   "Forest"
+  ],
+  "mammoth": [
+   "Arctic",
+   "Grassland"
+  ],
+  "elf ranger": [
+   "Forest",
+   "Urban"
+  ],
+  "aiuvarin elementalist": [
+   "Any"
+  ],
+  "grothlut": [
+   "Underdark"
+  ],
+  "irnakurse": [
+   "Underdark"
+  ],
+  "snapping flytrap": [
+   "Swamp",
+   "Forest"
+  ],
+  "giant flytrap": [
+   "Swamp",
+   "Forest"
+  ],
+  "gargoyle": [
+   "Urban",
+   "Mountain",
+   "Underdark"
+  ],
+  "jann": [
+   "Planar"
+  ],
+  "jaathoom": [
+   "Planar"
+  ],
+  "jabali": [
+   "Planar"
+  ],
+  "faydhaan": [
+   "Planar"
+  ],
+  "ifrit": [
+   "Planar"
+  ],
+  "ghost commoner": [
+   "Underdark",
+   "Urban"
+  ],
+  "ghost mage": [
+   "Underdark",
+   "Urban"
+  ],
+  "ghoul stalker": [
+   "Underdark",
+   "Urban",
+   "Swamp"
+  ],
+  "ghoul soldier": [
+   "Underdark",
+   "Urban",
+   "Swamp"
+  ],
+  "marsh giant": [
+   "Swamp"
+  ],
+  "stone giant": [
+   "Mountain",
+   "Hill"
+  ],
+  "frost giant": [
+   "Arctic",
+   "Mountain"
+  ],
+  "fire giant": [
+   "Mountain"
+  ],
+  "cloud giant": [
+   "Mountain"
+  ],
+  "shadow giant": [
+   "Planar",
+   "Underdark"
+  ],
+  "rune giant": [
+   "Mountain"
+  ],
+  "gimmerling": [
+   "Forest",
+   "Planar"
+  ],
+  "globster": [
+   "Coastal"
+  ],
+  "gnome bard": [
+   "Forest",
+   "Hill",
+   "Urban"
+  ],
+  "umbral gnome scout": [
+   "Underdark"
+  ],
+  "umbral gnome warrior": [
+   "Underdark"
+  ],
+  "umbral gnome rockwarden": [
+   "Underdark"
+  ],
+  "goblin warrior": [
+   "Forest",
+   "Hill",
+   "Urban",
+   "Coastal"
+  ],
+  "goblin commando": [
+   "Forest",
+   "Hill",
+   "Urban",
+   "Coastal"
+  ],
+  "goblin pyro": [
+   "Forest",
+   "Hill",
+   "Urban",
+   "Coastal"
+  ],
+  "goblin war chanter": [
+   "Forest",
+   "Hill",
+   "Urban",
+   "Coastal"
+  ],
+  "goblin dog": [
+   "Forest",
+   "Hill",
+   "Urban"
+  ],
+  "gogiteth": [
+   "Underdark"
+  ],
+  "graveknight": [
+   "Underdark",
+   "Grassland",
+   "Hill"
+  ],
+  "mitflit": [
+   "Urban",
+   "Underdark"
+  ],
+  "pugwampi": [
+   "Urban",
+   "Underdark"
+  ],
+  "jinkin": [
+   "Urban",
+   "Underdark"
+  ],
+  "griffon": [
+   "Mountain",
+   "Hill"
+  ],
+  "grikkitog": [
+   "Underdark"
+  ],
+  "lesser death": [
+   "Planar"
+  ],
+  "grindylow": [
+   "Swamp",
+   "Underwater",
+   "Coastal"
+  ],
+  "guthallath": [
+   "Underdark",
+   "Desert"
+  ],
+  "sea hag": [
+   "Coastal",
+   "Underwater"
+  ],
+  "sweet hag": [
+   "Forest",
+   "Urban"
+  ],
+  "iron hag": [
+   "Hill",
+   "Mountain"
+  ],
+  "cuckoo hag": [
+   "Urban",
+   "Forest"
+  ],
+  "halfling street watcher": [
+   "Urban"
+  ],
+  "halfling troublemaker": [
+   "Urban"
+  ],
+  "harpy": [
+   "Mountain",
+   "Coastal",
+   "Hill"
+  ],
+  "hell hound": [
+   "Planar",
+   "Mountain"
+  ],
+  "greater hell hound": [
+   "Planar",
+   "Mountain"
+  ],
+  "herexen": [
+   "Coastal",
+   "Arctic"
+  ],
+  "hippocampus": [
+   "Underwater"
+  ],
+  "giant hippocampus": [
+   "Underwater"
+  ],
+  "hippogriff": [
+   "Hill",
+   "Grassland",
+   "Mountain"
+  ],
+  "hobgoblin soldier": [
+   "Hill",
+   "Mountain",
+   "Grassland"
+  ],
+  "hobgoblin archer": [
+   "Hill",
+   "Mountain",
+   "Grassland"
+  ],
+  "hobgoblin general": [
+   "Hill",
+   "Mountain",
+   "Grassland"
+  ],
+  "homunculus": [
+   "Urban",
+   "Underdark"
+  ],
+  "riding pony": [
+   "Grassland",
+   "Urban"
+  ],
+  "riding horse": [
+   "Grassland",
+   "Urban"
+  ],
+  "war pony": [
+   "Grassland",
+   "Urban"
+  ],
+  "war horse": [
+   "Grassland",
+   "Urban"
+  ],
+  "hryngar sharpshooter": [
+   "Underdark"
+  ],
+  "hryngar bombardier": [
+   "Underdark"
+  ],
+  "hryngar taskmaster": [
+   "Underdark"
+  ],
+  "hydra": [
+   "Swamp",
+   "Coastal"
+  ],
+  "hyena": [
+   "Grassland",
+   "Desert"
+  ],
+  "hyaenodon": [
+   "Grassland",
+   "Desert"
+  ],
+  "imp": [
+   "Planar",
+   "Urban"
+  ],
+  "iron warden": [
+   "Underdark",
+   "Urban"
+  ],
+  "kholo hunter": [
+   "Grassland",
+   "Desert",
+   "Hill"
+  ],
+  "kholo bonekeeper": [
+   "Grassland",
+   "Desert",
+   "Hill"
+  ],
+  "kholo sergeant": [
+   "Grassland",
+   "Desert",
+   "Hill"
+  ],
+  "kobold warrior": [
+   "Underdark",
+   "Mountain",
+   "Hill"
+  ],
+  "kobold scout": [
+   "Underdark",
+   "Mountain",
+   "Hill"
+  ],
+  "kobold cavern mage": [
+   "Underdark",
+   "Mountain",
+   "Hill"
+  ],
+  "kraken": [
+   "Underwater"
+  ],
+  "krooth": [
+   "Swamp",
+   "Underwater"
+  ],
+  "lamia": [
+   "Desert",
+   "Underdark"
+  ],
+  "lamia matriarch": [
+   "Desert",
+   "Underdark"
+  ],
+  "leaf leshy": [
+   "Forest",
+   "Grassland"
+  ],
+  "gourd leshy": [
+   "Forest",
+   "Grassland"
+  ],
+  "fungus leshy": [
+   "Forest",
+   "Grassland"
+  ],
+  "lich": [
+   "Underdark"
+  ],
+  "crag linnorm": [
+   "Mountain",
+   "Coastal"
+  ],
+  "ice linnorm": [
+   "Arctic"
+  ],
+  "tarn linnorm": [
+   "Swamp",
+   "Mountain"
+  ],
+  "tor linnorm": [
+   "Hill",
+   "Mountain"
+  ],
+  "giant gecko": [
+   "Forest",
+   "Underdark"
+  ],
+  "giant monitor lizard": [
+   "Desert",
+   "Grassland"
+  ],
+  "giant frilled lizard": [
+   "Forest"
+  ],
+  "lizardfolk defender": [
+   "Swamp",
+   "Coastal"
+  ],
+  "lizardfolk scout": [
+   "Swamp",
+   "Coastal"
+  ],
+  "lizardfolk stargazer": [
+   "Swamp",
+   "Coastal"
+  ],
+  "manticore": [
+   "Hill",
+   "Mountain",
+   "Desert"
+  ],
+  "giant mantis": [
+   "Forest",
+   "Grassland"
+  ],
+  "medusa": [
+   "Underdark",
+   "Hill",
+   "Urban"
+  ],
+  "merfolk warrior": [
+   "Underwater",
+   "Coastal"
+  ],
+  "merfolk wavecaller": [
+   "Underwater",
+   "Coastal"
+  ],
+  "minotaur hunter": [
+   "Underdark",
+   "Hill"
+  ],
+  "mukradi": [
+   "Underdark",
+   "Hill",
+   "Mountain"
+  ],
+  "mummy guardian": [
+   "Desert",
+   "Underdark"
+  ],
+  "mummy pharaoh": [
+   "Desert",
+   "Underdark"
+  ],
+  "smaranava": [
+   "Forest",
+   "Underdark",
+   "Planar"
+  ],
+  "vicharamuni": [
+   "Forest",
+   "Underdark",
+   "Planar"
+  ],
+  "nightmare": [
+   "Planar"
+  ],
+  "greater nightmare": [
+   "Planar"
+  ],
+  "norn": [
+   "Planar"
+  ],
+  "noxious needler": [
+   "Underdark",
+   "Urban"
+  ],
+  "nuckelavee": [
+   "Coastal",
+   "Underwater"
+  ],
+  "naiad": [
+   "Underwater",
+   "Forest"
+  ],
+  "dryad": [
+   "Forest"
+  ],
+  "naiad queen": [
+   "Underwater",
+   "Forest"
+  ],
+  "dryad queen": [
+   "Forest"
+  ],
+  "giant octopus": [
+   "Underwater",
+   "Coastal"
+  ],
+  "larval ofalth": [
+   "Urban",
+   "Underdark"
+  ],
+  "ofalth": [
+   "Urban",
+   "Underdark"
+  ],
+  "ogre warrior": [
+   "Hill",
+   "Mountain",
+   "Forest"
+  ],
+  "ogre glutton": [
+   "Hill",
+   "Mountain",
+   "Forest"
+  ],
+  "ogre boss": [
+   "Hill",
+   "Mountain",
+   "Forest"
+  ],
+  "mountain oni": [
+   "Mountain"
+  ],
+  "snow oni": [
+   "Arctic",
+   "Mountain"
+  ],
+  "caldera oni": [
+   "Mountain"
+  ],
+  "island oni": [
+   "Coastal"
+  ],
+  "sewer ooze": [
+   "Urban",
+   "Underdark"
+  ],
+  "string slime": [
+   "Underdark",
+   "Forest"
+  ],
+  "tomb jelly": [
+   "Underdark"
+  ],
+  "living tar": [
+   "Underdark",
+   "Swamp"
+  ],
+  "orc scrapper": [
+   "Hill",
+   "Mountain",
+   "Grassland"
+  ],
+  "orc veteran": [
+   "Hill",
+   "Mountain",
+   "Grassland"
+  ],
+  "dromaar mountaineer": [
+   "Mountain",
+   "Hill"
+  ],
+  "orc commander": [
+   "Hill",
+   "Mountain",
+   "Grassland"
+  ],
+  "paleohemoth": [
+   "Underdark",
+   "Planar"
+  ],
+  "pegasus": [
+   "Mountain",
+   "Grassland",
+   "Planar"
+  ],
+  "phantom knight": [
+   "Underdark",
+   "Urban",
+   "Grassland"
+  ],
+  "phantom beast": [
+   "Underdark",
+   "Urban",
+   "Grassland"
+  ],
+  "phoenix": [
+   "Desert",
+   "Mountain",
+   "Planar"
+  ],
+  "pipefox": [
+   "Urban",
+   "Forest",
+   "Mountain"
+  ],
+  "duskwalker ghost hunter": [
+   "Any"
+  ],
+  "pitborn adept": [
+   "Any"
+  ],
+  "lawbringer warpriest": [
+   "Any"
+  ],
+  "poltergeist": [
+   "Urban",
+   "Underdark"
+  ],
+  "poracha": [
+   "Forest",
+   "Grassland",
+   "Planar"
+  ],
+  "voidworm": [
+   "Planar"
+  ],
+  "azuretzi": [
+   "Planar"
+  ],
+  "keketar": [
+   "Planar"
+  ],
+  "nosoi": [
+   "Planar"
+  ],
+  "vanth": [
+   "Planar"
+  ],
+  "morrigna": [
+   "Planar"
+  ],
+  "yamaraj": [
+   "Planar"
+  ],
+  "pteranodon": [
+   "Coastal",
+   "Mountain",
+   "Hill"
+  ],
+  "quetzalcoatlus": [
+   "Coastal",
+   "Mountain",
+   "Hill"
+  ],
+  "pukwudgie": [
+   "Forest",
+   "Hill"
+  ],
+  "cythnigot": [
+   "Planar"
+  ],
+  "gongorinan": [
+   "Planar"
+  ],
+  "augnagar": [
+   "Planar"
+  ],
+  "thulgant": [
+   "Planar"
+  ],
+  "quai dau to": [
+   "Underwater",
+   "Coastal"
+  ],
+  "quelaunt": [
+   "Planar",
+   "Underdark"
+  ],
+  "raktavarna": [
+   "Urban"
+  ],
+  "raja-krodha": [
+   "Urban"
+  ],
+  "rat swarm": [
+   "Urban",
+   "Underdark"
+  ],
+  "ratfolk grenadier": [
+   "Urban",
+   "Underdark"
+  ],
+  "redcap": [
+   "Forest",
+   "Hill",
+   "Underdark"
+  ],
+  "reefclaw": [
+   "Coastal",
+   "Underwater"
+  ],
+  "revenant": [
+   "Any"
+  ],
+  "rhinoceros": [
+   "Grassland",
+   "Desert"
+  ],
+  "woolly rhinoceros": [
+   "Arctic",
+   "Grassland"
+  ],
+  "roc": [
+   "Mountain",
+   "Coastal"
+  ],
+  "sargassum heap": [
+   "Underwater",
+   "Coastal"
+  ],
+  "doldrums heap": [
+   "Underwater",
+   "Coastal"
+  ],
+  "satyr": [
+   "Forest",
+   "Grassland"
+  ],
+  "scarecrow": [
+   "Grassland"
+  ],
+  "giant scorpion": [
+   "Desert"
+  ],
+  "scorpion swarm": [
+   "Desert"
+  ],
+  "sea serpent": [
+   "Underwater"
+  ],
+  "sedacthy scout": [
+   "Underwater",
+   "Coastal"
+  ],
+  "sedacthy marauder": [
+   "Underwater",
+   "Coastal"
+  ],
+  "sedacthy speaker": [
+   "Underwater",
+   "Coastal"
+  ],
+  "zyss serpentfolk": [
+   "Underdark",
+   "Forest",
+   "Urban"
+  ],
+  "aapoph serpentfolk": [
+   "Underdark",
+   "Forest",
+   "Urban"
+  ],
+  "coil spy": [
+   "Underdark",
+   "Forest",
+   "Urban"
+  ],
+  "aapoph granitescale": [
+   "Underdark",
+   "Forest",
+   "Urban"
+  ],
+  "bone prophet": [
+   "Underdark",
+   "Forest",
+   "Urban"
+  ],
+  "shadow": [
+   "Underdark",
+   "Urban",
+   "Planar"
+  ],
+  "greater shadow": [
+   "Underdark",
+   "Urban",
+   "Planar"
+  ],
+  "great white shark": [
+   "Underwater"
+  ],
+  "megalodon": [
+   "Underwater"
+  ],
+  "shining child": [
+   "Planar"
+  ],
+  "shuln": [
+   "Underdark"
+  ],
+  "sinspawn": [
+   "Underdark",
+   "Urban"
+  ],
+  "skeletal champion": [
+   "Underdark",
+   "Grassland",
+   "Hill"
+  ],
+  "skeletal horse": [
+   "Underdark",
+   "Grassland"
+  ],
+  "skeletal giant": [
+   "Underdark",
+   "Hill"
+  ],
+  "skeletal hulk": [
+   "Underdark",
+   "Grassland",
+   "Hill"
+  ],
+  "skulltaker": [
+   "Underdark",
+   "Grassland"
+  ],
+  "slurk": [
+   "Underdark",
+   "Swamp"
+  ],
+  "viper": [
+   "Forest",
+   "Swamp",
+   "Grassland"
+  ],
+  "python": [
+   "Forest",
+   "Swamp"
+  ],
+  "giant viper": [
+   "Forest",
+   "Swamp",
+   "Grassland"
+  ],
+  "giant anaconda": [
+   "Swamp",
+   "Forest"
+  ],
+  "soulbound doll": [
+   "Urban",
+   "Underdark"
+  ],
+  "sphinx": [
+   "Desert",
+   "Mountain"
+  ],
+  "spider swarm": [
+   "Forest",
+   "Underdark"
+  ],
+  "hunting spider": [
+   "Forest",
+   "Underdark"
+  ],
+  "giant tarantula": [
+   "Forest",
+   "Desert"
+  ],
+  "goliath spider": [
+   "Forest",
+   "Underdark"
+  ],
+  "sprite": [
+   "Forest",
+   "Grassland"
+  ],
+  "draxie": [
+   "Forest",
+   "Grassland"
+  ],
+  "pixie": [
+   "Forest",
+   "Grassland"
+  ],
+  "stone bulwark": [
+   "Underdark",
+   "Urban"
+  ],
+  "tengu sneak": [
+   "Mountain",
+   "Urban",
+   "Forest"
+  ],
+  "terotricus": [
+   "Forest",
+   "Swamp"
+  ],
+  "tooth fairy": [
+   "Urban",
+   "Forest"
+  ],
+  "tooth fairy swarm": [
+   "Urban",
+   "Forest"
+  ],
+  "forest troll": [
+   "Forest",
+   "Hill"
+  ],
+  "troll warleader": [
+   "Forest",
+   "Hill"
+  ],
+  "twigjack": [
+   "Forest"
+  ],
+  "unicorn": [
+   "Forest"
+  ],
+  "vampire servitor": [
+   "Urban",
+   "Underdark"
+  ],
+  "vampire count": [
+   "Urban",
+   "Underdark"
+  ],
+  "vampire mastermind": [
+   "Urban",
+   "Underdark"
+  ],
+  "vescavor swarm": [
+   "Planar",
+   "Underdark"
+  ],
+  "vescavor queen": [
+   "Planar",
+   "Underdark"
+  ],
+  "vilderavn": [
+   "Forest",
+   "Planar"
+  ],
+  "warg": [
+   "Forest",
+   "Hill",
+   "Mountain"
+  ],
+  "witchwarg": [
+   "Forest",
+   "Hill",
+   "Mountain"
+  ],
+  "warsworn": [
+   "Grassland",
+   "Hill"
+  ],
+  "giant wasp": [
+   "Forest",
+   "Grassland"
+  ],
+  "wasp swarm": [
+   "Forest",
+   "Grassland"
+  ],
+  "wererat": [
+   "Urban",
+   "Forest",
+   "Hill"
+  ],
+  "werewolf": [
+   "Urban",
+   "Forest",
+   "Hill"
+  ],
+  "werebear": [
+   "Urban",
+   "Forest",
+   "Hill"
+  ],
+  "weretiger": [
+   "Urban",
+   "Forest",
+   "Hill"
+  ],
+  "wight": [
+   "Underdark",
+   "Hill"
+  ],
+  "will-o’-wisp": [
+   "Swamp",
+   "Forest"
+  ],
+  "wolf": [
+   "Forest",
+   "Hill",
+   "Grassland"
+  ],
+  "dire wolf": [
+   "Forest",
+   "Hill",
+   "Grassland"
+  ],
+  "wraith": [
+   "Underdark",
+   "Urban"
+  ],
+  "xulgath warrior": [
+   "Underdark"
+  ],
+  "xulgath skulker": [
+   "Underdark"
+  ],
+  "xulgath leader": [
+   "Underdark"
+  ],
+  "yeti": [
+   "Arctic",
+   "Mountain"
+  ],
+  "zecui": [
+   "Desert",
+   "Mountain"
+  ],
+  "zombie shambler": [
+   "Underdark",
+   "Swamp",
+   "Urban"
+  ],
+  "plague zombie": [
+   "Underdark",
+   "Swamp",
+   "Urban"
+  ],
+  "zombie brute": [
+   "Underdark",
+   "Swamp",
+   "Urban"
+  ],
+  "zombie hulk": [
+   "Underdark",
+   "Swamp",
+   "Urban"
+  ],
+  "adamant sentinel": [
+   "Underdark",
+   "Planar"
+  ],
+  "adlet": [
+   "Arctic"
+  ],
+  "theletos": [
+   "Planar"
+  ],
+  "vigilia": [
+   "Planar"
+  ],
+  "venator": [
+   "Planar"
+  ],
+  "bythos": [
+   "Planar"
+  ],
+  "einherji": [
+   "Planar"
+  ],
+  "valkyrie": [
+   "Planar"
+  ],
+  "silvanshee": [
+   "Planar"
+  ],
+  "vulpinal": [
+   "Planar"
+  ],
+  "procyal": [
+   "Planar"
+  ],
+  "draconal": [
+   "Planar"
+  ],
+  "ahuizotl": [
+   "Swamp",
+   "Underwater"
+  ],
+  "aigamuxa": [
+   "Desert"
+  ],
+  "aqudel": [
+   "Underwater",
+   "Coastal",
+   "Underdark"
+  ],
+  "nymolus": [
+   "Underwater",
+   "Coastal",
+   "Underdark"
+  ],
+  "ambush copse": [
+   "Forest"
+  ],
+  "amphisbaena": [
+   "Desert",
+   "Swamp",
+   "Forest"
+  ],
+  "kuribu": [
+   "Planar"
+  ],
+  "tennin": [
+   "Planar"
+  ],
+  "sramana": [
+   "Planar"
+  ],
+  "ninkonda": [
+   "Planar"
+  ],
+  "anguished flame": [
+   "Planar",
+   "Underdark"
+  ],
+  "animate dream": [
+   "Planar",
+   "Urban"
+  ],
+  "animated silverware swarm": [
+   "Underdark",
+   "Urban"
+  ],
+  "animated furnace": [
+   "Underdark",
+   "Urban"
+  ],
+  "animated trebuchet": [
+   "Underdark",
+   "Urban"
+  ],
+  "animated colossus": [
+   "Underdark",
+   "Urban"
+  ],
+  "arboreal reaper": [
+   "Forest"
+  ],
+  "arboreal archive": [
+   "Forest"
+  ],
+  "gnokesh": [
+   "Planar"
+  ],
+  "exscinder": [
+   "Planar"
+  ],
+  "okenevem": [
+   "Planar"
+  ],
+  "kadamel": [
+   "Planar"
+  ],
+  "argorth": [
+   "Underdark",
+   "Planar"
+  ],
+  "assault alloy": [
+   "Planar",
+   "Underdark"
+  ],
+  "shokasura": [
+   "Planar"
+  ],
+  "garadasura": [
+   "Planar"
+  ],
+  "bikkhasura": [
+   "Planar"
+  ],
+  "atrixyl": [
+   "Underdark"
+  ],
+  "attic whisperer": [
+   "Urban"
+  ],
+  "stalker automaton": [
+   "Underdark",
+   "Urban"
+  ],
+  "champion automaton": [
+   "Underdark",
+   "Urban"
+  ],
+  "yamah (spelldrinker azata)": [
+   "Planar"
+  ],
+  "raelis (laureate azata)": [
+   "Planar"
+  ],
+  "zhuraita (scholar azata)": [
+   "Planar"
+  ],
+  "veranallia": [
+   "Planar"
+  ],
+  "badger": [
+   "Forest",
+   "Grassland",
+   "Hill"
+  ],
+  "giant badger": [
+   "Forest",
+   "Grassland",
+   "Hill"
+  ],
+  "baomal": [
+   "Underwater"
+  ],
+  "severed head": [
+   "Underdark",
+   "Grassland"
+  ],
+  "flaming skull": [
+   "Underdark",
+   "Grassland"
+  ],
+  "berberoka": [
+   "Swamp",
+   "Underwater"
+  ],
+  "betobeto-san": [
+   "Urban",
+   "Forest"
+  ],
+  "bison": [
+   "Grassland"
+  ],
+  "blood painter": [
+   "Urban",
+   "Underdark"
+  ],
+  "bodach": [
+   "Swamp",
+   "Grassland"
+  ],
+  "brainchild": [
+   "Urban"
+  ],
+  "brownie": [
+   "Urban",
+   "Forest",
+   "Grassland"
+  ],
+  "caligni vanguard": [
+   "Underdark"
+  ],
+  "caligni caller": [
+   "Underdark"
+  ],
+  "calikang": [
+   "Underdark",
+   "Mountain"
+  ],
+  "camel": [
+   "Desert"
+  ],
+  "carbuncle": [
+   "Forest",
+   "Desert"
+  ],
+  "catoblepas": [
+   "Swamp"
+  ],
+  "clockwork spy": [
+   "Urban",
+   "Underdark"
+  ],
+  "clockwork soldier": [
+   "Urban",
+   "Underdark"
+  ],
+  "clockwork mage": [
+   "Urban",
+   "Underdark"
+  ],
+  "clockwork dragon": [
+   "Urban",
+   "Underdark"
+  ],
+  "mix coatl": [
+   "Forest",
+   "Planar"
+  ],
+  "xiuh coatl": [
+   "Forest",
+   "Planar"
+  ],
+  "giant cockroach": [
+   "Urban",
+   "Underdark"
+  ],
+  "cockroach swarm": [
+   "Urban",
+   "Underdark"
+  ],
+  "giant crab": [
+   "Coastal",
+   "Underwater"
+  ],
+  "hermit crab swarm": [
+   "Coastal"
+  ],
+  "lacridaemon": [
+   "Planar"
+  ],
+  "meladaemon": [
+   "Planar"
+  ],
+  "thanadaemon": [
+   "Planar"
+  ],
+  "sordesdaemon": [
+   "Planar"
+  ],
+  "phasmadaemon": [
+   "Planar"
+  ],
+  "obcisidaemon": [
+   "Planar"
+  ],
+  "vanyver": [
+   "Planar"
+  ],
+  "sykever": [
+   "Planar"
+  ],
+  "urveth": [
+   "Planar"
+  ],
+  "nasurgeth": [
+   "Planar"
+  ],
+  "deep one": [
+   "Underwater",
+   "Coastal"
+  ],
+  "deep one hybrid": [
+   "Underwater",
+   "Coastal"
+  ],
+  "deep one elder": [
+   "Underwater",
+   "Coastal"
+  ],
+  "vermlek": [
+   "Planar"
+  ],
+  "abrikandilu": [
+   "Planar"
+  ],
+  "vloriak": [
+   "Planar"
+  ],
+  "kithangian": [
+   "Planar"
+  ],
+  "urglid": [
+   "Planar"
+  ],
+  "katpaskir": [
+   "Planar"
+  ],
+  "destiny tempest": [
+   "Planar"
+  ],
+  "zebub": [
+   "Planar"
+  ],
+  "hellbound attorney": [
+   "Planar"
+  ],
+  "levaloch": [
+   "Planar"
+  ],
+  "ferrugon": [
+   "Planar"
+  ],
+  "ayngavhaul": [
+   "Planar"
+  ],
+  "deimavigga": [
+   "Planar"
+  ],
+  "dibrasgorth": [
+   "Underdark",
+   "Underwater"
+  ],
+  "dig-widget": [
+   "Underdark",
+   "Urban"
+  ],
+  "compsognathus swarm": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "velociraptor pack": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "iguanodon": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "allosaurus": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "spinosaurus": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "doru": [
+   "Planar",
+   "Desert"
+  ],
+  "aghash": [
+   "Planar",
+   "Desert"
+  ],
+  "pairaka": [
+   "Planar",
+   "Desert"
+  ],
+  "sepid": [
+   "Planar",
+   "Desert"
+  ],
+  "divoynik": [
+   "Grassland",
+   "Hill",
+   "Underdark"
+  ],
+  "doprillu": [
+   "Underdark"
+  ],
+  "young cinder dragon": [
+   "Mountain"
+  ],
+  "adult cinder dragon": [
+   "Mountain"
+  ],
+  "ancient cinder dragon": [
+   "Mountain"
+  ],
+  "young coral dragon": [
+   "Underwater",
+   "Coastal"
+  ],
+  "adult coral dragon": [
+   "Underwater",
+   "Coastal"
+  ],
+  "ancient coral dragon": [
+   "Underwater",
+   "Coastal"
+  ],
+  "young despair dragon": [
+   "Swamp",
+   "Underdark"
+  ],
+  "adult despair dragon": [
+   "Swamp",
+   "Underdark"
+  ],
+  "ancient despair dragon": [
+   "Swamp",
+   "Underdark"
+  ],
+  "young phase dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "adult phase dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "ancient phase dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "young requiem dragon": [
+   "Underdark",
+   "Planar"
+  ],
+  "adult requiem dragon": [
+   "Underdark",
+   "Planar"
+  ],
+  "ancient requiem dragon": [
+   "Underdark",
+   "Planar"
+  ],
+  "young resurrection dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "adult resurrection dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "ancient resurrection dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "young rune dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "adult rune dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "ancient rune dragon": [
+   "Planar",
+   "Mountain"
+  ],
+  "young whisper dragon": [
+   "Forest",
+   "Underdark"
+  ],
+  "adult whisper dragon": [
+   "Forest",
+   "Underdark"
+  ],
+  "ancient whisper dragon": [
+   "Forest",
+   "Underdark"
+  ],
+  "dragonblood occultist": [
+   "Any"
+  ],
+  "house drake": [
+   "Urban"
+  ],
+  "giant dragonfly nymph": [
+   "Swamp",
+   "Underwater"
+  ],
+  "giant dragonfly": [
+   "Swamp",
+   "Underwater"
+  ],
+  "drainberry bush": [
+   "Forest",
+   "Swamp"
+  ],
+  "draugr": [
+   "Coastal",
+   "Underwater"
+  ],
+  "dweomercat": [
+   "Forest",
+   "Grassland",
+   "Planar"
+  ],
+  "d’ziriak": [
+   "Planar",
+   "Underdark"
+  ],
+  "elasmosaurus": [
+   "Underwater",
+   "Coastal"
+  ],
+  "spark moth": [
+   "Planar"
+  ],
+  "living thunderclap": [
+   "Planar"
+  ],
+  "smoke creeper": [
+   "Planar"
+  ],
+  "melody on the wind": [
+   "Planar"
+  ],
+  "living boulder": [
+   "Planar",
+   "Underdark"
+  ],
+  "earthen destrier": [
+   "Planar",
+   "Underdark"
+  ],
+  "sand sentry": [
+   "Desert",
+   "Planar"
+  ],
+  "granite glyptodont": [
+   "Planar",
+   "Underdark"
+  ],
+  "ember fox": [
+   "Planar"
+  ],
+  "filth fire": [
+   "Planar"
+  ],
+  "striding fire": [
+   "Planar"
+  ],
+  "magma scorpion": [
+   "Planar",
+   "Mountain"
+  ],
+  "icicle snake": [
+   "Arctic",
+   "Planar"
+  ],
+  "mist stalker": [
+   "Planar",
+   "Underwater"
+  ],
+  "blizzardborn": [
+   "Arctic",
+   "Planar"
+  ],
+  "icewyrm": [
+   "Arctic",
+   "Planar"
+  ],
+  "air wisp": [
+   "Planar"
+  ],
+  "earth wisp": [
+   "Planar"
+  ],
+  "fire wisp": [
+   "Planar"
+  ],
+  "water wisp": [
+   "Planar"
+  ],
+  "ether spider": [
+   "Planar"
+  ],
+  "festrog": [
+   "Underdark",
+   "Grassland"
+  ],
+  "fetchling scout": [
+   "Planar",
+   "Urban"
+  ],
+  "giant maggot": [
+   "Swamp",
+   "Urban",
+   "Grassland"
+  ],
+  "giant fly": [
+   "Swamp",
+   "Urban",
+   "Grassland"
+  ],
+  "spear frog": [
+   "Swamp"
+  ],
+  "giant frog": [
+   "Swamp"
+  ],
+  "garuda": [
+   "Mountain",
+   "Planar"
+  ],
+  "hungry ghost": [
+   "Any"
+  ],
+  "ghostly mob": [
+   "Urban",
+   "Underdark"
+  ],
+  "cave giant": [
+   "Underdark",
+   "Hill"
+  ],
+  "desert giant": [
+   "Desert"
+  ],
+  "ash giant": [
+   "Underdark",
+   "Mountain"
+  ],
+  "tomb giant": [
+   "Underdark",
+   "Desert"
+  ],
+  "tide giant": [
+   "Coastal",
+   "Underwater"
+  ],
+  "girtablilu sentry": [
+   "Desert"
+  ],
+  "girtablilu seer": [
+   "Desert"
+  ],
+  "goblin snake": [
+   "Forest",
+   "Urban",
+   "Underdark"
+  ],
+  "gobmob snake": [
+   "Forest",
+   "Urban",
+   "Underdark"
+  ],
+  "golem": [
+   "Underdark",
+   "Urban"
+  ],
+  "graveknight captain": [
+   "Underdark",
+   "Grassland",
+   "Hill"
+  ],
+  "graveknight warmaster": [
+   "Underdark",
+   "Grassland",
+   "Hill"
+  ],
+  "graveknight champion": [
+   "Underdark",
+   "Grassland",
+   "Hill"
+  ],
+  "green man": [
+   "Forest"
+  ],
+  "grimple": [
+   "Urban",
+   "Underdark"
+  ],
+  "haniver": [
+   "Urban",
+   "Underdark"
+  ],
+  "fuath": [
+   "Urban",
+   "Underdark"
+  ],
+  "grioth scout": [
+   "Mountain",
+   "Planar"
+  ],
+  "grioth cultist": [
+   "Mountain",
+   "Planar"
+  ],
+  "grisantian lion": [
+   "Grassland",
+   "Hill"
+  ],
+  "grodair": [
+   "Coastal",
+   "Underwater"
+  ],
+  "stone lion cub": [
+   "Urban",
+   "Underdark"
+  ],
+  "stone lion": [
+   "Urban",
+   "Underdark"
+  ],
+  "gug": [
+   "Underdark"
+  ],
+  "hadrinnex": [
+   "Underdark",
+   "Planar"
+  ],
+  "storm hag": [
+   "Coastal",
+   "Mountain"
+  ],
+  "winter hag": [
+   "Arctic",
+   "Forest"
+  ],
+  "blood hag": [
+   "Forest",
+   "Swamp"
+  ],
+  "moon hag": [
+   "Forest",
+   "Grassland"
+  ],
+  "hellcat": [
+   "Planar",
+   "Urban"
+  ],
+  "hippopotamus": [
+   "Swamp",
+   "Grassland"
+  ],
+  "behemoth hippopotamus": [
+   "Swamp",
+   "Grassland"
+  ],
+  "hodag": [
+   "Forest"
+  ],
+  "hound of tindalos": [
+   "Planar"
+  ],
+  "domovoi": [
+   "Urban"
+  ],
+  "dvorovoi": [
+   "Urban"
+  ],
+  "ovinnik": [
+   "Urban"
+  ],
+  "hyakume": [
+   "Urban",
+   "Mountain"
+  ],
+  "iceberg clam": [
+   "Underwater",
+   "Arctic"
+  ],
+  "incutilis": [
+   "Coastal",
+   "Underwater"
+  ],
+  "irlgaunt": [
+   "Mountain",
+   "Underdark"
+  ],
+  "fire jellyfish swarm": [
+   "Underwater",
+   "Coastal"
+  ],
+  "giant jellyfish": [
+   "Underwater",
+   "Coastal"
+  ],
+  "jorogumo": [
+   "Forest",
+   "Mountain",
+   "Urban"
+  ],
+  "jotunborn sage": [
+   "Any"
+  ],
+  "jyoti": [
+   "Planar"
+  ],
+  "shikigami": [
+   "Forest",
+   "Mountain",
+   "Urban"
+  ],
+  "kodama": [
+   "Forest",
+   "Mountain",
+   "Urban"
+  ],
+  "zuishin": [
+   "Forest",
+   "Mountain",
+   "Urban"
+  ],
+  "sakugami": [
+   "Forest",
+   "Mountain",
+   "Urban"
+  ],
+  "kappa": [
+   "Swamp",
+   "Underwater"
+  ],
+  "kelpie": [
+   "Swamp",
+   "Coastal",
+   "Underwater"
+  ],
+  "kitsune trickster": [
+   "Urban",
+   "Forest"
+  ],
+  "larabay": [
+   "Forest",
+   "Planar"
+  ],
+  "giant leech": [
+   "Swamp"
+  ],
+  "brood leech swarm": [
+   "Swamp"
+  ],
+  "leprechaun": [
+   "Forest",
+   "Grassland"
+  ],
+  "hound topiary": [
+   "Urban",
+   "Grassland"
+  ],
+  "tiger topiary": [
+   "Urban",
+   "Grassland"
+  ],
+  "hippopotamus topiary": [
+   "Urban",
+   "Grassland"
+  ],
+  "giant chameleon": [
+   "Forest"
+  ],
+  "megalania": [
+   "Forest",
+   "Desert"
+  ],
+  "lovelorn": [
+   "Underdark",
+   "Urban"
+  ],
+  "maftet guardian": [
+   "Desert"
+  ],
+  "mandragora": [
+   "Forest",
+   "Swamp"
+  ],
+  "marrmora": [
+   "Planar"
+  ],
+  "mi-go": [
+   "Mountain",
+   "Planar"
+  ],
+  "millindemalion": [
+   "Forest",
+   "Planar"
+  ],
+  "mimic": [
+   "Underdark",
+   "Urban"
+  ],
+  "mobogo": [
+   "Swamp",
+   "Underwater"
+  ],
+  "moose": [
+   "Forest",
+   "Swamp"
+  ],
+  "morlock tinkerer": [
+   "Underdark"
+  ],
+  "platecarpus": [
+   "Underwater"
+  ],
+  "tylosaurus": [
+   "Underwater"
+  ],
+  "fen mosquito swarm": [
+   "Swamp"
+  ],
+  "giant mosquito": [
+   "Swamp"
+  ],
+  "munavri spellblade": [
+   "Underdark"
+  ],
+  "munsahir": [
+   "Planar",
+   "Desert"
+  ],
+  "myceloid": [
+   "Underdark",
+   "Forest"
+  ],
+  "nagaji soldier": [
+   "Forest",
+   "Urban"
+  ],
+  "narrik": [
+   "Underdark",
+   "Mountain"
+  ],
+  "nightgaunt": [
+   "Mountain",
+   "Planar"
+  ],
+  "nixie": [
+   "Swamp",
+   "Forest"
+  ],
+  "lampad": [
+   "Underdark"
+  ],
+  "hesperid": [
+   "Forest",
+   "Grassland"
+  ],
+  "lampad queen": [
+   "Underdark"
+  ],
+  "hesperid queen": [
+   "Forest",
+   "Grassland"
+  ],
+  "gutter ooze": [
+   "Urban"
+  ],
+  "amoeba swarm": [
+   "Underdark",
+   "Urban"
+  ],
+  "giant amoeba": [
+   "Underdark",
+   "Urban"
+  ],
+  "slime mold": [
+   "Underdark",
+   "Urban"
+  ],
+  "verdurous ooze": [
+   "Forest",
+   "Swamp"
+  ],
+  "carnivorous blob": [
+   "Underdark",
+   "Urban"
+  ],
+  "giant opossum": [
+   "Forest",
+   "Urban"
+  ],
+  "khravgodon": [
+   "Forest",
+   "Urban"
+  ],
+  "ostovite": [
+   "Planar",
+   "Underdark"
+  ],
+  "owb": [
+   "Planar",
+   "Underdark"
+  ],
+  "owb prophet": [
+   "Planar",
+   "Underdark"
+  ],
+  "ozthoom": [
+   "Forest",
+   "Planar"
+  ],
+  "penanggalan": [
+   "Urban",
+   "Forest"
+  ],
+  "naari pyrochemist": [
+   "Any"
+  ],
+  "oread guard": [
+   "Any"
+  ],
+  "suli dune dancer": [
+   "Any"
+  ],
+  "sylph sneak": [
+   "Any"
+  ],
+  "undine hydromancer": [
+   "Any"
+  ],
+  "ganzi martial artist": [
+   "Any"
+  ],
+  "aphorite sharpshooter": [
+   "Any"
+  ],
+  "poppet attendant": [
+   "Urban"
+  ],
+  "poppet mage": [
+   "Urban"
+  ],
+  "praskith": [
+   "Underdark",
+   "Forest"
+  ],
+  "akizendri": [
+   "Planar"
+  ],
+  "naunet": [
+   "Planar"
+  ],
+  "imentesh": [
+   "Planar"
+  ],
+  "izfiitar": [
+   "Planar"
+  ],
+  "esobok": [
+   "Planar"
+  ],
+  "catrina": [
+   "Planar"
+  ],
+  "shoki": [
+   "Planar"
+  ],
+  "eseneth": [
+   "Planar"
+  ],
+  "radiant warden": [
+   "Planar",
+   "Underdark"
+  ],
+  "trained raven": [
+   "Forest",
+   "Urban",
+   "Grassland"
+  ],
+  "raven swarm": [
+   "Forest",
+   "Urban",
+   "Grassland"
+  ],
+  "ravener": [
+   "Mountain",
+   "Underdark"
+  ],
+  "ravener husk": [
+   "Mountain",
+   "Underdark"
+  ],
+  "rusalka": [
+   "Swamp",
+   "Underwater"
+  ],
+  "sabosan": [
+   "Forest"
+  ],
+  "esipil": [
+   "Planar"
+  ],
+  "nucol": [
+   "Planar"
+  ],
+  "wihsaak": [
+   "Planar"
+  ],
+  "pakalchi": [
+   "Planar"
+  ],
+  "ximtal": [
+   "Planar"
+  ],
+  "kimenhul": [
+   "Planar"
+  ],
+  "samsaran anchorite": [
+   "Mountain"
+  ],
+  "sceaduinar": [
+   "Planar"
+  ],
+  "shade": [
+   "Planar"
+  ],
+  "shae": [
+   "Planar",
+   "Urban"
+  ],
+  "shoggoth": [
+   "Underdark",
+   "Underwater"
+  ],
+  "shriezyx": [
+   "Underdark"
+  ],
+  "skaveling": [
+   "Underdark"
+  ],
+  "wolf skeleton": [
+   "Underdark",
+   "Grassland",
+   "Hill"
+  ],
+  "beetle carapace": [
+   "Underdark",
+   "Grassland",
+   "Hill"
+  ],
+  "tyrannosaurus skeleton": [
+   "Underdark",
+   "Grassland"
+  ],
+  "skeleton infantry": [
+   "Underdark",
+   "Grassland",
+   "Hill"
+  ],
+  "skeletal titan": [
+   "Underdark",
+   "Planar"
+  ],
+  "skull peeler": [
+   "Underdark",
+   "Forest"
+  ],
+  "slithering pit": [
+   "Underdark"
+  ],
+  "sea snake": [
+   "Underwater",
+   "Coastal"
+  ],
+  "rat snake swarm": [
+   "Forest",
+   "Swamp",
+   "Grassland"
+  ],
+  "viper swarm": [
+   "Forest",
+   "Swamp",
+   "Grassland"
+  ],
+  "emperor cobra": [
+   "Forest",
+   "Grassland"
+  ],
+  "soulrider": [
+   "Planar",
+   "Urban"
+  ],
+  "spawning soulrider": [
+   "Planar",
+   "Urban"
+  ],
+  "dream spider": [
+   "Forest",
+   "Planar"
+  ],
+  "ogre spider": [
+   "Forest",
+   "Underdark"
+  ],
+  "spiral centurion": [
+   "Underdark",
+   "Urban"
+  ],
+  "cunning fox": [
+   "Forest",
+   "Mountain"
+  ],
+  "feathered bear": [
+   "Forest",
+   "Mountain"
+  ],
+  "sportlebore swarm": [
+   "Urban",
+   "Grassland"
+  ],
+  "strix kinmate": [
+   "Mountain"
+  ],
+  "strix aerialist": [
+   "Mountain"
+  ],
+  "stygira": [
+   "Underdark",
+   "Mountain"
+  ],
+  "sumbreiva": [
+   "Planar",
+   "Underdark"
+  ],
+  "skittering slayer": [
+   "Desert",
+   "Underdark"
+  ],
+  "worm prophet": [
+   "Desert",
+   "Underdark"
+  ],
+  "thousand thieves": [
+   "Desert",
+   "Underdark"
+  ],
+  "swordkeeper": [
+   "Underdark",
+   "Urban"
+  ],
+  "tanuki village hero": [
+   "Forest",
+   "Urban"
+  ],
+  "tatzlwyrm": [
+   "Mountain",
+   "Hill"
+  ],
+  "terra carver": [
+   "Underdark",
+   "Mountain"
+  ],
+  "terror bird": [
+   "Grassland",
+   "Forest"
+  ],
+  "terror shrike": [
+   "Grassland",
+   "Forest"
+  ],
+  "tikbalang": [
+   "Forest",
+   "Mountain"
+  ],
+  "thanatotic titan": [
+   "Planar"
+  ],
+  "danava titan": [
+   "Planar"
+  ],
+  "hekatonkheires titan": [
+   "Planar"
+  ],
+  "totenmaske": [
+   "Urban",
+   "Underdark"
+  ],
+  "totum font": [
+   "Planar"
+  ],
+  "trilobite": [
+   "Underwater",
+   "Coastal"
+  ],
+  "trilobite swarm": [
+   "Underwater",
+   "Coastal"
+  ],
+  "tripkee scout": [
+   "Forest",
+   "Swamp"
+  ],
+  "tripkee rain-caller": [
+   "Forest",
+   "Swamp"
+  ],
+  "ice troll": [
+   "Arctic",
+   "Mountain"
+  ],
+  "cavern troll": [
+   "Underdark"
+  ],
+  "two-headed troll": [
+   "Hill",
+   "Mountain"
+  ],
+  "jotund troll": [
+   "Mountain",
+   "Arctic"
+  ],
+  "trollhound": [
+   "Forest",
+   "Hill"
+  ],
+  "tupilaq": [
+   "Arctic",
+   "Coastal"
+  ],
+  "tzitzimitl": [
+   "Planar"
+  ],
+  "unrisen": [
+   "Underdark",
+   "Grassland"
+  ],
+  "urdefhan warrior": [
+   "Underdark"
+  ],
+  "urdefhan tormentor": [
+   "Underdark"
+  ],
+  "nosferatu thrall": [
+   "Urban",
+   "Underdark"
+  ],
+  "nosferatu malefactor": [
+   "Urban",
+   "Underdark"
+  ],
+  "nosferatu overlord": [
+   "Urban",
+   "Underdark"
+  ],
+  "vanara disciple": [
+   "Forest"
+  ],
+  "vaspercham": [
+   "Underwater"
+  ],
+  "augur": [
+   "Planar"
+  ],
+  "ostiarius": [
+   "Planar"
+  ],
+  "evangelist": [
+   "Planar"
+  ],
+  "sacristan": [
+   "Planar"
+  ],
+  "interlocutor": [
+   "Planar"
+  ],
+  "eremite": [
+   "Planar"
+  ],
+  "viper vine": [
+   "Forest"
+  ],
+  "vishkanya infiltrator": [
+   "Urban"
+  ],
+  "water orm": [
+   "Underwater",
+   "Swamp"
+  ],
+  "wayang whisperblade": [
+   "Urban",
+   "Forest"
+  ],
+  "wemmuth": [
+   "Forest",
+   "Swamp"
+  ],
+  "witchwyrd": [
+   "Urban",
+   "Planar"
+  ],
+  "war wraith": [
+   "Underdark",
+   "Urban"
+  ],
+  "wyrwood sneak": [
+   "Urban",
+   "Underdark"
+  ],
+  "shambler troop": [
+   "Underdark",
+   "Grassland",
+   "Urban"
+  ],
+  "sulfur zombie": [
+   "Underdark",
+   "Mountain"
+  ],
+  "zombie dragon": [
+   "Underdark",
+   "Mountain"
+  ]
+ },
+ "tropical": [
+  "adult coral dragon",
+  "ahuizotl",
+  "allosaurus",
+  "ancient coral dragon",
+  "ankylosaurus",
+  "berberoka",
+  "brontosaurus",
+  "compsognathus",
+  "compsognathus swarm",
+  "con rit",
+  "crocodile",
+  "deinonychus",
+  "deinosuchus",
+  "emperor cobra",
+  "giant anaconda",
+  "giant chameleon",
+  "giant flytrap",
+  "giant frilled lizard",
+  "giant frog",
+  "giant mantis",
+  "giant mosquito",
+  "gorilla",
+  "hadrosaurid",
+  "iguanodon",
+  "island oni",
+  "jungle drake",
+  "krooth",
+  "leopard",
+  "megaprimatus",
+  "mix coatl",
+  "mobogo",
+  "nagaji soldier",
+  "pachycephalosaurus",
+  "penanggalan",
+  "pteranodon",
+  "python",
+  "quetz coatl",
+  "quetzalcoatlus",
+  "sabosan",
+  "sea snake",
+  "snapping flytrap",
+  "spear frog",
+  "spinosaurus",
+  "stegosaurus",
+  "terotricus",
+  "tiger",
+  "tikbalang",
+  "triceratops",
+  "tripkee rain-caller",
+  "tripkee scout",
+  "tyrannosaurus",
+  "vanara disciple",
+  "velociraptor",
+  "velociraptor pack",
+  "viper vine",
+  "xiuh coatl",
+  "young coral dragon"
+ ],
+ "hot": [
+  "adult cinder dragon",
+  "adult diabolic dragon",
+  "adult mirage dragon",
+  "aigamuxa",
+  "ancient cinder dragon",
+  "ancient diabolic dragon",
+  "ancient mirage dragon",
+  "behemoth hippopotamus",
+  "caldera oni",
+  "camel",
+  "chupacabra",
+  "cinder rat",
+  "desert drake",
+  "desert giant",
+  "elemental inferno",
+  "elephant",
+  "ember fox",
+  "filth fire",
+  "fire giant",
+  "firewyrm",
+  "flame drake",
+  "giant monitor lizard",
+  "giant scorpion",
+  "girtablilu seer",
+  "girtablilu sentry",
+  "greater hell hound",
+  "hell hound",
+  "hippopotamus",
+  "hyaenodon",
+  "hyena",
+  "kholo bonekeeper",
+  "kholo hunter",
+  "kholo sergeant",
+  "lamia",
+  "lamia matriarch",
+  "lion",
+  "living wildfire",
+  "maftet guardian",
+  "magma scorpion",
+  "magma worm",
+  "megalania",
+  "mummy guardian",
+  "mummy pharaoh",
+  "phoenix",
+  "rhinoceros",
+  "sand sentry",
+  "scorpion swarm",
+  "sphinx",
+  "striding fire",
+  "sulfur zombie",
+  "young cinder dragon",
+  "young diabolic dragon",
+  "young mirage dragon",
+  "zecui"
+ ],
+ "cold": [
+  "adlet",
+  "blizzardborn",
+  "crag linnorm",
+  "draugr",
+  "frost drake",
+  "frost giant",
+  "hodag",
+  "ice linnorm",
+  "ice troll",
+  "iceberg clam",
+  "icewyrm",
+  "icicle snake",
+  "jotund troll",
+  "mammoth",
+  "moose",
+  "rune giant",
+  "snow oni",
+  "tarn linnorm",
+  "tor linnorm",
+  "tupilaq",
+  "winter hag",
+  "woolly rhinoceros",
+  "yeti"
+ ],
+ "exclude": [
+  "mythic gogiteth",
+  "mythic griffon",
+  "mythic lich",
+  "mythic ogre boss",
+  "phantasmal minion",
+  "sublime breath"
+ ],
+ "families": {
+  "ugothol": "alghollthu",
+  "vidileth": "alghollthu",
+  "aqudel": "alghollthu",
+  "nymolus": "alghollthu",
+  "ankhrav": "ankhrav",
+  "ankhrav hive mother": "ankhrav",
+  "azarketi crab catcher": "azarketi",
+  "azarketi tide tamer": "azarketi",
+  "boggard scout": "boggard",
+  "boggard warrior": "boggard",
+  "boggard swampseer": "boggard",
+  "bugbear prowler": "bugbear",
+  "bugbear tormentor": "bugbear",
+  "caligni dancer": "caligni",
+  "caligni skulker": "caligni",
+  "caligni hunter": "caligni",
+  "caligni vanguard": "caligni",
+  "caligni caller": "caligni",
+  "crawling hand": "crawling hand",
+  "giant crawling hand": "crawling hand",
+  "crocodile": "crocodile",
+  "deinosuchus": "crocodile",
+  "cyclops": "cyclops",
+  "great cyclops": "cyclops",
+  "dero stalker": "dero",
+  "dero strangler": "dero",
+  "dero magister": "dero",
+  "rhu-chalik": "dominion of the black",
+  "xoarian": "dominion of the black",
+  "jah-tohl": "dominion of the black",
+  "gosreg": "dominion of the black",
+  "fey dragonet": "dragonet",
+  "house drake": "dragonet",
+  "zephyr hawk": "elemental, air",
+  "living whirlwind": "elemental, air",
+  "phade": "elemental, air",
+  "elemental hurricane": "elemental, air",
+  "spark moth": "elemental, air",
+  "living thunderclap": "elemental, air",
+  "smoke creeper": "elemental, air",
+  "melody on the wind": "elemental, air",
+  "sod hound": "elemental, earth",
+  "living landslide": "elemental, earth",
+  "stone mauler": "elemental, earth",
+  "elemental avalanche": "elemental, earth",
+  "living boulder": "elemental, earth",
+  "earthen destrier": "elemental, earth",
+  "sand sentry": "elemental, earth",
+  "granite glyptodont": "elemental, earth",
+  "cinder rat": "elemental, fire",
+  "living wildfire": "elemental, fire",
+  "firewyrm": "elemental, fire",
+  "elemental inferno": "elemental, fire",
+  "ember fox": "elemental, fire",
+  "filth fire": "elemental, fire",
+  "striding fire": "elemental, fire",
+  "magma scorpion": "elemental, fire",
+  "brine shark": "elemental, water",
+  "living waterfall": "elemental, water",
+  "quatoid": "elemental, water",
+  "elemental tsunami": "elemental, water",
+  "icicle snake": "elemental, water",
+  "mist stalker": "elemental, water",
+  "blizzardborn": "elemental, water",
+  "icewyrm": "elemental, water",
+  "grothlut": "fleshwarp",
+  "irnakurse": "fleshwarp",
+  "snapping flytrap": "flytrap",
+  "giant flytrap": "flytrap",
+  "ghoul stalker": "ghoul",
+  "ghoul soldier": "ghoul",
+  "goblin warrior": "goblin",
+  "goblin commando": "goblin",
+  "goblin pyro": "goblin",
+  "goblin war chanter": "goblin",
+  "graveknight": "graveknight",
+  "graveknight captain": "graveknight",
+  "graveknight warmaster": "graveknight",
+  "graveknight champion": "graveknight",
+  "hell hound": "hell hound",
+  "greater hell hound": "hell hound",
+  "hippocampus": "hippocampus",
+  "giant hippocampus": "hippocampus",
+  "hobgoblin soldier": "hobgoblin",
+  "hobgoblin archer": "hobgoblin",
+  "hobgoblin general": "hobgoblin",
+  "hryngar sharpshooter": "hryngar",
+  "hryngar bombardier": "hryngar",
+  "hryngar taskmaster": "hryngar",
+  "kholo hunter": "kholo",
+  "kholo bonekeeper": "kholo",
+  "kholo sergeant": "kholo",
+  "kobold warrior": "kobold",
+  "kobold scout": "kobold",
+  "kobold cavern mage": "kobold",
+  "lamia": "lamia",
+  "lamia matriarch": "lamia",
+  "leaf leshy": "leshy",
+  "gourd leshy": "leshy",
+  "fungus leshy": "leshy",
+  "giant mantis": "mantis",
+  "merfolk warrior": "merfolk",
+  "merfolk wavecaller": "merfolk",
+  "smaranava": "naga",
+  "vicharamuni": "naga",
+  "nightmare": "nightmare",
+  "greater nightmare": "nightmare",
+  "larval ofalth": "ofalth",
+  "ofalth": "ofalth",
+  "ogre warrior": "ogre",
+  "ogre glutton": "ogre",
+  "ogre boss": "ogre",
+  "orc scrapper": "orc",
+  "orc veteran": "orc",
+  "dromaar mountaineer": "orc",
+  "orc commander": "orc",
+  "phantom knight": "phantom",
+  "phantom beast": "phantom",
+  "raktavarna": "rakshasa",
+  "raja-krodha": "rakshasa",
+  "sargassum heap": "sargassum heap",
+  "doldrums heap": "sargassum heap",
+  "sedacthy scout": "sedacthy",
+  "sedacthy marauder": "sedacthy",
+  "sedacthy speaker": "sedacthy",
+  "zyss serpentfolk": "serpentfolk",
+  "aapoph serpentfolk": "serpentfolk",
+  "coil spy": "serpentfolk",
+  "aapoph granitescale": "serpentfolk",
+  "bone prophet": "serpentfolk",
+  "shadow": "shadow",
+  "greater shadow": "shadow",
+  "sprite": "sprite",
+  "draxie": "sprite",
+  "pixie": "sprite",
+  "tooth fairy": "tooth fairy",
+  "tooth fairy swarm": "tooth fairy",
+  "vampire servitor": "vampire",
+  "vampire count": "vampire",
+  "vampire mastermind": "vampire",
+  "vescavor swarm": "vescavor",
+  "vescavor queen": "vescavor",
+  "warg": "warg",
+  "witchwarg": "warg",
+  "wererat": "werecreature",
+  "werewolf": "werecreature",
+  "werebear": "werecreature",
+  "weretiger": "werecreature",
+  "wraith": "wraith",
+  "war wraith": "wraith",
+  "xulgath warrior": "xulgath",
+  "xulgath skulker": "xulgath",
+  "xulgath leader": "xulgath",
+  "stalker automaton": "automaton",
+  "champion automaton": "automaton",
+  "severed head": "beheaded",
+  "flaming skull": "beheaded",
+  "deep one": "deep one",
+  "deep one hybrid": "deep one",
+  "deep one elder": "deep one",
+  "girtablilu sentry": "girtablilu",
+  "girtablilu seer": "girtablilu",
+  "goblin snake": "goblin snake",
+  "gobmob snake": "goblin snake",
+  "grioth scout": "grioth",
+  "grioth cultist": "grioth",
+  "domovoi": "house spirit",
+  "dvorovoi": "house spirit",
+  "ovinnik": "house spirit",
+  "owb": "owb",
+  "owb prophet": "owb",
+  "naari pyrochemist": "planar scion, geniekin",
+  "oread guard": "planar scion, geniekin",
+  "suli dune dancer": "planar scion, geniekin",
+  "sylph sneak": "planar scion, geniekin",
+  "undine hydromancer": "planar scion, geniekin",
+  "ganzi martial artist": "planar scion, nephilim",
+  "aphorite sharpshooter": "planar scion, nephilim",
+  "poppet attendant": "poppet",
+  "poppet mage": "poppet",
+  "ravener": "ravener",
+  "ravener husk": "ravener",
+  "soulrider": "soulrider",
+  "spawning soulrider": "soulrider",
+  "cunning fox": "spirit guide",
+  "feathered bear": "spirit guide",
+  "strix kinmate": "strix",
+  "strix aerialist": "strix",
+  "skittering slayer": "swarm strider",
+  "worm prophet": "swarm strider",
+  "thousand thieves": "swarm strider",
+  "terror bird": "terror bird",
+  "terror shrike": "terror bird",
+  "tripkee scout": "tripkee",
+  "tripkee rain-caller": "tripkee",
+  "urdefhan warrior": "urdefhan",
+  "urdefhan tormentor": "urdefhan",
+  "nosferatu thrall": "vampire, nosferatu",
+  "nosferatu malefactor": "vampire, nosferatu",
+  "nosferatu overlord": "vampire, nosferatu"
+ },
+ "familyPrefixes": []
+}

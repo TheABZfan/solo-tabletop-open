@@ -1,0 +1,134 @@
+{
+ "schemaVersion": 1,
+ "name": "The Vaskar reckoning",
+ "months": [
+  {
+   "name": "Firstfrost",
+   "days": 30
+  },
+  {
+   "name": "Meltmonth",
+   "days": 30
+  },
+  {
+   "name": "Sowing",
+   "days": 30
+  },
+  {
+   "name": "Greenrise",
+   "days": 30
+  },
+  {
+   "name": "Brightmonth",
+   "days": 30
+  },
+  {
+   "name": "Longlight",
+   "days": 30
+  },
+  {
+   "name": "Haymonth",
+   "days": 30
+  },
+  {
+   "name": "Harvest",
+   "days": 30
+  },
+  {
+   "name": "Reaping",
+   "days": 30
+  },
+  {
+   "name": "Leafturn",
+   "days": 30
+  },
+  {
+   "name": "Fogmonth",
+   "days": 30
+  },
+  {
+   "name": "Deepwinter",
+   "days": 30
+  },
+  {
+   "name": "Spare Days",
+   "days": 5,
+   "intercalary": true
+  }
+ ],
+ "weekdays": [
+  "Kingsday",
+  "Worksday",
+  "Marketday",
+  "Mootday",
+  "Hearthday",
+  "Quietday"
+ ],
+ "seasons": [
+  {
+   "name": "Winter",
+   "start": 1
+  },
+  {
+   "name": "Spring",
+   "start": 61
+  },
+  {
+   "name": "Summer",
+   "start": 151
+  },
+  {
+   "name": "Autumn",
+   "start": 241
+  },
+  {
+   "name": "Early winter",
+   "start": 331
+  }
+ ],
+ "feasts": [
+  {
+   "name": "Mask Feast",
+   "month": "Meltmonth",
+   "day": 15
+  },
+  {
+   "name": "Boat Blessing",
+   "month": "Greenrise",
+   "day": 1
+  },
+  {
+   "name": "Midsummer",
+   "month": "Longlight",
+   "day": 15
+  },
+  {
+   "name": "Harvest Home",
+   "month": "Reaping",
+   "day": 30
+  },
+  {
+   "name": "Lantern Night",
+   "month": "Leafturn",
+   "day": 30
+  },
+  {
+   "name": "Deepwinter",
+   "month": "Deepwinter",
+   "day": 21
+  },
+  {
+   "name": "Spare Days",
+   "month": "Spare Days",
+   "day": 1
+  }
+ ],
+ "era": "AC",
+ "anchor": {
+  "day": 1,
+  "year": 611,
+  "dayOfYear": 271,
+  "weekday": 0
+ },
+ "notes": "Made for the tests."
+}

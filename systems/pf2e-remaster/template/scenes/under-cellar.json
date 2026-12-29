@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "id": "under-cellar",
+  "name": "The Lantern's Cellar (demo)",
+  "ambience": "cave-drips",
+  "music": "mystery",
+  "grid": {
+    "cols": 26,
+    "rows": 18,
+    "feet": 5
+  },
+  "background": "rock",
+  "fog": {
+    "enabled": true,
+    "light": "dark",
+    "sight": "party"
+  },
+  "map": [
+    {
+      "type": "rect",
+      "from": "B2",
+      "to": "G7",
+      "kind": "floor",
+      "fill": "flagstone",
+      "note": "Foot of the stairs"
+    },
+    {
+      "type": "rect",
+      "from": "H5",
+      "to": "M5",
+      "kind": "floor",
+      "fill": "stone"
+    },
+    {
+      "type": "rect",
+      "from": "N2",
+      "to": "T8",
+      "kind": "floor",
+      "fill": "dirt",
+      "note": "Storeroom"
+    },
+    {
+      "type": "rect",
+      "from": "Q9",
+      "to": "Q10",
+      "kind": "floor",
+      "fill": "stone"
+    },
+    {
+      "type": "rect",
+      "from": "P11",
+      "to": "X17",
+      "kind": "floor",
+      "fill": "wood",
+      "note": "Smugglers' den"
+    },
+    {
+      "type": "rect",
+      "from": "C8",
+      "to": "C12",
+      "kind": "floor",
+      "fill": "stone"
+    },
+    {
+      "type": "rect",
+      "from": "B13",
+      "to": "K17",
+      "kind": "floor",
+      "fill": "flagstone",
+      "note": "The flooded vault"
+    },
+    {
+      "type": "rect",
+      "from": "E14",
+      "to": "J17",
+      "kind": "water",
+      "opacity": 0.85,
+      "note": "Knee-deep water"
+    },
+    {
+      "type": "rect",
+      "from": "B2",
+      "to": "C2",
+      "kind": "prop",
+      "fill": "#5a3b22",
+      "note": "Stairs up"
+    },
+    {
+      "type": "label",
+      "cell": "C2",
+      "text": "stairs up",
+      "size": 13
+    },
+    {
+      "type": "line",
+      "points": [
+        "B2",
+        "H2",
+        "H8",
+        "B8",
+        "B2"
+      ]
+    },
+    {
+      "type": "line",
+      "points": [
+        "H5",
+        "N5"
+      ]
+    },
+    {
+      "type": "line",
+      "points": [
+        "H6",
+        "N6"
+      ]
+    },
+    {
+      "type": "line",
+      "points": [
+        "N2",
+        "U2",
+        "U9",
+        "N9",
+        "N6"
+      ]
+    },
+    {
+      "type": "line",
+      "points": [
+        "N5",
+        "N2"
+      ]
+    },
+    {
+      "type": "line",
+      "points": [
+        "Q9",
+        "Q11"
+      ]
+    },
+    {
+      "type": "line",
+      "points": [
+        "R9",
+        "R11"
+      ]
+    },
+    {
+      "type": "line",
+      "points": [
+        "P11",
+        "Q11"
+      ]
+    },
+    {
+      "type": "line",
+      "points": [
+        "R11",
+        "Y11",
+        "Y18",
+        "P18",
+        "P11"
+      ]
+    },
+    {
+      "type": "line",
+      "points": [
+        "C8",
+        "C13"
+      ]
+    },
+    {
+      "type": "line",
+      "points": [
+        "D8",
+        "D13"
+      ]
+    },
+    {
+      "type": "line",
+      "points": [
+        "B13",
+        "C13"
+      ]
+    },
+    {
+      "type": "line",
+      "points": [
+        "D13",
+        "L13",
+        "L18",
+        "B18",
+        "B13"
+      ]
+    },
+    {
+      "type": "door",
+      "cell": "G5",
+      "side": "e",
+      "open": false
+    },
+    {
+      "type": "door",
+      "cell": "C7",
+      "side": "s",
+      "open": false,
+      "locked": true,
+      "note": "Rusted shut; Tobin has the key"
+    },
+    {
+      "type": "door",
+      "cell": "Q8",
+      "side": "s",
+      "open": false
+    },
+    {
+      "type": "rect",
+      "from": "N2",
+      "to": "O3",
+      "kind": "prop",
+      "fill": "wood",
+      "note": "Crates"
+    },
+    {
+      "type": "rect",
+      "from": "S7",
+      "to": "T8",
+      "kind": "prop",
+      "fill": "wood",
+      "note": "Barrels"
+    },
+    {
+      "type": "circle",
+      "center": "P7",
+      "radius": 0.45,
+      "kind": "prop"
+    },
+    {
+      "type": "light",
+      "cell": "R4",
+      "bright": 10,
+      "dim": 10,
+      "color": "#ff9a3c",
+      "note": "A brazier someone left burning"
+    },
+    {
+      "type": "rect",
+      "from": "W12",
+      "to": "X13",
+      "kind": "prop",
+      "fill": "#5a3b22",
+      "note": "Table with a smuggling ledger"
+    },
+    {
+      "type": "light",
+      "cell": "V13",
+      "bright": 20,
+      "dim": 20,
+      "color": "#ffc46a",
+      "note": "Lantern on the smugglers' table"
+    },
+    {
+      "type": "circle",
+      "center": "G15",
+      "radius": 0.5,
+      "kind": "prop",
+      "fill": "rock",
+      "note": "Fallen pillar"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "hero",
+      "name": "Hero",
+      "owner": "player",
+      "cell": "C4",
+      "color": "#d4a017",
+      "sheet": "hero",
+      "art": "hero",
+      "light": {
+        "bright": 20,
+        "dim": 20
+      }
+    },
+    {
+      "id": "mira",
+      "name": "Mira",
+      "owner": "gm",
+      "cell": "D4",
+      "color": "#4caf7a",
+      "sheet": "mira",
+      "npc": "mira",
+      "art": "mira",
+      "showHp": "bar"
+    },
+    {
+      "id": "smuggler-1",
+      "name": "Smuggler",
+      "owner": "gm",
+      "cell": "T14",
+      "color": "#b04a3c",
+      "art": "bandit",
+      "hp": {
+        "current": 11,
+        "max": 11
+      },
+      "notes": "Bandit (level 0 human). Playing dice; not expecting company."
+    },
+    {
+      "id": "smuggler-2",
+      "name": "Smuggler Lookout",
+      "owner": "gm",
+      "cell": "R12",
+      "color": "#b04a3c",
+      "art": "bandit",
+      "hp": {
+        "current": 11,
+        "max": 11
+      },
+      "notes": "Bandit lookout (level 0 human). No darkvision; relies on the lantern."
+    },
+    {
+      "id": "ghoul",
+      "name": "Ghoul",
+      "owner": "gm",
+      "cell": "H15",
+      "color": "#6b6b78",
+      "art": "monster-ghoul",
+      "hp": {
+        "current": 22,
+        "max": 22
+      },
+      "vision": {
+        "darkvision": 60
+      },
+      "notes": "Ghoul Stalker (Monster Core, level 1). Lurks in the flooded vault behind the locked door."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Smugglers' strongbox",
+  "note": "A battered iron-bound box under the den's table, its lock already forced.",
+  "place": {
+    "scene": "under-cellar",
+    "cell": "W16"
+  },
+  "hidden": true,
+  "items": [
+    {
+      "id": "shortsword",
+      "name": "Shortsword",
+      "qty": 2,
+      "value": "9 sp"
+    },
+    {
+      "id": "arrows",
+      "name": "Arrows",
+      "qty": 14,
+      "value": "1 sp per 10",
+      "ammo": "Arrows"
+    },
+    {
+      "id": "minor-healing-potion",
+      "name": "Minor healing potion",
+      "qty": 1,
+      "value": "4 gp",
+      "notes": "A red liquid that glimmers when shaken. Drink: regain 1d8 HP."
+    },
+    {
+      "id": "rope",
+      "name": "Rope",
+      "qty": 1,
+      "value": "5 cp",
+      "notes": "50 feet of hempen rope."
+    },
+    {
+      "id": "tarnished-ring",
+      "name": "Tarnished silver ring",
+      "qty": 1,
+      "notes": "Cold to the touch, with a band of tiny engraved shields.",
+      "secret": {
+        "name": "Unidentified ring (GM picks a level 1-2 item from GM Core)",
+        "notes": "Identify Magic (10 minutes) tells what it is.",
+        "value": "20 gp"
+      }
+    }
+  ],
+  "coins": {
+    "gp": 3,
+    "sp": 14,
+    "cp": 30
+  }
+}

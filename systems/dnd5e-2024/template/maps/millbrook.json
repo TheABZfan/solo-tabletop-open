@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "name": "Millbrook and the Westmarch",
+  "kind": "region",
+  "width": 60,
+  "height": 40,
+  "revealed": true,
+  "seed": 4127,
+  "features": [
+    {"kind": "land", "points": [[13, -2], [62, -2], [62, 42], [9, 42], [11, 35], [6, 29], [9, 24], [7.5, 18], [10, 12], [8, 7], [12, 2]]},
+    {"kind": "mountains", "points": [[44, -1], [61, -1], [61, 9], [53, 11], [46, 7]], "name": "The Saltspine"},
+    {"kind": "hills", "points": [[36, 5], [46, 6], [49, 12], [42, 15], [35, 11]], "name": "Greyback Hills"},
+    {"kind": "forest", "points": [[34, 25], [44, 23], [52, 27], [50, 36], [40, 38], [33, 33]], "name": "Thornwood"},
+    {"kind": "forest", "points": [[14, 4], [22, 3], [25, 8], [19, 11], [13, 9]]},
+    {"kind": "marsh", "points": [[11, 30], [19, 29], [21, 35], [14, 38], [10, 35]], "name": "Reedmere"},
+    {"kind": "farmland", "points": [[25, 15], [36, 14], [37, 23], [27, 24], [24, 20]]},
+    {"kind": "river", "points": [[54, 9], [48, 13], [41, 16], [35, 18], [31, 20], [27, 21], [22, 22.5], [16, 23], [10.5, 23.5], [6, 23.5]], "width": 0.5, "name": "the Millrun"},
+    {"kind": "road", "points": [[31, 19], [27, 20.5], [22, 22.5], [16, 21.5], [11, 20.5]]},
+    {"kind": "road", "points": [[31, 19], [37, 20], [44, 21], [52, 22], [61, 23]]},
+    {"kind": "track", "points": [[31, 19], [33, 14], [37, 10], [39, 8]], "name": "the old watch path", "hidden": true},
+    {"kind": "track", "points": [[37, 20], [40, 26], [44, 30]]},
+    {"kind": "label", "points": [[55, 26]], "text": "to the Eastreach", "size": 0.8},
+    {"kind": "label", "points": [[3.5, 31]], "text": "The Grey Sound", "size": 1.1}
+  ],
+  "places": [
+    {"id": "millbrook", "name": "Millbrook", "x": 31, "y": 19, "mark": "town", "note": "A mill town on the Millrun. Home of the Drowned Lantern.", "card": "lantern-row"},
+    {"id": "drowned-lantern", "name": "The Drowned Lantern", "x": 33.5, "y": 21.5, "mark": "inn", "note": "Tobin's tavern, down by the river.", "card": "drowned-lantern", "scene": "tavern"},
+    {"id": "old-ford", "name": "Old Ford", "x": 22, "y": 22.5, "mark": "bridge", "note": "A stone ford with a toll post nobody mans any more."},
+    {"id": "greyhaven", "name": "Greyhaven", "x": 10.5, "y": 20.5, "mark": "city", "note": "A port city on the Grey Sound."},
+    {"id": "mossy-shrine", "name": "Mossy Shrine", "x": 44, "y": 30, "mark": "shrine", "note": "An old wayside shrine in the Thornwood."},
+    {"id": "watchtower", "name": "Broken Watchtower", "x": 39, "y": 8, "mark": "ruin", "hidden": true, "note": "Smoke has been seen here at night."}
+  ],
+  "party": {
+    "x": 31,
+    "y": 19
+  },
+  "log": [],
+  "pins": [],
+  "ambience": "wind",
+  "music": "travel",
+  "gmNotes": "The watchtower is where Captain Vessa Rook's gang meet. Reveal it and the old watch path with reveal_map (show: watchtower, the old watch path) when the party learns of it."
+}

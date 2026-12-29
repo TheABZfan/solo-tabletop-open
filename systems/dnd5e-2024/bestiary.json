@@ -1,0 +1,439 @@
+{
+ "note": "Habitats and climate for creatures the books leave untagged, creatures never drawn at random, and creature families. Edit freely; the app reads this at every draw.",
+ "habitats": {
+  "Ape": [
+   "Forest"
+  ],
+  "Giant Ape": [
+   "Forest"
+  ],
+  "Panther": [
+   "Forest"
+  ],
+  "Tiger": [
+   "Forest"
+  ],
+  "Constrictor Snake": [
+   "Forest"
+  ],
+  "Giant Constrictor Snake": [
+   "Forest"
+  ],
+  "Black Bear": [
+   "Forest",
+   "Hill",
+   "Mountain"
+  ],
+  "Brown Bear": [
+   "Forest",
+   "Hill",
+   "Mountain"
+  ],
+  "Blink Dog": [
+   "Forest",
+   "Planar"
+  ],
+  "Blood Hawk": [
+   "Coastal",
+   "Mountain",
+   "Hill"
+  ],
+  "Boar": [
+   "Forest",
+   "Grassland",
+   "Hill"
+  ],
+  "Giant Boar": [
+   "Forest",
+   "Grassland",
+   "Hill"
+  ],
+  "Giant Badger": [
+   "Forest",
+   "Grassland",
+   "Hill"
+  ],
+  "Giant Weasel": [
+   "Forest",
+   "Grassland",
+   "Hill"
+  ],
+  "Couatl": [
+   "Planar",
+   "Forest",
+   "Desert"
+  ],
+  "Crocodile": [
+   "Swamp"
+  ],
+  "Giant Crocodile": [
+   "Swamp"
+  ],
+  "Hippopotamus": [
+   "Swamp"
+  ],
+  "Dire Wolf": [
+   "Forest",
+   "Grassland",
+   "Hill",
+   "Mountain",
+   "Arctic"
+  ],
+  "Wolf": [
+   "Forest",
+   "Grassland",
+   "Hill",
+   "Mountain",
+   "Arctic"
+  ],
+  "Elk": [
+   "Forest",
+   "Grassland",
+   "Hill"
+  ],
+  "Giant Elk": [
+   "Forest",
+   "Grassland",
+   "Hill"
+  ],
+  "Fire Elemental": [
+   "Planar",
+   "Mountain",
+   "Desert"
+  ],
+  "Water Elemental": [
+   "Planar",
+   "Coastal",
+   "Underwater"
+  ],
+  "Flying Snake": [
+   "Desert",
+   "Forest"
+  ],
+  "Giant Bat": [
+   "Underdark",
+   "Forest",
+   "Mountain"
+  ],
+  "Swarm of Bats": [
+   "Underdark",
+   "Forest",
+   "Mountain"
+  ],
+  "Giant Centipede": [
+   "Underdark",
+   "Forest",
+   "Swamp"
+  ],
+  "Giant Crab": [
+   "Coastal"
+  ],
+  "Giant Eagle": [
+   "Mountain",
+   "Hill",
+   "Grassland"
+  ],
+  "Giant Fire Beetle": [
+   "Underdark",
+   "Forest"
+  ],
+  "Giant Frog": [
+   "Swamp",
+   "Forest"
+  ],
+  "Giant Toad": [
+   "Swamp",
+   "Forest"
+  ],
+  "Giant Goat": [
+   "Mountain",
+   "Hill"
+  ],
+  "Giant Hyena": [
+   "Grassland",
+   "Desert",
+   "Hill"
+  ],
+  "Giant Lizard": [
+   "Desert",
+   "Underdark",
+   "Swamp"
+  ],
+  "Giant Octopus": [
+   "Underwater",
+   "Coastal"
+  ],
+  "Hunter Shark": [
+   "Underwater",
+   "Coastal"
+  ],
+  "Killer Whale": [
+   "Underwater",
+   "Coastal"
+  ],
+  "Giant Seahorse": [
+   "Underwater"
+  ],
+  "Giant Shark": [
+   "Underwater"
+  ],
+  "Reef Shark": [
+   "Underwater",
+   "Coastal"
+  ],
+  "Swarm of Piranhas": [
+   "Underwater",
+   "Coastal"
+  ],
+  "Giant Owl": [
+   "Forest"
+  ],
+  "Giant Rat": [
+   "Urban",
+   "Underdark",
+   "Swamp"
+  ],
+  "Swarm of Rats": [
+   "Urban",
+   "Underdark",
+   "Swamp"
+  ],
+  "Giant Scorpion": [
+   "Desert"
+  ],
+  "Giant Spider": [
+   "Forest",
+   "Underdark",
+   "Swamp"
+  ],
+  "Giant Venomous Snake": [
+   "Forest",
+   "Swamp",
+   "Desert"
+  ],
+  "Venomous Snake": [
+   "Forest",
+   "Swamp",
+   "Desert"
+  ],
+  "Swarm of Venomous Snakes": [
+   "Forest",
+   "Swamp",
+   "Desert"
+  ],
+  "Giant Vulture": [
+   "Desert",
+   "Grassland",
+   "Hill"
+  ],
+  "Giant Wasp": [
+   "Forest",
+   "Grassland"
+  ],
+  "Giant Wolf Spider": [
+   "Grassland",
+   "Forest",
+   "Hill"
+  ],
+  "Gray Ooze": [
+   "Underdark",
+   "Swamp"
+  ],
+  "Ochre Jelly": [
+   "Underdark"
+  ],
+  "Lion": [
+   "Grassland"
+  ],
+  "Mammoth": [
+   "Arctic",
+   "Grassland"
+  ],
+  "Ogre": [
+   "Hill",
+   "Forest",
+   "Mountain",
+   "Swamp"
+  ],
+  "Polar Bear": [
+   "Arctic"
+  ],
+  "Rhinoceros": [
+   "Grassland"
+  ],
+  "Elephant": [
+   "Grassland"
+  ],
+  "Saber-Toothed Tiger": [
+   "Arctic",
+   "Mountain",
+   "Forest"
+  ],
+  "Succubus": [
+   "Urban",
+   "Planar"
+  ],
+  "Swarm of Insects": [
+   "Forest",
+   "Swamp",
+   "Grassland",
+   "Desert"
+  ],
+  "Swarm of Ravens": [
+   "Forest",
+   "Hill",
+   "Grassland"
+  ],
+  "Treant": [
+   "Forest"
+  ],
+  "Allosaurus": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "Ankylosaurus": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "Triceratops": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "Tyrannosaurus Rex": [
+   "Forest",
+   "Grassland",
+   "Swamp"
+  ],
+  "Archelon": [
+   "Underwater",
+   "Coastal"
+  ],
+  "Plesiosaurus": [
+   "Underwater",
+   "Coastal"
+  ],
+  "Pteranodon": [
+   "Coastal",
+   "Mountain"
+  ],
+  "Wight": [
+   "Hill",
+   "Grassland",
+   "Mountain",
+   "Swamp",
+   "Underdark"
+  ],
+  "Wraith": [
+   "Any"
+  ]
+ },
+ "tropical": [
+  "Ape",
+  "Giant Ape",
+  "Panther",
+  "Tiger",
+  "Constrictor Snake",
+  "Giant Constrictor Snake",
+  "Crocodile",
+  "Giant Crocodile",
+  "Hippopotamus",
+  "Rhinoceros",
+  "Elephant",
+  "Lion",
+  "Allosaurus",
+  "Ankylosaurus",
+  "Triceratops",
+  "Tyrannosaurus Rex",
+  "Archelon",
+  "Plesiosaurus",
+  "Pteranodon",
+  "Reef Shark",
+  "Swarm of Piranhas",
+  "Flying Snake",
+  "Couatl"
+ ],
+ "hot": [
+  "Giant Scorpion",
+  "Giant Hyena",
+  "Giant Vulture"
+ ],
+ "cold": [
+  "Mammoth",
+  "Polar Bear",
+  "Saber-Toothed Tiger"
+ ],
+ "exclude": [
+  "Camel",
+  "Cat",
+  "Draft Horse",
+  "Mule",
+  "Pony",
+  "Riding Horse",
+  "Warhorse",
+  "Mastiff",
+  "Goat",
+  "Deer"
+ ],
+ "families": {
+  "worg": "wolf",
+  "winter wolf": "wolf",
+  "dire wolf": "wolf",
+  "wolf": "wolf",
+  "troll limb": "troll",
+  "polar bear": "bear",
+  "brown bear": "bear",
+  "black bear": "bear",
+  "werebear": "werebear",
+  "swarm of bats": "bat",
+  "giant bat": "bat",
+  "swarm of rats": "rat",
+  "giant rat": "rat",
+  "swarm of ravens": "raven",
+  "swarm of venomous snakes": "snake",
+  "venomous snake": "snake",
+  "giant venomous snake": "snake",
+  "constrictor snake": "snake",
+  "giant constrictor snake": "snake",
+  "giant spider": "spider",
+  "giant wolf spider": "spider",
+  "phase spider": "spider",
+  "remorhaz": "remorhaz",
+  "axe beak": "axe beak",
+  "swarm of piranhas": "piranha",
+  "swarm of insects": "insect swarm"
+ },
+ "familyPrefixes": [
+  "gnoll",
+  "goblin",
+  "hobgoblin",
+  "bugbear",
+  "kobold",
+  "sahuagin",
+  "merfolk",
+  "frost giant",
+  "fire giant",
+  "stone giant",
+  "cloud giant",
+  "storm giant",
+  "hill giant",
+  "vampire",
+  "mummy",
+  "skeleton",
+  "zombie",
+  "ghoul",
+  "ghast",
+  "troll",
+  "ogre",
+  "cultist",
+  "bandit",
+  "pirate",
+  "salamander",
+  "grimlock",
+  "dragon",
+  "animated",
+  "will-o"
+ ]
+}

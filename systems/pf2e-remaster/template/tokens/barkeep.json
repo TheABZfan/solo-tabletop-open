@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "barkeep",
+  "name": "Tobin the barkeep",
+  "art": {
+    "kind": "svg",
+    "shape": "rounded",
+    "color": "#8a6a3a",
+    "accent": "#c9a26a",
+    "pattern": "plain",
+    "glyph": "potion",
+    "initials": "T",
+    "side": "neutral"
+  }
+}

@@ -1,0 +1,1516 @@
+{
+  "schemaVersion": 1,
+  "system": "pf2e-remaster",
+  "family": "pf2e",
+  "attribution": "Game mechanics from Player Core, Player Core 2, GM Core, Monster Core, Monster Core 2 and War of Immortals (Paizo Inc.) under the ORC License. Credits: rules/pf2e/README.md. No Reserved Material is included; this project is not published, endorsed or approved by Paizo.",
+  "valuedConditions": [
+    "Clumsy",
+    "Doomed",
+    "Drained",
+    "Dying",
+    "Enfeebled",
+    "Frightened",
+    "Sickened",
+    "Slowed",
+    "Stunned",
+    "Stupefied",
+    "Wounded"
+  ],
+  "endOfTurn": {
+    "Frightened": -1
+  },
+  "currency": [
+    {
+      "key": "cp",
+      "value": 1,
+      "label": "cp"
+    },
+    {
+      "key": "sp",
+      "value": 10,
+      "label": "sp"
+    },
+    {
+      "key": "gp",
+      "value": 100,
+      "label": "gp"
+    },
+    {
+      "key": "pp",
+      "value": 1000,
+      "label": "pp"
+    }
+  ],
+  "travel": {
+    "slow": 16,
+    "normal": 20,
+    "fast": 24
+  },
+  "fields": {
+    "level": {
+      "label": "Level",
+      "type": "number",
+      "default": 1
+    },
+    "ancestry": {
+      "label": "Ancestry",
+      "type": "text",
+      "default": ""
+    },
+    "heritage": {
+      "label": "Heritage",
+      "type": "text",
+      "default": ""
+    },
+    "background": {
+      "label": "Background",
+      "type": "text",
+      "default": ""
+    },
+    "class_name": {
+      "label": "Class",
+      "type": "text",
+      "default": "",
+      "short": "Class"
+    },
+    "key_attribute": {
+      "label": "Key attribute",
+      "type": "choice",
+      "default": "str",
+      "options": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "deity": {
+      "label": "Deity",
+      "type": "text",
+      "default": ""
+    },
+    "size": {
+      "label": "Size",
+      "type": "choice",
+      "default": "Medium",
+      "options": [
+        "Tiny",
+        "Small",
+        "Medium",
+        "Large",
+        "Huge",
+        "Gargantuan"
+      ]
+    },
+    "speed": {
+      "label": "Speed",
+      "type": "text",
+      "default": "25 feet"
+    },
+    "senses": {
+      "label": "Senses",
+      "type": "text",
+      "default": ""
+    },
+    "languages": {
+      "label": "Languages",
+      "type": "text",
+      "default": ""
+    },
+    "creature_traits": {
+      "label": "Traits",
+      "type": "text",
+      "default": ""
+    },
+    "str": {
+      "label": "Strength modifier",
+      "type": "number",
+      "default": 0,
+      "short": "STR"
+    },
+    "dex": {
+      "label": "Dexterity modifier",
+      "type": "number",
+      "default": 0,
+      "short": "DEX"
+    },
+    "con": {
+      "label": "Constitution modifier",
+      "type": "number",
+      "default": 0,
+      "short": "CON"
+    },
+    "int": {
+      "label": "Intelligence modifier",
+      "type": "number",
+      "default": 0,
+      "short": "INT"
+    },
+    "wis": {
+      "label": "Wisdom modifier",
+      "type": "number",
+      "default": 0,
+      "short": "WIS"
+    },
+    "cha": {
+      "label": "Charisma modifier",
+      "type": "number",
+      "default": 0,
+      "short": "CHA"
+    },
+    "perception_rank": {
+      "label": "Perception",
+      "type": "rank",
+      "default": 1
+    },
+    "fort_rank": {
+      "label": "Fortitude",
+      "type": "rank",
+      "default": 1
+    },
+    "ref_rank": {
+      "label": "Reflex",
+      "type": "rank",
+      "default": 1
+    },
+    "will_rank": {
+      "label": "Will",
+      "type": "rank",
+      "default": 1
+    },
+    "class_dc_rank": {
+      "label": "Class DC",
+      "type": "rank",
+      "default": 1
+    },
+    "spell_rank": {
+      "label": "Spellcasting",
+      "type": "rank",
+      "default": 0
+    },
+    "spell_attribute": {
+      "label": "Spellcasting attribute",
+      "type": "choice",
+      "default": "cha",
+      "options": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "tradition": {
+      "label": "Tradition",
+      "type": "choice",
+      "default": "none",
+      "options": [
+        "none",
+        "arcane",
+        "divine",
+        "occult",
+        "primal"
+      ]
+    },
+    "armor_rank": {
+      "label": "Proficiency with the armor worn",
+      "type": "rank",
+      "default": 1
+    },
+    "unarmored_rank": {
+      "label": "Unarmored defense",
+      "type": "rank",
+      "default": 1
+    },
+    "light_rank": {
+      "label": "Light armor",
+      "type": "rank",
+      "default": 0
+    },
+    "medium_rank": {
+      "label": "Medium armor",
+      "type": "rank",
+      "default": 0
+    },
+    "heavy_rank": {
+      "label": "Heavy armor",
+      "type": "rank",
+      "default": 0
+    },
+    "unarmed_rank": {
+      "label": "Unarmed attacks",
+      "type": "rank",
+      "default": 1
+    },
+    "simple_rank": {
+      "label": "Simple weapons",
+      "type": "rank",
+      "default": 1
+    },
+    "martial_rank": {
+      "label": "Martial weapons",
+      "type": "rank",
+      "default": 0
+    },
+    "advanced_rank": {
+      "label": "Advanced weapons",
+      "type": "rank",
+      "default": 0
+    },
+    "armor_item": {
+      "label": "Armor item bonus",
+      "type": "number",
+      "default": 0
+    },
+    "dex_cap": {
+      "label": "Armor Dex cap",
+      "type": "number",
+      "default": 99
+    },
+    "check_penalty": {
+      "label": "Armor check penalty",
+      "type": "number",
+      "default": 0
+    },
+    "shield_bonus": {
+      "label": "Shield AC bonus (raised)",
+      "type": "number",
+      "default": 0
+    },
+    "shield_hardness": {
+      "label": "Shield Hardness",
+      "type": "number",
+      "default": 0
+    },
+    "shield_hp": {
+      "label": "Shield HP",
+      "type": "number",
+      "default": 0
+    },
+    "shield_bt": {
+      "label": "Shield Broken Threshold",
+      "type": "number",
+      "default": 0
+    },
+    "perception_item": {
+      "label": "Perception item bonus",
+      "type": "number",
+      "default": 0
+    },
+    "initiative_bonus": {
+      "label": "Extra initiative bonus",
+      "type": "number",
+      "default": 0
+    },
+    "hero_points": {
+      "label": "Hero Points",
+      "type": "counter",
+      "default": 1,
+      "short": "Hero"
+    },
+    "prof_acrobatics": {
+      "label": "Acrobatics",
+      "type": "rank",
+      "default": 0
+    },
+    "prof_arcana": {
+      "label": "Arcana",
+      "type": "rank",
+      "default": 0
+    },
+    "prof_athletics": {
+      "label": "Athletics",
+      "type": "rank",
+      "default": 0
+    },
+    "prof_crafting": {
+      "label": "Crafting",
+      "type": "rank",
+      "default": 0
+    },
+    "prof_deception": {
+      "label": "Deception",
+      "type": "rank",
+      "default": 0
+    },
+    "prof_diplomacy": {
+      "label": "Diplomacy",
+      "type": "rank",
+      "default": 0
+    },
+    "prof_intimidation": {
+      "label": "Intimidation",
+      "type": "rank",
+      "default": 0
+    },
+    "prof_medicine": {
+      "label": "Medicine",
+      "type": "rank",
+      "default": 0
+    },
+    "prof_nature": {
+      "label": "Nature",
+      "type": "rank",
+      "default": 0
+    },
+    "prof_occultism": {
+      "label": "Occultism",
+      "type": "rank",
+      "default": 0
+    },
+    "prof_performance": {
+      "label": "Performance",
+      "type": "rank",
+      "default": 0
+    },
+    "prof_religion": {
+      "label": "Religion",
+      "type": "rank",
+      "default": 0
+    },
+    "prof_society": {
+      "label": "Society",
+      "type": "rank",
+      "default": 0
+    },
+    "prof_stealth": {
+      "label": "Stealth",
+      "type": "rank",
+      "default": 0
+    },
+    "prof_survival": {
+      "label": "Survival",
+      "type": "rank",
+      "default": 0
+    },
+    "prof_thievery": {
+      "label": "Thievery",
+      "type": "rank",
+      "default": 0
+    },
+    "lore1_name": {
+      "label": "First Lore",
+      "type": "text",
+      "default": ""
+    },
+    "prof_lore1": {
+      "label": "First Lore",
+      "type": "rank",
+      "default": 0
+    },
+    "lore2_name": {
+      "label": "Second Lore",
+      "type": "text",
+      "default": ""
+    },
+    "prof_lore2": {
+      "label": "Second Lore",
+      "type": "rank",
+      "default": 0
+    },
+    "cp": {
+      "label": "Copper (CP)",
+      "type": "number",
+      "default": 0,
+      "short": "CP"
+    },
+    "sp": {
+      "label": "Silver (SP)",
+      "type": "number",
+      "default": 0,
+      "short": "SP"
+    },
+    "gp": {
+      "label": "Gold (GP)",
+      "type": "number",
+      "default": 0,
+      "short": "GP"
+    },
+    "pp": {
+      "label": "Platinum (PP)",
+      "type": "number",
+      "default": 0,
+      "short": "PP"
+    },
+    "training": {
+      "label": "Other proficiencies",
+      "type": "text",
+      "default": ""
+    }
+  },
+  "computed": {
+    "str_mod": {
+      "label": "Strength modifier",
+      "formula": "str"
+    },
+    "dex_mod": {
+      "label": "Dexterity modifier",
+      "formula": "dex"
+    },
+    "con_mod": {
+      "label": "Constitution modifier",
+      "formula": "con"
+    },
+    "int_mod": {
+      "label": "Intelligence modifier",
+      "formula": "int"
+    },
+    "wis_mod": {
+      "label": "Wisdom modifier",
+      "formula": "wis"
+    },
+    "cha_mod": {
+      "label": "Charisma modifier",
+      "formula": "cha"
+    },
+    "perception": {
+      "label": "Perception",
+      "formula": "wis + (perception_rank * 2 + level * min(perception_rank, 1)) + perception_item"
+    },
+    "perception_dc": {
+      "label": "Perception DC",
+      "formula": "10 + perception"
+    },
+    "initiative": {
+      "label": "Initiative",
+      "formula": "perception + initiative_bonus"
+    },
+    "fort": {
+      "label": "Fortitude",
+      "formula": "con + (fort_rank * 2 + level * min(fort_rank, 1))"
+    },
+    "ref": {
+      "label": "Reflex",
+      "formula": "dex + (ref_rank * 2 + level * min(ref_rank, 1))"
+    },
+    "will": {
+      "label": "Will",
+      "formula": "wis + (will_rank * 2 + level * min(will_rank, 1))"
+    },
+    "class_dc": {
+      "label": "Class DC",
+      "formula": "10 + {key_attribute} + (class_dc_rank * 2 + level * min(class_dc_rank, 1))"
+    },
+    "ac": {
+      "label": "Armor Class",
+      "formula": "10 + min(dex, dex_cap) + (armor_rank * 2 + level * min(armor_rank, 1)) + armor_item"
+    },
+    "ac_shield": {
+      "label": "AC with shield raised",
+      "formula": "ac + shield_bonus"
+    },
+    "spell_attack": {
+      "label": "Spell attack",
+      "formula": "{spell_attribute} + (spell_rank * 2 + level * min(spell_rank, 1))"
+    },
+    "spell_dc": {
+      "label": "Spell DC",
+      "formula": "10 + spell_attack"
+    },
+    "unarmed": {
+      "label": "Unarmed attack bonus (before attribute)",
+      "formula": "(unarmed_rank * 2 + level * min(unarmed_rank, 1))"
+    },
+    "simple": {
+      "label": "Simple weapon bonus (before attribute)",
+      "formula": "(simple_rank * 2 + level * min(simple_rank, 1))"
+    },
+    "martial": {
+      "label": "Martial weapon bonus (before attribute)",
+      "formula": "(martial_rank * 2 + level * min(martial_rank, 1))"
+    },
+    "advanced": {
+      "label": "Advanced weapon bonus (before attribute)",
+      "formula": "(advanced_rank * 2 + level * min(advanced_rank, 1))"
+    },
+    "bulk_limit": {
+      "label": "Encumbered above (Bulk)",
+      "formula": "5 + str"
+    },
+    "bulk_max": {
+      "label": "Maximum Bulk",
+      "formula": "10 + str"
+    },
+    "skill_acrobatics": {
+      "label": "Acrobatics",
+      "formula": "dex + (prof_acrobatics * 2 + level * min(prof_acrobatics, 1))"
+    },
+    "skill_arcana": {
+      "label": "Arcana",
+      "formula": "int + (prof_arcana * 2 + level * min(prof_arcana, 1))"
+    },
+    "skill_athletics": {
+      "label": "Athletics",
+      "formula": "str + (prof_athletics * 2 + level * min(prof_athletics, 1))"
+    },
+    "skill_crafting": {
+      "label": "Crafting",
+      "formula": "int + (prof_crafting * 2 + level * min(prof_crafting, 1))"
+    },
+    "skill_deception": {
+      "label": "Deception",
+      "formula": "cha + (prof_deception * 2 + level * min(prof_deception, 1))"
+    },
+    "skill_diplomacy": {
+      "label": "Diplomacy",
+      "formula": "cha + (prof_diplomacy * 2 + level * min(prof_diplomacy, 1))"
+    },
+    "skill_intimidation": {
+      "label": "Intimidation",
+      "formula": "cha + (prof_intimidation * 2 + level * min(prof_intimidation, 1))"
+    },
+    "skill_medicine": {
+      "label": "Medicine",
+      "formula": "wis + (prof_medicine * 2 + level * min(prof_medicine, 1))"
+    },
+    "skill_nature": {
+      "label": "Nature",
+      "formula": "wis + (prof_nature * 2 + level * min(prof_nature, 1))"
+    },
+    "skill_occultism": {
+      "label": "Occultism",
+      "formula": "int + (prof_occultism * 2 + level * min(prof_occultism, 1))"
+    },
+    "skill_performance": {
+      "label": "Performance",
+      "formula": "cha + (prof_performance * 2 + level * min(prof_performance, 1))"
+    },
+    "skill_religion": {
+      "label": "Religion",
+      "formula": "wis + (prof_religion * 2 + level * min(prof_religion, 1))"
+    },
+    "skill_society": {
+      "label": "Society",
+      "formula": "int + (prof_society * 2 + level * min(prof_society, 1))"
+    },
+    "skill_stealth": {
+      "label": "Stealth",
+      "formula": "dex + (prof_stealth * 2 + level * min(prof_stealth, 1))"
+    },
+    "skill_survival": {
+      "label": "Survival",
+      "formula": "wis + (prof_survival * 2 + level * min(prof_survival, 1))"
+    },
+    "skill_thievery": {
+      "label": "Thievery",
+      "formula": "dex + (prof_thievery * 2 + level * min(prof_thievery, 1))"
+    },
+    "skill_lore1": {
+      "label": "First Lore",
+      "formula": "int + (prof_lore1 * 2 + level * min(prof_lore1, 1))"
+    },
+    "skill_lore2": {
+      "label": "Second Lore",
+      "formula": "int + (prof_lore2 * 2 + level * min(prof_lore2, 1))"
+    }
+  },
+  "conditions": [
+    "Blinded",
+    "Broken",
+    "Clumsy",
+    "Concealed",
+    "Confused",
+    "Controlled",
+    "Dazzled",
+    "Deafened",
+    "Doomed",
+    "Drained",
+    "Dying",
+    "Encumbered",
+    "Enfeebled",
+    "Fascinated",
+    "Fatigued",
+    "Fleeing",
+    "Frightened",
+    "Grabbed",
+    "Hidden",
+    "Immobilized",
+    "Invisible",
+    "Off-Guard",
+    "Paralyzed",
+    "Persistent Damage",
+    "Petrified",
+    "Prone",
+    "Quickened",
+    "Restrained",
+    "Sickened",
+    "Slowed",
+    "Stunned",
+    "Stupefied",
+    "Unconscious",
+    "Undetected",
+    "Wounded"
+  ],
+  "layouts": {
+    "character": {
+      "label": "Character",
+      "header": [
+        {
+          "key": "ac",
+          "label": "AC"
+        },
+        {
+          "key": "perception",
+          "label": "Perception",
+          "roll": "1d20+{perception}"
+        },
+        {
+          "key": "initiative",
+          "label": "Initiative",
+          "roll": "1d20+{initiative}"
+        },
+        {
+          "key": "speed",
+          "label": "Speed"
+        },
+        {
+          "key": "class_dc",
+          "label": "Class DC"
+        },
+        {
+          "key": "hero_points",
+          "label": "Hero Points"
+        }
+      ],
+      "tabs": [
+        {
+          "id": "main",
+          "label": "Main",
+          "sections": [
+            {
+              "id": "abilities",
+              "label": "Attribute modifiers",
+              "kind": "abilities",
+              "items": [
+                {
+                  "key": "str",
+                  "label": "Strength",
+                  "short": "STR",
+                  "roll": "1d20+{str}"
+                },
+                {
+                  "key": "dex",
+                  "label": "Dexterity",
+                  "short": "DEX",
+                  "roll": "1d20+{dex}"
+                },
+                {
+                  "key": "con",
+                  "label": "Constitution",
+                  "short": "CON",
+                  "roll": "1d20+{con}"
+                },
+                {
+                  "key": "int",
+                  "label": "Intelligence",
+                  "short": "INT",
+                  "roll": "1d20+{int}"
+                },
+                {
+                  "key": "wis",
+                  "label": "Wisdom",
+                  "short": "WIS",
+                  "roll": "1d20+{wis}"
+                },
+                {
+                  "key": "cha",
+                  "label": "Charisma",
+                  "short": "CHA",
+                  "roll": "1d20+{cha}"
+                }
+              ]
+            },
+            {
+              "id": "saves",
+              "label": "Saves, Perception, class DC",
+              "kind": "skills",
+              "items": [
+                {
+                  "key": "fort",
+                  "label": "Fortitude",
+                  "roll": "1d20+{fort}",
+                  "prof": "fort_rank"
+                },
+                {
+                  "key": "ref",
+                  "label": "Reflex",
+                  "roll": "1d20+{ref}",
+                  "prof": "ref_rank"
+                },
+                {
+                  "key": "will",
+                  "label": "Will",
+                  "roll": "1d20+{will}",
+                  "prof": "will_rank"
+                },
+                {
+                  "key": "perception",
+                  "label": "Perception",
+                  "roll": "1d20+{perception}",
+                  "prof": "perception_rank"
+                },
+                {
+                  "key": "class_dc",
+                  "label": "Class DC",
+                  "prof": "class_dc_rank"
+                }
+              ]
+            },
+            {
+              "id": "skills",
+              "label": "Skills",
+              "kind": "skills",
+              "items": [
+                {
+                  "key": "skill_acrobatics",
+                  "label": "Acrobatics",
+                  "short": "Dex",
+                  "roll": "1d20+{skill_acrobatics}",
+                  "prof": "prof_acrobatics"
+                },
+                {
+                  "key": "skill_arcana",
+                  "label": "Arcana",
+                  "short": "Int",
+                  "roll": "1d20+{skill_arcana}",
+                  "prof": "prof_arcana"
+                },
+                {
+                  "key": "skill_athletics",
+                  "label": "Athletics",
+                  "short": "Str",
+                  "roll": "1d20+{skill_athletics}",
+                  "prof": "prof_athletics"
+                },
+                {
+                  "key": "skill_crafting",
+                  "label": "Crafting",
+                  "short": "Int",
+                  "roll": "1d20+{skill_crafting}",
+                  "prof": "prof_crafting"
+                },
+                {
+                  "key": "skill_deception",
+                  "label": "Deception",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_deception}",
+                  "prof": "prof_deception"
+                },
+                {
+                  "key": "skill_diplomacy",
+                  "label": "Diplomacy",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_diplomacy}",
+                  "prof": "prof_diplomacy"
+                },
+                {
+                  "key": "skill_intimidation",
+                  "label": "Intimidation",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_intimidation}",
+                  "prof": "prof_intimidation"
+                },
+                {
+                  "key": "skill_medicine",
+                  "label": "Medicine",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_medicine}",
+                  "prof": "prof_medicine"
+                },
+                {
+                  "key": "skill_nature",
+                  "label": "Nature",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_nature}",
+                  "prof": "prof_nature"
+                },
+                {
+                  "key": "skill_occultism",
+                  "label": "Occultism",
+                  "short": "Int",
+                  "roll": "1d20+{skill_occultism}",
+                  "prof": "prof_occultism"
+                },
+                {
+                  "key": "skill_performance",
+                  "label": "Performance",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_performance}",
+                  "prof": "prof_performance"
+                },
+                {
+                  "key": "skill_religion",
+                  "label": "Religion",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_religion}",
+                  "prof": "prof_religion"
+                },
+                {
+                  "key": "skill_society",
+                  "label": "Society",
+                  "short": "Int",
+                  "roll": "1d20+{skill_society}",
+                  "prof": "prof_society"
+                },
+                {
+                  "key": "skill_stealth",
+                  "label": "Stealth",
+                  "short": "Dex",
+                  "roll": "1d20+{skill_stealth}",
+                  "prof": "prof_stealth"
+                },
+                {
+                  "key": "skill_survival",
+                  "label": "Survival",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_survival}",
+                  "prof": "prof_survival"
+                },
+                {
+                  "key": "skill_thievery",
+                  "label": "Thievery",
+                  "short": "Dex",
+                  "roll": "1d20+{skill_thievery}",
+                  "prof": "prof_thievery"
+                },
+                {
+                  "key": "skill_lore1",
+                  "label": "First Lore",
+                  "short": "Int",
+                  "roll": "1d20+{skill_lore1}",
+                  "prof": "prof_lore1"
+                },
+                {
+                  "key": "skill_lore2",
+                  "label": "Second Lore",
+                  "short": "Int",
+                  "roll": "1d20+{skill_lore2}",
+                  "prof": "prof_lore2"
+                }
+              ]
+            },
+            {
+              "id": "basics",
+              "label": "Character",
+              "kind": "fields",
+              "items": [
+                {
+                  "key": "level"
+                },
+                {
+                  "key": "ancestry"
+                },
+                {
+                  "key": "heritage"
+                },
+                {
+                  "key": "background"
+                },
+                {
+                  "key": "class_name"
+                },
+                {
+                  "key": "key_attribute"
+                },
+                {
+                  "key": "deity"
+                },
+                {
+                  "key": "size"
+                },
+                {
+                  "key": "lore1_name"
+                },
+                {
+                  "key": "lore2_name"
+                },
+                {
+                  "key": "initiative_bonus"
+                },
+                {
+                  "key": "perception_item"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "actions",
+          "label": "Actions",
+          "sections": [
+            {
+              "id": "attacks",
+              "label": "Strikes",
+              "kind": "actions"
+            },
+            {
+              "id": "weapons",
+              "label": "Weapon and unarmed proficiency",
+              "kind": "fields",
+              "items": [
+                {
+                  "key": "unarmed_rank"
+                },
+                {
+                  "key": "unarmed"
+                },
+                {
+                  "key": "simple_rank"
+                },
+                {
+                  "key": "simple"
+                },
+                {
+                  "key": "martial_rank"
+                },
+                {
+                  "key": "martial"
+                },
+                {
+                  "key": "advanced_rank"
+                },
+                {
+                  "key": "advanced"
+                }
+              ]
+            },
+            {
+              "id": "resources",
+              "label": "Resources",
+              "kind": "resources",
+              "resourceKinds": [
+                "ammo",
+                "feature",
+                "charge",
+                "other"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "defense",
+          "label": "Defense",
+          "sections": [
+            {
+              "id": "armor",
+              "label": "Armor",
+              "kind": "fields",
+              "items": [
+                {
+                  "key": "ac"
+                },
+                {
+                  "key": "armor_item"
+                },
+                {
+                  "key": "dex_cap"
+                },
+                {
+                  "key": "check_penalty"
+                }
+              ]
+            },
+            {
+              "id": "armor-prof",
+              "label": "Armor proficiency",
+              "kind": "fields",
+              "items": [
+                {
+                  "key": "armor_rank"
+                },
+                {
+                  "key": "unarmored_rank"
+                },
+                {
+                  "key": "light_rank"
+                },
+                {
+                  "key": "medium_rank"
+                },
+                {
+                  "key": "heavy_rank"
+                }
+              ]
+            },
+            {
+              "id": "shield",
+              "label": "Shield",
+              "kind": "fields",
+              "items": [
+                {
+                  "key": "shield_bonus"
+                },
+                {
+                  "key": "ac_shield"
+                },
+                {
+                  "key": "shield_hardness"
+                },
+                {
+                  "key": "shield_hp"
+                },
+                {
+                  "key": "shield_bt"
+                }
+              ]
+            },
+            {
+              "id": "senses",
+              "label": "Senses and languages",
+              "kind": "fields",
+              "items": [
+                {
+                  "key": "senses"
+                },
+                {
+                  "key": "languages"
+                },
+                {
+                  "key": "training"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "spells",
+          "label": "Spells",
+          "sections": [
+            {
+              "id": "casting",
+              "label": "Spellcasting",
+              "kind": "fields",
+              "items": [
+                {
+                  "key": "tradition"
+                },
+                {
+                  "key": "spell_rank"
+                },
+                {
+                  "key": "spell_attribute"
+                },
+                {
+                  "key": "spell_attack",
+                  "roll": "1d20+{spell_attack}"
+                },
+                {
+                  "key": "spell_dc"
+                }
+              ]
+            },
+            {
+              "id": "slots",
+              "label": "Spell slots and Focus Points",
+              "kind": "resources",
+              "resourceKinds": [
+                "slot",
+                "focus"
+              ]
+            },
+            {
+              "id": "spell-list",
+              "label": "Spells",
+              "kind": "spells"
+            }
+          ]
+        },
+        {
+          "id": "inventory",
+          "label": "Inventory",
+          "sections": [
+            {
+              "id": "items",
+              "label": "Equipment",
+              "kind": "inventory"
+            },
+            {
+              "id": "bulk",
+              "label": "Bulk",
+              "kind": "fields",
+              "items": [
+                {
+                  "key": "bulk_limit"
+                },
+                {
+                  "key": "bulk_max"
+                }
+              ]
+            },
+            {
+              "id": "coins",
+              "label": "Coins",
+              "kind": "fields",
+              "items": [
+                {
+                  "key": "cp"
+                },
+                {
+                  "key": "sp"
+                },
+                {
+                  "key": "gp"
+                },
+                {
+                  "key": "pp"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features",
+          "label": "Feats and features",
+          "sections": [
+            {
+              "id": "feature-list",
+              "label": "Feats, features and traits",
+              "kind": "features"
+            }
+          ]
+        },
+        {
+          "id": "notes",
+          "label": "Notes",
+          "sections": [
+            {
+              "id": "notes",
+              "label": "Notes",
+              "kind": "notes"
+            }
+          ]
+        }
+      ]
+    },
+    "statblock": {
+      "label": "Stat block",
+      "header": [
+        {
+          "key": "ac",
+          "label": "AC"
+        },
+        {
+          "key": "perception",
+          "label": "Perception",
+          "roll": "1d20+{perception}"
+        },
+        {
+          "key": "initiative",
+          "label": "Initiative",
+          "roll": "1d20+{initiative}"
+        },
+        {
+          "key": "speed",
+          "label": "Speed"
+        },
+        {
+          "key": "level",
+          "label": "Level"
+        }
+      ],
+      "tabs": [
+        {
+          "id": "block",
+          "label": "Stat block",
+          "sections": [
+            {
+              "id": "saves",
+              "label": "Saves",
+              "kind": "skills",
+              "items": [
+                {
+                  "key": "fort",
+                  "label": "Fortitude",
+                  "roll": "1d20+{fort}",
+                  "prof": "fort_rank"
+                },
+                {
+                  "key": "ref",
+                  "label": "Reflex",
+                  "roll": "1d20+{ref}",
+                  "prof": "ref_rank"
+                },
+                {
+                  "key": "will",
+                  "label": "Will",
+                  "roll": "1d20+{will}",
+                  "prof": "will_rank"
+                }
+              ]
+            },
+            {
+              "id": "abilities",
+              "label": "Attribute modifiers",
+              "kind": "abilities",
+              "items": [
+                {
+                  "key": "str",
+                  "label": "Strength",
+                  "short": "STR",
+                  "roll": "1d20+{str}"
+                },
+                {
+                  "key": "dex",
+                  "label": "Dexterity",
+                  "short": "DEX",
+                  "roll": "1d20+{dex}"
+                },
+                {
+                  "key": "con",
+                  "label": "Constitution",
+                  "short": "CON",
+                  "roll": "1d20+{con}"
+                },
+                {
+                  "key": "int",
+                  "label": "Intelligence",
+                  "short": "INT",
+                  "roll": "1d20+{int}"
+                },
+                {
+                  "key": "wis",
+                  "label": "Wisdom",
+                  "short": "WIS",
+                  "roll": "1d20+{wis}"
+                },
+                {
+                  "key": "cha",
+                  "label": "Charisma",
+                  "short": "CHA",
+                  "roll": "1d20+{cha}"
+                }
+              ]
+            },
+            {
+              "id": "skills",
+              "label": "Skills",
+              "kind": "skills",
+              "onlyProficient": true,
+              "items": [
+                {
+                  "key": "skill_acrobatics",
+                  "label": "Acrobatics",
+                  "short": "Dex",
+                  "roll": "1d20+{skill_acrobatics}",
+                  "prof": "prof_acrobatics"
+                },
+                {
+                  "key": "skill_arcana",
+                  "label": "Arcana",
+                  "short": "Int",
+                  "roll": "1d20+{skill_arcana}",
+                  "prof": "prof_arcana"
+                },
+                {
+                  "key": "skill_athletics",
+                  "label": "Athletics",
+                  "short": "Str",
+                  "roll": "1d20+{skill_athletics}",
+                  "prof": "prof_athletics"
+                },
+                {
+                  "key": "skill_crafting",
+                  "label": "Crafting",
+                  "short": "Int",
+                  "roll": "1d20+{skill_crafting}",
+                  "prof": "prof_crafting"
+                },
+                {
+                  "key": "skill_deception",
+                  "label": "Deception",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_deception}",
+                  "prof": "prof_deception"
+                },
+                {
+                  "key": "skill_diplomacy",
+                  "label": "Diplomacy",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_diplomacy}",
+                  "prof": "prof_diplomacy"
+                },
+                {
+                  "key": "skill_intimidation",
+                  "label": "Intimidation",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_intimidation}",
+                  "prof": "prof_intimidation"
+                },
+                {
+                  "key": "skill_medicine",
+                  "label": "Medicine",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_medicine}",
+                  "prof": "prof_medicine"
+                },
+                {
+                  "key": "skill_nature",
+                  "label": "Nature",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_nature}",
+                  "prof": "prof_nature"
+                },
+                {
+                  "key": "skill_occultism",
+                  "label": "Occultism",
+                  "short": "Int",
+                  "roll": "1d20+{skill_occultism}",
+                  "prof": "prof_occultism"
+                },
+                {
+                  "key": "skill_performance",
+                  "label": "Performance",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_performance}",
+                  "prof": "prof_performance"
+                },
+                {
+                  "key": "skill_religion",
+                  "label": "Religion",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_religion}",
+                  "prof": "prof_religion"
+                },
+                {
+                  "key": "skill_society",
+                  "label": "Society",
+                  "short": "Int",
+                  "roll": "1d20+{skill_society}",
+                  "prof": "prof_society"
+                },
+                {
+                  "key": "skill_stealth",
+                  "label": "Stealth",
+                  "short": "Dex",
+                  "roll": "1d20+{skill_stealth}",
+                  "prof": "prof_stealth"
+                },
+                {
+                  "key": "skill_survival",
+                  "label": "Survival",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_survival}",
+                  "prof": "prof_survival"
+                },
+                {
+                  "key": "skill_thievery",
+                  "label": "Thievery",
+                  "short": "Dex",
+                  "roll": "1d20+{skill_thievery}",
+                  "prof": "prof_thievery"
+                },
+                {
+                  "key": "skill_lore1",
+                  "label": "First Lore",
+                  "short": "Int",
+                  "roll": "1d20+{skill_lore1}",
+                  "prof": "prof_lore1"
+                },
+                {
+                  "key": "skill_lore2",
+                  "label": "Second Lore",
+                  "short": "Int",
+                  "roll": "1d20+{skill_lore2}",
+                  "prof": "prof_lore2"
+                }
+              ]
+            },
+            {
+              "id": "details",
+              "label": "Details",
+              "kind": "fields",
+              "items": [
+                {
+                  "key": "creature_traits"
+                },
+                {
+                  "key": "size"
+                },
+                {
+                  "key": "senses"
+                },
+                {
+                  "key": "languages"
+                }
+              ]
+            },
+            {
+              "id": "actions",
+              "label": "Strikes",
+              "kind": "actions"
+            },
+            {
+              "id": "traits",
+              "label": "Abilities and reactions",
+              "kind": "features"
+            },
+            {
+              "id": "spells",
+              "label": "Spells",
+              "kind": "spells"
+            },
+            {
+              "id": "resources",
+              "label": "Uses, slots and Focus Points",
+              "kind": "resources"
+            },
+            {
+              "id": "gear",
+              "label": "Gear",
+              "kind": "inventory"
+            }
+          ]
+        },
+        {
+          "id": "notes",
+          "label": "Notes",
+          "sections": [
+            {
+              "id": "notes",
+              "label": "Notes",
+              "kind": "notes"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "defaultLayout": {
+    "pc": "character",
+    "companion": "character",
+    "npc": "statblock"
+  },
+  "rests": {
+    "refocus": {
+      "label": "Refocus (10 minutes)",
+      "resets": [],
+      "partial": {
+        "refocus": 1
+      }
+    },
+    "night": {
+      "label": "Night's rest",
+      "resets": [],
+      "hpGain": "max(1, con) * level",
+      "conditions": {
+        "Fatigued": -1,
+        "Drained": -1,
+        "Doomed": -1
+      }
+    },
+    "daily": {
+      "label": "Daily preparation",
+      "resets": [
+        "long",
+        "dawn",
+        "refocus"
+      ]
+    }
+  },
+  "hitDieBonus": "0",
+  "spellAttack": "spell_attack",
+  "spellDc": "spell_dc"
+}

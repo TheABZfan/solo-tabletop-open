@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "tavern",
+  "name": "The Drowned Lantern (demo)",
+  "ambience": "tavern",
+  "grid": { "cols": 24, "rows": 16, "feet": 5 },
+  "background": "grass",
+  "map": [
+    { "type": "rect", "from": "A14", "to": "X16", "kind": "floor", "fill": "dirt", "note": "The road" },
+    { "type": "rect", "from": "B2", "to": "S12", "kind": "wall" },
+    { "type": "rect", "from": "C3", "to": "R11", "kind": "floor", "fill": "wood" },
+    { "type": "rect", "from": "J12", "to": "J12", "kind": "floor", "fill": "wood" },
+    { "type": "door", "cell": "J12", "side": "s", "open": true },
+    { "type": "rect", "from": "O3", "to": "R7", "kind": "floor", "fill": "flagstone" },
+    { "type": "line", "points": ["O3", "O5"] },
+    { "type": "line", "points": ["O6", "O8"] },
+    { "type": "line", "points": ["O8", "S8"] },
+    { "type": "door", "cell": "O5", "side": "w", "open": false, "locked": true },
+    { "type": "rect", "from": "Q3", "to": "R3", "kind": "hazard", "note": "Kitchen hearth" },
+    { "type": "rect", "from": "D4", "to": "D9", "kind": "prop", "fill": "#5a3b22" },
+    { "type": "circle", "center": "H5", "radius": 0.6, "kind": "prop" },
+    { "type": "circle", "center": "L5", "radius": 0.6, "kind": "prop" },
+    { "type": "circle", "center": "H9", "radius": 0.6, "kind": "prop" },
+    { "type": "circle", "center": "L9", "radius": 0.6, "kind": "prop" },
+    { "type": "circle", "center": "V6", "radius": 1, "kind": "water" },
+    { "type": "rect", "from": "T10", "to": "W12", "kind": "difficult", "note": "Mud" },
+    { "type": "label", "cell": "J1", "text": "The Drowned Lantern" },
+    { "type": "label", "cell": "E10", "text": "Bar", "size": 14 },
+    { "type": "label", "cell": "Q6", "text": "Kitchen", "size": 14 },
+    { "type": "label", "cell": "V8", "text": "Well", "size": 14 }
+  ],
+  "tokens": [
+    { "id": "hero", "art": "hero", "name": "Hero", "owner": "player", "cell": "J10", "color": "#d4a017", "sheet": "hero" },
+    { "id": "mira", "art": "mira", "name": "Mira", "owner": "gm", "cell": "K10", "color": "#4a8fd4", "showHp": "bar", "notes": "Companion. Human cleric.", "npc": "mira", "sheet": "mira", "description": "A lean young woman in a weathered green cloak, a healer's satchel at her hip and a wooden holy symbol on a cord." },
+    { "id": "barkeep", "art": "barkeep", "name": "Barkeep", "owner": "gm", "cell": "C6", "color": "#8a8f98", "npc": "tobin", "description": "A broad, balding man polishing the same tankard over and over." },
+    { "id": "bandit-1", "art": "bandit", "name": "Bandit", "owner": "gm", "cell": "H6", "color": "#b04a3c", "hp": { "current": 11, "max": 11 }, "showHp": "bloodied", "description": "A wiry bandit in a patched leather jerkin, short sword drawn." },
+    { "id": "bandit-2", "name": "Bandit 2", "owner": "gm", "cell": "L6", "color": "#b04a3c", "hp": { "current": 11, "max": 11 }, "showHp": "bloodied", "description": "A heavyset bandit with a cudgel and a scar across his lip." },
+    { "id": "captain", "art": "bandit-captain", "name": "Bandit Captain", "owner": "gm", "cell": "Q5", "color": "#7a1f1f", "hidden": true, "notes": "Waiting in the kitchen.", "npc": "bandit-captain", "sheet": "bandit-captain", "description": "A tall woman in a red-trimmed coat, rapier at her hip and a cold smile." },
+    { "id": "ogre", "art": "ogre-brute", "name": "Ogre", "owner": "gm", "cell": "T2", "size": "large", "color": "#6b7a3a", "hidden": true, "hp": { "current": 50, "max": 50 }, "notes": "The captain's muscle, outside: an Ogre Warrior (Monster Core, level 3). A severe fight for a level 1 pair.", "description": "A hulking ogre in rusted chain, dragging a club made from a cart axle." }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "workweek": 5,
+  "attribution": "Activity presets written for Solo Tabletop. Numbers follow the SRD 5.2 (CC-BY-4.0). The GM can always change the days and cost.",
+  "presets": [
+    {
+      "id": "craft-gear",
+      "name": "Craft gear",
+      "kind": "craft",
+      "summary": "Make a mundane item with the right artisan's tools. Materials cost half the item's price; every 10 gp of price is one 8-hour day of work. A helper who knows the tools halves the time.",
+      "rules": "SRD: Crafting Nonmagical Items",
+      "needs": "Proficiency with the tool the item needs",
+      "input": {
+        "key": "price",
+        "label": "the item's price in gp"
+      },
+      "days": "ceil(price / 10)",
+      "cost": "floor(price / 2)",
+      "result": "item"
+    },
+    {
+      "id": "brew-healing",
+      "name": "Brew a Potion of Healing",
+      "kind": "craft",
+      "summary": "With an Herbalism Kit, one day of work and 25 gp of ingredients make one Potion of Healing.",
+      "rules": "SRD: Brewing Potions of Healing",
+      "needs": "Proficiency with the Herbalism Kit",
+      "days": 1,
+      "cost": 25,
+      "result": "item",
+      "resultName": "Potion of Healing"
+    },
+    {
+      "id": "scribe-scroll",
+      "name": "Scribe a spell scroll",
+      "kind": "craft",
+      "summary": "Copy a prepared spell onto a scroll. Time and cost grow with the spell's level; material components must be at hand and are used up when the scroll is done. The scroll uses the scribe's save DC and attack bonus.",
+      "rules": "SRD: Scribing Spell Scrolls",
+      "needs": "Arcana or Calligrapher's Supplies, and the spell prepared each day",
+      "input": {
+        "key": "level",
+        "label": "the spell's level",
+        "choices": [
+          {
+            "value": "0",
+            "label": "Cantrip",
+            "days": 1,
+            "cost": 15
+          },
+          {
+            "value": "1",
+            "label": "Level 1",
+            "days": 1,
+            "cost": 25
+          },
+          {
+            "value": "2",
+            "label": "Level 2",
+            "days": 3,
+            "cost": 100
+          },
+          {
+            "value": "3",
+            "label": "Level 3",
+            "days": 5,
+            "cost": 150
+          },
+          {
+            "value": "4",
+            "label": "Level 4",
+            "days": 10,
+            "cost": 1000
+          },
+          {
+            "value": "5",
+            "label": "Level 5",
+            "days": 25,
+            "cost": 1500
+          },
+          {
+            "value": "6",
+            "label": "Level 6",
+            "days": 40,
+            "cost": 10000
+          },
+          {
+            "value": "7",
+            "label": "Level 7",
+            "days": 50,
+            "cost": 12500
+          },
+          {
+            "value": "8",
+            "label": "Level 8",
+            "days": 60,
+            "cost": 15000
+          },
+          {
+            "value": "9",
+            "label": "Level 9",
+            "days": 120,
+            "cost": 50000
+          }
+        ]
+      },
+      "result": "item",
+      "resultName": "Spell Scroll"
+    },
+    {
+      "id": "craft-magic",
+      "name": "Craft a magic item",
+      "kind": "craft",
+      "summary": "Make a magic item: the GM may ask for a special ingredient first. Time and cost go by rarity; helpers can share the days.",
+      "rules": "SRD: Crafting Magic Items",
+      "needs": "Arcana, the tool the item needs, and any spell it holds",
+      "input": {
+        "key": "rarity",
+        "label": "the item's rarity",
+        "choices": [
+          {
+            "value": "common",
+            "label": "Common",
+            "days": 5,
+            "cost": 50
+          },
+          {
+            "value": "uncommon",
+            "label": "Uncommon",
+            "days": 10,
+            "cost": 200
+          },
+          {
+            "value": "rare",
+            "label": "Rare",
+            "days": 50,
+            "cost": 2000
+          },
+          {
+            "value": "very rare",
+            "label": "Very rare",
+            "days": 125,
+            "cost": 20000
+          },
+          {
+            "value": "legendary",
+            "label": "Legendary",
+            "days": 250,
+            "cost": 100000
+          }
+        ]
+      },
+      "result": "item"
+    },
+    {
+      "id": "custom",
+      "name": "Something else",
+      "kind": "other",
+      "summary": "Any project with days and gold: the GM sets the numbers.",
+      "rules": "GM's call",
+      "result": "none"
+    }
+  ]
+}

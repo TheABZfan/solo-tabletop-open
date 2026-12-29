@@ -1,0 +1,340 @@
+{
+ "system": "pf2e",
+ "id": "ranger",
+ "name": "Ranger",
+ "book": "PC",
+ "page": 155,
+ "keyAttribute": [
+  "str",
+  "dex"
+ ],
+ "hp": 10,
+ "initial": {
+  "ranks": {
+   "perception": 2,
+   "fort": 2,
+   "ref": 2,
+   "will": 1,
+   "simple": 1,
+   "martial": 1,
+   "unarmed": 1,
+   "light": 1,
+   "medium": 1,
+   "unarmored": 1,
+   "class_dc": 1
+  },
+  "skills": [
+   "nature",
+   "survival"
+  ],
+  "extraSkills": 4
+ },
+ "schedule": {
+  "classFeat": [
+   1,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "skillFeat": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "generalFeat": [
+   3,
+   7,
+   11,
+   15,
+   19
+  ],
+  "ancestryFeat": [
+   1,
+   5,
+   9,
+   13,
+   17
+  ],
+  "skillIncrease": [
+   3,
+   5,
+   7,
+   9,
+   11,
+   13,
+   15,
+   17,
+   19
+  ],
+  "boosts": [
+   5,
+   10,
+   15,
+   20
+  ]
+ },
+ "choice": {
+  "name": "Hunter's edge",
+  "options": [
+   {
+    "name": "Flurry",
+    "text": "You have trained to attack your prey in a flurry: your multiple attack penalty for attacks against your hunted prey is -3 (-2 with an agile weapon) on your second attack of the turn and -6 (-4 with an agile weapon) on your third and later attacks.",
+    "ref": "PC"
+   },
+   {
+    "name": "Precision",
+    "text": "The first time each round you hit your hunted prey, the attack deals 1d8 extra precision damage (2d8 at 11th level, 3d8 at 19th level).",
+    "ref": "PC"
+   },
+   {
+    "name": "Outwit",
+    "text": "Starting Feat Animal Companion Higher-Level Feats Companion’s Cry (4th), Mature Animal Companion (6th), Incredible Companion (10th), Side by Side (12th), Specialized Companion (16th), Masterful Companion (18th) Your animal companion becomes a mature animal companion and gains additional capabilities (page 211). Your animal companion has greater independence. During an encounter, even if you don’t use the Command an Animal action, your animal companion can still use 1 action that round on your turn to Stride or Strike. It can do this at any point during your turn, as long as you aren’t currently taking an action. If it does, that’s all the actions it gets that round—you can’t Command it later. SKIRMISH STRIKE [one-action] FEAT 6 Traits: FLOURISH RANGER Your feet and weapon move in tandem. Either Step and then Strike, or Strike and then Step.",
+    "ref": "PC"
+   }
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "features": [
+    {
+     "name": "Hunt prey",
+     "text": "When you focus your attention on a single foe, you become unstoppable in your pursuit. You gain the Hunt Prey action.\n\nHUNT PREY [one-action]\n\nYou designate a single creature as your prey and focus your attacks against that creature. You must be able to see or hear the prey, or you must be tracking the prey during exploration. You gain a +2 circumstance bonus to Perception checks when you Seek your prey and a +2 circumstance bonus to Survival checks when you Track your prey. You also ignore the penalty for making ranged attacks within your second range increment against the prey you’re hunting.\n\nYou can have only one creature designated as your prey at a time. If you use Hunt Prey against a creature when you already have a creature designated, the prior creature loses the designation and the new prey gains the designation. Your designation lasts until your next daily preparations.",
+     "ref": "PC p. 155"
+    },
+    {
+     "name": "Hunter's edge",
+     "text": "Your hunter's edge (chosen when you build the character; its text is on your sheet).",
+     "ref": "PC"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "features": []
+  },
+  {
+   "level": 3,
+   "ranks": {
+    "will": 2
+   },
+   "features": [
+    {
+     "name": "Will expertise",
+     "text": "Your mental defenses grow stronger. Your proficiency rank for Will saves increases to expert.",
+     "ref": "PC p. 156"
+    }
+   ]
+  },
+  {
+   "level": 4,
+   "features": []
+  },
+  {
+   "level": 5,
+   "ranks": {
+    "simple": 2,
+    "martial": 2,
+    "unarmed": 2
+   },
+   "features": [
+    {
+     "name": "Ranger weapon expertise",
+     "text": "You gain every advantage from your weapons. Your proficiency rank for martial weapons, simple weapons, and unarmed attacks increases to expert. You gain access to the critical specialization effects of all such weapons and unarmed attacks when attacking your hunted prey.",
+     "ref": "PC p. 156"
+    },
+    {
+     "name": "Trackless journey",
+     "text": "When you move through natural terrains, you are hard to track. You always gain the benefits of the Cover Tracks action in such terrains, without moving at half your Speed.",
+     "ref": "PC p. 156"
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "features": []
+  },
+  {
+   "level": 7,
+   "ranks": {
+    "ref": 3,
+    "perception": 3
+   },
+   "features": [
+    {
+     "name": "Natural reflexes",
+     "text": "You’ve honed your reflexes dodging falling trees and pounding hail. Your proficiency rank for Reflex saves increases to master. When you roll a success on a Reflex save, you get a critical success instead.",
+     "ref": "PC p. 156"
+    },
+    {
+     "name": "Perception mastery",
+     "text": "You have highly developed acuity and attention to detail. Your proficiency rank for Perception increases to master.",
+     "ref": "PC p. 156"
+    },
+    {
+     "name": "Weapon specialization",
+     "text": "You inflict greater injuries with the weapons you know best. You deal 2 additional damage with weapons and unarmed attacks in which you’re an expert. This damage increases to 3 if you’re a master, and 4 if you’re legendary.",
+     "ref": "PC p. 156"
+    }
+   ]
+  },
+  {
+   "level": 8,
+   "features": []
+  },
+  {
+   "level": 9,
+   "ranks": {
+    "class_dc": 2
+   },
+   "features": [
+    {
+     "name": "Nature’s edge",
+     "text": "You always find the weak points in your foes’ defenses when they’re on unfavorable terrain. Enemies are offguard to you if they’re in difficult terrain.",
+     "ref": "PC p. 156"
+    },
+    {
+     "name": "Ranger expertise",
+     "text": "You’ve gained techniques that improve your cunning and skill. Your proficiency rank for your ranger DC increases to expert. If you have warden spells, your proficiency rank for spell attacks and spell DCs increases to expert.",
+     "ref": "PC p. 156"
+    }
+   ]
+  },
+  {
+   "level": 10,
+   "features": []
+  },
+  {
+   "level": 11,
+   "ranks": {
+    "fort": 3,
+    "light": 2,
+    "medium": 2,
+    "unarmored": 2
+   },
+   "features": [
+    {
+     "name": "Warden’s endurance",
+     "text": "You shake off a grizzly’s grab or a poison’s ill effects with equal ease. Your proficiency rank for Fortitude KEY TERMS\n\nYou’ll see these key terms in many ranger class features. Flourish: Actions with the flourish trait are special techniques that require too much exertion for you to perform frequently. You can use only one action with the flourish trait per round.\n\nPress: Actions with this trait allow you to follow up earlier attacks. An action with the press trait can be used only if you are currently affected by a multiple attack penalty. You can’t use a press action when it’s not your turn, even if you use the Ready activity.\n\nSome actions with the press trait also grant an effect on a failure. The effects that are added on a failure don’t apply on a critical failure. If your press action succeeds, you can choose to apply the failure effect instead. (For example, you may wish to do this when an attack deals no damage due to resistance.)\n\nWarden Spells: Your relationship with the world around you extends from the physical to the magical. Certain feats grant you warden spells, which are a type of focus spell. It costs 1 Focus Point to cast a focus spell. When you gain your first warden spell, you also gain a focus pool of 1 Focus Point. (more in the book)",
+     "ref": "PC p. 156"
+    },
+    {
+     "name": "Medium armor expertise",
+     "text": "You’ve learned to defend yourself better against attacks. Your proficiency ranks for light armor, medium armor, and unarmored defense increase to expert.",
+     "ref": "PC p. 156"
+    },
+    {
+     "name": "Unimpeded journey",
+     "text": "You move quickly through obstacles, whether they’re tumbled stone or tangled undergrowth. You can ignore the effects of difficult terrain. As normal for ignoring difficult terrain, this also lets you treat the hindrances of greater difficult terrain as those of difficult terrain.",
+     "ref": "PC p. 156"
+    }
+   ]
+  },
+  {
+   "level": 12,
+   "features": []
+  },
+  {
+   "level": 13,
+   "ranks": {
+    "simple": 3,
+    "martial": 3,
+    "unarmed": 3
+   },
+   "features": [
+    {
+     "name": "Martial weapon mastery",
+     "text": "You fully understand the intricacies of weapons. Your proficiency ranks for unarmed attacks, simple weapons, and martial weapons increase to master.",
+     "ref": "PC p. 156"
+    }
+   ]
+  },
+  {
+   "level": 14,
+   "features": []
+  },
+  {
+   "level": 15,
+   "ranks": {
+    "ref": 4,
+    "perception": 4
+   },
+   "features": [
+    {
+     "name": "Greater natural reflexes",
+     "text": "You avoid explosions with reflexes a cat would envy. Your proficiency rank for Reflex saves increases to legendary. When you roll a critical failure on a Reflex save, you get a failure instead. When you fail a Reflex save against an effect that deals damage, you halve the damage you take.",
+     "ref": "PC p. 157"
+    },
+    {
+     "name": "Greater weapon specialization",
+     "text": "Your damage from weapon specialization increases to 4 with weapons and unarmed attacks in which you’re an expert, 6 if you’re a master, and 8 if you’re legendary.",
+     "ref": "PC p. 157"
+    },
+    {
+     "name": "Perception legend",
+     "text": "You notice the almost imperceptible. Your proficiency rank for Perception increases to legendary.",
+     "ref": "PC p. 157"
+    }
+   ]
+  },
+  {
+   "level": 16,
+   "features": []
+  },
+  {
+   "level": 17,
+   "ranks": {
+    "class_dc": 3
+   },
+   "features": [
+    {
+     "name": "Masterful hunter",
+     "text": "You have honed your abilities as a hunter to incredible levels. Your proficiency rank for your ranger class DC increases to master. If you have warden spells, your proficiency rank for spell attacks and spell DCs increases to master. When using a ranged weapon that you have master proficiency in, you can ignore the penalty if attacking your hunted prey within the weapon’s second and third range increments.\n\nIf you have master proficiency in Perception, you gain a +4 circumstance bonus to Perception checks when you Seek your prey, and if you have master proficiency in Survival, you gain a +4 circumstance bonus to Survival checks when you Track your prey.\n\nYou also gain an additional benefit depending on your hunter’s edge.\n\nFlurry: You can blend your weapon mastery with skillful targeting to make a series of precise attacks. If you have master proficiency with your weapon, your multiple attack penalty for attacks against your hunted prey is –2 (–1 with an agile weapon) on your second attack of the turn, and –4 (–2 with an agile weapon) on your third and subsequent attacks of the turn.\n\nOutwit: Your mastery of skills allows you to overwhelm your prey. If you have master proficiency in Deception, Intimidation, Stealth, or the skill you use to Recall Knowledge about your prey, increase the circumstance bonus against the prey with that skill from +2 to +4. (more in the book)",
+     "ref": "PC p. 157"
+    }
+   ]
+  },
+  {
+   "level": 18,
+   "features": []
+  },
+  {
+   "level": 19,
+   "ranks": {
+    "light": 3,
+    "medium": 3,
+    "unarmored": 3
+   },
+   "features": [
+    {
+     "name": "Medium armor mastery",
+     "text": "Your skill with light and medium armor improves, increasing your ability to avoid blows. Your\n\nproficiency ranks for light and medium armor, as well as for unarmed defense, increase to master.",
+     "ref": "PC p. 157"
+    },
+    {
+     "name": "Swift prey",
+     "text": "You size up your prey with a glance. You can\n\nuse Hunt Prey as a free action if it’s your first action of your turn.",
+     "ref": "PC p. 157"
+    }
+   ]
+  },
+  {
+   "level": 20,
+   "features": []
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "name": "New Campaign",
+  "system": "dnd5e-2024",
+  "template": "blank",
+  "currentScene": "start",
+  "rules": {
+    "diagonals": "5"
+  },
+  "day": 1
+}

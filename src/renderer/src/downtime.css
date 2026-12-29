@@ -1,0 +1,345 @@
+/*
+ * Downtime section: an almanac of dark wood and brass over parchment pages,
+ * in keeping with theme.css.
+ */
+
+.dt-view {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.dt-view h2 {
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  margin: 18px 0 8px;
+  border-bottom: 1px solid rgba(125, 42, 26, 0.35);
+  padding-bottom: 3px;
+}
+.dt-view h3 {
+  margin: 0;
+  font-family: var(--display);
+  color: var(--oxblood);
+}
+.dt-rules {
+  font-size: 11.5px;
+  font-style: italic;
+  color: #7a5c30;
+  white-space: nowrap;
+}
+.dt-rules::before {
+  content: '❧ ';
+}
+.dt-warning {
+  background: rgba(160, 60, 20, 0.12);
+  border-left: 3px solid var(--oxblood);
+  padding: 4px 8px;
+  margin: 6px 0;
+  color: #7a2a10;
+  font-size: 13px;
+}
+
+/* ---------------------------------------------------------------- the almanac (calendar strip) */
+
+.almanac {
+  display: grid;
+  grid-template-columns: 220px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 18px;
+  background: var(--wood);
+  border-bottom: 3px double var(--brass);
+  box-shadow: 0 4px 14px rgba(40, 20, 5, 0.45), inset 0 1px 0 rgba(255, 220, 150, 0.12);
+  color: #ecdfc4;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.almanac-day {
+  font-family: var(--display);
+  font-size: 30px;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  color: #e7c26a;
+  text-shadow: 0 1px 0 #000, 0 0 10px rgba(217, 174, 74, 0.35);
+  line-height: 1;
+}
+.almanac-sub {
+  color: #cdb88c;
+  font-size: 13px;
+  margin-top: 3px;
+}
+.almanac-season {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-style: italic;
+}
+.almanac-season .muted {
+  color: #a8946f !important;
+  font-style: normal;
+}
+.season-bar {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--brass-dark);
+  overflow: hidden;
+}
+.season-bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #6f5422, #d9ae4a);
+}
+.almanac-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(36px, 1fr));
+  gap: 4px;
+}
+.notes-view .almanac-cell,
+.almanac-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 0 4px;
+  min-height: 40px;
+  background: linear-gradient(180deg, #f2e2bd, #dcc595);
+  border: 1px solid #8a6a35;
+  border-radius: 3px;
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+.notes-view .almanac-cell.past,
+.almanac-cell.past {
+  opacity: 0.55;
+}
+.notes-view .almanac-cell.today,
+.almanac-cell.today {
+  background: radial-gradient(circle at 50% 45%, #b0412a, #7d2a1a 70%);
+  color: #fbe9c6;
+  border-color: #4a160b;
+  opacity: 1;
+  box-shadow: 0 0 0 2px #d9ae4a, 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+.cell-wd {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+}
+.cell-n {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: bold;
+}
+.cell-ribbon {
+  position: absolute;
+  top: -2px;
+  right: 4px;
+  width: 7px;
+  height: 14px;
+  background: #2f5a8a;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
+}
+.almanac-cell.today .cell-ribbon {
+  background: #e7c26a;
+}
+.almanac-actions button.primary {
+  font-size: 15px;
+  padding: 8px 14px;
+}
+
+/* ---------------------------------------------------------------- projects */
+
+.dt-body {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 20px;
+  padding: 4px 22px 30px;
+}
+.dt-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dt-heading h2 {
+  flex: 1;
+}
+.dt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.dt-card {
+  background: rgba(255, 250, 235, 0.55);
+  border: 1px solid #b8995f;
+  border-radius: 4px;
+  padding: 10px 12px;
+  box-shadow: 0 2px 6px rgba(90, 60, 20, 0.25), inset 0 0 18px rgba(160, 110, 50, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.dt-card.paused {
+  filter: saturate(0.6);
+}
+.dt-card header {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.dt-card header > div {
+  flex: 1;
+  min-width: 0;
+}
+.dt-card h3 {
+  font-size: 16px;
+}
+.dt-icon {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f5e2a8, #b8913f 70%, #6f5422);
+  color: #3a2410;
+  font-size: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+.dt-status {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: 10px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+.dt-status.active,
+.dt-status.standing {
+  color: #3f6a2e;
+}
+.dt-status.paused,
+.dt-status.planned,
+.dt-status.building {
+  color: #8a5a12;
+}
+.dt-status.damaged,
+.dt-status.ruined,
+.dt-status.failed {
+  color: var(--oxblood);
+}
+.dt-progress {
+  position: relative;
+  height: 18px;
+  border-radius: 9px;
+  background: rgba(80, 50, 20, 0.18);
+  border: 1px solid #8a6a35;
+  overflow: hidden;
+}
+.dt-progress > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(180deg, #e7c26a, #b8913f 60%, #8a6a2a);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: width 0.6s ease;
+}
+.dt-progress > b {
+  position: relative;
+  display: block;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 16px;
+  color: #2c2014;
+  text-shadow: 0 0 3px rgba(255, 245, 220, 0.9);
+}
+.dt-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 13px;
+}
+.dt-notes {
+  margin: 0;
+  font-size: 13px;
+  font-style: italic;
+}
+.dt-buttons {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.dt-done {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.dt-done td {
+  padding: 4px 6px;
+  border-bottom: 1px dotted #b8995f;
+}
+.dt-done tr.cancelled,
+.dt-done tr.failed {
+  opacity: 0.6;
+}
+.dt-side {
+  padding-top: 14px;
+}
+.dt-side h3 {
+  font-variant: small-caps;
+  margin-bottom: 6px;
+}
+.dt-marks {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13.5px;
+}
+.dt-marks li {
+  border-left: 3px solid #2f5a8a;
+  padding-left: 7px;
+}
+.dt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 420px;
+}
+.dt-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.dt-row {
+  display: flex;
+  gap: 10px;
+}
+.dt-row > label {
+  flex: 1;
+}
+.dt-preset {
+  background: rgba(170, 125, 60, 0.12);
+  border-left: 3px solid var(--brass);
+  padding: 4px 10px;
+  font-size: 13.5px;
+}
+.dt-preset p {
+  margin: 4px 0;
+}
+button.link {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-decoration: underline;
+  color: var(--oxblood) !important;
+  padding: 0 4px;
+}

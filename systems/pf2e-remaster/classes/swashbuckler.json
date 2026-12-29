@@ -1,0 +1,425 @@
+{
+ "system": "pf2e",
+ "id": "swashbuckler",
+ "name": "Swashbuckler",
+ "book": "PC2",
+ "page": 161,
+ "keyAttribute": [
+  "dex"
+ ],
+ "hp": 10,
+ "initial": {
+  "ranks": {
+   "perception": 2,
+   "fort": 1,
+   "ref": 2,
+   "will": 2,
+   "simple": 1,
+   "martial": 1,
+   "unarmed": 1,
+   "light": 1,
+   "unarmored": 1,
+   "class_dc": 1
+  },
+  "skills": [
+   "acrobatics"
+  ],
+  "extraSkills": 4
+ },
+ "schedule": {
+  "classFeat": [
+   1,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "skillFeat": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "generalFeat": [
+   3,
+   7,
+   11,
+   15,
+   19
+  ],
+  "ancestryFeat": [
+   1,
+   5,
+   9,
+   13,
+   17
+  ],
+  "skillIncrease": [
+   3,
+   5,
+   7,
+   9,
+   11,
+   13,
+   15,
+   17,
+   19
+  ],
+  "boosts": [
+   5,
+   10,
+   15,
+   20
+  ]
+ },
+ "choice": {
+  "name": "Swashbuckler's style",
+  "options": [
+   {
+    "name": "Battledancer",
+    "skills": [
+     "performance"
+    ],
+    "text": "To you, a fight is a kind of performance art, and you command your foes’ attention with mesmerizing motions. You are trained in Performance and gain the Fascinating Performance skill feat (Player Core 255). When you Perform, the action gains the bravado trait.",
+    "ref": "PC2"
+   },
+   {
+    "name": "Braggart",
+    "skills": [
+     "intimidation"
+    ],
+    "text": "You boast, taunt, and psychologically needle your foes. You are trained in Intimidation. When you Demoralize, the action gains the bravado trait.",
+    "ref": "PC2"
+   },
+   {
+    "name": "Fencer",
+    "skills": [
+     "deception"
+    ],
+    "text": "You move carefully, feinting and creating false openings to lead your foes into inopportune attacks. You are trained in Deception. When you Create a Distraction or Feint, the action gains the bravado trait.",
+    "ref": "PC2"
+   },
+   {
+    "name": "Gymnast",
+    "skills": [
+     "athletics"
+    ],
+    "text": "You reposition, maneuver, and bewilder your foes with daring feats of physical prowess. You are trained in Athletics. When you Grapple, Reposition, Shove, or Trip, the action gains the bravado trait.",
+    "ref": "PC2"
+   },
+   {
+    "name": "Rascal",
+    "skills": [
+     "thievery"
+    ],
+    "text": "You aren’t afraid to use underhanded tactics to get the edge over your opponents. You are trained in Thievery and gain the Dirty Trick general feat (page 229). When you use Dirty Trick, the action gains the bravado trait.",
+    "ref": "PC2"
+   },
+   {
+    "name": "Wit",
+    "skills": [
+     "diplomacy"
+    ],
+    "text": "You are friendly, clever, and full of humor, always knowing just what to say. Your witticisms leave foes unprepared for the skill and speed of your attacks. You are trained in Diplomacy and gain the Bon Mot skill feat (page 228). When you use Bon Mot, the action gains the bravado trait. You gain an elegant finishing attack you can make when you have panache. The finisher trait is described on page 163. You gain the Confident Finisher action. CONFIDENT FINISHER [one-action] Traits: FINISHER SWASHBUCKLER You make an incredibly graceful attack, piercing your foe’s defenses. Make a Strike with the following failure effect. Failure You deal half your precise strike damage to the target. This damage type is that of the weapon or unarmed attack you used for the Strike. At 1st level and every even-numbered level, you gain a swashbuckler class feat. (more in the book)",
+    "ref": "PC2"
+   }
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "features": [
+    {
+     "name": "Panache",
+     "text": "You care as much about the way you accomplish something as whether you actually accomplish it in the first place. When you perform an action with particular style, you can leverage this moment of verve to perform spectacular, deadly maneuvers. This heightened state of flair is called panache. You gain panache by performing actions that have the bravado trait. Tumble Through (Player Core 233) and additional actions determined by your swashbuckler’s style (see below) gain the bravado trait when you use them. The GM might determine that a check to perform a particularly daring action, such as swinging on a chandelier or sliding down a drapery, can gain the bravado trait. These checks typically involve at least a single action and a non-trivial DC. Normally, you gain and use panache only in combat encounters; when an encounter ends, you lose panache. Powerful finisher actions, including Confident Finisher (page 161), can be used only while you have panache and cause you to lose your panache.",
+     "ref": "PC2 p. 161"
+    },
+    {
+     "name": "Precise strike",
+     "text": "When you make a Strike with an agile or finesse melee weapon or agile or finesse unarmed attack, you deal 2 additional precision damage. If the Strike is part of a finisher, the additional damage is 2d6 precision damage instead. As your swashbuckler level increases, so does your additional damage for precise strike. At 5th, 9th, 13th, and 17th level, increase the amount of additional damage on a Strike by 1 and the additional damage on a finisher by 1d6.",
+     "ref": "PC2 p. 161"
+    },
+    {
+     "name": "Stylish combatant",
+     "text": "You gain a +1 circumstance bonus to skill checks with the bravado trait while in a combat encounter. While you have panache, you gain a +5-foot status bonus to your Speeds.",
+     "ref": "PC2 p. 161"
+    },
+    {
+     "name": "Swashbuckler's style",
+     "text": "Your swashbuckler's style (chosen when you build the character; its text is on your sheet).",
+     "ref": "PC2"
+    },
+    {
+     "name": "Confident finisher",
+     "text": "You gain an elegant finishing attack you can make when you have panache. The finisher trait is described on page 163. You gain the Confident Finisher action.\n\nCONFIDENT FINISHER [one-action]\n\nYou make an incredibly graceful attack, piercing your foe’s defenses. Make a Strike with the following failure effect.\n\nFailure You deal half your precise strike damage to the target. This damage type is that of the weapon or unarmed attack you used for the Strike.",
+     "ref": "PC2 p. 162"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "features": []
+  },
+  {
+   "level": 3,
+   "ranks": {
+    "fort": 2
+   },
+   "features": [
+    {
+     "name": "Fortitude expertise",
+     "text": "Your physique has grown hardy in your adventures. Your proficiency rank for Fortitude saves increases to expert.",
+     "ref": "PC2 p. 162"
+    },
+    {
+     "name": "Opportune riposte",
+     "text": "You turn the tables on foes who fumble, capitalizing on their mistake. You gain the Opportune Riposte reaction.\n\nOPPORTUNE RIPOSTE [reaction]\n\nTrigger An enemy within your reach critically fails on a Strike against you.\n\nYou take advantage of an opening from your enemy’s fumbled attack. You either make a melee Strike against the triggering enemy or attempt to Disarm it of the weapon it used for the Strike.",
+     "ref": "PC2 p. 162"
+    },
+    {
+     "name": "Stylish tricks",
+     "text": "At 3rd level, 7th level, and 15th level, you gain an additional skill increase you can apply only to Acrobatics or the skill from your swashbuckler’s style. You also gain an additional skill feat at these levels. This feat must be for Acrobatics or the trained skill from your swashbuckler’s style.",
+     "ref": "PC2 p. 162"
+    },
+    {
+     "name": "Vivacious speed",
+     "text": "When you’ve made an impression, you move even faster than normal, darting about the battlefield with incredible speed. Increase the status bonus to your Speeds from stylish combatant to a +10-foot status bonus; this bonus increases by 5 feet at 7th, 11th, 15th, and 19th levels. When you don’t have panache, you still get half this status bonus to your Speed, rounded down to the nearest 5-foot increment.",
+     "ref": "PC2 p. 162"
+    }
+   ]
+  },
+  {
+   "level": 4,
+   "features": []
+  },
+  {
+   "level": 5,
+   "ranks": {
+    "simple": 2,
+    "martial": 2,
+    "unarmed": 2
+   },
+   "features": [
+    {
+     "name": "Precise strike 3 (3d6)",
+     "text": "Precise strike 3 (3d6): an improvement of a feature you already have."
+    },
+    {
+     "name": "Weapon expertise",
+     "text": "You’ve dedicated yourself to learning the intricacies of your weapons. Your proficiency ranks for simple weapons, martial weapons, and unarmed attacks increase to expert. You gain access to the critical specialization effects of all weapons for which you have expert proficiency.",
+     "ref": "PC2 p. 162"
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "features": []
+  },
+  {
+   "level": 7,
+   "ranks": {
+    "ref": 3
+   },
+   "features": [
+    {
+     "name": "Confident evasion",
+     "text": "You’ve learned to move quickly to avoid explosions, a dragon’s breath, and worse. Your proficiency rank for Reflex saves increases to master. When you roll a success on a Reflex save, you get a critical success instead.",
+     "ref": "PC2 p. 162"
+    },
+    {
+     "name": "Stylish tricks",
+     "text": "Stylish tricks: an improvement of a feature you already have."
+    },
+    {
+     "name": "Vivacious speed",
+     "text": "Vivacious speed: an improvement of a feature you already have."
+    },
+    {
+     "name": "Weapon specialization",
+     "text": "You’ve learned how to inflict greater injuries with the weapons you know best. You deal 2 additional damage with weapons and unarmed attacks in which you are an expert. This damage increases to 3 if you’re a master and 4 if you’re legendary.",
+     "ref": "PC2 p. 163"
+    }
+   ]
+  },
+  {
+   "level": 8,
+   "features": []
+  },
+  {
+   "level": 9,
+   "ranks": {
+    "class_dc": 2
+   },
+   "features": [
+    {
+     "name": "Exemplary finisher",
+     "text": "You execute your finishing moves with spectacular flair, adding special effects to your finishers. If a Strike you make as part of a finisher hits a foe, you add one of the following effects to the Strike, depending on your swashbuckler’s style. Battledancer: You can Step as a free action immediately after the finisher.\n\nBraggart: If the foe was temporarily immune to your Demoralize, their temporary immunity ends.\n\nFencer: The foe is off-guard until your next turn. Gymnast: If the foe is grabbed, restrained, or prone, you gain a circumstance bonus to the damage roll equal to double the number of weapon damage dice.\n\nRascal: The foe takes a –10 circumstance penalty to its speed until the start of your next turn.\n\nWit: The foe takes a –2 circumstance penalty to attack rolls against you until the start of your next turn.",
+     "ref": "PC2 p. 163"
+    },
+    {
+     "name": "Precise strike 4 (4d6)",
+     "text": "Precise strike 4 (4d6): an improvement of a feature you already have."
+    },
+    {
+     "name": "Swashbuckler expertise",
+     "text": "You perform swashbuckling techniques with exceptional flair, making them harder to resist. Your circumstance bonus from Stylish Combatant increases to +2. Your proficiency rank for your swashbuckler class DC increases to expert.",
+     "ref": "PC2 p. 163"
+    }
+   ]
+  },
+  {
+   "level": 10,
+   "features": []
+  },
+  {
+   "level": 11,
+   "ranks": {
+    "perception": 3
+   },
+   "features": [
+    {
+     "name": "Continuous flair",
+     "text": "While not equal to your panache in combat, you have a dramatic flair about you in any situation. The circumstance bonus from Stylish Combatant applies in exploration mode.",
+     "ref": "PC2 p. 163"
+    },
+    {
+     "name": "Perception mastery",
+     "text": "Through your adventures, you’ve developed keen awareness and attention to detail. Your proficiency rank for Perception increases to master.",
+     "ref": "PC2 p. 163"
+    },
+    {
+     "name": "Vivacious speed",
+     "text": "Vivacious speed: an improvement of a feature you already have."
+    }
+   ]
+  },
+  {
+   "level": 12,
+   "features": []
+  },
+  {
+   "level": 13,
+   "ranks": {
+    "ref": 4,
+    "light": 2,
+    "unarmored": 2,
+    "simple": 3,
+    "martial": 3,
+    "unarmed": 3
+   },
+   "features": [
+    {
+     "name": "Assured evasion",
+     "text": "Your ability to elude danger is matchless. Your proficiency rank for Reflex saves increases to legendary. When you roll a critical failure on a Reflex save, you get a failure instead. When you roll a failure on a Reflex save against a damaging effect, you take half damage.",
+     "ref": "PC2 p. 163"
+    },
+    {
+     "name": "Light armor expertise",
+     "text": "You’ve learned to dodge while wearing light\n\nor no armor. Your proficiency ranks for light\n\narmor and unarmored defense increase to expert.",
+     "ref": "PC2 p. 163"
+    },
+    {
+     "name": "Precise strike 5 (5d6)",
+     "text": "Precise strike 5 (5d6): an improvement of a feature you already have."
+    },
+    {
+     "name": "Weapon mastery",
+     "text": "You fully understand your weapons. Your proficiency ranks for simple and martial weapons and unarmed attacks increase to master.",
+     "ref": "PC2 p. 163"
+    }
+   ]
+  },
+  {
+   "level": 14,
+   "features": []
+  },
+  {
+   "level": 15,
+   "features": [
+    {
+     "name": "Greater weapon specialization",
+     "text": "Your damage from weapon specialization increases to 4 with weapons and unarmed attacks in which you’re an expert, 6 if you’re a master, and 8 if you’re legendary.",
+     "ref": "PC2 p. 163"
+    },
+    {
+     "name": "Keen flair",
+     "text": "You inflict devastating attacks on even well-defended foes. When you Strike with a weapon or unarmed attack with which you have master proficiency, if you roll a 19 on the die and the roll is a success, you critically succeed instead.",
+     "ref": "PC2 p. 163"
+    },
+    {
+     "name": "Stylish tricks",
+     "text": "Stylish tricks: an improvement of a feature you already have."
+    },
+    {
+     "name": "Vivacious speed",
+     "text": "Vivacious speed: an improvement of a feature you already have."
+    }
+   ]
+  },
+  {
+   "level": 16,
+   "features": []
+  },
+  {
+   "level": 17,
+   "ranks": {
+    "will": 3
+   },
+   "features": [
+    {
+     "name": "Precise strike 6 (6d6)",
+     "text": "Precise strike 6 (6d6): an improvement of a feature you already have."
+    },
+    {
+     "name": "Reinforced ego",
+     "text": "You’ve steeled your mind with resolve. Your proficiency rank for Will saves increases to master. When you roll a success on a Will save, you get a critical success instead.",
+     "ref": "PC2 p. 163"
+    }
+   ]
+  },
+  {
+   "level": 18,
+   "features": []
+  },
+  {
+   "level": 19,
+   "ranks": {
+    "class_dc": 3,
+    "light": 3,
+    "unarmored": 3
+   },
+   "features": [
+    {
+     "name": "Eternal confidence",
+     "text": "As a swashbuckler at the peak of your skill, you swell with confidence in every attack. Your proficiency rank for your swashbuckler class DC increases to master.\n\nWhen you Strike as part of a finisher or Opportune Riposte, you can give the Strike the failure effect from the Confident Finisher action, including the increase from\n\nPrecise Finisher (page 166) if you have that feat. You can do so only if the Strike uses a weapon or unarmed attack that you could use for Confident Finisher.",
+     "ref": "PC2 p. 164"
+    },
+    {
+     "name": "Light armor mastery",
+     "text": "Your skill with light armor improves, increasing your ability to dodge blows. Your proficiency ranks for light armor and unarmored defense increase to master.",
+     "ref": "PC2 p. 164"
+    },
+    {
+     "name": "Vivacious speed",
+     "text": "Vivacious speed: an improvement of a feature you already have."
+    }
+   ]
+  },
+  {
+   "level": 20,
+   "features": []
+  }
+ ]
+}

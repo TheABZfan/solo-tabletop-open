@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "id": "hero",
+  "name": "Hero",
+  "kind": "pc",
+  "subtitle": "Level 1 Human Ranger (Precision edge), Hunter background",
+  "values": {
+    "level": 1,
+    "ancestry": "Human",
+    "heritage": "Versatile Human",
+    "background": "Hunter",
+    "class_name": "Ranger",
+    "key_attribute": "dex",
+    "str": 1,
+    "dex": 4,
+    "con": 2,
+    "int": 0,
+    "wis": 2,
+    "cha": 0,
+    "perception_rank": 2,
+    "fort_rank": 2,
+    "ref_rank": 2,
+    "will_rank": 1,
+    "class_dc_rank": 1,
+    "armor_rank": 1,
+    "unarmored_rank": 1,
+    "light_rank": 1,
+    "medium_rank": 1,
+    "unarmed_rank": 1,
+    "simple_rank": 1,
+    "martial_rank": 1,
+    "advanced_rank": 0,
+    "armor_item": 1,
+    "dex_cap": 4,
+    "check_penalty": -1,
+    "prof_nature": 1,
+    "prof_survival": 1,
+    "prof_stealth": 1,
+    "prof_athletics": 1,
+    "prof_acrobatics": 1,
+    "prof_medicine": 1,
+    "prof_intimidation": 1,
+    "lore1_name": "Tanning Lore",
+    "prof_lore1": 1,
+    "speed": "25 feet",
+    "hero_points": 1,
+    "gp": 2,
+    "sp": 5,
+    "languages": "Common, plus one more",
+    "senses": "",
+    "training": "Unarmored defense, light and medium armor; simple and martial weapons; ranger class DC"
+  },
+  "hp": {
+    "current": 21,
+    "max": 21,
+    "temp": 0
+  },
+  "conditions": [],
+  "concentration": null,
+  "resources": [
+    {
+      "id": "arrows",
+      "name": "Arrows",
+      "kind": "ammo",
+      "current": 20,
+      "max": 20,
+      "reset": "none"
+    }
+  ],
+  "actions": [
+    {
+      "id": "longbow",
+      "effect": "arrow",
+      "name": "Longbow",
+      "kind": "ranged",
+      "attack": "dex + martial",
+      "damage": "1d8",
+      "damageType": "piercing",
+      "range": "100 feet",
+      "ammo": "arrows",
+      "notes": "Deadly d10, propulsive (half Str to damage if positive: +0 here), volley 30 feet (-2 within 30 feet). Multiple attack penalty -5/-10. Precision edge: the first hit each round against your hunted prey deals 1d8 extra precision damage."
+    },
+    {
+      "id": "shortsword",
+      "effect": "slash",
+      "name": "Shortsword",
+      "kind": "melee",
+      "attack": "dex + martial",
+      "damage": "1d6+{str}",
+      "damageType": "piercing",
+      "range": "reach 5 feet",
+      "notes": "Agile (multiple attack penalty -4/-8), finesse, versatile S."
+    },
+    {
+      "id": "fist",
+      "name": "Fist",
+      "kind": "melee",
+      "attack": "dex + unarmed",
+      "damage": "1d4+{str}",
+      "damageType": "bludgeoning",
+      "range": "reach 5 feet",
+      "notes": "Agile, finesse, nonlethal, unarmed."
+    }
+  ],
+  "spells": [],
+  "features": [
+    {
+      "id": "hunt-prey",
+      "name": "Hunt Prey",
+      "source": "Ranger 1",
+      "kind": "action",
+      "text": "[one-action] Designate one creature you can see and hear as your prey (concentrate). +2 circumstance bonus to Perception to Seek it and to Survival to Track it; ignore the penalty for ranged attacks in your second range increment against it. Lasts until you use Hunt Prey again."
+    },
+    {
+      "id": "precision-edge",
+      "name": "Hunter's Edge: Precision",
+      "source": "Ranger 1",
+      "text": "The first time each round you hit your hunted prey, add 1d8 precision damage."
+    },
+    {
+      "id": "hunted-shot",
+      "name": "Hunted Shot",
+      "source": "Ranger feat 1",
+      "kind": "action",
+      "text": "[one-action] Flourish. Two Strikes against your hunted prey with a reload 0 ranged weapon; both count toward your multiple attack penalty, which applies only after both."
+    },
+    {
+      "id": "survey-wildlife",
+      "name": "Survey Wildlife",
+      "source": "Hunter background (skill feat)",
+      "text": "Study the area's wildlife for 10 minutes and roll Survival to learn which creatures are nearby."
+    },
+    {
+      "id": "natural-ambition",
+      "name": "Natural Ambition",
+      "source": "Human ancestry feat",
+      "text": "An extra 1st-level ranger class feat (Animal Companion is a common choice; the GM sets it with you)."
+    },
+    {
+      "id": "toughness",
+      "name": "Toughness",
+      "source": "Versatile Human (general feat)",
+      "text": "Max HP +level (already in HP); recovery checks DC 9 + dying value."
+    }
+  ],
+  "inventory": [
+    {
+      "id": "leather-armor",
+      "name": "Leather armor",
+      "qty": 1,
+      "equipped": true,
+      "notes": "AC +1, Dex cap +4, check penalty -1, Bulk 1."
+    },
+    {
+      "id": "longbow-item",
+      "name": "Longbow",
+      "qty": 1,
+      "equipped": true,
+      "notes": "Bulk 2."
+    },
+    {
+      "id": "shortsword-item",
+      "name": "Shortsword",
+      "qty": 1,
+      "equipped": true,
+      "notes": "Bulk L."
+    },
+    {
+      "id": "quiver",
+      "name": "Quiver",
+      "qty": 1,
+      "notes": "Holds the arrows (see Resources)."
+    },
+    {
+      "id": "adventurers-pack",
+      "name": "Adventurer's pack",
+      "qty": 1,
+      "notes": "Backpack, bedroll, chalk, flint and steel, rope, rations, soap, torches, waterskin. Bulk 1."
+    },
+    {
+      "id": "minor-healing-potion",
+      "name": "Minor healing potion",
+      "qty": 1,
+      "notes": "Drink (1 action): regain 1d8 HP."
+    }
+  ],
+  "notes": "Write anything you want to keep here. The GM can read it.\n",
+  "gmNotes": ""
+}

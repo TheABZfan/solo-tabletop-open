@@ -1,0 +1,322 @@
+{
+ "system": "pf2e",
+ "id": "exemplar",
+ "name": "Exemplar",
+ "book": "WOI",
+ "page": 30,
+ "rarity": "rare",
+ "keyAttribute": [
+  "str",
+  "dex"
+ ],
+ "hp": 10,
+ "initial": {
+  "ranks": {
+   "perception": 1,
+   "fort": 2,
+   "ref": 1,
+   "will": 2,
+   "simple": 1,
+   "martial": 1,
+   "unarmed": 1,
+   "light": 1,
+   "medium": 1,
+   "unarmored": 1,
+   "class_dc": 1
+  },
+  "skills": [
+   "religion"
+  ],
+  "extraSkills": 3
+ },
+ "schedule": {
+  "classFeat": [
+   1,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "skillFeat": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "generalFeat": [
+   3,
+   7,
+   11,
+   15,
+   19
+  ],
+  "ancestryFeat": [
+   1,
+   5,
+   9,
+   13,
+   17
+  ],
+  "skillIncrease": [
+   3,
+   5,
+   7,
+   9,
+   11,
+   13,
+   15,
+   17,
+   19
+  ],
+  "boosts": [
+   5,
+   10,
+   15,
+   20
+  ]
+ },
+ "extraChoices": [
+  {
+   "name": "Ikons",
+   "free": true,
+   "note": "Choose three ikons (body, worn or weapon ikons) and move your divine spark between them. Read WOI for the list."
+  }
+ ],
+ "levels": [
+  {
+   "level": 1,
+   "features": [
+    {
+     "name": "Divine spark and ikons",
+     "text": "Within your soul is a tiny spark of divine power that belongs not to a deity, but is something you’ve claimed all your own. You can focus this divine power through special items known as ikons. Ikons are items or bodily features intrinsically linked to you—sacred vessels forged from your divinity that are capable of conducting its power. Select three ikons from the list on pages 43–47. By placing your divine spark into one of your ikons, you empower that ikon to accomplish deeds beyond what it could in mortal hands. Each ikon has both a passive immanence effect and an active transcendence effect. Both of these effects require your divine spark to be in the item. You can place your spark into an ikon by using the Shift Immanence action. SHIFT IMMANENCE [one-action]",
+     "ref": "WOI p. 30"
+    },
+    {
+     "name": "Humble strikes",
+     "text": "Even the most unassuming weapons can accomplish great deeds. When you are wielding a simple weapon, increase the damage die size of that weapon by one step. 30 Shield Block You gain the Shield Block general feat (Player Core 262), a reaction that lets you reduce damage with your shield.",
+     "ref": "WOI p. 30"
+    },
+    {
+     "name": "Shield Block",
+     "text": "You gain the Shield Block general feat (Player Core 262), a reaction that lets you reduce damage with your shield.",
+     "ref": "WOI p. 30"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "features": []
+  },
+  {
+   "level": 3,
+   "features": [
+    {
+     "name": "Root epithet",
+     "text": "As your story unfolds, your personality and deeds begin to shape the potential of your divine spark. You come to bear an epithet—a word or phrase that seems to always stick in the mind of those describing you. (You can find examples of acquiring epithets in the Earning your Name sidebar on page 35.) Your epithets grant you additional abilities, especially when your divine spark is brought to the surface. You first gain a root epithet to describe an aspect of your personality. This grants you a skill, as well as a special effect that occurs when you Spark Transcendence. If you are already trained in the granted skill, you become trained in a different skill of your choice, as normal. An effect that occurs after you Spark Transcendence happens immediately after your transcendence action is completely resolved. Choose one epithet from the list below. The Brave Your deeds show fearlessness: when a beast surfaces, you’re there to fight it; when someone’s lost in the dark, you’re first to the rescue. You’re trained in Athletics. (more in the book)",
+     "ref": "WOI p. 30"
+    }
+   ]
+  },
+  {
+   "level": 4,
+   "features": []
+  },
+  {
+   "level": 5,
+   "ranks": {
+    "simple": 2,
+    "martial": 2,
+    "unarmed": 2
+   },
+   "features": [
+    {
+     "name": "Weapon expertise",
+     "text": "6 Exemplar feat, skill feat 7 Dominion epithet, general feat, skill increase, spirit striking, unassailable soul 8 Exemplar feat, skill feat 9 Ancestry feat, divine premonition, godly expertise, perception expertise, skill increase 10 Attribute boosts, exemplar feat, skill feat 11 General feat, skill increase 12 Exemplar feat, skill feat 13 Ancestry feat, burnished armor expertise, divine weapon mastery, greater unassailable soul, skill increase 14 Exemplar feat, skill feat 15 Attribute boosts, general feat, greater spirit striking, mortality reforged, sovereignty epithet, skill increase 16 Exemplar feat, skill feat 17 Ancestry feat, deific mastery, perception mastery, skill increase 18 Exemplar feat, skill feat 19 Burnished armor mastery, general feat, skill increase 20 Attribute boosts, exemplar feat, skill feat Class Features You gain these abilities as an exemplar. Abilities gained at higher levels list the level at which you gain them next to the features’ names. Ancestry and Background",
+     "ref": "WOI p. 30"
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "features": []
+  },
+  {
+   "level": 7,
+   "ranks": {
+    "will": 3
+   },
+   "features": [
+    {
+     "name": "Dominion epithet",
+     "text": "Your divinity has grown in power along with your deeds, allowing you to begin claiming dominion over aspects of creation. Choose one of the following epithets. Each one grants a critical specialization ability you can use instead of any others you might have access to, and an ability you can use when you Spark Transcendence. You can benefit from no more than one epithet ability each time you Spark Transcendence. Some epithets grant additional benefits, such as feats. 32 Born of the Bones of the Earth Your dominion is over stone and soil, the pillars holding up the stage of history’s great legends. You gain the Energized Spark feat (page 35) for your choice of earth or fire. When you critically succeed on a Strike and the target of the critical hit is standing on a surface of earth or stone, the target is driven down and mired in the ground. The target is immobilized and must succeed at an Escape attempt against your class DC to end the immobilization. The creature doesn’t become stuck if it is incorporeal, is liquid (like a water elemental or some oozes), has a burrow speed, or could otherwise escape without effort. (more in the book)",
+     "ref": "WOI p. 30"
+    },
+    {
+     "name": "Spirit striking",
+     "text": "Your divine power can’t be contained, escaping in flits and embers as you wreak violence. You deal 2 additional spirit damage with weapons and unarmed attacks in which you are an expert. This damage increases to 3 if you’re a master, and 4 if you’re legendary.",
+     "ref": "WOI p. 30"
+    },
+    {
+     "name": "Unassailable soul",
+     "text": "A firm knowledge of (or foolish pride in) yourself and your ability girds your mind against doubt and intrusion. Your proficiency rank for Will saves increases to master. When you roll a success at a Will save, you get a critical success instead.",
+     "ref": "WOI p. 30"
+    }
+   ]
+  },
+  {
+   "level": 8,
+   "features": []
+  },
+  {
+   "level": 9,
+   "ranks": {
+    "ref": 2,
+    "class_dc": 2,
+    "perception": 2
+   },
+   "features": [
+    {
+     "name": "Divine premonition",
+     "text": "A sense of the flow of fate allows you to respond to danger with uncanny alacrity. Your proficiency rank for Reflex saves increases to expert. 33 Introduction Legendary Heroes War of Immortals Story, Part 1 Animist Class Exemplar Class Servants of Power Myths and Legends Paths to Immortality Mythic Vault Mythic Monsters Glossary & Index",
+     "ref": "WOI p. 30"
+    },
+    {
+     "name": "Godly expertise",
+     "text": "Your divine power increases in might. Your proficiency rank for your exemplar class DC increases to expert.",
+     "ref": "WOI p. 30"
+    },
+    {
+     "name": "Perception expertise",
+     "text": "You remain alert to threats around you. Your proficiency rank for Perception increases to expert.",
+     "ref": "WOI p. 30"
+    }
+   ]
+  },
+  {
+   "level": 10,
+   "features": []
+  },
+  {
+   "level": 11,
+   "features": []
+  },
+  {
+   "level": 12,
+   "features": []
+  },
+  {
+   "level": 13,
+   "ranks": {
+    "simple": 3,
+    "martial": 3,
+    "unarmed": 3,
+    "will": 4,
+    "light": 2,
+    "medium": 2,
+    "unarmored": 2
+   },
+   "features": [
+    {
+     "name": "Burnished armor expertise",
+     "text": "Exposure to your divine spark has reinforced your armor. Your proficiency ranks for light armor, medium armor, and unarmored defense increase to expert.",
+     "ref": "WOI p. 30"
+    },
+    {
+     "name": "Divine weapon mastery",
+     "text": "Your skill with weapons is divinely inspired. Your proficiency ranks for simple weapons, martial weapons, and unarmed attacks increase to master.",
+     "ref": "WOI p. 30"
+    },
+    {
+     "name": "Greater unassailable soul",
+     "text": "A wall of confidence blunts every arrow seeking to pierce your mind. Your proficiency rank for Will saves increases to legendary. When you roll a success at a Will save, you get a critical success. When you roll a critical failure at a Will save, you get a failure instead. When you fail a Will save against a damaging effect, you take half damage.",
+     "ref": "WOI p. 30"
+    }
+   ]
+  },
+  {
+   "level": 14,
+   "features": []
+  },
+  {
+   "level": 15,
+   "ranks": {
+    "fort": 3
+   },
+   "features": [
+    {
+     "name": "Greater spirit striking",
+     "text": "Your additional damage from spirit striking increases to 4 with weapons and unarmed attacks in which you’re an expert, 6 if you’re a master, and 8 if you’re legendary.",
+     "ref": "WOI p. 30"
+    },
+    {
+     "name": "Mortality reforged",
+     "text": "Inner fire has burned away the frailty of a mortal body. Your proficiency rank for Fortitude saves increases to master. When you roll a success on a Fortitude save, you get a critical success instead.",
+     "ref": "WOI p. 30"
+    },
+    {
+     "name": "Sovereignty epithet",
+     "text": "The litany of heroic deeds left in your wake has caused your divine spark to blaze bright enough that it now illuminates your legacy. Choose one of the following epithets, which grants you an ability you can use when you Spark Transcendence. You can benefit from no more than one epithet ability each time you Spark Transcendence. Healer of the World Your legacy is written in the lives you save. In your presence, coughs cease and aches abate, as a soft glow fills any living being in your presence. Magic flowing from one hand stitches wounds, and vigor ebbs from the other. After you Spark Transcendence, choose any number of willing or unconscious creatures in a 30-foot emanation. Each of these creatures that’s dying loses the dying condition and remains unconscious at 0 Hit Points, and each one that isn’t dying gains 10 temporary Hit Points that last until the start of your next turn. This is a healing vitality effect. Teacher of Heroes Those who make great names for themselves as heroes are called upon to train those who follow them, and such is your destiny—to be remembered not through your own deeds but through the progeny who you hope will one day surpass you. (more in the book)",
+     "ref": "WOI p. 30"
+    }
+   ]
+  },
+  {
+   "level": 16,
+   "features": []
+  },
+  {
+   "level": 17,
+   "ranks": {
+    "class_dc": 3,
+    "perception": 3
+   },
+   "features": [
+    {
+     "name": "Deific mastery",
+     "text": "You have achieved full mastery over your divine spark as its power flows through your body and ikons. Your proficiency rank for your exemplar class DC increases to master.",
+     "ref": "WOI p. 30"
+    },
+    {
+     "name": "Perception mastery",
+     "text": "Through your adventures, you’ve developed keen awareness and attention to detail, the better to watch over your wards and keep an eye out for monsters and other threats. Your proficiency rank for Perception increases to master.",
+     "ref": "WOI p. 30"
+    }
+   ]
+  },
+  {
+   "level": 18,
+   "features": []
+  },
+  {
+   "level": 19,
+   "ranks": {
+    "light": 3,
+    "medium": 3,
+    "unarmored": 3
+   },
+   "features": [
+    {
+     "name": "Burnished armor mastery",
+     "text": "Your armor shines with divine light, flawless and unyielding. Your proficiency ranks for light armor, medium armor, and unarmored defense increase to master. 34 Exemplar Feats At every level that you gain an exemplar feat, you can select one of the following feats. You must satisfy any prerequisites before selecting the feat.",
+     "ref": "WOI p. 30"
+    }
+   ]
+  },
+  {
+   "level": 20,
+   "features": []
+  }
+ ]
+}

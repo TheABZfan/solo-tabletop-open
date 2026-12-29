@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "monster-ghoul",
+  "name": "Ghoul",
+  "art": {
+    "kind": "svg",
+    "shape": "circle",
+    "color": "#2e2e36",
+    "accent": "#5e5e6e",
+    "pattern": "ring",
+    "glyph": "skull",
+    "initials": "G",
+    "side": "enemy"
+  },
+  "monster": "Ghoul"
+}

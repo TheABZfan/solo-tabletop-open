@@ -1,0 +1,24 @@
+{
+  "id": "dnd5e-2024",
+  "name": "5e (2024 rules)",
+  "version": "0.2.0",
+  "gmBrief": "gm-brief.md",
+  "briefVersion": 53,
+  "templates": [
+    {
+      "id": "starter",
+      "name": "Starter adventure",
+      "description": "The Drowned Lantern: a tavern with a bandit ambush, a dark cellar with fog of war, the town of Millbrook with a shop, and a region map. A level 3 Ranger and a companion are ready to play.",
+      "dir": "template",
+      "notes": "starter-notes.md"
+    },
+    {
+      "id": "blank",
+      "name": "Blank campaign",
+      "description": "An empty table. The GM starts with a short session zero: what you want to play, building your character with you, then the first scene.",
+      "dir": "template-blank",
+      "notes": "blank-notes.md"
+    }
+  ],
+  "worldNotes": "world-notes.md"
+}

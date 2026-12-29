@@ -1,0 +1,1018 @@
+{
+ "backgrounds": [
+  {
+   "id": "acolyte",
+   "name": "Acolyte",
+   "book": "PC",
+   "page": 85,
+   "boosts": [
+    "int",
+    "wis"
+   ],
+   "skills": [
+    "Religion"
+   ],
+   "lore": "Scribing Lore",
+   "feat": "Student of the Canon",
+   "text": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou’re trained in the Religion skill and the Scribing Lore skill. You gain the Student of the Canon skill feat."
+  },
+  {
+   "id": "acrobat",
+   "name": "Acrobat",
+   "book": "PC",
+   "page": 85,
+   "boosts": [
+    "str",
+    "dex"
+   ],
+   "skills": [
+    "Acrobatics"
+   ],
+   "lore": "Circus Lore",
+   "feat": "Steady Balance",
+   "text": "Choose two attribute boosts. One must be to Strength or Dexterity, and one is a free attribute boost.\n\nYou’re trained in the Acrobatics skill and the Circus Lore skill. You gain the Steady Balance skill feat."
+  },
+  {
+   "id": "animal-whisperer",
+   "name": "Animal Whisperer",
+   "book": "PC",
+   "page": 85,
+   "boosts": [
+    "wis",
+    "cha"
+   ],
+   "skills": [
+    "Nature"
+   ],
+   "lore": "Plains Lore",
+   "feat": "Train Animal",
+   "text": "Choose two attribute boosts. One must be to Wisdom or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Nature skill and a Lore skill related to one terrain inhabited by animals you like (such as Plains Lore or Swamp Lore). You gain the Train Animal skill feat."
+  },
+  {
+   "id": "artisan",
+   "name": "Artisan",
+   "book": "PC",
+   "page": 85,
+   "boosts": [
+    "str",
+    "int"
+   ],
+   "skills": [
+    "Crafting"
+   ],
+   "lore": "Guild Lore",
+   "feat": "Specialty Crafting",
+   "text": "Choose two attribute boosts. One must be to Strength or Intelligence, and one is a free attribute boost. You’re trained in the Crafting skill and the Guild Lore skill. You gain the Specialty Crafting skill feat."
+  },
+  {
+   "id": "artist",
+   "name": "Artist",
+   "book": "PC",
+   "page": 85,
+   "boosts": [
+    "dex",
+    "cha"
+   ],
+   "skills": [
+    "Crafting"
+   ],
+   "lore": "Art Lore",
+   "feat": "Specialty Crafting",
+   "text": "Choose two attribute boosts. One must be to Dexterity or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Crafting skill and the Art Lore skill. You gain the Specialty Crafting skill feat."
+  },
+  {
+   "id": "bandit",
+   "name": "Bandit",
+   "book": "PC",
+   "page": 85,
+   "boosts": [
+    "dex",
+    "cha"
+   ],
+   "skills": [
+    "Intimidation"
+   ],
+   "lore": "Desert Lore",
+   "feat": "Group Coercion",
+   "text": "Choose two ability boosts. One must be to Dexterity or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Intimidation skill and a Lore skill related to the terrain you worked in (such as Desert Lore or Plains Lore). You gain the Group Coercion skill feat."
+  },
+  {
+   "id": "barkeep",
+   "name": "Barkeep",
+   "book": "PC",
+   "page": 85,
+   "boosts": [
+    "con",
+    "cha"
+   ],
+   "skills": [
+    "Diplomacy"
+   ],
+   "lore": "Alcohol Lore",
+   "feat": "Hobnobber",
+   "text": "Choose two attribute boosts. One must be to Constitution or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Diplomacy skill and the Alcohol Lore skill. You gain the Hobnobber skill feat."
+  },
+  {
+   "id": "barrister",
+   "name": "Barrister",
+   "book": "PC",
+   "page": 86,
+   "boosts": [
+    "int",
+    "cha"
+   ],
+   "skills": [
+    "Diplomacy"
+   ],
+   "lore": "Legal Lore",
+   "feat": "Group Impression",
+   "text": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Diplomacy skill and the Legal Lore skill. You gain the Group Impression skill feat."
+  },
+  {
+   "id": "bounty-hunter",
+   "name": "Bounty Hunter",
+   "book": "PC",
+   "page": 86,
+   "boosts": [
+    "str",
+    "wis"
+   ],
+   "skills": [
+    "Survival"
+   ],
+   "lore": "Legal Lore",
+   "feat": "Experienced Tracker",
+   "text": "Choose two attribute boosts. One must be to Strength or Wisdom, and one is a free attribute boost.\n\nYou’re trained in the Survival skill and the Legal Lore skill. You gain the Experienced Tracker skill feat."
+  },
+  {
+   "id": "charlatan",
+   "name": "Charlatan",
+   "book": "PC",
+   "page": 86,
+   "boosts": [
+    "int",
+    "cha"
+   ],
+   "skills": [
+    "Deception"
+   ],
+   "lore": "Underworld Lore",
+   "feat": "Charming Liar",
+   "text": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Deception skill and the Underworld\n\nLore skill. You gain the Charming Liar skill feat."
+  },
+  {
+   "id": "cook",
+   "name": "Cook",
+   "book": "PC",
+   "page": 86,
+   "boosts": [
+    "con",
+    "int"
+   ],
+   "skills": [
+    "Survival"
+   ],
+   "lore": "Cooking Lore",
+   "feat": "Seasoned",
+   "text": "Choose two attribute boosts. One must be to Constitution or Intelligence, and one is a free attribute boost. You’re trained in the Survival skill, and the Cooking Lore skill. You gain the Seasoned skill feat."
+  },
+  {
+   "id": "criminal",
+   "name": "Criminal",
+   "book": "PC",
+   "page": 86,
+   "boosts": [
+    "dex",
+    "int"
+   ],
+   "skills": [
+    "Stealth"
+   ],
+   "lore": "Underworld Lore",
+   "feat": "Experienced Smuggler",
+   "text": "Choose two attribute boosts. One must be to Dexterity or Intelligence, and one is a free attribute boost. You’re trained in the Stealth skill and the Underworld Lore skill. You gain the Experienced Smuggler skill feat."
+  },
+  {
+   "id": "cultist",
+   "name": "Cultist",
+   "book": "PC",
+   "page": 87,
+   "boosts": [
+    "int",
+    "cha"
+   ],
+   "skills": [
+    "Occultism"
+   ],
+   "lore": "Lore of your choice (see text)",
+   "feat": "Schooled in Secrets",
+   "text": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Occultism skill, and a Lore skill related to your deity or cult. You gain the Schooled in Secrets skill feat."
+  },
+  {
+   "id": "detective",
+   "name": "Detective",
+   "book": "PC",
+   "page": 87,
+   "boosts": [
+    "int",
+    "wis"
+   ],
+   "skills": [
+    "Society"
+   ],
+   "lore": "Underworld Lore",
+   "feat": "Streetwise",
+   "text": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou’re trained in the Society skill and the Underworld Lore skill. You gain the Streetwise skill feat."
+  },
+  {
+   "id": "emissary",
+   "name": "Emissary",
+   "book": "PC",
+   "page": 87,
+   "boosts": [
+    "int",
+    "cha"
+   ],
+   "skills": [
+    "Society"
+   ],
+   "lore": "Lore of your choice (see text)",
+   "feat": "Multilingual",
+   "text": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Society skill and a Lore skill related to one city you’ve visited often. You gain the Multilingual skill feat."
+  },
+  {
+   "id": "entertainer",
+   "name": "Entertainer",
+   "book": "PC",
+   "page": 87,
+   "boosts": [
+    "dex",
+    "cha"
+   ],
+   "skills": [
+    "Performance"
+   ],
+   "lore": "Theater Lore",
+   "feat": "Fascinating Performance",
+   "text": "Choose two attribute boosts. One must be to Dexterity or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Performance skill and the Theater Lore skill. You gain the Fascinating Performance skill feat."
+  },
+  {
+   "id": "farmhand",
+   "name": "Farmhand",
+   "book": "PC",
+   "page": 87,
+   "boosts": [
+    "con",
+    "wis"
+   ],
+   "skills": [
+    "Athletics"
+   ],
+   "lore": "Farming Lore",
+   "feat": "Assurance",
+   "text": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.\n\nYou’re trained in the Athletics skill and the Farming Lore skill. You gain the Assurance skill feat with Athletics."
+  },
+  {
+   "id": "field-medic",
+   "name": "Field Medic",
+   "book": "PC",
+   "page": 87,
+   "boosts": [
+    "con",
+    "wis"
+   ],
+   "skills": [
+    "Medicine"
+   ],
+   "lore": "Warfare Lore",
+   "feat": "Battle Medicine",
+   "text": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.\n\nYou’re trained in the Medicine skill and the Warfare Lore skill. You gain the Battle Medicine skill feat."
+  },
+  {
+   "id": "fortune-teller",
+   "name": "Fortune Teller",
+   "book": "PC",
+   "page": 87,
+   "boosts": [
+    "int",
+    "cha"
+   ],
+   "skills": [
+    "Occultism"
+   ],
+   "lore": "Fortune-Telling Lore",
+   "feat": "Oddity Identification",
+   "text": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Occultism skill and the Fortune-Telling\n\nLore skill. You gain the Oddity Identification skill feat."
+  },
+  {
+   "id": "gambler",
+   "name": "Gambler",
+   "book": "PC",
+   "page": 87,
+   "boosts": [
+    "dex",
+    "cha"
+   ],
+   "skills": [
+    "Deception"
+   ],
+   "lore": "Games Lore",
+   "feat": "Lie to Me",
+   "text": "Choose two attribute boosts. One must be to Dexterity or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Deception skill and the Games Lore skill. You gain the Lie to Me skill feat."
+  },
+  {
+   "id": "gladiator",
+   "name": "Gladiator",
+   "book": "PC",
+   "page": 87,
+   "boosts": [
+    "str",
+    "cha"
+   ],
+   "skills": [
+    "Performance"
+   ],
+   "lore": "Gladiatorial Lore",
+   "feat": "Impressive Performance",
+   "text": "Choose two attribute boosts. One must be to Strength or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Performance skill and the Gladiatorial\n\nLore skill. You gain the Impressive Performance skill feat."
+  },
+  {
+   "id": "guard",
+   "name": "Guard",
+   "book": "PC",
+   "page": 87,
+   "boosts": [
+    "str",
+    "cha"
+   ],
+   "skills": [
+    "Intimidation"
+   ],
+   "lore": "Legal Lore",
+   "feat": "Quick Coercion",
+   "text": "Choose two attribute boosts. One must be to Strength or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Intimidation skill and the Legal Lore or Warfare Lore skill. You gain the Quick Coercion skill feat."
+  },
+  {
+   "id": "herbalist",
+   "name": "Herbalist",
+   "book": "PC",
+   "page": 87,
+   "boosts": [
+    "con",
+    "wis"
+   ],
+   "skills": [
+    "Nature"
+   ],
+   "lore": "Herbalism Lore",
+   "feat": "Natural Medicine",
+   "text": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.\n\nYou’re trained in the Nature skill and the Herbalism Lore skill. You gain the Natural Medicine skill feat."
+  },
+  {
+   "id": "hermit",
+   "name": "Hermit",
+   "book": "PC",
+   "page": 88,
+   "boosts": [
+    "con",
+    "int"
+   ],
+   "skills": [
+    "Nature",
+    "Occultism"
+   ],
+   "lore": "Cave Lore",
+   "feat": "Dubious Knowledge",
+   "text": "Choose two attribute boosts. One must be to Constitution or Intelligence, and one is a free attribute boost. You’re trained in the Nature or Occultism skill, plus a Lore skill related to the terrain you lived in as a hermit (such as Cave\n\nLore or Desert Lore). You gain the Dubious Knowledge skill feat."
+  },
+  {
+   "id": "hunter",
+   "name": "Hunter",
+   "book": "PC",
+   "page": 88,
+   "boosts": [
+    "dex",
+    "wis"
+   ],
+   "skills": [
+    "Survival"
+   ],
+   "lore": "Tanning Lore",
+   "feat": "Survey Wildlife",
+   "text": "Choose two attribute boosts. One must be to Dexterity or Wisdom, and one is a free attribute boost.\n\nYou’re trained in the Survival skill and the Tanning Lore skill. You gain the Survey Wildlife skill feat."
+  },
+  {
+   "id": "laborer",
+   "name": "Laborer",
+   "book": "PC",
+   "page": 88,
+   "boosts": [
+    "str",
+    "con"
+   ],
+   "skills": [
+    "Athletics"
+   ],
+   "lore": "Labor Lore",
+   "feat": "Hefty Hauler",
+   "text": "Choose two attribute boosts. One must be to Strength or Constitution, and one is a free attribute boost. You’re trained in the Athletics skill and the Labor Lore skill. You gain the Hefty Hauler skill feat."
+  },
+  {
+   "id": "martial-disciple",
+   "name": "Martial Disciple",
+   "book": "PC",
+   "page": 88,
+   "boosts": [
+    "str",
+    "dex"
+   ],
+   "skills": [],
+   "lore": null,
+   "feat": "Cat Fall if you chose Acrobatics or Quick Jump if you chose Athletics",
+   "text": "Choose two attribute boosts. One\n\nmust be to Strength or Dexterity, and\n\none is a free attribute boost.\n\nYou’re trained in your choice\n\nof the Acrobatics or Athletics\n\nskill. You gain a skill feat: Cat\n\nFall if you chose Acrobatics\n\nor Quick Jump if you chose\n\nAthletics. You’re also trained in\n\nthe Warfare Lore skill.",
+   "skillChoice": [
+    "Acrobatics",
+    "Athletics"
+   ]
+  },
+  {
+   "id": "merchant",
+   "name": "Merchant",
+   "book": "PC",
+   "page": 88,
+   "boosts": [
+    "int",
+    "cha"
+   ],
+   "skills": [
+    "Diplomacy"
+   ],
+   "lore": "Mercantile Lore",
+   "feat": "Bargain Hunter",
+   "text": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Diplomacy skill and the Mercantile Lore skill. You gain the Bargain Hunter skill feat."
+  },
+  {
+   "id": "miner",
+   "name": "Miner",
+   "book": "PC",
+   "page": 88,
+   "boosts": [
+    "str",
+    "wis"
+   ],
+   "skills": [
+    "Survival"
+   ],
+   "lore": "Mining Lore",
+   "feat": "Terrain Expertise",
+   "text": "Choose two attribute boosts. One must be to Strength or Wisdom, and one is a free attribute boost.\n\nYou’re trained in the Survival skill and the Mining Lore skill. You gain the Terrain Expertise skill feat with underground terrain."
+  },
+  {
+   "id": "noble",
+   "name": "Noble",
+   "book": "PC",
+   "page": 88,
+   "boosts": [
+    "int",
+    "cha"
+   ],
+   "skills": [
+    "Society"
+   ],
+   "lore": "Genealogy Lore",
+   "feat": "Courtly Graces",
+   "text": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Society skill and your choice of the Genealogy Lore or Heraldry Lore skill. You gain the Courtly Graces skill feat."
+  },
+  {
+   "id": "nomad",
+   "name": "Nomad",
+   "book": "PC",
+   "page": 89,
+   "boosts": [
+    "con",
+    "wis"
+   ],
+   "skills": [
+    "Survival"
+   ],
+   "lore": "Desert Lore",
+   "feat": "Assurance",
+   "text": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.\n\nYou’re trained in the Survival skill and a Lore skill related to one terrain you traveled in (such as Desert Lore or Swamp\n\nLore). You gain the Assurance skill feat with Survival."
+  },
+  {
+   "id": "prisoner",
+   "name": "Prisoner",
+   "book": "PC",
+   "page": 89,
+   "boosts": [
+    "str",
+    "con"
+   ],
+   "skills": [
+    "Stealth"
+   ],
+   "lore": "Underworld Lore",
+   "feat": "Experienced Smuggler",
+   "text": "Choose two attribute boosts. One must be to Strength or Constitution, and one is a free attribute boost. You’re trained in the Stealth skill and the Underworld Lore skill. You gain the Experienced Smuggler skill feat."
+  },
+  {
+   "id": "raised-by-belief",
+   "name": "Raised by Belief",
+   "book": "PC",
+   "page": 89,
+   "boosts": null,
+   "skills": [],
+   "lore": "",
+   "feat": null,
+   "text": "Choose two attribute boosts. One must be to an attribute specified in your deity’s Divine Attribute and the other is a free attribute boost.\n\nYou’re trained in the deity’s listed Divine Skill and gain the Assurance feat with that skill."
+  },
+  {
+   "id": "sailor",
+   "name": "Sailor",
+   "book": "PC",
+   "page": 89,
+   "boosts": [
+    "str",
+    "dex"
+   ],
+   "skills": [
+    "Athletics"
+   ],
+   "lore": "Sailing Lore",
+   "feat": "Underwater Marauder",
+   "text": "Choose two attribute boosts. One must be to Strength or Dexterity, and one is a free attribute boost.\n\nYou’re trained in the Athletics skill and the Sailing Lore skill. You gain the Underwater Marauder skill feat."
+  },
+  {
+   "id": "scholar",
+   "name": "Scholar",
+   "book": "PC",
+   "page": 89,
+   "boosts": [
+    "int",
+    "wis"
+   ],
+   "skills": [],
+   "lore": "Academia Lore",
+   "feat": "Assurance",
+   "text": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou’re trained in your choice of the Arcana, Nature, Occultism, or Religion skill, and gain the Assurance skill feat in your chosen skill. You’re also trained in the Academia Lore skill.",
+   "skillChoice": [
+    "Arcana",
+    "Nature",
+    "Occultism",
+    "Religion"
+   ]
+  },
+  {
+   "id": "scout",
+   "name": "Scout",
+   "book": "PC",
+   "page": 89,
+   "boosts": [
+    "dex",
+    "wis"
+   ],
+   "skills": [
+    "Survival"
+   ],
+   "lore": "Forest Lore",
+   "feat": "Forager",
+   "text": "Choose two attribute boosts. One must be to Dexterity or Wisdom, and one is a free attribute boost.\n\nYou’re trained in the Survival skill and a Lore skill related to one terrain you scouted in (such as Forest Lore or Cavern\n\nLore). You gain the Forager skill feat."
+  },
+  {
+   "id": "street-urchin",
+   "name": "Street Urchin",
+   "book": "PC",
+   "page": 89,
+   "boosts": [
+    "dex",
+    "con"
+   ],
+   "skills": [
+    "Thievery"
+   ],
+   "lore": "",
+   "feat": "Pickpocket",
+   "text": "Choose two attribute boosts. One must be to Dexterity or Constitution, and one is a free attribute boost.\n\nLore). You gain the Pickpocket skill feat."
+  },
+  {
+   "id": "teacher",
+   "name": "Teacher",
+   "book": "PC",
+   "page": 89,
+   "boosts": [
+    "int",
+    "wis"
+   ],
+   "skills": [],
+   "lore": "Academia Lore",
+   "feat": "Experienced Professional",
+   "text": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou’re trained in your choice of either the Performance or Society skill, as well as the Academia Lore skill. You gain the Experienced Professional skill feat.",
+   "skillChoice": [
+    "Performance",
+    "Society"
+   ]
+  },
+  {
+   "id": "tinker",
+   "name": "Tinker",
+   "book": "PC",
+   "page": 89,
+   "boosts": [
+    "dex",
+    "int"
+   ],
+   "skills": [
+    "Crafting"
+   ],
+   "lore": "Engineering Lore",
+   "feat": "Specialty Crafting",
+   "text": "Choose two attribute boosts. One must be to Dexterity or Intelligence, and one is a free attribute boost. You’re trained in the Crafting skill and the Engineering Lore skill. You gain the Specialty Crafting skill feat."
+  },
+  {
+   "id": "warrior",
+   "name": "Warrior",
+   "book": "PC",
+   "page": 89,
+   "boosts": [
+    "str",
+    "con"
+   ],
+   "skills": [
+    "Intimidation"
+   ],
+   "lore": "Warfare Lore",
+   "feat": "Intimidating Glare",
+   "text": "Choose two attribute boosts. One must be to Strength or Constitution, and one is a free attribute boost. You’re trained in the Intimidation skill and the Warfare Lore skill. You gain the Intimidating Glare skill feat."
+  },
+  {
+   "id": "astrologer",
+   "name": "Astrologer",
+   "book": "PC2",
+   "page": 51,
+   "boosts": [
+    "int",
+    "wis"
+   ],
+   "skills": [
+    "Occultism"
+   ],
+   "lore": "Astrology Lore",
+   "feat": "Oddity Identification",
+   "text": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou’re trained in the Occultism skill and the Astrology Lore skill. You gain the Oddity Identification skill feat."
+  },
+  {
+   "id": "barber",
+   "name": "Barber",
+   "book": "PC2",
+   "page": 51,
+   "boosts": [
+    "dex",
+    "wis"
+   ],
+   "skills": [
+    "Medicine"
+   ],
+   "lore": "Surgery Lore",
+   "feat": "Risky Surgery",
+   "text": "Choose two attribute boosts. One must be to Dexterity or Wisdom, and one is a free attribute boost.\n\nYou’re trained in the Medicine skill and the Surgery Lore skill. You gain the Risky Surgery skill feat (page 233)."
+  },
+  {
+   "id": "bookkeeper",
+   "name": "Bookkeeper",
+   "book": "PC2",
+   "page": 51,
+   "boosts": [
+    "int",
+    "wis"
+   ],
+   "skills": [
+    "Society"
+   ],
+   "lore": "Accounting Lore",
+   "feat": "Eye for Numbers",
+   "text": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou’re trained in the Society skill and the Accounting Lore skill. You gain the Eye for Numbers skill feat (page 230)."
+  },
+  {
+   "id": "courier",
+   "name": "Courier",
+   "book": "PC2",
+   "page": 51,
+   "boosts": [
+    "dex",
+    "int"
+   ],
+   "skills": [
+    "Society"
+   ],
+   "lore": "Lore of your choice (see text)",
+   "feat": "Glean Contents",
+   "text": "Choose two attribute boosts. One must be to Dexterity or Intelligence, and one is a free attribute boost. You’re trained in the Society skill and the Lore skill for your city of origin. You gain the Glean Contents skill feat (page 231)."
+  },
+  {
+   "id": "driver",
+   "name": "Driver",
+   "book": "PC2",
+   "page": 51,
+   "boosts": [
+    "str",
+    "dex"
+   ],
+   "skills": [
+    "Acrobatics"
+   ],
+   "lore": "Piloting Lore",
+   "feat": "Assurance",
+   "text": "Choose two attribute boosts. One must be to Strength or Dexterity, and one is a free attribute boost.\n\nYou’re trained in the Acrobatics skill and the Piloting Lore skill. You gain the Assurance skill feat with Piloting Lore."
+  },
+  {
+   "id": "insurgent",
+   "name": "Insurgent",
+   "book": "PC2",
+   "page": 51,
+   "boosts": [
+    "str",
+    "wis"
+   ],
+   "skills": [
+    "Deception"
+   ],
+   "lore": "Warfare Lore",
+   "feat": "Lengthy Diversion",
+   "text": "Choose two attribute boosts. One must be to Strength or Wisdom, and one is a free attribute boost.\n\nYou’re trained in the Deception skill and the Warfare Lore skill. You gain the Lengthy Diversion skill feat."
+  },
+  {
+   "id": "outrider",
+   "name": "Outrider",
+   "book": "PC2",
+   "page": 51,
+   "boosts": [
+    "con",
+    "wis"
+   ],
+   "skills": [
+    "Nature"
+   ],
+   "lore": "Plains Lore",
+   "feat": "Express Rider",
+   "text": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.\n\nYou’re trained in the Nature skill and the Plains Lore skill. You gain the Express Rider skill feat (page 230)."
+  },
+  {
+   "id": "pilgrim",
+   "name": "Pilgrim",
+   "book": "PC2",
+   "page": 51,
+   "boosts": [
+    "wis",
+    "cha"
+   ],
+   "skills": [
+    "Religion"
+   ],
+   "lore": "Lore of your choice (see text)",
+   "feat": "Pilgrim’s Token",
+   "text": "Choose two attribute boosts. One must be to Wisdom or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Religion skill and the Lore skill for your patron deity. You gain the Pilgrim’s Token skill feat (page 232)."
+  },
+  {
+   "id": "refugee",
+   "name": "Refugee",
+   "book": "PC2",
+   "page": 51,
+   "boosts": [
+    "con",
+    "wis"
+   ],
+   "skills": [
+    "Society"
+   ],
+   "lore": "Lore of your choice (see text)",
+   "feat": "Streetwise",
+   "text": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.\n\nYou’re trained in the Society skill and a Lore skill related to the settlement you came from. You gain the Streetwise skill feat."
+  },
+  {
+   "id": "root-worker",
+   "name": "Root Worker",
+   "book": "PC2",
+   "page": 52,
+   "boosts": [
+    "int",
+    "wis"
+   ],
+   "skills": [
+    "Occultism"
+   ],
+   "lore": "Herbalism Lore",
+   "feat": "Root Magic",
+   "text": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou’re trained in the Occultism skill and the Herbalism Lore skill. You gain the Root Magic skill feat (page 233)."
+  },
+  {
+   "id": "saboteur",
+   "name": "Saboteur",
+   "book": "PC2",
+   "page": 52,
+   "boosts": [
+    "str",
+    "dex"
+   ],
+   "skills": [
+    "Thievery"
+   ],
+   "lore": "Engineering Lore",
+   "feat": "Concealing Legerdemain",
+   "text": "Choose two attribute boosts. One must be to Strength or Dexterity, and one is a free attribute boost.\n\nYou’re trained in the Thievery skill and the Engineering Lore skill. You gain the Concealing Legerdemain skill feat (page 228)."
+  },
+  {
+   "id": "scavenger",
+   "name": "Scavenger",
+   "book": "PC2",
+   "page": 52,
+   "boosts": [
+    "int",
+    "wis"
+   ],
+   "skills": [
+    "Survival"
+   ],
+   "lore": "Lore of your choice (see text)",
+   "feat": "Forager",
+   "text": "Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a free attribute boost.\n\nYou’re trained in the Survival skill and a Lore skill for the settlement you grew up scavenging in.\n\nYou gain the Forager skill feat."
+  },
+  {
+   "id": "servant",
+   "name": "Servant",
+   "book": "PC2",
+   "page": 52,
+   "boosts": [
+    "dex",
+    "cha"
+   ],
+   "skills": [
+    "Society"
+   ],
+   "lore": "Labor Lore",
+   "feat": "Read Lips",
+   "text": "Choose two attribute boosts. One must be to Dexterity or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Society skill and the Labor Lore skill. You gain the Read Lips skill feat."
+  },
+  {
+   "id": "squire",
+   "name": "Squire",
+   "book": "PC2",
+   "page": 52,
+   "boosts": [
+    "str",
+    "con"
+   ],
+   "skills": [
+    "Athletics"
+   ],
+   "lore": "Heraldry Lore",
+   "feat": "Armor Assist",
+   "text": "Choose two attribute boosts. One must be to Strength or Constitution, and one is a free attribute boost. You’re trained in the Athletics skill and your choice of the Heraldry Lore or Warfare Lore skill. You gain the Armor Assist skill feat (page 227)."
+  },
+  {
+   "id": "tax-collector",
+   "name": "Tax Collector",
+   "book": "PC2",
+   "page": 52,
+   "boosts": [
+    "str",
+    "cha"
+   ],
+   "skills": [
+    "Intimidation"
+   ],
+   "lore": "Lore of your choice (see text)",
+   "feat": "Quick Coercion",
+   "text": "Choose two attribute boosts. One must be to Strength or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Intimidation skill and the Lore skill for the settlement that employed you. You gain the Quick Coercion skill feat."
+  },
+  {
+   "id": "ward",
+   "name": "Ward",
+   "book": "PC2",
+   "page": 52,
+   "boosts": [
+    "con",
+    "cha"
+   ],
+   "skills": [
+    "Performance"
+   ],
+   "lore": "Genealogy Lore",
+   "feat": "Fascinating Performance",
+   "text": "Choose two attribute boosts. One must be to Constitution or Charisma, and one is a free attribute boost.\n\nYou’re trained in the Performance skill and the Genealogy\n\nLore skill. You gain the Fascinating Performance skill feat. TAX COLLECTOR'S TOOLS"
+  },
+  {
+   "id": "amnesiac",
+   "name": "Amnesiac",
+   "book": "PC2",
+   "page": 53,
+   "boosts": null,
+   "skills": [],
+   "lore": null,
+   "feat": null,
+   "text": "Your background is... well... honestly, you can’t remember! You might have inklings deep within your mind, undercurrents of unusual emotions or unexpected responses to certain people or situations, but ultimately you don’t know who you once were. You might be adventuring specifically to help discover yourself. It’s up to you and the GM how to handle the truth of your character’s backstory. You could leave it to the GM so it’s a secret, work together with the GM, or even choose to leave it undecided until later. In any case, you and your GM should determine a few noteworthy details about your character or their belongings to get the first clues to your past. You gain three free attribute boosts. You choose two, and the GM chooses the third based on their first inklings of your character’s possible history.",
+   "rarity": "rare"
+  },
+  {
+   "id": "blessed",
+   "name": "Blessed",
+   "book": "PC2",
+   "page": 53,
+   "boosts": [
+    "wis",
+    "cha"
+   ],
+   "skills": [],
+   "lore": null,
+   "feat": null,
+   "text": "Choose two attribute boosts. One must be to Wisdom or Charisma, and one is a free attribute boost.\n\nEither you can cast guidance as a divine innate spell at will, or you gain a similar blessing determined by the GM.",
+   "rarity": "rare"
+  },
+  {
+   "id": "cursed",
+   "name": "Cursed",
+   "book": "PC2",
+   "page": 53,
+   "boosts": [
+    "int",
+    "cha"
+   ],
+   "skills": [],
+   "lore": null,
+   "feat": null,
+   "text": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou are trained in Occultism and Curse Lore. You gain the Warding Sign reaction. You and the GM should determine the full effects of the curse, though you’ve staved most of them off for now. The GM determines the curse’s lingering manifestations on you, which usually include at least a constant or very frequent thematic effect and occasional more dangerous effects.\n\nWarding Sign [reaction] (concentrate) Frequency once per minute;\n\nTrigger You attempt a saving throw against a magical effect, but you haven’t rolled yet; Effect You call on the power of a personal, eldritch sign of protection, which flares brightly before slowly fading. You gain a +2 circumstance bonus to the triggering saving throw, or a +3 circumstance bonus if the effect is a curse.",
+   "rarity": "rare"
+  },
+  {
+   "id": "feral-child",
+   "name": "Feral Child",
+   "book": "PC2",
+   "page": 53,
+   "boosts": null,
+   "skills": [],
+   "lore": null,
+   "feat": null,
+   "text": "You spent your youth in the wilderness, living close to or perhaps raised by animals. You have a close, mystical connection with these animals and gained certain abilities from them, though this limited your well-roundedness in mental pursuits. Choose one attribute boost. It must be to Strength, Dexterity, or Constitution.\n\nYou are trained in Nature and Survival. You gain low-light vision (or darkvision if you already had low-light vision), imprecise scent with a range of 30 feet, and the Forager skill feat.",
+   "rarity": "rare"
+  },
+  {
+   "id": "feybound",
+   "name": "Feybound",
+   "book": "PC2",
+   "page": 53,
+   "boosts": [
+    "dex",
+    "cha"
+   ],
+   "skills": [],
+   "lore": null,
+   "feat": null,
+   "text": "Choose two attribute boosts. One must be to Dexterity or Charisma, and one is a free attribute boost.\n\nYou are trained in Fey Lore and gain the Fey’s Fortune free action. You gain an anathema as part of your pact with the fey. If you violate this anathema, you lose Fey’s Fortune until you receive the effects of a successful atone ritual using the Nature skill. The exact anathema is up to you and the GM, but the most common requirement is that you must fulfill a single request from any fey who knows your name.\n\nFey’s Fortune [free-action] (concentrate, fortune) Frequency once per day; Trigger You attempt a skill check and haven’t yet rolled;\n\nEffect Roll the skill check twice and use the better result.",
+   "rarity": "rare"
+  },
+  {
+   "id": "haunted",
+   "name": "Haunted",
+   "book": "PC2",
+   "page": 54,
+   "boosts": [
+    "wis",
+    "cha"
+   ],
+   "skills": [],
+   "lore": null,
+   "feat": null,
+   "text": "Choose two attribute boosts. One must be to Wisdom or Charisma, and one is a free attribute boost.\n\nYou are trained in Occultism and an additional skill in which the haunting entity is well-versed, determined by the GM. Any time you attempt a skill check for the entity’s skill, the GM can offer you a +1 circumstance bonus to the check, as though the entity were Aiding you. If you accept but fail the check, you are frightened 2 (frightened 4 on a critical failure). The initial frightened value can’t be reduced by effects that would reduce or prevent the condition (such as a fighter’s bravery). ROYALTY",
+   "rarity": "rare"
+  },
+  {
+   "id": "returned",
+   "name": "Returned",
+   "book": "PC2",
+   "page": 54,
+   "boosts": [
+    "con",
+    "wis"
+   ],
+   "skills": [],
+   "lore": null,
+   "feat": null,
+   "text": "Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a free attribute boost.",
+   "rarity": "rare"
+  },
+  {
+   "id": "royalty",
+   "name": "Royalty",
+   "book": "PC2",
+   "page": 54,
+   "boosts": [
+    "int",
+    "cha"
+   ],
+   "skills": [],
+   "lore": null,
+   "feat": "Courtly Graces",
+   "text": "Choose two attribute boosts. One must be to Intelligence or Charisma, and one is a free attribute boost.\n\nYou are trained in Society. You gain the Courtly Graces skill feat and can influence commoners in your family’s territory, as well as nobility anywhere. If you later gain the Leverage\n\nConnections skill feat (page 232), you automatically have common and noble connections within any community in your royal family’s territory and have noble connections in large communities outside your territory.",
+   "rarity": "rare"
+  }
+ ]
+}

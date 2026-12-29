@@ -1,0 +1,13 @@
+# Warped by Rage
+
+**Feat 12**  
+Traits: exemplar, ikon, morph  
+Source: WOI lines 3492-3510 (printed page 39)
+
+Usage imbued into a body or worn ikon Rage courses through your body, transforming you into a beast of battle. The imbued ikon gains the following abilities. Immanence You’re affected by a 4th-rank enlarge spell.
+
+You can choose to forgo this effect when your body ikon becomes empowered.
+
+Transcendence—Spasm of the Berserker [one-action] (transcendence) Your body warps beyond recognition into a powerful, one-eyed form. You’re affected by a 4th-rank enlarge spell and a 6th-rank moon frenzy spell, which both last until the end of your next turn. You can’t attempt to end the moon frenzy early.
+
+If this ikon becomes empowered again, you can extend Spasm of the Berserker’s duration until the end of your next turn. While you’re already affected by Spasm of the Berserker, the transcend action becomes a free action to extend its duration until the end of your next turn. 14TH LEVEL

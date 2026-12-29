@@ -1,0 +1,11 @@
+# Barrow’s Edge Weapon Ikon
+
+Source: WOI lines 3906-3942 (printed page 43)
+
+IKON
+
+Usage melee weapon that deals slashing or piercing damage
+
+This blade subtly rattles in its scabbard, as if it wants to be unsheathed so it can consume violence.
+
+Immanence The barrow’s edge deals 1 additional spirit damage per weapon damage die to a creature it Strikes. If the creature is below half its maximum Hit Points, the weapon deals 3 additional spirit damage per weapon damage dice instead. Barrow’s edge rattles more strongly when an enemy below half its maximum Hit Points is within the weapon’s reach to let you know a foe is verging closer to death. Transcendence—Drink of my Foes [one-action] (healing, transcendence, vitality) Requirements Your last action was a successful Strike with the barrow’s edge; Effect Your blade glows as it absorbs your foe’s vitality. You regain Hit Points equal to half the damage dealt.

@@ -1,0 +1,22 @@
+node_modules/
+out/
+dist/
+test-results/
+playwright-report/
+*.log
+.tmp-tests/
+__pycache__/
+
+# Never upload: secrets, PDFs, audio, campaign data
+.env
+.env.*
+*.pdf
+*.mp3
+*.wav
+*.ogg
+# The dice: our own cuts of free (CC0) recordings.
+!src/renderer/src/audio/dice/*.ogg
+*.flac
+Campaigns/
+settings.json
+mcp-info.json

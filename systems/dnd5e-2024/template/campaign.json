@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "name": "Test Campaign",
+  "system": "dnd5e-2024",
+  "template": "starter",
+  "currentScene": "tavern",
+  "rules": {
+    "diagonals": "5"
+  }
+}

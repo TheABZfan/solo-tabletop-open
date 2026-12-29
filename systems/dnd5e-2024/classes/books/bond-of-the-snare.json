@@ -1,0 +1,48 @@
+{
+ "schemaVersion": 1,
+ "id": "bond-of-the-snare",
+ "name": "Bond of the Snare",
+ "kind": "subclass",
+ "parent": "summoner",
+ "source": "The Summoner, playtest 3 (CC BY 4.0)",
+ "fullText": true,
+ "summary": "Control bond: It does not kill things. It keeps them. L3 Ensnaring Form, L7 Snarl of Thorns, L11 Binding Gaze, L15 Nothing Escapes, L20 The Worldbinder (the level 20 form while Avatar of the Beyond is active).",
+ "levels": {
+  "3": [
+   {
+    "name": "Ensnaring Form",
+    "text": "Your eidolon gains the Grasping Limbs aspect at no cost. Refund its points if it already has the aspect. A Serpentine eidolon can maintain two simultaneous Grapples with its coils.\n\n**Slowing strikes.** Twice on each of its turns, on separate hits, your eidolon can reduce the target's Speed by 10 feet until the end of that target's next turn. Apply both reductions to one creature for a total of 20 feet or slow two different creatures.\n\n**Reaction denial.** Once on each of its turns, when your eidolon hits a creature, it can prevent the target from taking Reactions until the start of the target's next turn. If your eidolon already has the target Grappled or Restrained when the attack hits, the effect lasts until the start of your next turn instead.",
+    "page": "SUM lines 630-637"
+   }
+  ],
+  "7": [
+   {
+    "name": "Snarl of Thorns",
+    "text": "When commanded, your eidolon can use its action to fill a 15-foot cube it can reach with webbing, roots or hooked shadows. Each zone lasts for 1 minute or until your eidolon is banished. You can use this feature a number of times equal to your Proficiency Bonus, regaining all expended uses when you finish a Long Rest.\n\n**Active zones.** You can maintain one zone at Summoner level 7, two at level 11 and three at level 15. Creating a zone beyond your limit ends the oldest one.\n\n**Inside the Snarl.** The area is Difficult Terrain. You and your eidolon are immune to all its effects. Your other allies have Advantage on saves against the Snarl but must still contend with the Difficult Terrain.\n\n**Getting caught.** A creature that enters a zone or starts its turn there must succeed on a Strength or Dexterity saving throw (its choice) against your spell save DC or have the Restrained condition. Forced movement counts as entering. Creating a zone around a creature doesn't trigger this save.\n\nA creature makes at most one initial save per turn across all your zones. Overlapping zones don't stack Difficult Terrain. A creature already Restrained by your Snarl makes escape saves only.\n\n**Breaking free.** A Restrained creature repeats the save at the end of each of its turns. It can also use its action to attempt an additional save. A success ends the restraint. The restraint also ends if the zone holding the creature ends or the creature leaves it.",
+    "page": "SUM lines 638-651"
+   }
+  ],
+  "11": [
+   {
+    "name": "Binding Gaze",
+    "text": "When your eidolon takes the Attack action, it can replace one attack with a gaze directed at one creature it can see within 30 feet. The target makes a Wisdom saving throw against your spell save DC. It has Disadvantage if it is Grappled or Restrained by your eidolon or its Snarl of Thorns.\n\nOn a failed save, the target is Incapacitated until the end of its next turn. On a success, its Speed is halved for the same duration. Once used, this feature can't be used again until you finish a Short or Long Rest.",
+    "page": "SUM lines 652-657"
+   }
+  ],
+  "15": [
+   {
+    "name": "Nothing Escapes",
+    "text": "**Containment.** A creature Grappled or Restrained by your eidolon or its Snarl of Thorns can't teleport or travel between planes by any means. At the start of each of its turns, it takes 1d6 + your Charisma modifier in Force damage, once regardless of how many qualifying effects apply.\n\n**Tactical Retrieval.** When a creature within 30 feet of your eidolon willingly moves away from it, you can use your Reaction to force it to make a Strength saving throw against your spell save DC. On a failure, pull it up to 30 feet towards your eidolon or towards the centre of one of your active Snarl of Thorns zones. The chosen centre must be within 30 feet of the creature. Pulling it into a zone triggers the normal entry rules, including the limit of one initial save per turn.\n\nYou can use Tactical Retrieval a number of times equal to your Proficiency Bonus, regaining all expended uses when you finish a Long Rest.",
+    "page": "SUM lines 658-665"
+   }
+  ],
+  "20": [
+   {
+    "name": "The Worldbinder",
+    "text": "*Black chains climb out of the shadows at your feet. Each link holds a sliver of distant sky. With a twist of your hand, you draw them tight.*\n\nWhile Avatar of the Beyond is active, you gain the following benefits.\n\n**Domain of Chains.** You radiate a 30-foot Emanation. Its area is Difficult Terrain for hostile creatures, who can't benefit from bonuses to their Speed while inside it. A hostile creature in the area that attempts to teleport or travel to another plane must succeed on a Charisma saving throw against your spell save DC or the attempt fails. Nothing Escapes still prevents travel outright for creatures it affects.\n\n**Grasp of the Beyond.** When you transform, and as a Bonus Action on subsequent turns, choose up to three creatures in your Domain of Chains. Each must succeed on a Strength saving throw against your spell save DC or be Restrained until the start of your next turn.\n\n**Inescapable Reach.** Your natural weapon reach increases by 10 feet. You can attempt to Grapple creatures of any size. Spectral limbs let you maintain up to three Grapples simultaneously without using your hands.\n\n**Crushing Prison.** A creature that starts its turn Grappled or Restrained by one or more of your Summoner features takes 3d10 Force damage. This replaces the damage from Nothing Escapes.",
+    "page": "SUM lines 666-679"
+   }
+  ]
+ },
+ "notes": "Revised Summoner (playtest draft 3), full text. Bond of the Snare: SUM lines 626-679."
+}

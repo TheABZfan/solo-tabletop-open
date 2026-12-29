@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "bandit-captain",
+  "name": "Captain Vessa Rook",
+  "kind": "npc",
+  "shown": false,
+  "subtitle": "Bandit Captain (Medium Humanoid, Neutral)",
+  "values": {
+    "level": 1,
+    "str": 15,
+    "dex": 16,
+    "con": 14,
+    "int": 14,
+    "wis": 11,
+    "cha": 14,
+    "str_save_prof": 1,
+    "dex_save_prof": 1,
+    "prof_athletics": 1,
+    "prof_deception": 1,
+    "ac": 15,
+    "speed": "30 ft.",
+    "senses": "Passive Perception 10",
+    "languages": "Common, Thieves' Cant",
+    "cr": "2 (XP 450; PB +2)"
+  },
+  "hp": { "current": 52, "max": 52, "temp": 0 },
+  "actions": [
+    { "id": "scimitar", "name": "Scimitar", "kind": "melee", "attack": 5, "damage": "1d6+3", "damageType": "slashing", "range": "5 ft." },
+    { "id": "pistol", "name": "Pistol", "kind": "ranged", "attack": 5, "damage": "1d10+3", "damageType": "piercing", "range": "30/90 ft." }
+  ],
+  "features": [
+    { "id": "multiattack", "name": "Multiattack", "kind": "action", "text": "Two attacks, using Scimitar and Pistol in any combination." },
+    { "id": "parry", "name": "Parry", "kind": "reaction", "text": "When hit by a melee attack roll while holding a weapon, she adds 2 to her AC against that attack, possibly causing it to miss." }
+  ],
+  "inventory": [
+    { "id": "pistol-item", "name": "Pistol", "qty": 1, "equipped": true },
+    { "id": "scimitar-item", "name": "Scimitar", "qty": 1, "equipped": true },
+    { "id": "studded-leather-armor", "name": "Studded Leather Armor", "qty": 1, "equipped": true }
+  ],
+  "notes": "",
+  "gmNotes": "Stat block: Bandit Captain, from the SRD 5.2. Waiting in the kitchen; wants the Lantern's cellar ledger."
+}

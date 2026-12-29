@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "start",
+  "name": "Where it begins",
+  "grid": { "cols": 20, "rows": 15, "feet": 5 },
+  "background": "grass",
+  "map": [
+    { "type": "rect", "from": "A8", "to": "T9", "kind": "floor", "fill": "dirt", "note": "A road" }
+  ],
+  "tokens": [
+    { "id": "pc", "art": "pc", "name": "Your character", "owner": "player", "cell": "J8", "color": "#d4a017", "sheet": "pc" }
+  ]
+}

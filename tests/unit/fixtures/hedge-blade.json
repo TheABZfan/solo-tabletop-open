@@ -1,0 +1,255 @@
+{
+ "schemaVersion": 1,
+ "id": "hedge-blade",
+ "name": "Hedge Blade",
+ "kind": "subclass",
+ "parent": "fighter",
+ "source": "Made for the tests",
+ "summary": "A fighter who picked up a little magic.",
+ "spellcasting": {
+  "ability": "int",
+  "progression": "third",
+  "list": "Wizard",
+  "cantrips": "Cantrips",
+  "prepared": "Prepared Spells",
+  "from": 3
+ },
+ "columns": {
+  "Cantrips": [
+   null,
+   null,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "Prepared Spells": [
+   null,
+   null,
+   3,
+   4,
+   4,
+   4,
+   5,
+   6,
+   6,
+   7,
+   8,
+   8,
+   9,
+   10,
+   10,
+   11,
+   11,
+   11,
+   12,
+   13
+  ]
+ },
+ "levels": {
+  "3": [
+   {
+    "name": "Spellcasting",
+    "text": "You cast a few Wizard spells with Intelligence.",
+    "choices": [
+     {
+      "kind": "cantrip",
+      "count": 2,
+      "label": "Choose 2 Wizard cantrips",
+      "list": "Wizard"
+     },
+     {
+      "kind": "spell",
+      "count": 3,
+      "label": "Choose 3 Wizard spells to prepare",
+      "list": "Wizard"
+     }
+    ]
+   },
+   {
+    "name": "Steel Focus",
+    "text": "Your weapon is your spellcasting focus."
+   }
+  ],
+  "7": [
+   {
+    "name": "Spell and Steel",
+    "text": "After casting a cantrip you may make one attack as a Bonus Action."
+   },
+   {
+    "name": "New spells",
+    "marker": true,
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Choose a Wizard spell to prepare",
+      "list": "Wizard"
+     }
+    ]
+   }
+  ],
+  "10": [
+   {
+    "name": "Marked Foe",
+    "text": "A creature you hit has Disadvantage on its next save against your spells."
+   },
+   {
+    "name": "New spells",
+    "marker": true,
+    "choices": [
+     {
+      "kind": "cantrip",
+      "count": 1,
+      "label": "Choose a new Wizard cantrip",
+      "list": "Wizard"
+     },
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Choose a Wizard spell to prepare",
+      "list": "Wizard"
+     }
+    ]
+   }
+  ],
+  "15": [
+   {
+    "name": "Quick Step",
+    "text": "When you use Action Surge, you can move 15 feet first."
+   }
+  ],
+  "18": [
+   {
+    "name": "Second Nature",
+    "text": "Spell and Steel also works after a level 1 or 2 spell."
+   }
+  ],
+  "4": [
+   {
+    "name": "New spells",
+    "marker": true,
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Choose a Wizard spell to prepare",
+      "list": "Wizard"
+     }
+    ]
+   }
+  ],
+  "8": [
+   {
+    "name": "New spells",
+    "marker": true,
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Choose a Wizard spell to prepare",
+      "list": "Wizard"
+     }
+    ]
+   }
+  ],
+  "11": [
+   {
+    "name": "New spells",
+    "marker": true,
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Choose a Wizard spell to prepare",
+      "list": "Wizard"
+     }
+    ]
+   }
+  ],
+  "13": [
+   {
+    "name": "New spells",
+    "marker": true,
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Choose a Wizard spell to prepare",
+      "list": "Wizard"
+     }
+    ]
+   }
+  ],
+  "14": [
+   {
+    "name": "New spells",
+    "marker": true,
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Choose a Wizard spell to prepare",
+      "list": "Wizard"
+     }
+    ]
+   }
+  ],
+  "16": [
+   {
+    "name": "New spells",
+    "marker": true,
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Choose a Wizard spell to prepare",
+      "list": "Wizard"
+     }
+    ]
+   }
+  ],
+  "19": [
+   {
+    "name": "New spells",
+    "marker": true,
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Choose a Wizard spell to prepare",
+      "list": "Wizard"
+     }
+    ]
+   }
+  ],
+  "20": [
+   {
+    "name": "New spells",
+    "marker": true,
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Choose a Wizard spell to prepare",
+      "list": "Wizard"
+     }
+    ]
+   }
+  ]
+ }
+}

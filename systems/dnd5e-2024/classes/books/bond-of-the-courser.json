@@ -1,0 +1,55 @@
+{
+ "schemaVersion": 1,
+ "id": "bond-of-the-courser",
+ "name": "Bond of the Courser",
+ "kind": "subclass",
+ "parent": "summoner",
+ "source": "The Summoner, playtest 3 (CC BY 4.0)",
+ "fullText": true,
+ "summary": "Mount bond: You never learned to fight. You learned to ride, and to let the thing under you do the rest. L3 Warbound, L5 Coordinated Assault, L7 Coordinated Charge, L11 Two as One, L15 Rider of the Outer Roads, L20 The Astral Vanguard (the level 20 form while Avatar of the Beyond is active).",
+ "levels": {
+  "3": [
+   {
+    "name": "Warbound",
+    "text": "You gain proficiency with medium armour, shields, and martial weapons. Your eidolon is always at least Large, can serve as a mount for you (and only you), and is treated as a controlled mount that never needs to be commanded to move while you ride it. You can use your Charisma modifier instead of Strength or Dexterity for the attack and damage rolls of melee weapons you wield while mounted on your eidolon.\n\nWhile mounted, you can still command your eidolon to Attack. It makes only one attack, regardless of Eidolon Onslaught or other features, except as allowed by Coordinated Assault or Eternal Rider.",
+    "page": "SUM lines 684-689"
+   }
+  ],
+  "5": [
+   {
+    "name": "Coordinated Assault",
+    "text": "While mounted on your eidolon, if you take the Attack action and command your eidolon to Attack on the same turn, divide three attacks between your two Attack actions. Choose two rider attacks and one mount attack, or one rider attack and two mount attacks. Make them in any order, splitting your mount's movement between them as you wish.\n\nIf you use your action to cast a spell instead of taking the Attack action, your mounted eidolon can still make just one attack when commanded. At level 11, Two as One lets you cast a spell within Coordinated Assault.",
+    "page": "SUM lines 690-695"
+   }
+  ],
+  "7": [
+   {
+    "name": "Coordinated Charge",
+    "text": "Once on each of your turns, after your eidolon moves at least 20 feet in a straight line while you ride it, the first hit either of you scores before the end of the turn deals an extra 1d8 damage of the attack's type. A Large or smaller target must succeed on a Strength saving throw against your spell save DC or fall Prone. A Bestial eidolon can apply its Charge damage to the same hit if eligible.\n\nYour eidolon can Disengage as part of its movement while mounted. Neither of you falls Prone when the other does.",
+    "page": "SUM lines 696-701"
+   }
+  ],
+  "11": [
+   {
+    "name": "Two as One",
+    "text": "Once on each of your turns, you can replace one of your rider attacks from Coordinated Assault with a Summoner spell that has a casting time of 1 action. All normal spell requirements apply, including components, spell slots and Concentration.\n\n| Rider | Mount |\n| --- | --- |\n| Two attacks, or one attack and one spell | One attack |\n| One attack or one spell | Two attacks |",
+    "page": "SUM lines 702-710"
+   }
+  ],
+  "15": [
+   {
+    "name": "Rider of the Outer Roads",
+    "text": "**Celestial Steed.** While you ride it, your eidolon gains a Fly Speed equal to its walking Speed or its existing Fly Speed, whichever is higher. It gains Hover. If it already has Hover, increase that Fly Speed by 20 feet instead. It can move across water and other liquids as though they were solid ground.\n\n**Mutual Defence.** While mounted, when an attack hits either of you, you can use your Reaction before damage is rolled to choose one of the following effects. You can use Mutual Defence a number of times equal to your Proficiency Bonus, regaining all expended uses when you finish a Long Rest.\n\n- **Interception.** The other creature becomes the target and is automatically hit. It takes the damage and all applicable additional effects. A Critical Hit remains a Critical Hit.\n- **Shared Suffering.** Divide the attack's damage equally between rider and mount. The original target takes any odd point of damage and all additional effects.\n\n**Dimensional Charge.** Once per Long Rest, as a Bonus Action while mounted, you can teleport yourself and your eidolon together as though casting Dimension Door without expending a spell slot. If you teleport at least 20 feet, you satisfy the movement requirements for Coordinated Charge and the Bestial form's Charge for the rest of the turn.",
+    "page": "SUM lines 711-721"
+   }
+  ],
+  "20": [
+   {
+    "name": "The Astral Vanguard",
+    "text": "*Your steed surges forward and passes through you. Its stride becomes yours. A silver road unfurls beneath your feet, high above the battlefield.*\n\nWhile Avatar of the Beyond is active, you gain the following benefits.\n\n**Eternal Rider.** You count as mounted for all Courser features. In place of Warbound's attack limit and Coordinated Assault's three attacks, you can make two rider attacks with your regular Attack action and two natural weapon attacks with Twin Souls. Two as One can replace one rider attack with a spell once on your turn, but neither natural weapon attack.\n\n**Astral Stride.** You gain a Fly Speed of 90 feet and can hover. Your movement doesn't provoke Opportunity Attacks. You can move through other creatures' spaces as Difficult Terrain, but you can't willingly end your movement there.\n\n**Devastating Charge.** Once per turn, after moving at least 20 feet in a straight line towards a creature, you can deal an extra 4d8 Force damage when you hit it with a melee attack that turn. You also qualify if you teleport at least 20 feet using Dimensional Charge or the Bonus Action teleport from Between Worlds and then hit a creature with a melee attack that turn.\n\nThe target must succeed on a Strength saving throw against your spell save DC or fall Prone and be pushed up to 20 feet away from you. During fusion, this feature replaces both the extra damage and the knockdown from Coordinated Charge. Make only one save for the charge.\n\n**Between Worlds.** As a Bonus Action, you can teleport up to 60 feet to an unoccupied space you can see. When you take damage, you can use your Reaction to gain Resistance to the triggering damage and immediately teleport up to 30 feet to an unoccupied space you can see. This Reaction replaces Mutual Defence.",
+    "page": "SUM lines 722-737"
+   }
+  ]
+ },
+ "notes": "Revised Summoner (playtest draft 3), full text. Bond of the Courser: SUM lines 680-737."
+}

@@ -1,0 +1,358 @@
+# The recorded-instrument music. compose.py turns each line into a finished track.
+#   == set | what it is for | seconds
+#   Title | tempo key mode beats style [options] | L tune players (a comma = they take turns, + = together) | K second tune
+#         | C chords instrument:pattern | B bass:pattern | P long held chords | O repeating figure | D drum kits | X colour
+#         | T hidden tags for the GM: situations, places and moods
+# Beats 6 is 6/8, and its tempo counts the dotted beat. Modes: maj min dor mix lyd phr phd (Spanish/desert) hun (dark, eastern).
+# Styles and patterns: theory.py and compose.py. Kits: grooves.py. Everything is original; never name an artist, film or game here.
+
+== tavern | inns, taverns, feasts and merriment | 150
+Boots on the Table | 118 D maj 4 reel | L fiddle,fiddle+whistle | K concertina | C nylon:strum banjo:roll | B upbass:two | D bodhran stomp | X claps | T rowdy, dancing, crowded inn, celebration, common folk
+The Landlord's Banjo | 112 G maj 4 reel | L banjo,fiddle | K clarinet | C steel:strum mandolin:chop | B upbass:oom | D spoons stomp | X claps | T cheeky, friendly innkeeper, busy inn, country, joking
+Three Pints Deep | 92 A min 6 jig | L accordion,fiddle | K bassoon | C nylon:strum | B upbass:two | D frame tamb | T drunk, swaying, late night, silly, drinking contest
+Barley Moon Jig | 112 E dor 6 jig | L whistle,flute | K concertina | C mandolin:strum steel:strum | B upbass:two | D bodhran | T harvest, village inn, festival, dancing, bright
+Kiss the Cook | 126 C maj 4 polka | L accordion,fiddle | C mandolin:chop | B tuba:oom | D tamb stomp | X claps | T kitchen, food, bustling, comic, cheerful
+The Lucky Goose | 98 F maj 4 stroll swing | L clarinet,banjo | K bassoon | C banjo:chop nylon:strum | B upbass:walk | D brush claps | T gambling, strolling, charming rogue, light-hearted, city inn
+Hearthside Reel | 116 B min 4 reel | L fiddle_nv+fiddle,accordion | C nylon:strum | B upbass:two | P fiddrone | D frame bodhran | T winter inn, northern, dancing, minor key, lively
+Dicing for Coppers | 104 D min 4 sneak | L mandolin,clarinet | K cello | C violins_pz:chop nylon:pluck | B celli_pz:two | D wood tamb | T gambling, cheating, shady inn, pickpocket, sly
+Old Maud's Waltz | 100 G maj 3 waltz | L fiddle,accordion | K cello | C nylon:chop | B upbass:two | P squeeze | D tamb | T old folk, wedding, nostalgic, village, tender
+The Bard Takes Requests | 90 A maj 4 hornpipe | L lyre,recorder | K cello | C nylon:pick | B upbass:one | D frame | T bard performance, stage, quiet audience, elegant, clever
+Spilled Cider | 126 E mix 6 jig | L fiddle,fiddle+accordion | C steel:strum banjo:roll | B upbass:two | D bodhran stomp | X claps | T reckless, wild dancing, drunk, harvest, barn dance
+A Table by the Fire | 72 D maj 4 air | L lowwhistle,cello | K viola | C nylon:pick folkharp:pluck | B upbass:slow | P warm | T quiet talk, late evening, private conversation, cosy, tired
+Sailors Ashore | 104 G min 4 hornpipe | L concertina,fiddle | K clarinet | C mandolin:chop steel:strum | B upbass:oom | D stomp spoons | X claps | T harbour, sailors, port inn, rowdy, sea
+Goat on the Roof | 132 A maj 4 polka | L fiddle,banjo+piccolo | K bassoon | C banjo:chop | B tuba:oom | D wood spoons | X claps | T comic, chaos, slapstick, silly, farm
+Pepper and Smoke | 104 E phd 4 ornate | L clarinet,fiddle | K lyre_nail | C nylon:strum lyre:tick | B upbass:two | D darbuka tamb | T desert, southern city, spicy, foreign, smoky den
+Last Orders | 88 F maj 3 waltz | L accordion,mandolin | K clarinet | C nylon:chop | B upbass:two | P squeeze | D frame:light | T closing time, tired, happy, farewell, winding down
+The Miller's Daughter Dances | 108 C maj 6 jig | L dulcimer,flute | K recorder | C folkharp:pick nylon:strum | B upbass:two | D tamb frame | T graceful, village dance, romance, spring, fair
+Dwarven Tap Room | 92 C min 4 stroll | L tuba+bassoon,men+horn | K horns_soft | C accordion:chop | B basses_pz:oom | P mendrone men:hits | D stomp anvil | X claps | T dwarves, heavy, stomping, mountain hold, ale
+The Winning Hand | 118 Bb maj 4 stroll swing | L piano,clarinet | K trumpet | C banjo:chop piano:alberti | B upbass:walk | D brush spoons | T gambling, card game, swagger, city, winning
+Rain on the Shutters | 68 A min 4 air | L fiddle,lowwhistle | K cello | C nylon:pick kalimba:bell | B upbass:slow | P drone | D frame:light | T rain, lonely, quiet night, melancholy, travellers
+Fiddle Against Fiddle | 138 D maj 4 reel | L fiddle,fiddle_nv+fiddle | K cello | C steel:strum banjo:roll | B upbass:drive | P fiddrone | D bodhran stomp | X claps | T contest, showing off, duel of bards, furious, dancing
+Honeycake Morning | 100 G maj 4 stroll | L recorder,ocarina | K clarinet | C nylon:strum glock:bell | B upbass:two | D bodhran:light claps | T breakfast, sunny, children, innocent, halflings
+
+== town | towns, markets, streets and daily life | 165
+Market Bells | 100 C maj 4 stroll | L recorder,clarinet | K cello | C mandolin:pick glock:bell | B celli_pz:two | P warm | D tamb | X triangle | T market, shopping, busy, daytime, cheerful
+Cobbles and Carts | 90 G maj 4 stroll | L clarinet,banjo | K bassoon | C banjo:roll nylon:chop | B upbass:oom | D clop | T walking, errands, relaxed, daytime, friendly
+The Weaver's Lane | 84 D maj 3 waltz | L dulcimer,cello | K flute | C folkharp:pick | B cello_pz:one | P warm | D frame | T crafts, quiet street, gentle, shopkeeper, afternoon
+Bread Before Dawn | 66 F maj 4 air chords=warm | L clarinet,oboe | K horn | C harp:arp | B celli:slow | P warm strings | X gliss | T dawn, waking town, peaceful, hopeful, bakers
+Council Chambers | 76 Bb maj 4 stroll chords=hero | L violins,oboe | K cello | C harpsichord:alberti | B celli:two | P quartet | T politics, council, nobles, formal, pompous
+River Quarter | 88 E min 6 stroll | L lowwhistle,fiddle | K cello | C nylon:pick harp:arp | B upbass:two | P drone | D bodhran | T river, boats, docks, rolling, workers
+Spice Row | 100 D phd 4 ornate | L panflute,lyre_nail | K erhu | C nylon:strum dulcimer:tick | B upbass:two | P drone | D darbuka | T bazaar, desert, foreign, colourful, haggling
+The Clockmaker | 112 A min 4 sneak chords=odd | L celesta,bassoon | K clarinet | C violins_pz:tick musicbox:bell | B celli_pz:pulse | D clock | X triangle | T tinkerer, gnomes, workshop, curious, clever
+Children at the Well | 112 C maj 6 jig | L recorder,soprecorder+recorder | K clarinet | C nylon:strum xylo:bell | B upbass:two | D claps tamb | T children, playful, innocent, village, games
+Winter Market | 88 G maj 3 waltz chords=warm | L celesta,violins | K horns_soft | C harp:pick | B celli_pz:one | P strings | D sleigh | X sparkle triangle | T winter, snow, festival, cosy, gifts
+Harbour Morning | 94 A maj 4 hornpipe | L concertina,fiddle | K cello | C steel:strum | B upbass:two | D bodhran:light frame | T harbour, sea, fresh, morning, setting out
+Old Stone Bridge | 70 D min 4 air | L cello,viola | K oboe | C nylon:pick lyre:bell | B basses_pz:slow | P warm | T old town, history, thoughtful, evening, memory
+The High Quarter | 92 Eb maj 3 waltz chords=hero | L flute,violins | K cello | C harpsichord:chop | B celli_pz:one | P soli | X triangle | T rich district, elegant, nobles, shopping, manners
+Smoke from the Smithies | 90 C dor 4 stroll | L viola,bassclarinet | K horns_soft | C lyre_nail:strum | B celli_pz:two | P low | D anvil toms | T smiths, forge, hard work, industry, dwarves
+Festival Banners | 120 D mix 4 hero | L shawm,trumpets | K horns | C mandolin:strum | B tuba:oom | P horns | D march tamb | X claps crash | T festival, parade, holiday, crowds, celebration
+The Quiet Square | 64 A min 4 air | L oboe,nylon | K cello | C nylon:pick | B upbass:slow | P high | T empty streets, noon heat, lonely, calm, something missing
+Lamplighters | 74 E maj 4 air chords=warm | L clarinet,violins | K viola | C vibes:bell harp:arp | B celli:slow | P strings | T evening, dusk, warm, romance, stroll
+Washing Day | 110 G maj 4 reel | L mandolin,ocarina | K clarinet | C banjo:roll steel:strum | B upbass:two | D spoons | T chores, gossip, village, cheerful, everyday
+Guildhall Gavotte | 104 F maj 4 stroll chords=hero | L recorder,lyre | K tenrecorder | C lyre:pick harpsichord:chop | B bassoon:two | P consort | D frame | T guild, business, neat, courtly, hiring
+Foreigners at the Gate | 88 E dor 4 ornate | L dulcimer,coranglais | K lowwhistle | C zither:tick | B celli_pz:one | P drone | D frame | T strangers, arrival, wary, border town, diplomacy
+Gulls and Rope | 100 D maj 6 jig | L accordion,lowwhistle | K cello | C mandolin:strum | B upbass:two | D bodhran | T docks, sailors, fishing village, rocking, work
+
+== court | palaces, noble halls, balls, grand feasts and rich company | 165
+The Marble Stair | 92 D maj 4 hero chords=hero | L violins,trumpet+violins | K cello | C harpsichord:alberti harp:pick | B celli:two | P soli horns | D timpslow | X gliss | T palace, grand entrance, wealth, impressive, arriving
+First Dance of the Evening | 112 G maj 3 waltz chords=hero | L violins,flute+violins | K cello | C harp:chop harpsichord:chop | B celli_pz:one | P strings | X triangle gliss | T ball, dancing, romance, elegant, nobles
+Silver and Candlelight | 72 Eb maj 4 air chords=warm | L harp,violins | K horn | C harp:arp | B celli:slow | P strings | X sparkle | T private dinner, romance, harp, soft, luxury
+The Ambassador Arrives | 100 Bb maj 4 hero chords=hero | L trumpets,trumpets+horns | K trombones | C harpsichord:chop | B tuba:oom | P horns brass | D march:light timp | X crash gliss | T diplomacy, ceremony, envoy, proud, announcement
+Minuet for a Bored Prince | 104 F maj 3 waltz chords=hero | L oboe,violins | K bassoon | C harpsichord:chop | B celli_pz:one | P quartet | T court, comic, polite, idle nobles, etiquette
+Masks and Fans | 126 A min 3 waltz chords=epic | L violins,clarinet+violins | K cello | C harp:chop violins_pz:tick | B celli_pz:one | P strings | D tamb | X triangle runs gliss | T masquerade, intrigue, flirting, secrets, whirling
+The Rose Garden | 78 A maj 4 air chords=warm | L flute,fiddle | K oboe | C harp:arp | B celli:slow | P warm strings | X belltree | T garden, romance, daytime, gentle, private walk
+Velvet Curtain | 66 C min 4 air chords=sad | L cello,violins | K viola | C harp:pick piano:pluck | B basses:slow | P warm strings | T opera, sad, secrets, late night, noble sorrow
+Peacocks on the Lawn | 106 C maj 4 stroll chords=hero | L oboe,piccolo+flute | K bassoon | C harpsichord:alberti violins_pz:chop | B celli_pz:two | P winds | X triangle | T garden party, vain, comic, sunny, nobles
+The Queen's Pavane | 72 G dor 4 stroll chords=sad | L recorder,violins | K tenrecorder | C lyre:pick harp:pick | B cello:one | P consort soli | D frame | T queen, old custom, slow procession, solemn, audience
+Coronation Bells | 88 D maj 4 hero chords=hero | L trumpets+horns,women+violins | K trombones | C harp:arp | B tuba:one | P brass choir organ | D timp | X bells crash gliss swell | T coronation, triumph, ceremony, cathedral, crowds
+A Toast to the Host | 116 D mix 4 polka chords=folkmaj | L violins,trumpet+oboe | K horns | C harpsichord:chop | B celli_pz:oom | P horns | D tamb:light | X triangle | T feast, banquet, merry, drinking, nobles
+Fountain Court | 82 E maj 4 air chords=warm | L harp,flute | K viola | C harp:arp glock:bell | B celli:slow | P high warm | X sparkle belltree | T courtyard, water, peaceful, fey, elegant
+Old Money | 84 Bb maj 4 stroll chords=warm | L clarinet,cello | K horn | C piano:alberti | B celli_pz:two | P soli | T wealth, negotiation, merchant prince, smug, conversation
+The Duchess Smiles | 108 E min 3 waltz chords=sad | L fiddle,violins | K cello | C harp:chop harpsichord:tick | B celli_pz:one | P soli hightrem | X triangle | T danger behind manners, scheming, noble villain, waltz, poison
+Hunt Breakfast | 104 F maj 6 jig chords=hero | L horns,horns+oboe | K bassoon | C violins_pz:chop | B celli_pz:two | P horns strings | D timp:light | X calls answers | T hunt, countryside, hearty, morning, horses
+Galliard | 120 D min 6 jig | L violins,recorder+oboe | K cello | C harpsichord:chop lyre:strum | B celli_pz:two | P quartet | D tamb frame | T lively dance, court, showing off, fencing master, quick
+Quartet by the Window | 80 G maj 4 stroll chords=hero | L fiddle,viola | K cello | B cello:two | P quartet | C violas_pz:chop | T polite conversation, tea, refined, background, calm
+The Throne Room | 76 C maj 4 hero chords=hero | L horns,trumpets+violins | K celli | C harp:arp | B basses:one | P brass strings organ | D timp | X swell gliss bells | T king, audience, majestic, power, judgement
+Fireworks over the Palace | 118 D maj 4 run chords=hero | L violins,trumpets+violins | K horns | C harpsichord:tick | B celli_st:drive | P strings brass | O violas_st:drive | D timp snare | X runs crash gliss bells swell | T celebration, climax, dazzling, victory ball, night
+Five Cellos at Midnight | 68 D min 4 air chords=sad | L cello,cello+viola | K celli | C celli_pz:pick harp:bell | B basses:slow | P low warm | T cello, private concert, rich, moody, noble house
+Last Carriage Home | 88 Ab maj 3 waltz chords=warm | L violins,horn | K clarinet | C harp:arp | B celli:one | P warm strings | X triangle | T after the ball, wistful, late night, goodbye, romance
+
+== travel | the road, journeys and overland travel | 170
+The Road Bends North | 94 D maj 4 hero | L horn,violins | K cello | C steel:strum nylon:pick | B celli:one | P strings | D frame tamb | X swell | T setting out, hopeful, adventure, open road, new quest
+Wagon Songs | 102 G maj 4 stroll | L fiddle,banjo | K cello | C banjo:roll steel:strum | B upbass:two | P warm | D frame spoons | T caravan, companions, friendly, wagon, country road
+Over the High Pass | 80 E dor 4 hero chords=epic | L lowwhistle,violins+horn | K cello | C harp:arp | B basses:one | P strings horns | D timpslow far | X swell gliss answers | T mountains, wide view, cold, epic scenery, wind
+Long Grass | 86 A maj 6 air | L fiddle,flute | K cello | C steel:pick | B upbass:one | P strings | D frame:light | T plains, wind, peaceful, riding, summer
+Mile After Mile | 108 D dor 4 stroll | L cello,violins | K viola | C nylon:pick | B celli_pz:pulse | P strings | O violas_st:drive | D frame bodhran | T long march, determined, steady, time passing, pursuit
+Salt Wind | 84 G dor 6 hero | L concertina,horns+violins | K cello | C steel:strum | B basses:one | P strings horns | D toms frame | X swell crash | T sailing, sea voyage, ship, open sea, storm coming
+Caravan East | 94 E phd 4 ornate | L panflute,erhu | K viola | C lyre_nail:tick nylon:strum | B upbass:two | P drone | D saidi tamb | X triangle | T desert, caravan, camels, heat, foreign land
+First Snow | 68 F lyd 4 air | L oboe,celesta | K horn | C harp:arp | B celli:slow | P high strings | X sparkle belltree | T snow, winter, quiet, wonder, cold road
+Riders at Dawn | 126 C maj 4 hero | L trumpets,horns+violins | K celli | C steel:strum | B basses_st:gallop | P strings brass | O violins_st:gallop | D gallop snare | X runs crash swell | T riding, galloping, urgent, sunrise, heroic
+Ferryman's Tune | 80 A min 3 waltz | L erhu,lowwhistle | K cello | C nylon:pick folkharp:arp | B upbass:one | P drone | D frame | T river crossing, mist, melancholy, ferryman, twilight
+Milestones | 92 Bb maj 4 stroll | L bassoon,clarinet | K horn | C violins_pz:chop harp:pick | B celli_pz:two | P warm | D clop | T strolling, friendly, comic, safe road, chatting
+Under Green Leaves | 82 D maj 4 air chords=warm | L flute,recorder | K clarinet | C folkharp:pick nylon:pick | B upbass:slow | P strings | X belltree | T forest, summer, elves, peaceful, green
+Storm on the Horizon | 98 C min 4 hero chords=epic | L horn,violins | K cello | C harp:pick | B basses:one | P trem strings | O celli_st:pulse | D far timpslow | X swell roll | T storm, foreboding, danger ahead, dark sky, hurry
+The Drums of the Steppe | 112 A dor 4 ornate chords=drone | L erhu,erhu+pipes | K cello | C lyre_nail:strum | B celli_pz:gallop | P mendrone low | D gallop tribal | T steppe, nomads, horses, wild, tribal
+Home Is Behind | 74 G maj 4 air chords=warm | L fiddle,cello | K horn | C nylon:pick | B celli:slow | P strings | X gliss | T leaving home, bittersweet, farewell, memories, beginning
+Two Moons Rising | 78 E maj 4 air chords=wonder | L flute,violins | K cello | C harp:arp dulcimer:bell | B celli:slow | P warm ladies | D low | X sparkle | T night travel, magical, moonlight, wonder, calm
+Down the Long River | 96 D maj 3 waltz chords=warm | L clarinet,violins | K cello | C piano:arp | B upbass:one | P strings | D brush | X gliss | T river, boat, flowing, gentle, passing scenery
+Broken Milepost | 80 B min 4 air | L fiddle,harmonica | K cello | C steel:pick banjo:pluck | B upbass:two | P drone | D brush | T abandoned road, dusty, lonely, wasteland, outlaw
+The King's Highway | 104 Eb maj 4 hero | L trumpets,violins+horns | K trombones | C harpsichord:chop | B tuba:oom | P brass strings | D march timp | X crash runs | T kingdom, capital, proud, busy road, soldiers
+Marsh Lights | 72 F min 4 sneak chords=odd | L bassclarinet,altoflute | K viola | C marimba:bell harp:pluck | B basses_pz:one | P lowtrem | D wood | X drips | T swamp, careful, eerie, mud, lost
+Bootleather | 116 G maj 4 reel | L mandolin,whistle+fiddle | K cello | C banjo:roll steel:strum | B upbass:two | D bodhran | X claps | T quick march, high spirits, companions, shortcut, sunny
+
+== exploration | wilds, ruins, searching and wandering | 180
+Beyond the Last Map | 78 D lyd 4 hero | L horn,violins | K cello | C harp:arp | B celli:slow | P strings horns | D low timpslow | X swell gliss | T discovery, wonder, unknown land, epic view, hope
+Ivy and Marble | 66 A min 4 air | L oboe,clarinet | K viola | C harp:bell | B celli:slow | P warm | T ruins, overgrown, elves, melancholy, ancient
+Birdsong Hollow | 84 G maj 6 jig | L flute,clarinet | K bassoon | C violins_pz:chop marimba:tick | B celli_pz:two | P high | D bodhran:light | X triangle | T glade, playful, fey, animals, morning
+The Drowned City | 60 C min 4 sparse | L women,altoflute | K cello | C vibes:bell harp:pluck | B basses:slow | P bowed low | X drips belltree | T underwater, sunken ruins, lost city, eerie, slow
+Footprints | 90 E dor 4 sneak | L nylon,bassoon | K clarinet | C nylon:pluck violas_pz:tick | B celli_pz:two | P drone | D wood | T tracking, hunting for clues, careful, curious, forest
+Skyward Stair | 88 F lyd 3 waltz | L horn,flute | K cello | C harp:arp | B celli:one | P strings horns | D timpslow | X gliss swell | T climbing, tower, height, view, uplifting
+Moss Kings | 64 D dor 4 ornate chords=drone | L tenrecorder,cello | K viola | C lyre:pluck | B basses:slow | P drone low | D frame | T ancient forest, druids, old powers, slow, reverent
+Glass Desert | 74 E phd 4 ornate | L coranglais,dulcimer | K erhu | C dulcimer:tick | B upbass:one | P drone high | D darbuka:light | X bow | T desert, shimmering heat, strange, magic wasteland, mirage
+Among Giants' Bones | 58 G min 4 sparse chords=epic | L horn,trombones | K cello | C harp:pluck | B basses:slow | P low lowbrass | D far timpslow | X gong | T giants, graveyard, vast, awe, lonely
+Hidden Orchard | 80 A maj 4 stroll chords=warm | L fiddle,celesta | K clarinet | C nylon:pick folkharp:bell | B upbass:one | P warm | X sparkle | T secret garden, delight, safe place, fey, sunny
+What the Tide Left | 76 B min 6 air | L lowwhistle,cello | K oboe | C harp:arp | B celli:slow | P strings | X belltree | T beach, shipwreck, coast, searching, wistful
+Lanterns in the Fog | 68 F min 4 air | L trumpet,piano | K cello | C piano:pluck | B upbass:slow | P warm bowed | D brush:light | T fog, city night, moody, lost, moor
+The Hollow Hills | 84 D dor 6 jig | L pipes,folkharp | K fiddle | C folkharp:pick | B celli:one | P pipedrone strings | D bodhran far | T fey, barrow, hills, old magic, celtic
+Red Canyon | 86 A dor 4 ornate | L panflute,nylon | K cello | C nylon:strum kalimba:tick | B upbass:one | P drone | D tribal:light | T canyon, badlands, heat, tribal, dusty
+Northern Lights | 62 E lyd 4 air | L violins,women | K cello | C harp:arp | B celli:slow | P high ladies | X sparkle belltree | T arctic, night sky, magic, awe, still
+Crossing the Scree | 98 C min 4 sneak chords=odd | L clarinet,violins | K horns_soft | C violas_pz:tick | B celli_pz:pulse | P lowtrem | O violas_st:drive | D wood toms | X swell | T dangerous climb, careful, cliff, unstable, tense
+Old Growth | 72 G maj 4 air chords=warm | L cello,clarinet | K horn | C marimba:tick folkharp:pick | B basses:slow | P warm strings | T forest, warm, ancient trees, peaceful, cello
+The Cartographer | 94 D maj 4 sneak chords=hero | L clarinet,glock+flute | K bassoon | C violins_pz:tick celli_pz:pick | B celli_pz:two | P warm | D clock | X triangle | T planning, maps, clever, puzzle, scholar
+Sunken Lane | 80 A min 3 waltz | L viola,flute | K cello | C lyre:pick nylon:chop | B upbass:one | P warm | T quiet path, autumn, wistful, countryside, shade
+Island with No Name | 98 C mix 4 stroll | L flute,marimba | K clarinet | C steel:strum balafon:tick | B upbass:two | P warm | D conga | T island, jungle, tropical, bright, landing
+Where Rivers Start | 74 Bb maj 4 air chords=warm | L flute,violins+horn | K cello | C harp:arp piano:bell | B celli:slow | P high strings | D timpslow | X gliss swell | T waterfall, spring, growing wonder, mountains, beauty
+
+== mystery | investigation, secrets, puzzles and eerie calm | 165
+A Key Without a Door | 78 D min 4 sneak chords=odd | L bassclarinet,celesta | K cello | C violins_pz:chop celesta:bell | B celli_pz:one | P hightrem | D clock:light | T sneaking, puzzle, curious, tiptoe, locked room
+The Second Will | 68 G min 4 air chords=odd | L cello,trumpet | K clarinet | C piano:pluck | B upbass:walk | P warm | D brush:light | T detective, inheritance, city, murder mystery, smoky
+Candle Clock | 90 A min 3 waltz chords=odd | L clarinet,musicbox | K bassoon | C harp:chop | B celli_pz:one | P soli | D clock | T waiting, time running out, old house, night, odd
+Someone Else's Handwriting | 64 E min 4 sparse chords=odd | L viola,piano | K cello | C piano:bell | B basses:slow | P high | X bow | T letters, forgery, clue, lonely, study
+Glass Eyes | 80 C hun 3 waltz | L musicbox,glass | K viola | C musicbox:tick | B celli_pz:one | P hightrem glass | X bow | T dolls, creepy, haunted, child ghost, music box
+The Quiet Witness | 60 F min 4 ornate chords=drone | L altoflute,bassclarinet | K cello | C harp:pluck | B basses:slow | P low bowed | T watching, interview, hidden, still, night
+Seven Locks | 102 D dor 4 sneak | L bassoon,marimba | K clarinet | C marimba:tick lyre:pick | B celli_pz:pulse | P drone | O violas_pz:tick | D clock wood | X triangle | T puzzle, lockpicking, vault, clever, heist
+Names on the Wall | 56 B min 4 sparse chords=dread | L women,cello | K viola | C vibes:bell | B basses:slow | P bowed ladies | X bow toll | T ghosts, memorial, whispering, crypt, dread
+Moth Dance | 98 E min 3 waltz chords=odd | L flute,violins | K clarinet | C violins_pz:chop glock:bell | B celli_pz:one | P hightrem | X triangle | T strange dance, night, fey, witch, fluttering
+False Bottom | 88 G min 4 sneak chords=odd | L bassoon,clarinet | K cello | C violas_pz:chop | B basses_pz:two | P lowtrem | D clock | X snap | T smuggling, searching, sneaky, comic, hidden compartment
+The Astronomer's Desk | 70 A lyd 4 air | L celesta,violins | K horn | C harp:arp vibes:bell | B celli:slow | P high strings | X sparkle belltree | T stars, wizard, library, wonder, study
+Fingerprints in Dust | 78 C min 4 sparse chords=odd | L trumpet,viola | K clarinet | C piano:pluck | B upbass:two | P warm | O piano:creep | D brush:light | T investigation, crime scene, city, night, clue
+The Portrait Turns | 58 Eb min 4 sparse chords=dread | L oboe,violins | K viola | C handchimes:bell | B basses:slow | P hightrem low | X toll bow | T haunted house, cold, ghost, watched, bell
+Letters Never Sent | 66 D min 4 air chords=sad | L cello,oboe | K viola | C nylon:pick harp:bell | B basses_pz:slow | P warm | T sad secret, love letter, regret, cello, discovery
+Under the Floorboards | 82 F min 4 sneak chords=odd | L contrabassoon,clarinet | K viola | C celli_pz:chop xylo:bell | B basses_pz:two | P lowtrem | D wood:light | X bow snap | T hidden body, creaking, cellar, rats, comic horror
+Riddle Me | 90 A dor 6 jig | L bassclarinet,dulcimer | K flute | C dulcimer:pick violins_pz:chop | B celli_pz:two | P drone | D wood:light | X triangle | T riddle, sphinx, trickster, teasing, game
+Mirror Lake | 62 E lyd 4 air | L vibes,violins | K cello | C harp:arp | B celli:slow | P bowed strings | X belltree | T enchanted, beautiful, wrong, reflection, water
+The Collector | 76 B min 4 stroll chords=odd | L cello,bassoon | K oboe | C harpsichord:alberti | B celli_pz:one | P soli | T villain's house, refined, unsettling, antiques, polite threat
+Smoke Signals | 80 D phr 4 ornate chords=drone | L coranglais,lowwhistle | K erhu | C lyre_nail:pluck | B celli:slow | P drone bowed | D frame | T wilderness, signs, distant people, waiting, dry
+Thirteen Chairs | 94 G hun 3 waltz | L harpsichord,bassclarinet | K viola | C harpsichord:chop violins_pz:tick | B celli_pz:one | P warm hightrem | D clock:light | T secret society, ritual dinner, dark waltz, vampire, nobles
+A Voice in the Well | 54 C min 4 ornate chords=sad | L solovoice,women | K cello | C harp:bell | B basses:slow | P low bowed | X drips | T ghost, lone voice, siren, echo, lost child
+
+== tension | danger close by, sneaking, standoffs and dread | 150
+Hold Your Breath | 70 C min 4 sparse chords=dread | C basses_pz:pluck | B basses:slow | P lowtrem trem | D heart far | X bow swell | T hiding, monster near, silent, heartbeat, terror
+The Long Corridor | 84 D min 4 sparse chords=dread | L bassclarinet,cello | B basses:slow | P low hightrem | O celli_pz:creep | D far timpslow | X bow gong | T dungeon, slow approach, dread, prison, doors
+Knife Drawn | 100 E phr 4 sneak chords=dread | L clarinet,trombones | B basses_pz:pulse | P lowtrem | O violas_st:creep violins_st:tick | D clock toms | X stabs swell | T assassin, stalking, about to strike, ambush, quiet
+Eyes in the Treeline | 76 G min 4 sparse chords=dread | L altoflute,panflute | C kalimba:bell | B basses:slow | P hightrem low | D frame | X bow | T watched, forest, night, wolves, camp threatened
+Standoff | 64 A phr 4 sparse chords=dread | L steel,harmonica | C nylon:pluck | B basses:slow | P low trem | D heart snare:light | X toll | T negotiation at knife point, duel, waiting, stare down, desert town
+Powder Trail | 110 D min 4 sneak chords=odd | L bassoon,clarinet | C violins_pz:tick | B celli_pz:pulse | P lowtrem | O violas_pz:creep celli_st:drive | D brush toms | X swell snap | T sabotage, sneaking, heist, countdown, quick
+The Ice Creaks | 58 F min 4 sparse chords=dread | L glass,oboe | C handchimes:bell | B basses:slow | P hightrem bowed | D far | X bow belltree | T ice, cold, fragile, slow, one wrong step
+Wrong Turn | 90 B hun 4 sneak | L bassclarinet,bassoon | C marimba:tick | B basses_pz:two | P trem | O bassclarinet:creep | D wood toms | X snap | T lost, maze, off balance, sewer, uneasy
+They Know | 96 C min 4 sparse chords=dread | L horns_soft,violins | B basses_st:pulse | P lowtrem hightrem | O celli_st:creep violins_st:drive | D war:light taiko | X swell roll stabs | T discovered, trap closing, conspiracy, rising panic, spies
+Behind the Curtain | 78 E hun 4 sneak | L harpsichord,viola | K cello | C harpsichord:tick | B basses_pz:one | P warm hightrem | D clock:light | T palace intrigue, eavesdropping, spies, court, whispers
+Drums in the Dark | 86 D min 4 sparse chords=dread | L horns,trombones | B basses:slow | P low lowbrass | O celli_st:pulse | D war taiko | X gong roll swell | T army approaching, orcs, underground, war drums, siege
+Patrol | 102 G min 4 stroll chords=dread | L bassoon,trumpet | K clarinet | C celli_pz:chop | B basses_pz:oom | P low | D snare:light march | X swell | T guards, sneaking past, camp, soldiers, stealth
+The Bargain | 68 Bb min 4 ornate chords=dread | L cello,altoflute | K viola | C harp:pluck | B basses:slow | P low hightrem | D low | X gong | T devil's deal, villain talks, sinister, contract, temptation
+Rope Bridge | 88 A min 6 sneak chords=odd | L violins,clarinet | C violas_pz:tick | B celli_pz:two | P trem | O celli_st:drive | D wood toms | X swell bow | T height, swaying, crossing, wind, careful
+Count the Exits | 108 F phr 4 sneak chords=dread | L trumpet,oboe | B upbass:pulse | P lowtrem | O celli_pz:creep violas_st:race | D clock toms | X snap swell | T escape plan, nervous, city, being followed, crowd
+Before the Horns | 74 D dor 4 chant chords=drone | L men,horns_soft | K cello | B basses:slow | P mendrone low | D march:light far | X roll calls | T eve of battle, army, fog, waiting, soldiers
+Venom | 84 E phd 4 ornate | L shawm,coranglais | C lyre_nail:pluck | B celli_pz:two | P drone trem | D darbuka | X bow | T snakes, poison, desert, cult, slithering
+Something Upstairs | 70 C hun 3 sneak | L piano,contrabassoon | K viola | C piano:chop | B basses_pz:one | P hightrem | D wood:light | X bow drips | T haunted house, creaking, slow, night, odd
+Torch Goes Out | 72 Eb min 4 sparse chords=dread | L panflute,cello | C harp:pluck | B basses:slow | P trem low | D timpslow heart | X toll bow | T darkness, sinking hope, underground, cold, loss of light
+Closing In | 116 G min 4 sparse chords=epic | L horns_soft,trombones | B basses_st:drive | P lowtrem | O celli_st:drive violas_st:race violins_st:drive | D taiko:light war | X roll swell stabs | T hunted, surrounded, pressure, chase begins, building
+
+== skirmish | small or light fights: a scuffle, a few weak foes, a quick scrap | 140
+Bar Stool Diplomacy | 128 D min 4 reel | L fiddle,fiddle+banjo | K cello | C steel:strum banjo:roll | B upbass:drive | D stomp bodhran | X claps | T tavern brawl, fists, rowdy, comic, drunk
+Goblins in the Larder | 132 E hun 4 sneak | L bassoon,clarinet+xylo | K trombones | C violins_pz:tick | B celli_pz:pulse | O violas_pz:drive | D metal wood | X snap | T goblins, comic, small monsters, kitchen, mischief
+Quick Blades | 124 A phd 4 battle | L fiddle,nylon | K cello | C nylon:strum steel:strum | B upbass:drive | D castanets cajon | X claps | T duel, swashbuckling, southern city, nimble, bandits
+Up and At Them | 124 G maj 4 reel | L whistle,whistle+fiddle | K horn | C mandolin:strum steel:strum | B upbass:two | O celli_st:drive | D bodhran snare | T cheerful fight, easy foes, green recruits, countryside, brave
+The Alley Way | 114 C min 4 sneak chords=odd | L clarinet,trumpet | K bassclarinet | C violas_pz:chop | B upbass:walk | O celli_st:creep | D brush snare | X snap swell | T alley, thugs, city, muggers, sudden
+Sticks and Stones | 122 D dor 4 battle | L marimba,horn+cello | K clarinet | C balafon:tick | B celli_pz:drive | O celli_st:drive | D wood tribal | T wilderness, small beasts, kobolds, primitive, camp
+Rats | 140 B min 4 run | L violins,piccolo+xylo | K bassoon | C violins_pz:tick | B celli_pz:pulse | O violas_st:race | D wood snare | X runs | T vermin, sewer, swarm, scurrying, cellar
+Footwork | 126 E min 3 waltz chords=epic | L violins,fiddle | K cello | C harpsichord:chop | B celli_st:pulse | P soli | O violas_st:drive | D timp snare | X runs | T fencing, duel, noble, elegant, training
+Two Against Two | 122 G dor 4 battle | L fiddle,cello | K viola | C nylon:strum | B upbass:drive | O violas_st:drive | D frame bodhran | T even fight, rivals, frame drum, honest, road
+Wolf at the Fence | 116 A dor 6 jig | L lowwhistle,fiddle | K horn | C steel:strum | B celli_st:gallop | P drone | O celli_st:drive | D bodhran toms | T wolves, animals, farm, night, countryside
+Toll Collectors | 110 F dor 4 stroll | L banjo,trombones | K bassoon | C lyre_nail:strum | B tuba:oom | D frame stomp | X claps stabs | T bandits, road, swagger, bridge, bullies
+Sand in the Eyes | 124 D phd 4 battle | L lyre_nail,violins | K erhu | C nylon:strum lyre:tick | B upbass:drive | P drone | O violas_st:race | D darbuka saidi | X runs | T desert, chase, bazaar, rooftops, quick
+Shield Wall of Three | 106 C dor 4 hero | L horn,horns+violins | K cello | C mandolin:strum | B celli_st:pulse | P warm | O violas_st:drive | D march toms | X crash | T stubborn, guards, holding a door, soldiers, defence
+Hop, Skip, Stab | 126 G min 6 jig | L flute,banjo+piccolo | K bassoon | C banjo:roll violins_pz:chop | B upbass:two | D tamb bodhran | X claps snap | T cheeky, goblins, tricksters, fey, jig
+Bramble Fight | 118 E dor 4 reel | L fiddle_nv,fiddle+shawm | K cello | C steel:strum | B celli_pz:drive | P fiddrone | D frame toms | T forest, plants, scratchy, blights, thicket
+The Apprentice's First Duel | 112 D maj 4 battle chords=hero | L clarinet,violins | K horn | C violins_pz:chop | B celli_st:pulse | P strings | O violas_st:drive | D snare | X runs triangle | T training, brave, first fight, magic, young
+Dust-Up at Noon | 104 A phr 4 battle chords=exotic | L trumpet,nylon | K cello | C nylon:strum steel:strum | B upbass:two | P trem | D castanets stomp | X claps toll | T standoff, dusty town, gunslinger, strutting, desert
+Over the Wagon | 128 C min 4 reel | L fiddle,banjo | K cello | C banjo:roll mandolin:chop | B upbass:drive | O celli_st:drive | D snare spoons | T caravan attack, wagon, bandits, road, chase
+Pocketful of Knives | 130 F min 4 sneak chords=odd | L bassclarinet,clarinet+flute | K cello | C violins_pz:tick celli_pz:chop | B celli_pz:pulse | O marimba:race | D tribal claps | X snap | T thieves, sneaky fight, rogues, city, quick
+Chase the Lantern | 138 B min 4 run | L flute,violins | K horn | C harp:tick | B celli_st:drive | P trem | O violins_st:race | D wood gallop | X runs swell | T chase, night, running, rooftops, pursuit
+Everybody Duck | 132 D mix 4 polka | L trombones,fiddle+xylo | K bassoon | C banjo:chop | B tuba:oom | D toms spoons | X crash claps snap | T slapstick, comic, chaos, explosion, kitchen fight
+
+== combat | hard, dangerous fights | 165
+Hold the Line | 128 D min 4 battle chords=epic | L horns,violins+horns | K violas | B basses_st:drive | P brass choir | O celli_st:drive violins_st:race | D war snare | X crash runs swell roll stabs | T defence, soldiers, siege, shield wall, heroic
+Red Morning | 132 E min 4 battle | L fiddle,violins | K celli | C steel:strum | B basses_st:gallop | P brass strings | O violas_st:race celli_st:drive | D taiko tribal | X stabs crash swell | T raid, dawn attack, orcs, village burning, fierce
+Ambush at the Ford | 140 C min 4 battle chords=epic | L violins,trombones+horns | K violas | B celli_st:drive | P trem brass | O violins2_st:race celli_st:drive | D snare toms | X runs stabs crash roll | T ambush, sudden, river, surprise, desperate
+Iron Rain | 116 G min 4 hero chords=epic | L trombones,horns+trombones | K celli | B tuba:pulse | P lowbrass strings | O celli_st:pulse basses_st:drive | D anvil timp war | X crash gong stabs | T siege, heavy armour, golems, dwarves, war machines
+The Shield Breaks | 126 A min 6 battle chords=epic | L horns,violins | K cello | B basses_st:drive | P strings brass | O celli_st:drive violas_st:drive | D war toms | X crash swell answers | T losing ground, storm, desperate, charge, sea
+Steel on Steel | 136 B min 4 run chords=epic | L violins,trumpets | K celli | B celli_st:drive | P trem brass | O violas_st:race | D metal snare | X runs stabs crash | T duel, swords, knights, elite foe, precise
+Blood on the Snow | 104 F min 4 hero chords=epic | L erhu,horns | K cello | C lyre_nail:strum | B basses:one | P low mendrone | O celli_st:pulse violas_st:drive | D far taiko | X gong swell bells | T winter, grim, northern, wolves, barbarians
+Charge | 144 D min 4 hero chords=epic | L horns+trumpets,violins | K trombones | B basses_st:gallop | P strings brass | O celli_st:gallop violins_st:gallop | D gallop snare | X calls runs crash swell lift | T cavalry, attack, heroic, open field, horses
+Between Two Fires | 124 E min 4 battle chords=epic | L trumpets,violins | K horns | B basses_st:drive | P brass trem | O violas_st:drive violins2_st:race | D toms war | X answers stabs crash roll | T surrounded, two enemies, chaos, battle, burning
+No Quarter | 132 C phr 4 battle chords=dread | L trombones,men+trombones | K violins | B basses_st:drive | P men:hits lowbrass | O celli_st:race basses_st:drive | D taiko war | X chant crash gong | T brutal, orcs, execution, merciless, demons
+The Desert Bites | 122 D phd 4 ornate | L shawm,violins+panflute | K erhu | C lyre_nail:strum | B basses_st:drive | P drone strings | O violas_st:race | D saidi war | X crash runs swell | T desert, scorpions, sand, raiders, heat
+Hunters and Hunted | 134 G dor 4 battle | L fiddle_nv+fiddle,horns | K cello | C steel:strum | B celli_st:drive | P fiddrone horns | O violas_st:race celli_st:gallop | D bodhran gallop | X answers swell crash | T chase, forest, beasts, pursuit, relentless
+Clash at Sea | 112 A min 6 hero chords=epic | L horns,violins+trumpets | K trombones | C concertina:strum | B basses:one | P strings brass | O celli_st:gallop violas_st:drive | D toms timp | X crash swell runs gong | T ship battle, pirates, sea, boarding, storm
+Breach | 142 F min 4 battle chords=epic | L trombones,violins | K horns | B basses_st:drive | P trem lowbrass | O violins_st:race celli_st:drive | D snare war | X stabs crash roll runs | T walls broken, siege, city, invasion, frantic
+Bear the Wounds | 100 D min 4 air chords=sad | L cello,horns+violins | K viola | C harp:pick | B basses:one | P strings brass | O violas_st:drive | D war timpslow | X swell crash | T weary, losing, tragic, cello, last strength
+Wild Hunt | 132 E dor 6 jig | L pipes,horns+fiddle | K cello | C mandolin:strum | B basses_st:gallop | P pipedrone horns | O celli_st:drive | D tribal war | X calls answers crash | T fey, hunt, forest, night, riders
+Cornered | 120 Bb hun 4 battle | L bassclarinet+bassoon,trumpets | K clarinet | C violins_pz:tick | B basses_pz:drive | P lowtrem brass | O celli_st:creep violas_st:race | D toms snare | X snap stabs swell | T trapped, tight space, dungeon, snarling, beasts
+Blackpowder | 126 C min 4 hero chords=epic | L trumpets,violins | K horns | B celli_st:drive | P strings brass | O celli_st:gallop | D march war | X crash roll swell | T army, explosions, war, bombs, soldiers
+Fangs | 142 A phr 4 battle chords=dread | L violins,panflute+violins | K trombones | B basses_st:drive | P trem | O celli_st:drive violas_st:race | D tribal toms war | X stabs swell crash | T beasts, savage, werewolf, dinosaurs, claws
+The Turning Tide | 124 D min 4 hero chords=epic | L violins,horns+violins | K cello | C harp:pick | B basses_st:drive | P strings brass choir | O violas_st:drive violins2_st:race | D toms war | X lift runs crash swell gliss | T comeback, hope returns, reinforcements, victory near, heroic
+Ash and Oath | 112 G min 4 chant chords=epic | L men,men+horns | K celli | B basses:one | P monks brass | O celli_st:drive | D timp war | X chant bells crash | T vow, undead, paladins, grim, choir
+Seven Dark Cellos | 118 D min 4 battle chords=epic | L cello,celli+cello | K viola | C celli_pz:tick | B celli_st:drive | P low trem | O celli_st:race violas_st:drive | D taiko toms | X stabs swell crash roll | T cello, shadows, dungeon, assassins, driving
+Spears Down | 108 E min 4 hero | L trombones,men+trombones | K horns | B basses_st:pulse | P mendrone lowbrass | O celli_st:pulse violas_st:drive | D march war | X answers crash gong | T phalanx, formation, soldiers, steady, bridge
+Gates of the Arena | 104 E phr 4 drums | L horns+trombones | P men | D war stomp rope | X crash | T drums, arena, gladiators, crowd, entrance, champion, spectacle, showdown
+Circle of Steel | 138 D min 4 drums | L cello+celli | D toms darbuka | T drums, duel, one on one, honour, rivals, blades, arena, showdown, cello
+The Crowd Wants Blood | 98 A dor 6 drums | L shawm+trumpets | P men | D tribal war stomp wood | X crash | T drums, arena, pit fight, crowd, wild, tribal, beast fight, brawl
+
+== boss | big, deadly or climactic fights | 195
+The Crown Burns | 138 D min 4 battle chords=epic | L trumpets+horns,violins | K trombones | B basses_st:drive | P choir brass | O violins_st:race celli_st:drive | D war snare taiko | X chant crash runs swell stabs roll bells | T tyrant, king, throne room, climax, fire
+Thing Beneath the Mountain | 92 C phr 4 hero chords=dread | L trombones+tuba,horns | K celli | B basses:one | P greatorgan lowbrass men | O celli_st:pulse basses_st:drive | D taiko war | X gong toll crash roll chant | T ancient evil, colossal, underground, slow, horror
+Last One Standing | 144 E min 4 hero chords=epic | L fiddle,trumpets+violins | K horns | B basses_st:drive | P strings brass choir | O violas_st:race celli_st:gallop | D war gallop | X runs crash swell stabs lift | T last stand, hero alone, desperate, duel, furious
+Dragonfire | 140 G hun 4 run | L violins,trombones+horns | K celli | B basses_st:drive | P choir brass | O violins2_st:race celli_st:drive | D taiko toms war | X crash gong runs stabs swell roll | T dragon, fire, flying, terror, whirling
+Queen of Thorns | 132 B min 3 waltz chords=epic | L violins,women+violins | K horns | C harpsichord:chop | B basses:one | P strings choir | O violas_st:drive celli_st:drive | D timp war | X crash runs swell bells stabs | T fey queen, witch, waltz, elegant villain, court
+A God Looks Down | 80 F min 4 hero chords=epic | L men+horns,women+trumpets | K trombones | B basses:one | P greatorgan choir brass | O celli_st:drive | D war timp | X toll gong crash swell roll chant | T god, celestial, vast, judgement, hopeless
+Nine Days' Siege | 114 D dor 4 hero chords=epic | L men+horns,trombones | K violins | B tuba:pulse | P monks brass | O celli_st:pulse violas_st:drive | D march taiko war | X calls crash chant roll | T siege, army, war, endless, grim
+The Betrayer | 128 A min 4 battle chords=sad | L violins,cello | K horns | C harp:pick | B basses_st:drive | P strings brass choir | O celli_st:drive violas_st:race | D war toms | X crash swell runs stabs bells | T former friend, tragic, betrayal, personal, emotional
+Storm Giant | 104 C min 6 hero chords=epic | L horns+trombones,violins | K celli | B basses:one | P brass strings choir | O celli_st:gallop violas_st:drive | D timp war toms | X crash gong swell roll runs | T giant, storm, sea, thunder, elemental
+Heart of the Swarm | 148 E phr 4 run chords=dread | L violins,clarinet+flute | K trombones | B basses_st:drive | P hightrem lowbrass | O violins2_st:race violas_st:race | D tribal war | X stabs crash bow swell runs | T insects, hive, swarm, frantic, aberration
+Bone Cathedral | 104 G min 4 chant chords=epic | L men+trombones,women+violins | K horns | B basses:one | P greatorgan choir | O celli_st:drive violas_st:drive | D march war | X toll bells chant crash gong | T lich, undead, necromancer, gothic, crypt
+We End This Here | 136 D min 4 hero chords=epic | L horns,horns+violins | K trumpets | B basses_st:drive | P strings brass choir | O celli_st:drive violins2_st:race | D war snare | X lift crash runs swell calls stabs | T final fight, heroic, hopeful, villain, triumph
+The Hydra | 140 F hun 4 battle | L trombones,violins+bassoon | K horns | B basses_st:gallop | P lowtrem brass | O celli_st:race violas_st:drive violins_st:race | D toms taiko war | X answers stabs crash roll swell | T many heads, monster, beast, chaos, swamp
+Winter's Champion | 116 B dor 4 hero | L erhu+horns,men+horns | K cello | C lyre_nail:strum | B basses_st:drive | P mendrone strings brass | O celli_st:drive | D taiko tribal war | X chant calls crash gong | T northern, ice, giants, barbarian, duel
+Old Blood | 88 C hun 4 ornate | L fiddle,violins+trumpets | K cello | C harpsichord:tick | B basses:one | P organ trem brass | O celli_st:drive violas_st:race | D timpslow war | X toll crash swell runs | T vampire, noble villain, castle, slow menace, night
+Sun-Eater | 122 E phd 4 ornate | L shawm,women+violins | K trombones | C lyre_nail:strum | B basses_st:drive | P drone choir brass | O violas_st:race celli_st:drive | D saidi war taiko | X crash gong swell runs | T desert, sun god, cult, sphinx, mummy
+Clockwork Tyrant | 132 A min 4 battle chords=odd | L trumpets,trombones+xylo | K horns | C violins_pz:tick | B tuba:pulse | P brass strings | O violins_st:race celli_st:drive | D metal anvil war | X stabs crash bells snap | T construct, golem, machine, inventor, factory
+Lady of the Deep | 96 D min 6 air chords=epic | L solovoice,women+horns | K cello | C harp:arp | B basses:one | P strings brass choir | O celli_st:gallop | D timp war | X crash gong swell bells gliss | T sea, siren, kraken, water, underwater
+The Final Stair | 140 Bb min 4 hero chords=epic | L violins+trumpets,horns+trombones | K celli | B basses_st:drive | P choir brass | O celli_st:drive violins2_st:race | D war taiko snare | X lift chant runs crash swell bells roll stabs | T end of the campaign, everything at stake, glory, tower, climax
+Two Kings Fall | 126 G dor 4 hero chords=epic | L trumpets,horns+trombones | K violins | B basses_st:drive | P brass strings choir | O violas_st:drive celli_st:gallop | D taiko war | X answers calls crash swell stabs | T rival, war, duel of leaders, noble tragedy, battlefield
+Nameless | 84 Eb phr 4 sparse chords=dread | L trombones,women+violins | K horns | B basses:one | P hightrem choir lowbrass | O celli_st:creep basses_st:drive | D far war taiko | X bow gong stabs crash roll toll | T horror, aberration, elder thing, madness, void
+Stand With Me | 132 D maj 4 hero chords=hero | L horns,violins+trumpets | K trombones | C steel:strum | B basses_st:drive | P strings choir brass | O violas_st:drive violins2_st:race | D gallop war snare | X lift runs crash swell gliss bells | T allies gather, hope, friendship, defending home, bright
+Requiem for Seven Dark Cellos | 118 D min 4 suite | L cello+celli | P strings choir greatorgan | D taiko timp | X crash | T cello, seven minutes long, starts quiet, tragic, moving, sacrifice, farewell, last stand, rising again, grand finale
+
+== victory | after a win, rewards, celebrations and triumphs | 130
+Raise the Banner | 112 D maj 4 hero chords=hero | L trumpets,violins+horns | K horns | C steel:strum | B tuba:oom | P brass strings | O violas_st:drive | D march timp | X crash runs swell | T battle won, soldiers, proud, castle taken, flag
+Spoils | 118 G maj 4 reel | L banjo,fiddle | K clarinet | C steel:strum banjo:roll | B upbass:two | D spoons bodhran | X triangle claps | T loot, treasure, greedy, light-hearted, sharing out
+Still Breathing | 76 F maj 4 air chords=warm | L clarinet,violins | K horn | C harp:arp | B celli:slow | P warm strings | X gliss swell | T relief, survived, healing, quiet, sunrise
+Heroes' Reel | 124 D mix 4 reel | L fiddle,whistle+fiddle | K concertina | C mandolin:strum steel:strum | B upbass:two | D bodhran stomp | X claps | T village party, dancing, thanks, feast, joyful
+The Gates Open | 100 Bb maj 4 hero chords=hero | L horns,trumpets+horns | K trombones | C harp:pick | B tuba:oom | P brass strings | D timp march | X bells crash gliss swell | T city welcomes, procession, grand, homecoming, crowds
+Carried on Shoulders | 120 C maj 4 polka | L trumpets,trombones+clarinet | K horns | C accordion:chop | B tuba:oom | P horns | D snare tamb | X claps crash | T crowd cheers, drunk, tournament win, rowdy, brass band
+Sun After Siege | 72 A maj 4 hero chords=warm | L horn,violins+horns | K cello | C harp:arp | B basses:one | P strings brass | D timpslow | X swell gliss | T dawn, siege over, noble, thankful, rebuilding
+One for the Fallen | 80 G maj 3 waltz chords=warm | L cello,violins | K horn | C nylon:pick | B celli:one | P warm strings | D timpslow | X swell | T toast, remembrance, proud, bittersweet, funeral after victory
+Drinks Are On You | 116 A maj 6 jig | L accordion,fiddle+accordion | K clarinet | C banjo:roll steel:strum | B upbass:two | D spoons stomp | X claps | T party banter, inn, laughing, dancing, reward
+Golden Hour | 84 E maj 4 air chords=warm | L violins,flute | K cello | C nylon:pick harp:arp | B celli:slow | P strings horns | X sparkle gliss | T sunset, warm, love, friends, peace
+Medal Day | 110 Eb maj 4 hero chords=hero | L trumpets,piccolo+violins | K trombones | C violins_pz:chop | B tuba:oom | P horns brass | D march | X crash triangle | T ceremony, awards, knighted, formal, soldiers
+We Did What? | 116 F maj 4 stroll | L bassoon,clarinet+flute | K trombones | C violins_pz:chop glock:bell | B celli_pz:two | P winds | D wood brush | X triangle snap | T comic, accidental success, strutting, silly plan worked, goblins
+Dancing in the Ruins | 116 D hun 4 reel | L fiddle,clarinet+fiddle | K accordion | C nylon:strum accordion:chop | B upbass:two | D darbuka stomp | X claps | T wild, defiant, ruins, night, bittersweet joy
+The Long Table | 98 G maj 4 stroll | L recorder,fiddle | K cello | C lyre:pick nylon:strum | B upbass:two | P warm | D tamb frame | X claps | T feast, friends, food, warm, hall
+Bells of Morning | 88 C maj 4 hero chords=hero | L women+violins,trumpets | K horns | C harp:arp | B tuba:one | P choir brass | D timp | X bells crash gliss swell | T city saved, temple bells, holy, rejoicing, sunrise
+Trophy | 108 D mix 4 hero | L horns,trumpets+horns | K celli | C mandolin:strum | B basses_st:gallop | P strings brass | O violas_st:gallop | D gallop toms | X calls answers crash | T hunt, monster slain, beast, horns, bragging
+A Small Win | 100 C maj 4 stroll | L clarinet,glock+recorder | K bassoon | C nylon:strum | B upbass:two | P warm | D frame claps | T minor success, level up, modest, cheerful, puzzle solved
+Dragon's Hoard | 80 B lyd 4 air | L violins,celesta | K horn | C harp:arp vibes:bell | B celli:slow | P high strings | X gliss sparkle belltree swell | T treasure, gold, wonder, magic item, vault
+Home by Sundown | 104 A maj 4 stroll | L fiddle,harmonica | K cello | C banjo:roll steel:strum | B upbass:two | P warm | D brush | T going home, content, easy, farm, companions
+Chorus of the Free | 86 F maj 4 hero chords=hero | L men+horn,women+violins | K cello | C harp:pick | B basses:one | P choir:hymn strings brass | D timpslow timp | X lift bells crash swell | T freedom, prisoners freed, people united, uplifting, ending
+
+== sorrow | loss, grief, farewells and sad moments | 170
+What We Buried | 56 D min 4 air chords=sad | L cello,cello | K viola | C harp:pluck | B basses:slow | P low | T burial, grave, cello, alone, guilt
+Empty Chair | 62 A min 4 air chords=sad | L piano,viola | K cello | C piano:arp | B upbass:slow | P warm | T missing friend, after a death, home, silence, piano
+Letter from the Front | 64 F maj 4 air chords=warm | L clarinet,violins | K cello | C nylon:pick | B celli:slow | P warm strings | T letter, war, distance, family, tender
+Ash in the Rain | 58 C min 4 air chords=sad | L fiddle,oboe | K cello | C harp:arp | B basses:slow | P warm | X drips | T burned village, rain, aftermath, loss, ruins
+The Ferry Goes Without You | 76 E min 3 waltz chords=sad | L accordion,fiddle | K cello | C nylon:chop | B upbass:one | P squeeze | T parting, lovers, dock, goodbye, waltz
+Lullaby for No One | 68 G maj 3 air chords=warm | L solovoice,celesta | K viola | C celesta:arp harp:pick | B cello_pz:one | P warm | T lost child, cradle, ghost, humming, tender
+Her Name in Stone | 54 B min 4 ornate chords=sad | L erhu,cello | K viola | C lyre:pluck | B basses:slow | P drone | T gravestone, love lost, northern, grey, vow
+Seven Graves | 50 D dor 4 chant chords=drone | L men,men | K cello | B basses:slow | P mendrone monks | X toll | T mass burial, monks, dungeon, plague, chant
+Too Late | 66 F min 4 air chords=sad | L fiddle,viola | K cello | C violas_pz:pluck | B celli:slow | P quartet | T failure, arrived too late, death scene, regret, strings
+The Last Candle | 58 E min 4 air chords=sad | L tenrecorder,nylon | K viola | C nylon:pick | B upbass:slow | P drone | T vigil, deathbed, night, prayer, lute
+Widow's Walk | 64 G min 6 air chords=sad | L lowwhistle,violins | K cello | C harp:arp | B celli:slow | P warm strings | T sea, waiting, widow, coast, longing
+Broken Oath | 62 C min 4 air chords=sad | L fiddle,violins+cello | K cello | C piano:pluck | B basses:slow | P low strings | D low | X swell | T betrayal, anger, shame, fallen paladin, bitter
+Snow Covers Everything | 52 A min 4 sparse chords=sad | L piano,glass | K viola | C piano:bell | B celli:slow | P high | T winter, stillness, frozen dead, numb, piano
+Father's Sword | 64 D min 4 hero chords=sad | L horn,horns_soft+cello | K viola | C harp:pick | B basses:slow | P strings | D timpslow | X swell | T legacy, inheritance, noble, resolve, family
+Goodbye, Old Friend | 72 C maj 4 air chords=warm | L harmonica,fiddle | K clarinet | C steel:pick | B upbass:one | P warm | T farewell, companion leaves, animal dies, smiling through tears, warm
+Reeds at Dusk | 48 E phr 4 ornate chords=drone | L coranglais,shawm | K cello | C lyre:pluck | B basses:slow | P drone | T desert, sunset, ancient grief, exile, prayer
+The House We Grew Up In | 68 G maj 4 air chords=warm | L piano,clarinet | K cello | C piano:arp | B upbass:slow | P warm strings | T childhood, memories, home, nostalgia, return
+After the Fire | 56 Bb min 4 ornate chords=sad | L altoflute,viola | K cello | C harp:pluck | B basses:slow | P drone low | D frame:light | T ashes, survivors, hollow, camp, shock
+Pale Rider | 60 F min 4 air chords=sad | L fiddle,steel | K cello | C steel:pick | B upbass:slow | P drone | D brush:light | T wasteland, death, lone rider, outlaw, empty land
+Let the River Have Her | 58 D min 4 air chords=sad | L solovoice,women+cello | K viola | C harp:arp | B basses:slow | P low strings | T funeral boat, river, siren, drowned, farewell
+
+== rest | camp, rests, quiet talk and safe moments | 185
+Embers | 64 G maj 4 air chords=warm | L lowwhistle,cello | K viola | C nylon:pick harp:arp | B upbass:slow | P warm | T campfire, night, quiet talk, forest, peace
+Boots Off | 76 D maj 4 stroll | L fiddle,harmonica | K cello | C banjo:pick nylon:pick | B upbass:one | P warm | T relaxed, end of the day, porch, jokes, content
+Watch Shift | 60 A min 4 air | L cello,oboe | K viola | C harp:arp | B basses:slow | P warm | T night watch, stars, alone, alert but calm, cello
+Stew on the Boil | 82 C maj 4 stroll | L clarinet,recorder | K bassoon | C nylon:strum marimba:bell | B upbass:two | P warm | D brush:light | T cooking, camp, homely, chatting, evening
+Rain on Canvas | 62 F maj 4 air chords=warm | L piano,vibes | K clarinet | C piano:arp vibes:bell | B upbass:slow | P warm | T rain, tent, cosy, dozing, piano
+Blanket and Book | 76 Bb maj 3 waltz chords=warm | L viola,celesta | K clarinet | C celesta:chop harp:pick | B cello_pz:one | P warm | T reading, drowsy, inn room, home, waltz
+Letters Home | 70 G maj 4 air | L recorder,lyre | K cello | C lyre:pick nylon:pick | B upbass:slow | P consort | T writing, family, thoughtful, downtime, lute
+Horses Grazing | 66 D maj 4 air | L harmonica,fiddle | K cello | C steel:pick | B upbass:one | P warm | T field, evening, animals, open country, slow
+The Tale-Teller | 74 E dor 4 air | L lowwhistle,folkharp | K fiddle | C folkharp:pick | B celli:slow | P drone warm | D frame:light | T story, legend, once upon a time, fire, fey
+Second Helping | 86 F maj 4 stroll | L bassoon,mandolin | K clarinet | C mandolin:pick nylon:strum | B upbass:two | P warm | D frame:light | T meal, friendly, halflings, comic, warm
+Moonlit Water | 56 E lyd 4 air | L violins,flute | K cello | C harp:arp | B celli:slow | P high warm | X belltree | T lake, moonlight, swimming, romance, elves
+Mending | 72 A maj 4 air chords=warm | L dulcimer,cello | K flute | C dulcimer:pick | B celli:slow | P warm | T repairs, crafting, downtime, patience, morning
+Safe House | 64 C min 4 air | L clarinet,piano | K cello | C piano:pluck | B upbass:slow | P warm | T hiding, guarded, city, wounded, night
+Old Songs Quietly | 68 D dor 4 air | L ooh,tenrecorder | K cello | C nylon:pick | B upbass:slow | P drone | T humming, old memories, campfire, soft, friendship
+Morning Mist | 58 G maj 4 air chords=warm | L oboe,violins | K clarinet | C harp:arp | B celli:slow | P high strings | T dawn, waking, mist, new day, gentle
+Pipe Smoke | 80 A dor 4 stroll swing | L nylon,clarinet | K cello | C nylon:chop vibes:bell | B upbass:walk | D brush:light | T relaxed, planning, inn, lazy, cards
+Under the Wagon | 60 C maj 6 air | L fiddle,flute | K cello | C nylon:pick | B upbass:slow | P warm | T lullaby, caravan, night, child, rocking
+Healer's Hands | 54 F maj 4 air chords=warm | L flute,women | K cello | C harp:arp | B celli:slow | P ladies warm | T healing, temple, recovery, holy, tender
+Hot Springs | 62 D maj 4 ornate chords=warm | L panflute,koto | K cello | C koto:pick zither:bell | B upbass:slow | P bowed | X gong | T bath, eastern, water, monks, relaxing
+Fireflies | 84 E maj 3 waltz chords=wonder | L mandolin,glock | K flute | C violins_pz:tick glock:bell | B celli_pz:one | P high | X sparkle | T summer night, fey, twinkling, children, magic
+Low Strings, Low Fire | 62 D maj 4 air chords=warm | L cello,cello | K viola | C nylon:pick harp:arp | B basses:slow | P low warm | T cello, campfire, deep talk, confession, warm
+Sleep Now | 50 Ab maj 4 air chords=warm | L violins,harp | K cello | C harp:arp | B celli:slow | P warm | T long rest, sleep, dream, fading, very soft
+
+== dungeon | dungeons, caves, crypts and deep places | 175
+Down We Go | 68 C min 4 sparse chords=dread | L contrabassoon,bassclarinet | K cello | C harp:pluck | B basses_pz:pulse | P low lowtrem | D timpslow heart | X gong bow | T descending, stairs, mine, first steps, dread
+Dripstone | 58 D min 4 sparse chords=dread | L vibes,altoflute | C marimba:bell celesta:bell | B basses:slow | P bowed low | X drips bow | T cave, water drips, echo, empty, lake
+The Crypt Remembers | 54 G dor 4 chant chords=drone | L men,men | K cello | C harp:pluck | B basses:slow | P mendrone low | X toll bow | T crypt, tomb, undead, chanting, old
+Rust and Chains | 80 E phr 4 sparse chords=dread | L bassclarinet,trombones | B basses:slow | P low lowtrem | O celli_pz:creep | D metal anvil | X bow gong | T prison, torture chamber, chains, machines, grim
+Fungus Garden | 76 A hun 4 sneak | L bassoon,celesta | K flute | C violins_pz:chop marimba:bell | B celli_pz:two | P hightrem | D wood | X drips | T mushrooms, underdark, odd, pretty, myconids
+Bottomless | 50 C phr 4 sparse chords=dread | L horn,tuba | C handchimes:bell | B basses:slow | P low lowbrass | D far | X gong bow drips | T chasm, abyss, vast, falling, dark
+The Goblin Works | 94 D hun 4 sneak | L bassoon,contrabassoon+clarinet | K trombones | C xylo:tick | B basses_pz:oom | P lowtrem | O bassoon:creep | D metal wood | X snap | T goblin lair, mine, clanking, comic, workshop
+Sealed for a Reason | 62 F min 4 sparse chords=dread | L organ,women | K viola | C handchimes:bell | B basses:slow | P trem organ | D heart | X toll bow | T sealed door, ancient evil, whispers, warning, temple
+Torchlight | 72 E min 4 air chords=odd | L cello,clarinet | K viola | C harp:pick | B basses_pz:slow | P drone low | D frame | T exploring, careful, corridor, cello, small light
+Forgotten Dwarfhold | 66 D dor 4 hero chords=epic | L horns_soft,men+trombones | K celli | C harp:pluck | B basses:slow | P monks lowbrass | D far timpslow | X gong toll swell | T dwarves, ruined hall, noble, sad glory, stone
+Spider Silk | 88 B phr 4 sneak chords=dread | L violins,glass | K viola | C violins_pz:tick vibes:bell | B celli_pz:one | P hightrem | O violas_st:tick | D clock | X bow snap | T spiders, webs, drow, scuttling, ambush
+Black Water | 56 G min 6 sparse chords=dread | L bassrecorder,cello | C harp:arp | B basses:slow | P low bowed | D low | X drips gong | T underground lake, sewer, boat, flooded, tentacles
+Trap Hall | 90 C min 4 sneak chords=odd | L clarinet,bassoon | C violas_pz:chop | B basses_pz:two | P lowtrem | O celli_pz:creep | D clock wood | X snap bow | T traps, puzzle, careful, sudden, mechanism
+Bone Dust | 60 A phr 4 ornate chords=drone | L coranglais,cello | K altoflute | C lyre_nail:pluck | B basses:slow | P drone | D low | X bow | T bones, desert tomb, mummy, dry, skeletons
+The Prisoner's Tune | 64 E min 4 air chords=sad | L nylon,lowwhistle | K cello | C nylon:pick | B basses:slow | P drone | X drips | T jail, captive, lonely, cell, hope
+Deep Drums | 80 F phr 4 sparse chords=dread | L horns,trombones | B basses:slow | P lowbrass low | O basses_st:pulse | D taiko war | X gong roll | T orcs below, something waking, huge, giants, march
+Hall of Pillars | 54 D min 4 hero chords=epic | L organ,horns_soft | K cello | B basses:slow | P organ strings | D timpslow | X toll gong | T majestic, temple, giants, vast hall, awe
+Glowworm Vault | 70 E lyd 4 air | L glass,women | K cello | C harp:arp celesta:bell | B celli:slow | P ladies glass | X sparkle belltree drips | T wonder, crystals, glowing, hidden beauty, fey
+The Warden | 78 Bb phr 4 hero chords=dread | L contrabassoon+tuba,trombones | K horns | B basses_st:pulse | P lowbrass lowtrem | O celli_st:creep | D far taiko | X gong stabs toll | T guardian, golem, minotaur, footsteps, patrol
+Echoes Answer | 58 B min 4 ornate chords=drone | L flute,tenrecorder | K altoflute | C handchimes:bell | B basses:slow | P bowed drone | X gong drips | T echo, lost, solitude, spirits, canyon
+
+== sacred | temples, shrines, holy places and moments of wonder | 180
+Light on Old Stone | 58 D dor 4 chant chords=drone | L men,men | K men | P mendrone monks | X toll | T monks, chapel, prayer, plain, dawn
+The Silver Vigil | 60 F maj 4 air chords=warm | L women,women | K women | C handchimes:bell | P ladies choir | X toll | T nuns, night prayer, moon, pure, vigil
+Organum | 54 D phr 4 chant chords=drone | L men,men | P monks organdrone | X toll | T monks, ancient rite, severe, dark temple, order
+Grove Shrine | 70 G mix 4 ornate | L tenrecorder,ocarina | K cello | C folkharp:pick | B celli:slow | P drone ladies | D frame | T druids, forest, nature spirits, offering, spring
+Pilgrim's Steps | 66 A dor 4 chant | L men,men+women | K cello | B basses:slow | P low monks | D frame far | X toll | T pilgrimage, procession, humble, road, penance
+Cathedral Morning | 66 C maj 4 hero chords=hero | L women,men+women | K horn | B organ:one | P organ greatorgan choir | X bells | T cathedral, sunlight, grand, service, hope
+Desert Temple | 68 E phd 4 ornate | L solovoice,coranglais | K erhu | C lyre:pluck | B basses:slow | P drone mendrone | D frame | X gong | T desert, prayer, foreign gods, heat, oracle
+Bells for the Living | 72 G maj 4 air chords=warm | L celesta,women | K vibes | C handchimes:pick glock:bell | P ladies choir | X bells sparkle | T blessing, birth, children, healing, gentle joy
+The Nameless Altar | 52 C phr 4 chant chords=dread | L men,trombones | B basses:slow | P mendrone low | D far | X gong toll bow | T evil altar, sacrifice, cult, silence, ancient
+Healing Waters | 64 D lyd 4 air | L solovoice,flute | K cello | C harp:arp | B celli:slow | P warm ladies | X belltree gliss | T healing, holy spring, purify, soft, unicorn
+Hymn of the Dawn Watch | 72 Bb maj 4 hero chords=hero | L women,men+women | K cello | B organ:one | P choir:hymn organ | X bells | T paladins, sunrise, simple faith, strength, congregation
+Mountain Monastery | 50 A dor 4 chant chords=drone | L men,horn | C handchimes:bell | P mendrone bowed | D far | X gong | T monks, mountains, meditation, high, thin air
+Moon Priestess | 60 E dor 4 air | L solovoice,women | K altoflute | C harp:arp | B celli:slow | P ladies high | X sparkle belltree | T moon, night, priestess, vision, elves
+Forge God | 82 D dor 4 hero chords=epic | L men,men+horns | K trombones | B basses_st:pulse | P monks lowbrass men | O celli_st:pulse | D anvil taiko | X chant gong | T dwarves, forge, craft, proud, fire
+Prayer Before Battle | 58 F min 4 chant chords=epic | L men,men+cello | K cello | B basses:slow | P low men | D timpslow | X toll swell | T before battle, soldiers, fear, blessing, resolve
+Relic | 56 E lyd 4 sparse | L violins,women | K cello | C harp:pluck | B celli:slow | P high glass ladies | X belltree sparkle | T holy item, wonder, discovery, glow, miracle
+Saints in the Rafters | 66 G min 4 chant chords=sad | L women,men+women | K women | P choir monks | T choir, great church, layered voices, awe, no instruments
+The Lady's Garden | 80 F maj 3 waltz chords=warm | L recorder,women | K tenrecorder | C lyre:pick | B bassrecorder:one | P consort ladies | T goddess, garden, flowers, gentle, spring rite
+Funeral of a King | 50 C min 4 hero chords=sad | L men,women+horns_soft | K cello | B basses:slow | P organ choir brass | D far timpslow | X toll swell | T state funeral, king, solemn, mourning crowd, procession
+The Door of Heaven | 62 D maj 4 hero chords=hero | L women,trumpets+women | K horns | C harp:arp | B basses:one | P high choir brass | D timpslow timp | X gliss swell crash bells | T divine vision, angels, resurrection, climax, glory
+Spirit Drums | 88 A dor 4 chant chords=drone | L panflute,men+women | K men | B celli_pz:two | P mendrone | D tribal taiko | X gong | T shaman, spirits, trance, tribal rite, ancestors

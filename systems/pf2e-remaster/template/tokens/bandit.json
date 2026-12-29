@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "bandit",
+  "name": "Bandit",
+  "art": {
+    "kind": "svg",
+    "shape": "circle",
+    "color": "#4e5662",
+    "accent": "#7c8794",
+    "pattern": "stripes",
+    "glyph": "dagger",
+    "side": "enemy"
+  }
+}

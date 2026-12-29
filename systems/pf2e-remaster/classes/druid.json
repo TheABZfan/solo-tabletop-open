@@ -1,0 +1,335 @@
+{
+ "system": "pf2e",
+ "id": "druid",
+ "name": "Druid",
+ "book": "PC",
+ "page": 125,
+ "keyAttribute": [
+  "wis"
+ ],
+ "hp": 8,
+ "initial": {
+  "ranks": {
+   "perception": 1,
+   "fort": 1,
+   "ref": 1,
+   "will": 2,
+   "simple": 1,
+   "unarmed": 1,
+   "light": 1,
+   "medium": 1,
+   "unarmored": 1,
+   "spell": 1,
+   "class_dc": 1
+  },
+  "skills": [
+   "nature"
+  ],
+  "extraSkills": 2
+ },
+ "schedule": {
+  "classFeat": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "skillFeat": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "generalFeat": [
+   3,
+   7,
+   11,
+   15,
+   19
+  ],
+  "ancestryFeat": [
+   1,
+   5,
+   9,
+   13,
+   17
+  ],
+  "skillIncrease": [
+   3,
+   5,
+   7,
+   9,
+   11,
+   13,
+   15,
+   17,
+   19
+  ],
+  "boosts": [
+   5,
+   10,
+   15,
+   20
+  ]
+ },
+ "spellcasting": {
+  "tradition": "primal",
+  "kind": "prepared",
+  "attribute": "wis",
+  "table": "full",
+  "cantrips": 5
+ },
+ "focus": {
+  "start": 1
+ },
+ "choice": {
+  "name": "Druidic order",
+  "options": [
+   {
+    "name": "Animal",
+    "skills": [
+     "athletics"
+    ],
+    "text": "You have a strong connection to beasts, always feeling like you understood them (and they you) better than your own people. You stand for the animals of nature, a powerful animal companion at your side. Order Skill Athletics Druid Feat Animal Companion Order Spell heal animal (page 382) Anathema Commit wanton cruelty to animals or kill animals unnecessarily. (This doesn’t prevent you from defending yourself against animals or killing them cleanly for food).",
+    "ref": "PC"
+   },
+   {
+    "name": "Leaf",
+    "skills": [
+     "diplomacy"
+    ],
+    "text": "You revere the bounty of nature, acting as both a gardener and warden for the wilderness. With your leshy familiar at your side, you help areas regrow after disasters or negligent expansion and turn flora against those who would abuse them. Order Skill Diplomacy Druid Feat Leshy Familiar Order Spell cornucopia (page 382) Anathema Commit wanton cruelty to plants or fungi or kill them unnecessarily. (This doesn’t prevent you from defending yourself or harvesting them for survival.)",
+    "ref": "PC"
+   },
+   {
+    "name": "Storm",
+    "skills": [
+     "acrobatics"
+    ],
+    "text": "Whether you were born under a tempest or survived a bolt of lightning from a clear blue sky, you now carry the fury of the storm in your heart, channeling thunder to terrifying destructive effect and riding the winds through the air. Order Skill Acrobatics Druid Feat Storm Born Order Spell tempest surge (page 382) Anathema Pollute the air, allow those who cause major air pollution or climate shifts to go unpunished. (This doesn’t force you to take action against merely potential environmental harm or to sacrifice yourself against an obviously superior foe.)",
+    "ref": "PC"
+   },
+   {
+    "name": "Untamed",
+    "skills": [
+     "intimidation"
+    ],
+    "text": "The uncontrollable call of the natural world courses through your body. You might have been raised by a wild animal, or you might have come to reject the artifices of cities after growing up in one. Now, primal magic grants you the ability to wear the form of an untamed creature. Order Skill Intimidation Druid Feat Untamed Form Order Spell untamed shift (page 383) Anathema Become fully domesticated by the temptations of civilization. (This doesn’t prevent you from buying and using processed goods or staying in a city for an adventure, but you can never come to rely on these conveniences or truly call such a place your permanent home.) You gain the Shield Block general feat (found on page 262), a reaction that lets you reduce damage with your shield. You gain your choice of the Animal Empathy or Plant Empathy druid feat. (more in the book)",
+    "ref": "PC"
+   }
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "features": [
+    {
+     "name": "Druid spellcasting",
+     "text": "The power of the wild world flows through you. You are a spellcaster and can cast spells of the primal tradition using the Cast a Spell activity (see Casting Spells on page 299). As a druid, your spellcasting incantations might be pleas to the environment around you or the invocation of ancient vows; your hands might sway like willows or curl into clawlike shapes as your gestures direct your magic. At 1st level, you can prepare two 1st-rank spells and five cantrips each morning from the common spells on the primal spell list (page 311), or from other primal spells to which you gain access and learn via Learn a Spell. Prepared spells remain available to you until you cast them or until you prepare your spells again. The number of spells you can prepare each day is called your spell slots.\n\nAs you increase in level as a druid, the number of spells you can prepare each day increases, as does the highest rank of spell you can cast, as shown in the Druid Spells per Day table on page 125.\n\nSome of your spells require you to attempt a spell attack to see how effective they are, or have your enemies roll against your spell DC (typically by attempting a saving throw). Since your key attribute is Wisdom, your spell attack modifier and spell DC use your Wisdom modifier. Details on calculating these statistics appear on page 403. Heightening Spells (more in the book)",
+     "ref": "PC p. 125"
+    },
+    {
+     "name": "Anathema",
+     "text": "As stewards of the natural order, druids find affronts to nature anathema. If you repeatedly perform these acts, you lose your magical abilities from the druid class, including your druid spellcasting and the benefits of your order. These abilities can be regained only if you demonstrate your repentance with an atone ritual (page 390). The following acts are anathema to all druids. Anathema despoil natural places, consume more natural resources than you require to live comfortably, teach the Wildsong to non-druids.\n\nYour choice of druidic order adds further anathema, as detailed in the order’s entry.\n\nDRUID SPELLS PER DAY\n\nYour Spell Rank\n\nLevel Cantrips 1st 2nd 3rd 4th\n\n1 5 2 — — —\n\n2 5 3 — — —\n\n3 5 3 2 — —\n\n4 5 3 3 — —\n\n5 5 3 3 2 —\n\n6 5 3 3 3 —\n\n7 5 3 3 3 2\n\n8 5 3 3 3 3\n\n9 5 3 3 3 3\n\n10 5 3 3 3 3\n\n11 5 3 3 3 3\n\n12 5 3 3 3 3\n\n13 5 3 3 3 3\n\n14 5 3 3 3 3\n\n15 5 3 3 3 3\n\n16 5 3 3 3 3\n\n17 5 3 3 3 3\n\n18 5 3 3 3 3\n\n19 5 3 3 3 3\n\n20 5 3 3 3 3\n\n*The primal hierophant class feature gives you a 10th-rank spell slot that works a bit differently from other spell slots.",
+     "ref": "PC p. 125"
+    },
+    {
+     "name": "Druidic order",
+     "text": "Your druidic order (chosen when you build the character; its text is on your sheet).",
+     "ref": "PC"
+    },
+    {
+     "name": "Shield Block",
+     "text": "You gain the Shield Block general feat (found on page 262), a reaction that lets you reduce damage with your shield.",
+     "ref": "PC p. 127"
+    },
+    {
+     "name": "Voice of nature",
+     "text": "You gain your choice of the Animal Empathy or Plant Empathy druid feat.",
+     "ref": "PC p. 127"
+    },
+    {
+     "name": "Wildsong",
+     "text": "You know the Wildsong, a secret language known only within druid orders, in addition to any languages you know through your ancestry. The Wildsong is a melodic and tonal language sounding more like animal calls than a spoken tongue, and its alphabet involves fractals and spirals, like the arrangement of a seashell’s chambers, a snowflake’s crystals, or a fern’s fronds. Teaching the Wildsong to non-druids is anathema.",
+     "ref": "PC p. 127"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "features": []
+  },
+  {
+   "level": 3,
+   "ranks": {
+    "fort": 2,
+    "perception": 2
+   },
+   "features": [
+    {
+     "name": "Fortitude expertise",
+     "text": "Adventures have made your physique more hardy. Your proficiency rank for Fortitude saves increases to expert.",
+     "ref": "PC p. 127"
+    },
+    {
+     "name": "Perception expertise",
+     "text": "You remain alert to threats around you. Your proficiency rank for Perception increases to expert.",
+     "ref": "PC p. 127"
+    }
+   ]
+  },
+  {
+   "level": 4,
+   "features": []
+  },
+  {
+   "level": 5,
+   "ranks": {
+    "ref": 2
+   },
+   "features": [
+    {
+     "name": "Reflex expertise",
+     "text": "You’ve honed your ability to dodge dangers. Your proficiency rank for Reflex saves increases to expert.",
+     "ref": "PC p. 128"
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "features": []
+  },
+  {
+   "level": 7,
+   "ranks": {
+    "spell": 2
+   },
+   "features": [
+    {
+     "name": "Expert spellcaster",
+     "text": "Your command of primal forces has deepened, empowering your spells. Your proficiency ranks for spell attack modifier and spell DC increase to expert.",
+     "ref": "PC p. 128"
+    }
+   ]
+  },
+  {
+   "level": 8,
+   "features": []
+  },
+  {
+   "level": 9,
+   "features": []
+  },
+  {
+   "level": 10,
+   "features": []
+  },
+  {
+   "level": 11,
+   "ranks": {
+    "simple": 2,
+    "unarmed": 2,
+    "will": 3
+   },
+   "features": [
+    {
+     "name": "Weapon expertise",
+     "text": "You’ve improved your combat skill. Your proficiency rank for simple weapons and unarmed attacks increases to expert.",
+     "ref": "PC p. 128"
+    },
+    {
+     "name": "Wild willpower",
+     "text": "Your primal will, like that of the greatest beast, can’t be tamed. Your proficiency rank for Will saves increases to master. When you roll a success at a Will save, you get a critical success instead.",
+     "ref": "PC p. 128"
+    }
+   ]
+  },
+  {
+   "level": 12,
+   "features": []
+  },
+  {
+   "level": 13,
+   "ranks": {
+    "light": 2,
+    "medium": 2,
+    "unarmored": 2
+   },
+   "features": [
+    {
+     "name": "Medium armor expertise",
+     "text": "You’ve learned to defend yourself better against attacks. Your proficiency ranks for light armor, medium armor, and unarmored defense increase to expert.",
+     "ref": "PC p. 128"
+    },
+    {
+     "name": "Weapon specialization",
+     "text": "You inflict great injuries with the weapons you know best. You deal 2 additional damage with weapons and unarmed attacks in which you are an expert. This damage increases to 3 if you’re a master, and to 4 if you’re legendary.",
+     "ref": "PC p. 128"
+    }
+   ]
+  },
+  {
+   "level": 14,
+   "features": []
+  },
+  {
+   "level": 15,
+   "ranks": {
+    "spell": 3
+   },
+   "features": [
+    {
+     "name": "Master spellcaster",
+     "text": "Primal magic answers your command. Your proficiency ranks for spell attack modifier and spell DC increase to master.",
+     "ref": "PC p. 128"
+    }
+   ]
+  },
+  {
+   "level": 16,
+   "features": []
+  },
+  {
+   "level": 17,
+   "features": []
+  },
+  {
+   "level": 18,
+   "features": []
+  },
+  {
+   "level": 19,
+   "ranks": {
+    "spell": 4
+   },
+   "features": [
+    {
+     "name": "Legendary spellcaster",
+     "text": "You have developed an unparalleled rapport with the magic of nature. Your proficiency ranks for spell attack modifier and spell DC increase to legendary.",
+     "ref": "PC p. 128"
+    },
+    {
+     "name": "Primal hierophant",
+     "text": "You command the most potent forces of primal magic and can cast a spell of truly incredible power. You gain a single 10th-rank spell slot and can prepare a spell in that slot using druid spellcasting. Unlike with other spell slots, you can’t use 10-rank slots with abilities that give you more spell slots or that let you cast spells without expending spell slots. You don’t gain more 10th-rank spells as you level up, but you can take the Hierophant’s\n\nPower feat (page 135) to gain a second slot.",
+     "ref": "PC p. 128"
+    }
+   ]
+  },
+  {
+   "level": 20,
+   "features": []
+  }
+ ]
+}

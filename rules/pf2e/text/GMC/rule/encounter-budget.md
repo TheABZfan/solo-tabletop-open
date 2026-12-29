@@ -1,0 +1,15 @@
+# Encounter Budget
+
+Source: GMC lines 8142-8148 (printed page 75)
+
+Threat XP Budget Character Adjustment
+
+Trivial 40 or less 10 or less
+
+Low 60 20
+
+Moderate 80 20
+
+Severe 120 30
+
+Extreme 160 40

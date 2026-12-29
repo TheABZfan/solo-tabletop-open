@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "hero",
+  "name": "Hero",
+  "art": {
+    "kind": "svg",
+    "shape": "circle",
+    "color": "#2f5f9e",
+    "accent": "#d9a93a",
+    "pattern": "ring",
+    "glyph": "bow",
+    "side": "party"
+  }
+}

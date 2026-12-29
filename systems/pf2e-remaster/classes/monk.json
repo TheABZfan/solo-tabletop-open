@@ -1,0 +1,340 @@
+{
+ "system": "pf2e",
+ "id": "monk",
+ "name": "Monk",
+ "book": "PC2",
+ "page": 117,
+ "keyAttribute": [
+  "str",
+  "dex"
+ ],
+ "hp": 10,
+ "initial": {
+  "ranks": {
+   "perception": 1,
+   "fort": 2,
+   "ref": 2,
+   "will": 2,
+   "simple": 1,
+   "unarmed": 1,
+   "unarmored": 2,
+   "class_dc": 1
+  },
+  "skills": [],
+  "extraSkills": 4
+ },
+ "schedule": {
+  "classFeat": [
+   1,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "skillFeat": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "generalFeat": [
+   3,
+   7,
+   11,
+   15,
+   19
+  ],
+  "ancestryFeat": [
+   1,
+   5,
+   9,
+   13,
+   17
+  ],
+  "skillIncrease": [
+   3,
+   5,
+   7,
+   9,
+   11,
+   13,
+   15,
+   17,
+   19
+  ],
+  "boosts": [
+   5,
+   10,
+   15,
+   20
+  ]
+ },
+ "levelChoices": [
+  {
+   "level": 7,
+   "name": "Path to perfection",
+   "pickRank": {
+    "keys": [
+     "fort",
+     "ref",
+     "will"
+    ],
+    "rank": 3,
+    "unique": true
+   }
+  },
+  {
+   "level": 11,
+   "name": "Second path to perfection",
+   "pickRank": {
+    "keys": [
+     "fort",
+     "ref",
+     "will"
+    ],
+    "rank": 3,
+    "unique": true
+   }
+  },
+  {
+   "level": 15,
+   "name": "Third path to perfection",
+   "pickRank": {
+    "keys": [
+     "fort",
+     "ref",
+     "will"
+    ],
+    "rank": 4,
+    "onlyAt": 3
+   }
+  }
+ ],
+ "levels": [
+  {
+   "level": 1,
+   "features": [
+    {
+     "name": "Flurry of blows",
+     "text": "You can attack rapidly with the Flurry of Blows action.\n\nFLURRY OF BLOWS [one-action]\n\nMake two unarmed Strikes. If both hit the same creature, combine their damage for the purpose of resistances and weaknesses. Apply your multiple attack penalty to the Strikes normally. As a flourish ability, you can use Flurry of Blows only once per turn.",
+     "ref": "PC2 p. 117"
+    },
+    {
+     "name": "Powerful fist",
+     "text": "Your fists are deadly weapons. The damage die for your fist increases to 1d6 instead of 1d4. You don’t take the normal –2 circumstance penalty when making a lethal attack with your fist or any other unarmed attacks.",
+     "ref": "PC2 p. 117"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "features": []
+  },
+  {
+   "level": 3,
+   "features": [
+    {
+     "name": "Incredible movement +10 feet",
+     "text": "You move like the wind. You gain a +10-foot status bonus to your Speed whenever you’re not wearing armor. The bonus increases by 5 feet for every 4 levels you have beyond 3rd.",
+     "ref": "PC2 p. 117"
+    },
+    {
+     "name": "Mystic strikes",
+     "text": "Focusing your will into your physical attacks imbues them with mystical energy. Your unarmed attacks become magical, allowing them to get past resistances to nonmagical attacks. However, you still need an item such as handwraps of mighty blows to gain an item bonus to attack rolls or increase your attacks’ weapon damage dice.",
+     "ref": "PC2 p. 117"
+    }
+   ]
+  },
+  {
+   "level": 4,
+   "features": []
+  },
+  {
+   "level": 5,
+   "ranks": {
+    "simple": 2,
+    "unarmed": 2,
+    "perception": 2
+   },
+   "features": [
+    {
+     "name": "Expert strikes",
+     "text": "You’ve practiced martial arts and have now surpassed your MONK UNARMED ATTACKS former skill. Your proficiency ranks for unarmed attacks Some monk stances allow you to make special unarmed and simple weapons increase to expert. When you get a attacks while in those stances. These attacks are critical hit with an unarmed attack in the brawling group, summarized here. All are in the brawling weapon group. you get its critical specialization effect. Attack Damage Cobra fang 1d4 P",
+     "ref": "PC2 p. 118"
+    },
+    {
+     "name": "Perception expertise",
+     "text": "You remain alert to threats around you. Your proficiency Crane wing 1d6 B rank for Perception increases to expert.\n\nDragon tail 1d10 B",
+     "ref": "PC2 p. 118"
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "features": []
+  },
+  {
+   "level": 7,
+   "features": [
+    {
+     "name": "Incredible movement +15 feet",
+     "text": "Incredible movement +15 feet: an improvement of a feature you already have."
+    },
+    {
+     "name": "Path to perfection",
+     "text": "You have progressed along your own path to enlightenment. Falling stone 1d8 B Choose your Fortitude, Reflex, or Will saving throw. Your proficiency rank for the chosen saving throw increases Iron sweep 1d8 B to master. When you roll a success on the chosen saving throw, you get a critical success instead. Lashing branch 1d8 S",
+     "ref": "PC2 p. 118"
+    },
+    {
+     "name": "Weapon specialization",
+     "text": "Shadow grasp*  1d4 void\n\nYou’ve learned how to inflict greater injuries with the weapons you know best. You deal 2 additional damage Stumbling swing  1d8 B with weapons and unarmed attacks in which you are an expert. This damage increases to 3 if you’re a master, and 4 if you’re legendary. Tiger claw 1d8 S",
+     "ref": "PC2 p. 118"
+    }
+   ]
+  },
+  {
+   "level": 8,
+   "features": []
+  },
+  {
+   "level": 9,
+   "ranks": {
+    "class_dc": 2
+   },
+   "features": [
+    {
+     "name": "Metal strikes",
+     "text": "Wind crash* 1d6 S\n\nYou can adjust your body to strike with the mystic energy of rare metals. Your unarmed attacks are treated as cold iron Wolf jaw 1d8 P and silver. This allows you to deal more damage to a variety of supernatural creatures, such as demons, devils, and fey. *  Stances marked with an asterisk are qi spells; you",
+     "ref": "PC2 p. 118"
+    },
+    {
+     "name": "Monk expertise",
+     "text": "can find out more about them on page 119.\n\nYour proficiency rank for your monk class DC increases to expert. If you have qi spells, your proficiency rank for spell",
+     "ref": "PC2 p. 118"
+    }
+   ]
+  },
+  {
+   "level": 10,
+   "features": []
+  },
+  {
+   "level": 11,
+   "features": [
+    {
+     "name": "Incredible movement +20 feet",
+     "text": "Incredible movement +20 feet: an improvement of a feature you already have."
+    },
+    {
+     "name": "Second path to perfection",
+     "text": "of enlightenment. Choose one of the saving throws You’ve learned to find perfection in every success. Choose you selected for path to perfection or second path to a different saving throw than the one you chose for your perfection. Your proficiency rank for the chosen type of path to perfection. Your proficiency rank for the chosen save increases to legendary. When you roll a critical failure saving throw increases to master. If you roll a success with on the chosen type of save, you get a failure instead. When the chosen saving throw, you instead critically succeed. you roll a failure on the chosen type of save against an effect that deals damage, you take half damage.",
+     "ref": "PC2 p. 118"
+    }
+   ]
+  },
+  {
+   "level": 12,
+   "features": []
+  },
+  {
+   "level": 13,
+   "ranks": {
+    "simple": 3,
+    "unarmed": 3,
+    "unarmored": 3
+   },
+   "features": [
+    {
+     "name": "Graceful mastery",
+     "text": "You move with perpetual grace, turning aside blows. Your proficiency rank for unarmored defense increases to master. When you focus your will into your limbs, your blows are as unyielding as the hardest of metals. Your unarmed",
+     "ref": "PC2"
+    },
+    {
+     "name": "Master strikes",
+     "text": "attacks are treated as adamantine.\n\nYou’ve honed your body into an even deadlier weapon.",
+     "ref": "PC2 p. 118"
+    }
+   ]
+  },
+  {
+   "level": 14,
+   "features": []
+  },
+  {
+   "level": 15,
+   "features": [
+    {
+     "name": "Greater weapon specialization",
+     "text": "increases to legendary, and your proficiency rank for your Your damage from weapon specialization increases to 4 monk class DC increases to master. If you have qi spells, with weapons and unarmed attacks in which you’re an your proficiency rank for spell attack modifiers and spell expert, 6 if you’re a master, and 8 if you’re legendary. DCs increases to master. Traits\n\nAgile, deadly d10, finesse, unarmed, venomous\n\nAgile, finesse, nonlethal, unarmed\n\nBackswing, nonlethal, unarmed\n\nForceful, nonlethal, unarmed\n\nNonlethal, parry, sweep, unarmed\n\nAgile, finesse, nonlethal, unarmed\n\nAgile, grapple, reach, unarmed\n\nAgile, backstabber, finesse, nonlethal, unarmed\n\nAgile, finesse, nonlethal, unarmed\n\nAgile, nonlethal, propulsive, unarmed\n\nAgile, backstabber, finesse, nonlethal, unarmed",
+     "ref": "PC2 p. 118"
+    },
+    {
+     "name": "Incredible movement +25 feet",
+     "text": "Incredible movement +25 feet: an improvement of a feature you already have."
+    },
+    {
+     "name": "Third path to perfection",
+     "text": "attacks and spell DCs increases to expert.\n\nYou have made great progress in your personal studies",
+     "ref": "PC2 p. 118"
+    }
+   ]
+  },
+  {
+   "level": 16,
+   "features": []
+  },
+  {
+   "level": 17,
+   "ranks": {
+    "unarmored": 4,
+    "class_dc": 3
+   },
+   "features": [
+    {
+     "name": "Adamantine strikes",
+     "text": "You move with perpetual grace, turning aside blows. Your proficiency rank for unarmored defense increases to master. When you focus your will into your limbs, your blows are as unyielding as the hardest of metals. Your unarmed",
+     "ref": "PC2 p. 118"
+    },
+    {
+     "name": "Graceful legend",
+     "text": "Your proficiency ranks for unarmed attacks and simple weapons increase to master. Your sublime movement grants you unparalleled protection and offense. Your proficiency rank for unarmored defense",
+     "ref": "PC2 p. 118"
+    }
+   ]
+  },
+  {
+   "level": 18,
+   "features": []
+  },
+  {
+   "level": 19,
+   "features": [
+    {
+     "name": "Incredible movement +30 feet",
+     "text": "Incredible movement +30 feet: an improvement of a feature you already have."
+    },
+    {
+     "name": "Perfected form",
+     "text": "You have purged incompetence from your techniques. On your first Strike of your turn, if you roll lower than 10, you can treat the attack roll as a 10. This is a fortune effect.",
+     "ref": "PC2 p. 119"
+    }
+   ]
+  },
+  {
+   "level": 20,
+   "features": []
+  }
+ ]
+}

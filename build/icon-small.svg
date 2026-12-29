@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<!-- Solo Tabletop V1.0: the icon with fewer, thicker lines, for 32 px and below (taskbar, title bar). After a change run scripts/render-icon.js. --><defs>
+<linearGradient id="brassU" gradientUnits="userSpaceOnUse" x1="60" y1="20" x2="450" y2="490"><stop offset="0" stop-color="#fff0b8"/><stop offset=".25" stop-color="#e8bf5e"/><stop offset=".5" stop-color="#a8752a"/><stop offset=".7" stop-color="#e8c066"/><stop offset="1" stop-color="#7a5019"/></linearGradient>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7e7bf"/><stop offset=".7" stop-color="#efd9a6"/><stop offset="1" stop-color="#a87e46"/></linearGradient>
+<linearGradient id="pr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ecd7a6"/><stop offset=".7" stop-color="#e2c78f"/><stop offset="1" stop-color="#94693a"/></linearGradient>
+<linearGradient id="lea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a3320"/><stop offset="1" stop-color="#3f130c"/></linearGradient>
+</defs>
+<path d="M10 296L18 454Q130 432 236 482Q256 494 276 482Q382 432 494 454L502 296Z" fill="url(#lea)" stroke="#1d0805" stroke-width="12" stroke-linejoin="round"/>
+<path d="M30 270Q150 246 256 306V452Q150 398 34 418Z" fill="url(#pl)" stroke="#3a2010" stroke-width="7" stroke-linejoin="round"/>
+<path d="M482 270Q362 246 256 306V452Q362 398 478 418Z" fill="url(#pr)" stroke="#3a2010" stroke-width="7" stroke-linejoin="round"/>
+<polygon points="256.0,8.0 108.8,93.0 108.8,263.0 256.0,348.0 403.2,263.0 403.2,93.0" fill="none" stroke="#0b1a1c" stroke-width="20" stroke-linejoin="round" /><defs>
+<linearGradient id="t0" gradientUnits="userSpaceOnUse" x1="236" y1="73" x2="276" y2="231"><stop offset="0" stop-color="#78e0c6"/><stop offset="1" stop-color="#25a497"/></linearGradient>
+<linearGradient id="t1" gradientUnits="userSpaceOnUse" x1="236" y1="73" x2="276" y2="231"><stop offset="0" stop-color="#c8ffe4"/><stop offset="1" stop-color="#64d8be"/></linearGradient>
+<linearGradient id="t2" gradientUnits="userSpaceOnUse" x1="145" y1="231" x2="185" y2="348"><stop offset="0" stop-color="#12827d"/><stop offset="1" stop-color="#0a484e"/></linearGradient>
+<linearGradient id="t3" gradientUnits="userSpaceOnUse" x1="327" y1="73" x2="367" y2="231"><stop offset="0" stop-color="#43c7b0"/><stop offset="1" stop-color="#138882"/></linearGradient>
+<linearGradient id="t4" gradientUnits="userSpaceOnUse" x1="236" y1="8" x2="276" y2="93"><stop offset="0" stop-color="#c8ffe4"/><stop offset="1" stop-color="#6edcc2"/></linearGradient>
+<linearGradient id="t5" gradientUnits="userSpaceOnUse" x1="145" y1="93" x2="185" y2="263"><stop offset="0" stop-color="#61d7bd"/><stop offset="1" stop-color="#1c998f"/></linearGradient>
+<linearGradient id="t6" gradientUnits="userSpaceOnUse" x1="145" y1="231" x2="185" y2="348"><stop offset="0" stop-color="#117b78"/><stop offset="1" stop-color="#09444a"/></linearGradient>
+<linearGradient id="t7" gradientUnits="userSpaceOnUse" x1="327" y1="231" x2="367" y2="348"><stop offset="0" stop-color="#08373d"/><stop offset="1" stop-color="#062a30"/></linearGradient>
+<linearGradient id="t8" gradientUnits="userSpaceOnUse" x1="327" y1="93" x2="367" y2="263"><stop offset="0" stop-color="#0b555a"/><stop offset="1" stop-color="#062a30"/></linearGradient>
+<linearGradient id="t9" gradientUnits="userSpaceOnUse" x1="236" y1="8" x2="276" y2="93"><stop offset="0" stop-color="#88e6cc"/><stop offset="1" stop-color="#2cac9c"/></linearGradient></defs>
+<polygon points="256.0,73.0 165.0,230.5 347.0,230.5" fill="url(#t0)" opacity="1"/>
+<polygon points="256.0,73.0 108.8,93.0 165.0,230.5" fill="url(#t1)" opacity="1"/>
+<polygon points="165.0,230.5 256.0,348.0 347.0,230.5" fill="url(#t2)" opacity="1"/>
+<polygon points="347.0,230.5 403.2,93.0 256.0,73.0" fill="url(#t3)" opacity="1"/>
+<polygon points="256.0,73.0 256.0,8.0 108.8,93.0" fill="url(#t4)" opacity="1"/>
+<polygon points="165.0,230.5 108.8,93.0 108.8,263.0" fill="url(#t5)" opacity="1"/>
+<polygon points="165.0,230.5 108.8,263.0 256.0,348.0" fill="url(#t6)" opacity="1"/>
+<polygon points="347.0,230.5 256.0,348.0 403.2,263.0" fill="url(#t7)" opacity="1"/>
+<polygon points="347.0,230.5 403.2,263.0 403.2,93.0" fill="url(#t8)" opacity="1"/>
+<polygon points="256.0,73.0 403.2,93.0 256.0,8.0" fill="url(#t9)" opacity="1"/>
+<g stroke="#04282c" stroke-width="20" stroke-linecap="round" >
+<path d="M256.0 73.0L165.0 230.5"/>
+<path d="M165.0 230.5L347.0 230.5"/>
+<path d="M347.0 230.5L256.0 73.0"/>
+<path d="M256.0 73.0L256.0 8.0"/>
+<path d="M256.0 73.0L108.8 93.0"/>
+<path d="M256.0 73.0L403.2 93.0"/>
+<path d="M165.0 230.5L108.8 93.0"/>
+<path d="M165.0 230.5L108.8 263.0"/>
+<path d="M165.0 230.5L256.0 348.0"/>
+<path d="M347.0 230.5L256.0 348.0"/>
+<path d="M347.0 230.5L403.2 263.0"/>
+<path d="M347.0 230.5L403.2 93.0"/></g>
+<polygon points="256.0,8.0 108.8,93.0 108.8,263.0 256.0,348.0 403.2,263.0 403.2,93.0" fill="none" stroke="url(#brassU)" stroke-width="20" stroke-linejoin="round" /></svg>

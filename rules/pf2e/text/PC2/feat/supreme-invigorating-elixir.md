@@ -1,0 +1,9 @@
+# Supreme Invigorating Elixir
+
+**Feat 12**  
+Traits: alchemist  
+Source: PC2 p. 69-69
+
+Prerequisites Invigorating Elixir
+
+For the purposes of counteracting effects with invigorating elixirs, treat your level as though it were 2 higher. Add the listed conditions to those you can choose for an invigorating elixir you create to counteract: petrified, stunned. You can also choose a disease regardless of what, if any, conditions it imposes.

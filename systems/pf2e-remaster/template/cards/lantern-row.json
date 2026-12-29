@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "name": "Lantern Row",
+  "subtitle": "The high street of Millbrook, after dark",
+  "mood": "Lamplight pools on wet cobbles between leaning timber houses. Somewhere a shutter bangs in the wind off the Millrun, and the smell of woodsmoke and river mud hangs over everything. A few late walkers hurry home; the Drowned Lantern's windows still glow at the far end of the street.",
+  "art": {
+    "layout": "street",
+    "time": "night",
+    "crowd": "thin",
+    "parts": [
+      { "part": "sign", "side": "right", "depth": "middle", "text": "Hollin's" },
+      { "part": "lantern", "side": "left", "depth": "front" },
+      { "part": "lantern", "side": "right", "depth": "back" }
+    ]
+  },
+  "npcs": ["tobin"],
+  "things": [
+    "Hollin's Outfitters, still open: a lamp burns in the window.",
+    "A notice board by the well, crowded with damp handbills.",
+    "The road west, out past the mill toward Old Ford."
+  ],
+  "ambience": "city-night",
+  "music": "town",
+  "gmNotes": "One of the handbills offers 20 gp for news of the missing caravan. Tobin is on his way home from the Lantern."
+}

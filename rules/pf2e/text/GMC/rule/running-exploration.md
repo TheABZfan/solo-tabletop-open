@@ -1,0 +1,9 @@
+# Running Exploration
+
+Source: GMC lines 3490-3523 (printed page 34)
+
+Fundamentally, exploration is all about rewarding the PCs for learning about their surroundings. To facilitate this, it’s especially important to have and to convey a clear mental picture of the group’s surroundings. You’ll be better able to keep track of where the players are and describe the sights, sounds, and other sensations of their adventuring locales.
+
+Exploration mode is intentionally less regimented than encounters are. As a result, you’ll be making many more judgment calls during exploration on just about everything that happens as you build the world and describe how it changes in response to the players’ actions. Encourage the players to have their characters truly explore, and reward their curiosity. The things they try to do in exploration mode show you what they’re interested in and what they consider important. As you play, you’ll get a good feel for the aspects of exploration that intrigue certain players, and you can add more of those things to your adventures or emphasize these points in published adventures.
+
+Stakes: Low to moderate. Exploration mode should be used when there’s some amount of risk, but no immediate danger. The PCs might be in an environment where they’re likely to face monsters or hazards, but they usually stay in exploration mode until they enter a fight or engage in some other direct interaction. Time Scale: When the PCs are in exploration mode, time in the game world passes much faster than real-world time at the table, so it’s rarely measured out to the second or the minute. You can speed up or slow down how quickly things are happening as needed. If it’s important to know exactly how much time is passing, you can usually estimate time spent in exploration mode to 10-minute increments.

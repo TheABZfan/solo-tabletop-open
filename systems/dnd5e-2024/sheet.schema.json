@@ -1,0 +1,1598 @@
+{
+  "schemaVersion": 1,
+  "system": "dnd5e-2024",
+  "attribution": "This work includes material from the System Reference Document 5.2 (\"SRD 5.2\") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+  "carrying": {
+    "capacity": "str * 15",
+    "sizeField": "size",
+    "sizeFactors": {
+      "tiny": 0.5,
+      "small": 1,
+      "medium": 1,
+      "large": 2,
+      "huge": 4,
+      "gargantuan": 8
+    },
+    "coinsPerPound": 50,
+    "overText": "Over carrying capacity: Speed 5 ft at most (SRD: dragging, lifting or pushing more than you can carry)."
+  },
+  "currency": [
+    {
+      "key": "cp",
+      "value": 1,
+      "label": "cp"
+    },
+    {
+      "key": "sp",
+      "value": 10,
+      "label": "sp"
+    },
+    {
+      "key": "ep",
+      "value": 50,
+      "label": "ep"
+    },
+    {
+      "key": "gp",
+      "value": 100,
+      "label": "gp"
+    },
+    {
+      "key": "pp",
+      "value": 1000,
+      "label": "pp"
+    }
+  ],
+  "travel": {
+    "slow": 18,
+    "normal": 24,
+    "fast": 30
+  },
+  "fields": {
+    "level": {
+      "label": "Level",
+      "type": "number",
+      "default": 1
+    },
+    "ac": {
+      "label": "Armor Class",
+      "type": "number",
+      "default": 10,
+      "short": "AC"
+    },
+    "speed": {
+      "label": "Speed",
+      "type": "text",
+      "default": "30 ft."
+    },
+    "initiative_bonus": {
+      "label": "Extra initiative bonus",
+      "type": "number",
+      "default": 0
+    },
+    "passive_bonus": {
+      "label": "Passive Perception bonus",
+      "type": "number",
+      "default": 0
+    },
+    "spell_ability": {
+      "label": "Spellcasting ability",
+      "type": "choice",
+      "options": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "default": "wis"
+    },
+    "exhaustion": {
+      "label": "Exhaustion",
+      "type": "pips",
+      "max": 6,
+      "default": 0
+    },
+    "death_success": {
+      "label": "Death save successes",
+      "type": "pips",
+      "max": 3,
+      "default": 0
+    },
+    "death_fail": {
+      "label": "Death save failures",
+      "type": "pips",
+      "max": 3,
+      "default": 0
+    },
+    "heroic_inspiration": {
+      "label": "Heroic Inspiration",
+      "type": "counter",
+      "default": 0,
+      "short": "Inspiration"
+    },
+    "cp": {
+      "label": "Copper (CP)",
+      "type": "number",
+      "default": 0,
+      "short": "CP"
+    },
+    "sp": {
+      "label": "Silver (SP)",
+      "type": "number",
+      "default": 0,
+      "short": "SP"
+    },
+    "ep": {
+      "label": "Electrum (EP)",
+      "type": "number",
+      "default": 0,
+      "short": "EP"
+    },
+    "gp": {
+      "label": "Gold (GP)",
+      "type": "number",
+      "default": 0,
+      "short": "GP"
+    },
+    "pp": {
+      "label": "Platinum (PP)",
+      "type": "number",
+      "default": 0,
+      "short": "PP"
+    },
+    "training": {
+      "label": "Armor, weapons and tools",
+      "type": "text",
+      "default": ""
+    },
+    "languages": {
+      "label": "Languages",
+      "type": "text",
+      "default": ""
+    },
+    "senses": {
+      "label": "Senses",
+      "type": "text",
+      "default": ""
+    },
+    "cr": {
+      "label": "Challenge rating",
+      "type": "text",
+      "default": ""
+    },
+    "size": {
+      "label": "Size",
+      "type": "choice",
+      "options": [
+        "Tiny",
+        "Small",
+        "Medium",
+        "Large",
+        "Huge",
+        "Gargantuan"
+      ],
+      "default": "Medium"
+    },
+    "str": {
+      "label": "Strength",
+      "type": "number",
+      "default": 10,
+      "short": "STR"
+    },
+    "str_save_prof": {
+      "label": "Strength save proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "dex": {
+      "label": "Dexterity",
+      "type": "number",
+      "default": 10,
+      "short": "DEX"
+    },
+    "dex_save_prof": {
+      "label": "Dexterity save proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "con": {
+      "label": "Constitution",
+      "type": "number",
+      "default": 10,
+      "short": "CON"
+    },
+    "con_save_prof": {
+      "label": "Constitution save proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "int": {
+      "label": "Intelligence",
+      "type": "number",
+      "default": 10,
+      "short": "INT"
+    },
+    "int_save_prof": {
+      "label": "Intelligence save proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "wis": {
+      "label": "Wisdom",
+      "type": "number",
+      "default": 10,
+      "short": "WIS"
+    },
+    "wis_save_prof": {
+      "label": "Wisdom save proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "cha": {
+      "label": "Charisma",
+      "type": "number",
+      "default": 10,
+      "short": "CHA"
+    },
+    "cha_save_prof": {
+      "label": "Charisma save proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "prof_acrobatics": {
+      "label": "Acrobatics proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "prof_animal_handling": {
+      "label": "Animal Handling proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "prof_arcana": {
+      "label": "Arcana proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "prof_athletics": {
+      "label": "Athletics proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "prof_deception": {
+      "label": "Deception proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "prof_history": {
+      "label": "History proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "prof_insight": {
+      "label": "Insight proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "prof_intimidation": {
+      "label": "Intimidation proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "prof_investigation": {
+      "label": "Investigation proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "prof_medicine": {
+      "label": "Medicine proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "prof_nature": {
+      "label": "Nature proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "prof_perception": {
+      "label": "Perception proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "prof_performance": {
+      "label": "Performance proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "prof_persuasion": {
+      "label": "Persuasion proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "prof_religion": {
+      "label": "Religion proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "prof_sleight_of_hand": {
+      "label": "Sleight of Hand proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "prof_stealth": {
+      "label": "Stealth proficiency",
+      "type": "prof",
+      "default": 0
+    },
+    "prof_survival": {
+      "label": "Survival proficiency",
+      "type": "prof",
+      "default": 0
+    }
+  },
+  "computed": {
+    "prof": {
+      "label": "Proficiency bonus",
+      "formula": "floor((level - 1) / 4) + 2"
+    },
+    "cantrip_dice": {
+      "label": "Cantrip damage dice",
+      "formula": "min(4, floor((level + 1) / 6) + 1)"
+    },
+    "initiative": {
+      "label": "Initiative",
+      "formula": "dex_mod + initiative_bonus"
+    },
+    "passive_perception": {
+      "label": "Passive Perception",
+      "formula": "10 + skill_perception + passive_bonus"
+    },
+    "spell_mod": {
+      "label": "Spellcasting modifier",
+      "formula": "{spell_ability}_mod"
+    },
+    "spell_attack": {
+      "label": "Spell attack bonus",
+      "formula": "prof + spell_mod"
+    },
+    "spell_dc": {
+      "label": "Spell save DC",
+      "formula": "8 + prof + spell_mod"
+    },
+    "str_mod": {
+      "label": "Strength modifier",
+      "formula": "floor((str - 10) / 2)"
+    },
+    "str_save": {
+      "label": "Strength save",
+      "formula": "str_mod + prof * str_save_prof"
+    },
+    "dex_mod": {
+      "label": "Dexterity modifier",
+      "formula": "floor((dex - 10) / 2)"
+    },
+    "dex_save": {
+      "label": "Dexterity save",
+      "formula": "dex_mod + prof * dex_save_prof"
+    },
+    "con_mod": {
+      "label": "Constitution modifier",
+      "formula": "floor((con - 10) / 2)"
+    },
+    "con_save": {
+      "label": "Constitution save",
+      "formula": "con_mod + prof * con_save_prof"
+    },
+    "int_mod": {
+      "label": "Intelligence modifier",
+      "formula": "floor((int - 10) / 2)"
+    },
+    "int_save": {
+      "label": "Intelligence save",
+      "formula": "int_mod + prof * int_save_prof"
+    },
+    "wis_mod": {
+      "label": "Wisdom modifier",
+      "formula": "floor((wis - 10) / 2)"
+    },
+    "wis_save": {
+      "label": "Wisdom save",
+      "formula": "wis_mod + prof * wis_save_prof"
+    },
+    "cha_mod": {
+      "label": "Charisma modifier",
+      "formula": "floor((cha - 10) / 2)"
+    },
+    "cha_save": {
+      "label": "Charisma save",
+      "formula": "cha_mod + prof * cha_save_prof"
+    },
+    "skill_acrobatics": {
+      "label": "Acrobatics",
+      "formula": "dex_mod + prof * prof_acrobatics"
+    },
+    "skill_animal_handling": {
+      "label": "Animal Handling",
+      "formula": "wis_mod + prof * prof_animal_handling"
+    },
+    "skill_arcana": {
+      "label": "Arcana",
+      "formula": "int_mod + prof * prof_arcana"
+    },
+    "skill_athletics": {
+      "label": "Athletics",
+      "formula": "str_mod + prof * prof_athletics"
+    },
+    "skill_deception": {
+      "label": "Deception",
+      "formula": "cha_mod + prof * prof_deception"
+    },
+    "skill_history": {
+      "label": "History",
+      "formula": "int_mod + prof * prof_history"
+    },
+    "skill_insight": {
+      "label": "Insight",
+      "formula": "wis_mod + prof * prof_insight"
+    },
+    "skill_intimidation": {
+      "label": "Intimidation",
+      "formula": "cha_mod + prof * prof_intimidation"
+    },
+    "skill_investigation": {
+      "label": "Investigation",
+      "formula": "int_mod + prof * prof_investigation"
+    },
+    "skill_medicine": {
+      "label": "Medicine",
+      "formula": "wis_mod + prof * prof_medicine"
+    },
+    "skill_nature": {
+      "label": "Nature",
+      "formula": "int_mod + prof * prof_nature"
+    },
+    "skill_perception": {
+      "label": "Perception",
+      "formula": "wis_mod + prof * prof_perception"
+    },
+    "skill_performance": {
+      "label": "Performance",
+      "formula": "cha_mod + prof * prof_performance"
+    },
+    "skill_persuasion": {
+      "label": "Persuasion",
+      "formula": "cha_mod + prof * prof_persuasion"
+    },
+    "skill_religion": {
+      "label": "Religion",
+      "formula": "int_mod + prof * prof_religion"
+    },
+    "skill_sleight_of_hand": {
+      "label": "Sleight of Hand",
+      "formula": "dex_mod + prof * prof_sleight_of_hand"
+    },
+    "skill_stealth": {
+      "label": "Stealth",
+      "formula": "dex_mod + prof * prof_stealth"
+    },
+    "skill_survival": {
+      "label": "Survival",
+      "formula": "wis_mod + prof * prof_survival"
+    }
+  },
+  "conditions": [
+    "Blinded",
+    "Charmed",
+    "Deafened",
+    "Frightened",
+    "Grappled",
+    "Incapacitated",
+    "Invisible",
+    "Paralyzed",
+    "Petrified",
+    "Poisoned",
+    "Prone",
+    "Restrained",
+    "Stunned",
+    "Unconscious"
+  ],
+  "layouts": {
+    "character": {
+      "label": "Character",
+      "header": [
+        {
+          "key": "ac",
+          "label": "AC"
+        },
+        {
+          "key": "initiative",
+          "label": "Initiative",
+          "roll": "1d20+{initiative}"
+        },
+        {
+          "key": "speed",
+          "label": "Speed"
+        },
+        {
+          "key": "prof",
+          "label": "Proficiency"
+        },
+        {
+          "key": "passive_perception",
+          "label": "Passive Perception"
+        },
+        {
+          "key": "heroic_inspiration",
+          "label": "Inspiration"
+        }
+      ],
+      "tabs": [
+        {
+          "id": "main",
+          "label": "Main",
+          "sections": [
+            {
+              "id": "abilities",
+              "label": "Abilities and saves",
+              "kind": "abilities",
+              "items": [
+                {
+                  "key": "str",
+                  "label": "Strength",
+                  "short": "STR",
+                  "sub": "str_mod",
+                  "subLabel": "Check",
+                  "subRoll": "1d20+{str_mod}",
+                  "third": "str_save",
+                  "thirdLabel": "Save",
+                  "thirdRoll": "1d20+{str_save}",
+                  "thirdProf": "str_save_prof"
+                },
+                {
+                  "key": "dex",
+                  "label": "Dexterity",
+                  "short": "DEX",
+                  "sub": "dex_mod",
+                  "subLabel": "Check",
+                  "subRoll": "1d20+{dex_mod}",
+                  "third": "dex_save",
+                  "thirdLabel": "Save",
+                  "thirdRoll": "1d20+{dex_save}",
+                  "thirdProf": "dex_save_prof"
+                },
+                {
+                  "key": "con",
+                  "label": "Constitution",
+                  "short": "CON",
+                  "sub": "con_mod",
+                  "subLabel": "Check",
+                  "subRoll": "1d20+{con_mod}",
+                  "third": "con_save",
+                  "thirdLabel": "Save",
+                  "thirdRoll": "1d20+{con_save}",
+                  "thirdProf": "con_save_prof"
+                },
+                {
+                  "key": "int",
+                  "label": "Intelligence",
+                  "short": "INT",
+                  "sub": "int_mod",
+                  "subLabel": "Check",
+                  "subRoll": "1d20+{int_mod}",
+                  "third": "int_save",
+                  "thirdLabel": "Save",
+                  "thirdRoll": "1d20+{int_save}",
+                  "thirdProf": "int_save_prof"
+                },
+                {
+                  "key": "wis",
+                  "label": "Wisdom",
+                  "short": "WIS",
+                  "sub": "wis_mod",
+                  "subLabel": "Check",
+                  "subRoll": "1d20+{wis_mod}",
+                  "third": "wis_save",
+                  "thirdLabel": "Save",
+                  "thirdRoll": "1d20+{wis_save}",
+                  "thirdProf": "wis_save_prof"
+                },
+                {
+                  "key": "cha",
+                  "label": "Charisma",
+                  "short": "CHA",
+                  "sub": "cha_mod",
+                  "subLabel": "Check",
+                  "subRoll": "1d20+{cha_mod}",
+                  "third": "cha_save",
+                  "thirdLabel": "Save",
+                  "thirdRoll": "1d20+{cha_save}",
+                  "thirdProf": "cha_save_prof"
+                }
+              ]
+            },
+            {
+              "id": "skills",
+              "label": "Skills",
+              "kind": "skills",
+              "items": [
+                {
+                  "key": "skill_acrobatics",
+                  "label": "Acrobatics",
+                  "short": "Dex",
+                  "roll": "1d20+{skill_acrobatics}",
+                  "prof": "prof_acrobatics"
+                },
+                {
+                  "key": "skill_animal_handling",
+                  "label": "Animal Handling",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_animal_handling}",
+                  "prof": "prof_animal_handling"
+                },
+                {
+                  "key": "skill_arcana",
+                  "label": "Arcana",
+                  "short": "Int",
+                  "roll": "1d20+{skill_arcana}",
+                  "prof": "prof_arcana"
+                },
+                {
+                  "key": "skill_athletics",
+                  "label": "Athletics",
+                  "short": "Str",
+                  "roll": "1d20+{skill_athletics}",
+                  "prof": "prof_athletics"
+                },
+                {
+                  "key": "skill_deception",
+                  "label": "Deception",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_deception}",
+                  "prof": "prof_deception"
+                },
+                {
+                  "key": "skill_history",
+                  "label": "History",
+                  "short": "Int",
+                  "roll": "1d20+{skill_history}",
+                  "prof": "prof_history"
+                },
+                {
+                  "key": "skill_insight",
+                  "label": "Insight",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_insight}",
+                  "prof": "prof_insight"
+                },
+                {
+                  "key": "skill_intimidation",
+                  "label": "Intimidation",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_intimidation}",
+                  "prof": "prof_intimidation"
+                },
+                {
+                  "key": "skill_investigation",
+                  "label": "Investigation",
+                  "short": "Int",
+                  "roll": "1d20+{skill_investigation}",
+                  "prof": "prof_investigation"
+                },
+                {
+                  "key": "skill_medicine",
+                  "label": "Medicine",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_medicine}",
+                  "prof": "prof_medicine"
+                },
+                {
+                  "key": "skill_nature",
+                  "label": "Nature",
+                  "short": "Int",
+                  "roll": "1d20+{skill_nature}",
+                  "prof": "prof_nature"
+                },
+                {
+                  "key": "skill_perception",
+                  "label": "Perception",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_perception}",
+                  "prof": "prof_perception"
+                },
+                {
+                  "key": "skill_performance",
+                  "label": "Performance",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_performance}",
+                  "prof": "prof_performance"
+                },
+                {
+                  "key": "skill_persuasion",
+                  "label": "Persuasion",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_persuasion}",
+                  "prof": "prof_persuasion"
+                },
+                {
+                  "key": "skill_religion",
+                  "label": "Religion",
+                  "short": "Int",
+                  "roll": "1d20+{skill_religion}",
+                  "prof": "prof_religion"
+                },
+                {
+                  "key": "skill_sleight_of_hand",
+                  "label": "Sleight of Hand",
+                  "short": "Dex",
+                  "roll": "1d20+{skill_sleight_of_hand}",
+                  "prof": "prof_sleight_of_hand"
+                },
+                {
+                  "key": "skill_stealth",
+                  "label": "Stealth",
+                  "short": "Dex",
+                  "roll": "1d20+{skill_stealth}",
+                  "prof": "prof_stealth"
+                },
+                {
+                  "key": "skill_survival",
+                  "label": "Survival",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_survival}",
+                  "prof": "prof_survival"
+                }
+              ]
+            },
+            {
+              "id": "tracks",
+              "label": "Death saves and exhaustion",
+              "kind": "pips",
+              "items": [
+                {
+                  "key": "death_success",
+                  "label": "Successes",
+                  "roll": "1d20"
+                },
+                {
+                  "key": "death_fail",
+                  "label": "Failures"
+                },
+                {
+                  "key": "exhaustion"
+                }
+              ]
+            },
+            {
+              "id": "basics",
+              "label": "Character",
+              "kind": "fields",
+              "items": [
+                {
+                  "key": "level"
+                },
+                {
+                  "key": "initiative_bonus"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "actions",
+          "label": "Actions",
+          "sections": [
+            {
+              "id": "attacks",
+              "label": "Attacks",
+              "kind": "actions"
+            },
+            {
+              "id": "resources",
+              "label": "Resources",
+              "kind": "resources",
+              "resourceKinds": [
+                "ammo",
+                "feature",
+                "charge",
+                "hitdie",
+                "other"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "spells",
+          "label": "Spells",
+          "sections": [
+            {
+              "id": "casting",
+              "label": "Spellcasting",
+              "kind": "fields",
+              "items": [
+                {
+                  "key": "spell_ability"
+                },
+                {
+                  "key": "spell_attack",
+                  "roll": "1d20+{spell_attack}"
+                },
+                {
+                  "key": "spell_dc"
+                }
+              ]
+            },
+            {
+              "id": "slots",
+              "label": "Spell slots",
+              "kind": "resources",
+              "resourceKinds": [
+                "slot",
+                "pact"
+              ]
+            },
+            {
+              "id": "spell-list",
+              "label": "Spells",
+              "kind": "spells"
+            }
+          ]
+        },
+        {
+          "id": "inventory",
+          "label": "Inventory",
+          "sections": [
+            {
+              "id": "items",
+              "label": "Equipment",
+              "kind": "inventory"
+            },
+            {
+              "id": "coins",
+              "label": "Coins",
+              "kind": "fields",
+              "items": [
+                {
+                  "key": "cp"
+                },
+                {
+                  "key": "sp"
+                },
+                {
+                  "key": "ep"
+                },
+                {
+                  "key": "gp"
+                },
+                {
+                  "key": "pp"
+                }
+              ]
+            },
+            {
+              "id": "training",
+              "label": "Training and languages",
+              "kind": "fields",
+              "items": [
+                {
+                  "key": "training"
+                },
+                {
+                  "key": "languages"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features",
+          "label": "Features",
+          "sections": [
+            {
+              "id": "feature-list",
+              "label": "Features and traits",
+              "kind": "features"
+            }
+          ]
+        },
+        {
+          "id": "notes",
+          "label": "Notes",
+          "sections": [
+            {
+              "id": "notes",
+              "label": "Notes",
+              "kind": "notes"
+            }
+          ]
+        }
+      ]
+    },
+    "statblock": {
+      "label": "Stat block",
+      "header": [
+        {
+          "key": "ac",
+          "label": "AC"
+        },
+        {
+          "key": "initiative",
+          "label": "Initiative",
+          "roll": "1d20+{initiative}"
+        },
+        {
+          "key": "speed",
+          "label": "Speed"
+        },
+        {
+          "key": "prof",
+          "label": "Proficiency"
+        }
+      ],
+      "tabs": [
+        {
+          "id": "block",
+          "label": "Stat block",
+          "sections": [
+            {
+              "id": "abilities",
+              "label": "Abilities",
+              "kind": "abilities",
+              "items": [
+                {
+                  "key": "str",
+                  "label": "Strength",
+                  "short": "STR",
+                  "sub": "str_mod",
+                  "subLabel": "Check",
+                  "subRoll": "1d20+{str_mod}",
+                  "third": "str_save",
+                  "thirdLabel": "Save",
+                  "thirdRoll": "1d20+{str_save}",
+                  "thirdProf": "str_save_prof"
+                },
+                {
+                  "key": "dex",
+                  "label": "Dexterity",
+                  "short": "DEX",
+                  "sub": "dex_mod",
+                  "subLabel": "Check",
+                  "subRoll": "1d20+{dex_mod}",
+                  "third": "dex_save",
+                  "thirdLabel": "Save",
+                  "thirdRoll": "1d20+{dex_save}",
+                  "thirdProf": "dex_save_prof"
+                },
+                {
+                  "key": "con",
+                  "label": "Constitution",
+                  "short": "CON",
+                  "sub": "con_mod",
+                  "subLabel": "Check",
+                  "subRoll": "1d20+{con_mod}",
+                  "third": "con_save",
+                  "thirdLabel": "Save",
+                  "thirdRoll": "1d20+{con_save}",
+                  "thirdProf": "con_save_prof"
+                },
+                {
+                  "key": "int",
+                  "label": "Intelligence",
+                  "short": "INT",
+                  "sub": "int_mod",
+                  "subLabel": "Check",
+                  "subRoll": "1d20+{int_mod}",
+                  "third": "int_save",
+                  "thirdLabel": "Save",
+                  "thirdRoll": "1d20+{int_save}",
+                  "thirdProf": "int_save_prof"
+                },
+                {
+                  "key": "wis",
+                  "label": "Wisdom",
+                  "short": "WIS",
+                  "sub": "wis_mod",
+                  "subLabel": "Check",
+                  "subRoll": "1d20+{wis_mod}",
+                  "third": "wis_save",
+                  "thirdLabel": "Save",
+                  "thirdRoll": "1d20+{wis_save}",
+                  "thirdProf": "wis_save_prof"
+                },
+                {
+                  "key": "cha",
+                  "label": "Charisma",
+                  "short": "CHA",
+                  "sub": "cha_mod",
+                  "subLabel": "Check",
+                  "subRoll": "1d20+{cha_mod}",
+                  "third": "cha_save",
+                  "thirdLabel": "Save",
+                  "thirdRoll": "1d20+{cha_save}",
+                  "thirdProf": "cha_save_prof"
+                }
+              ]
+            },
+            {
+              "id": "skills",
+              "label": "Skills",
+              "kind": "skills",
+              "items": [
+                {
+                  "key": "skill_acrobatics",
+                  "label": "Acrobatics",
+                  "short": "Dex",
+                  "roll": "1d20+{skill_acrobatics}",
+                  "prof": "prof_acrobatics"
+                },
+                {
+                  "key": "skill_animal_handling",
+                  "label": "Animal Handling",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_animal_handling}",
+                  "prof": "prof_animal_handling"
+                },
+                {
+                  "key": "skill_arcana",
+                  "label": "Arcana",
+                  "short": "Int",
+                  "roll": "1d20+{skill_arcana}",
+                  "prof": "prof_arcana"
+                },
+                {
+                  "key": "skill_athletics",
+                  "label": "Athletics",
+                  "short": "Str",
+                  "roll": "1d20+{skill_athletics}",
+                  "prof": "prof_athletics"
+                },
+                {
+                  "key": "skill_deception",
+                  "label": "Deception",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_deception}",
+                  "prof": "prof_deception"
+                },
+                {
+                  "key": "skill_history",
+                  "label": "History",
+                  "short": "Int",
+                  "roll": "1d20+{skill_history}",
+                  "prof": "prof_history"
+                },
+                {
+                  "key": "skill_insight",
+                  "label": "Insight",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_insight}",
+                  "prof": "prof_insight"
+                },
+                {
+                  "key": "skill_intimidation",
+                  "label": "Intimidation",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_intimidation}",
+                  "prof": "prof_intimidation"
+                },
+                {
+                  "key": "skill_investigation",
+                  "label": "Investigation",
+                  "short": "Int",
+                  "roll": "1d20+{skill_investigation}",
+                  "prof": "prof_investigation"
+                },
+                {
+                  "key": "skill_medicine",
+                  "label": "Medicine",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_medicine}",
+                  "prof": "prof_medicine"
+                },
+                {
+                  "key": "skill_nature",
+                  "label": "Nature",
+                  "short": "Int",
+                  "roll": "1d20+{skill_nature}",
+                  "prof": "prof_nature"
+                },
+                {
+                  "key": "skill_perception",
+                  "label": "Perception",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_perception}",
+                  "prof": "prof_perception"
+                },
+                {
+                  "key": "skill_performance",
+                  "label": "Performance",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_performance}",
+                  "prof": "prof_performance"
+                },
+                {
+                  "key": "skill_persuasion",
+                  "label": "Persuasion",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_persuasion}",
+                  "prof": "prof_persuasion"
+                },
+                {
+                  "key": "skill_religion",
+                  "label": "Religion",
+                  "short": "Int",
+                  "roll": "1d20+{skill_religion}",
+                  "prof": "prof_religion"
+                },
+                {
+                  "key": "skill_sleight_of_hand",
+                  "label": "Sleight of Hand",
+                  "short": "Dex",
+                  "roll": "1d20+{skill_sleight_of_hand}",
+                  "prof": "prof_sleight_of_hand"
+                },
+                {
+                  "key": "skill_stealth",
+                  "label": "Stealth",
+                  "short": "Dex",
+                  "roll": "1d20+{skill_stealth}",
+                  "prof": "prof_stealth"
+                },
+                {
+                  "key": "skill_survival",
+                  "label": "Survival",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_survival}",
+                  "prof": "prof_survival"
+                }
+              ],
+              "onlyProficient": true
+            },
+            {
+              "id": "details",
+              "label": "Details",
+              "kind": "fields",
+              "items": [
+                {
+                  "key": "senses"
+                },
+                {
+                  "key": "languages"
+                },
+                {
+                  "key": "cr"
+                }
+              ]
+            },
+            {
+              "id": "actions",
+              "label": "Actions",
+              "kind": "actions"
+            },
+            {
+              "id": "traits",
+              "label": "Traits and reactions",
+              "kind": "features"
+            },
+            {
+              "id": "resources",
+              "label": "Uses and ammunition",
+              "kind": "resources"
+            },
+            {
+              "id": "gear",
+              "label": "Gear",
+              "kind": "inventory"
+            }
+          ]
+        },
+        {
+          "id": "notes",
+          "label": "Notes",
+          "sections": [
+            {
+              "id": "notes",
+              "label": "Notes",
+              "kind": "notes"
+            }
+          ]
+        }
+      ]
+    },
+    "eidolon": {
+      "label": "Eidolon",
+      "header": [
+        {
+          "key": "ac",
+          "label": "AC"
+        },
+        {
+          "key": "speed",
+          "label": "Speed"
+        },
+        {
+          "key": "spell_attack",
+          "label": "Attack"
+        },
+        {
+          "key": "spell_dc",
+          "label": "Save DC"
+        },
+        {
+          "key": "passive_perception",
+          "label": "Passive Perception"
+        }
+      ],
+      "tabs": [
+        {
+          "id": "main",
+          "label": "Main",
+          "sections": [
+            {
+              "id": "abilities",
+              "label": "Abilities and saves",
+              "kind": "abilities",
+              "items": [
+                {
+                  "key": "str",
+                  "label": "Strength",
+                  "short": "STR",
+                  "sub": "str_mod",
+                  "subLabel": "Check",
+                  "subRoll": "1d20+{str_mod}",
+                  "third": "str_save",
+                  "thirdLabel": "Save",
+                  "thirdRoll": "1d20+{str_save}",
+                  "thirdProf": "str_save_prof"
+                },
+                {
+                  "key": "dex",
+                  "label": "Dexterity",
+                  "short": "DEX",
+                  "sub": "dex_mod",
+                  "subLabel": "Check",
+                  "subRoll": "1d20+{dex_mod}",
+                  "third": "dex_save",
+                  "thirdLabel": "Save",
+                  "thirdRoll": "1d20+{dex_save}",
+                  "thirdProf": "dex_save_prof"
+                },
+                {
+                  "key": "con",
+                  "label": "Constitution",
+                  "short": "CON",
+                  "sub": "con_mod",
+                  "subLabel": "Check",
+                  "subRoll": "1d20+{con_mod}",
+                  "third": "con_save",
+                  "thirdLabel": "Save",
+                  "thirdRoll": "1d20+{con_save}",
+                  "thirdProf": "con_save_prof"
+                },
+                {
+                  "key": "int",
+                  "label": "Intelligence",
+                  "short": "INT",
+                  "sub": "int_mod",
+                  "subLabel": "Check",
+                  "subRoll": "1d20+{int_mod}",
+                  "third": "int_save",
+                  "thirdLabel": "Save",
+                  "thirdRoll": "1d20+{int_save}",
+                  "thirdProf": "int_save_prof"
+                },
+                {
+                  "key": "wis",
+                  "label": "Wisdom",
+                  "short": "WIS",
+                  "sub": "wis_mod",
+                  "subLabel": "Check",
+                  "subRoll": "1d20+{wis_mod}",
+                  "third": "wis_save",
+                  "thirdLabel": "Save",
+                  "thirdRoll": "1d20+{wis_save}",
+                  "thirdProf": "wis_save_prof"
+                },
+                {
+                  "key": "cha",
+                  "label": "Charisma",
+                  "short": "CHA",
+                  "sub": "cha_mod",
+                  "subLabel": "Check",
+                  "subRoll": "1d20+{cha_mod}",
+                  "third": "cha_save",
+                  "thirdLabel": "Save",
+                  "thirdRoll": "1d20+{cha_save}",
+                  "thirdProf": "cha_save_prof"
+                }
+              ]
+            },
+            {
+              "id": "attacks",
+              "label": "Attacks",
+              "kind": "actions"
+            },
+            {
+              "id": "resources",
+              "label": "Uses",
+              "kind": "resources"
+            },
+            {
+              "id": "skills",
+              "label": "Skills",
+              "kind": "skills",
+              "items": [
+                {
+                  "key": "skill_acrobatics",
+                  "label": "Acrobatics",
+                  "short": "Dex",
+                  "roll": "1d20+{skill_acrobatics}",
+                  "prof": "prof_acrobatics"
+                },
+                {
+                  "key": "skill_animal_handling",
+                  "label": "Animal Handling",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_animal_handling}",
+                  "prof": "prof_animal_handling"
+                },
+                {
+                  "key": "skill_arcana",
+                  "label": "Arcana",
+                  "short": "Int",
+                  "roll": "1d20+{skill_arcana}",
+                  "prof": "prof_arcana"
+                },
+                {
+                  "key": "skill_athletics",
+                  "label": "Athletics",
+                  "short": "Str",
+                  "roll": "1d20+{skill_athletics}",
+                  "prof": "prof_athletics"
+                },
+                {
+                  "key": "skill_deception",
+                  "label": "Deception",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_deception}",
+                  "prof": "prof_deception"
+                },
+                {
+                  "key": "skill_history",
+                  "label": "History",
+                  "short": "Int",
+                  "roll": "1d20+{skill_history}",
+                  "prof": "prof_history"
+                },
+                {
+                  "key": "skill_insight",
+                  "label": "Insight",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_insight}",
+                  "prof": "prof_insight"
+                },
+                {
+                  "key": "skill_intimidation",
+                  "label": "Intimidation",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_intimidation}",
+                  "prof": "prof_intimidation"
+                },
+                {
+                  "key": "skill_investigation",
+                  "label": "Investigation",
+                  "short": "Int",
+                  "roll": "1d20+{skill_investigation}",
+                  "prof": "prof_investigation"
+                },
+                {
+                  "key": "skill_medicine",
+                  "label": "Medicine",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_medicine}",
+                  "prof": "prof_medicine"
+                },
+                {
+                  "key": "skill_nature",
+                  "label": "Nature",
+                  "short": "Int",
+                  "roll": "1d20+{skill_nature}",
+                  "prof": "prof_nature"
+                },
+                {
+                  "key": "skill_perception",
+                  "label": "Perception",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_perception}",
+                  "prof": "prof_perception"
+                },
+                {
+                  "key": "skill_performance",
+                  "label": "Performance",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_performance}",
+                  "prof": "prof_performance"
+                },
+                {
+                  "key": "skill_persuasion",
+                  "label": "Persuasion",
+                  "short": "Cha",
+                  "roll": "1d20+{skill_persuasion}",
+                  "prof": "prof_persuasion"
+                },
+                {
+                  "key": "skill_religion",
+                  "label": "Religion",
+                  "short": "Int",
+                  "roll": "1d20+{skill_religion}",
+                  "prof": "prof_religion"
+                },
+                {
+                  "key": "skill_sleight_of_hand",
+                  "label": "Sleight of Hand",
+                  "short": "Dex",
+                  "roll": "1d20+{skill_sleight_of_hand}",
+                  "prof": "prof_sleight_of_hand"
+                },
+                {
+                  "key": "skill_stealth",
+                  "label": "Stealth",
+                  "short": "Dex",
+                  "roll": "1d20+{skill_stealth}",
+                  "prof": "prof_stealth"
+                },
+                {
+                  "key": "skill_survival",
+                  "label": "Survival",
+                  "short": "Wis",
+                  "roll": "1d20+{skill_survival}",
+                  "prof": "prof_survival"
+                }
+              ]
+            },
+            {
+              "id": "senses",
+              "label": "Senses and languages",
+              "kind": "fields",
+              "items": [
+                {
+                  "key": "senses"
+                },
+                {
+                  "key": "languages"
+                },
+                {
+                  "key": "exhaustion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aspects",
+          "label": "Aspects",
+          "sections": [
+            {
+              "id": "aspects",
+              "label": "Aspects",
+              "kind": "aspects"
+            }
+          ]
+        },
+        {
+          "id": "equipment",
+          "label": "Equipment",
+          "sections": [
+            {
+              "id": "arms",
+              "label": "Weapon, Shield and size",
+              "kind": "equipment"
+            },
+            {
+              "id": "items",
+              "label": "Belongings",
+              "kind": "inventory"
+            },
+            {
+              "id": "coins",
+              "label": "Coins",
+              "kind": "fields",
+              "items": [
+                {
+                  "key": "cp"
+                },
+                {
+                  "key": "sp"
+                },
+                {
+                  "key": "ep"
+                },
+                {
+                  "key": "gp"
+                },
+                {
+                  "key": "pp"
+                }
+              ]
+            },
+            {
+              "id": "training",
+              "label": "Training",
+              "kind": "fields",
+              "items": [
+                {
+                  "key": "training"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features",
+          "label": "Features",
+          "sections": [
+            {
+              "id": "feature-list",
+              "label": "Aspects, traits and bond",
+              "kind": "features"
+            }
+          ]
+        },
+        {
+          "id": "notes",
+          "label": "Notes",
+          "sections": [
+            {
+              "id": "notes",
+              "label": "Notes",
+              "kind": "notes"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "defaultLayout": {
+    "pc": "character",
+    "companion": "statblock",
+    "npc": "statblock"
+  },
+  "rests": {
+    "short": {
+      "label": "Short rest",
+      "resets": [
+        "short"
+      ],
+      "hitDice": true
+    },
+    "long": {
+      "label": "Long rest",
+      "resets": [
+        "short",
+        "long"
+      ],
+      "hpToMax": true,
+      "clearTemp": true,
+      "hitDiceBack": "all",
+      "values": {
+        "exhaustion": "max(0, exhaustion - 1)",
+        "death_success": "0",
+        "death_fail": "0"
+      }
+    },
+    "dawn": {
+      "label": "New day",
+      "resets": [
+        "dawn"
+      ]
+    }
+  },
+  "hitDieBonus": "con_mod",
+  "concentration": {
+    "roll": "1d20+{con_save}",
+    "label": "Constitution save",
+    "dc": "min(30, max(10, floor(damage / 2)))"
+  },
+  "spellAttack": "spell_attack",
+  "spellDc": "spell_dc"
+}

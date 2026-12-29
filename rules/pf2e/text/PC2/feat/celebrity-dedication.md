@@ -1,0 +1,15 @@
+# Celebrity Dedication
+
+**Feat 2**  
+Traits: archetype, dedication  
+Source: PC2 p. 195-195
+
+The more people you have looking at you, the more content you are, and you take every opportunity to show up others when their performances are less than perfect. You gain the Upstage reaction. In addition, when you Earn Income, if the level of the task is higher than your level, you gain a +1 circumstance bonus to your check to Earn Income.
+
+Upstage [reaction] Trigger An enemy attempts a skill check and doesn’t get a critical success; Effect After your foe has tried their best, you show everyone how it’s really done. Attempt a check using the same skill that triggered this reaction. The DC is typically the same as the check the enemy attempted, though the GM can adjust this as usual.
+
+Critical Success You gain a +1 status bonus to attack rolls,
+
+Perception checks, saving throws, and skill checks until the end of your next turn.
+
+Success As critical success, except you gain the benefits only if the triggering creature failed their skill check.

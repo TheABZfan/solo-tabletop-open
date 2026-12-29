@@ -1,0 +1,7 @@
+# Reach Spell
+
+**Feat 1** [one-action]  
+Traits: concentrate, oracle, spellshape  
+Source: PC2 p. 139-139
+
+You can extend your spells’ ranges. If the next action you use is to Cast a Spell that has a range, increase that spell’s range by 30 feet. As is standard for increasing spell ranges, if the spell normally has a range of touch, you extend its range to 30 feet.

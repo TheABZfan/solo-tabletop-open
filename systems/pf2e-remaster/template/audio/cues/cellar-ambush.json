@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "name": "cellar-ambush",
+  "cues": [
+    { "name": "enter", "ambience": "cave-drips", "music": "mystery", "note": "When the party goes down the cellar stair." },
+    { "name": "noise", "sounds": ["chain"], "note": "Something shifts in the dark beyond the locked door." },
+    { "name": "ambush", "music": "combat", "sounds": ["roar"], "note": "The ghoul and the smugglers attack." },
+    { "name": "victory", "music": "victory", "note": "The fight is won." },
+    { "name": "aftermath", "ambience": "cave-drips", "music": null, "note": "Quiet again." }
+  ]
+}

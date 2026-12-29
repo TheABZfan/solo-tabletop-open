@@ -1,0 +1,48 @@
+{
+ "schemaVersion": 1,
+ "id": "bond-of-the-talon",
+ "name": "Bond of the Talon",
+ "kind": "subclass",
+ "parent": "summoner",
+ "source": "The Summoner, playtest 3 (CC BY 4.0)",
+ "fullText": true,
+ "summary": "Damage bond: Some eidolons are shields. This one is an answer. L3 Savage Strikes, L7 Hunting Leap, L11 Rending Fangs, L15 Frenzy, L20 The Apex Predator (the level 20 form while Avatar of the Beyond is active).",
+ "levels": {
+  "3": [
+   {
+    "name": "Savage Strikes",
+    "text": "Once on each of your eidolon's turns, when it hits a creature, it can deal an extra 1d6 damage of the attack's type. If you or one of your allies other than the attacking eidolon is within 5 feet of the target, roll the extra die twice and use the higher roll.\n\nBefore Summoner level 11, the same hit can't gain extra damage dice from both Savage Strikes and an Eidolon Aspect. You can apply them to separate hits on the same turn.\n\nAt Summoner level 11, the extra die becomes a d8 and you can apply Savage Strikes alongside one aspect's extra damage dice on the same hit.",
+    "page": "SUM lines 540-547"
+   }
+  ],
+  "7": [
+   {
+    "name": "Hunting Leap",
+    "text": "When you command your eidolon to Attack, it can move up to half its Speed immediately before or after that action without provoking Opportunity Attacks.\n\nOnce on each of your turns, your eidolon can add 1d4 to its first attack roll against a creature you have already damaged with a spell this turn.",
+    "page": "SUM lines 548-553"
+   }
+  ],
+  "11": [
+   {
+    "name": "Rending Fangs",
+    "text": "Your eidolon's attacks score a Critical Hit on a roll of 19 or 20. If it has Lethal Precision, this range expands to 18–20 against a creature with half its maximum Hit Points or fewer.\n\nWhen your eidolon scores a Critical Hit, you can expend one Bond Die and add the roll to the damage. When it reduces a creature to 0 Hit Points, it can immediately move up to half its Speed.",
+    "page": "SUM lines 554-559"
+   }
+  ],
+  "15": [
+   {
+    "name": "Frenzy",
+    "text": "When you command your eidolon to Attack, it can make one additional attack if it began its turn within 5 feet of a hostile creature.",
+    "page": "SUM lines 560-563"
+   }
+  ],
+  "20": [
+   {
+    "name": "The Apex Predator",
+    "text": "*Your hands become weapons. Across the battlefield, you hear a heartbeat falter. Your body is already moving towards it.*\n\nWhile Avatar of the Beyond is active, you gain the following benefits.\n\n**Weapons of Annihilation.** Each hit with your natural weapons deals an extra 1d12 Force damage.\n\n**Perfect Predator.** Your natural weapon attacks score a Critical Hit on a roll of 18–20. This range does not expand further with Lethal Precision. You have Advantage on natural weapon attack rolls against creatures with half their maximum Hit Points or fewer.\n\n**Relentless Hunt.** Your Speed increases by 30 feet, and your movement doesn't provoke Opportunity Attacks. When you reduce a hostile creature to 0 Hit Points with a natural weapon attack, you can immediately move up to half your Speed and make one additional natural weapon attack. You can make this additional attack only once per turn.\n\n**Blood Frenzy.** You can make the additional attack granted by Frenzy regardless of where you began your turn. This lets you make three natural weapon attacks when you use Twin Souls to Attack.",
+    "page": "SUM lines 564-577"
+   }
+  ]
+ },
+ "notes": "Revised Summoner (playtest draft 3), full text. Bond of the Talon: SUM lines 536-577."
+}

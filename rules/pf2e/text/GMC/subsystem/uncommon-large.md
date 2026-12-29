@@ -1,0 +1,11 @@
+# Uncommon Large
+
+Source: GMC lines 23341-23356 (printed page 214)
+
+Price 15 gp Space 5 long, 10 feet wide, 2 feet high Crew 1 pilot Piloting Check Piloting Lore (DC 14) or Nature (DC 16)
+
+AC 10; Fort +6
+
+Hardness 0, HP 16 (BT 8); Immunities object immunities; Weaknesses fire 5
+
+Speed fly 25 feet (wind) Collision 2d4 (DC 14) Starting Drop The only way to launch a glider is to jump off a steep incline with favorable wind conditions. The glider is uncontrolled and falls 60 feet each round until the pilot successfully Takes Control. If the glider hits the ground before the pilot successfully Takes Control, the pilot and the glider each take falling damage.

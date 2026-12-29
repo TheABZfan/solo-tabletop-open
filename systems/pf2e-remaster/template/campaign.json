@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "name": "Starter adventure",
+  "system": "pf2e-remaster",
+  "template": "starter",
+  "currentScene": "tavern",
+  "rules": {
+    "diagonals": "5-10-5"
+  }
+}

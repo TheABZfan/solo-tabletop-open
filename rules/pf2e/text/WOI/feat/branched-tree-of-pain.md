@@ -1,0 +1,13 @@
+# Branched Tree of Pain
+
+**Feat 18**  
+Traits: exemplar, ikon  
+Source: WOI lines 3690-3713 (printed page 41)
+
+Usage imbued into a weapon ikon that deals piercing or slashing damage
+
+The blade of your ikon takes one or more notches, capable of dealing mortal pain to your foes.
+
+Immanence When you Strike with the ikon, you critically succeed if you roll a 19 on the die as long as that result would be a success. This has no effect on a 19 if the result would be a failure.
+
+Transcendence—Plant Thirty Barbs [one-action] (death, transcendence) You snap off a fragment of your ikon within your opponent’s body, which threatens to burst into numerous barbs. Make a Strike with your ikon. If successful, barbs fill the target, dealing two die of weapon damage the first time the creature uses a move action on each of its turns; the barbs are made out of the same material as your weapon ikon and bypass resistances and such accordingly (for instance, a cold iron spear would create cold iron barbs). The barbs last for 1d4 rounds. If the target dies while the barbs are still in their body, the barbs burst forth in a forest of thorns covering the creature’s space, which are greater difficult terrain and deal piercing damage equal to half your level for each square that is moved into.

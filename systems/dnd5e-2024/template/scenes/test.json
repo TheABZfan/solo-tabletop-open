@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "test",
+  "name": "Test Map",
+  "grid": { "cols": 20, "rows": 15, "feet": 5 },
+  "tokens": [
+    {
+      "id": "test-token",
+      "name": "Test Token",
+      "owner": "player",
+      "cell": "A1",
+      "color": "#d4a017",
+      "hidden": false
+    }
+  ]
+}

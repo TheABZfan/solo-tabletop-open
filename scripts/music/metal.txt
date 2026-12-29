@@ -1,0 +1,29 @@
+# The power metal set: Title | tempo key mode [jig] [dark] | sections | colours | hidden tags
+# Sections: I quiet opening, O burst, R W riffs, T twin-guitar tune, V verse, P build, C chorus, S solo, D duel, B slow and heavy, Q quiet, U last chorus a tone up, E end.
+# Colours: choir organ strings brass harpsichord piano, or a lead instrument beside the guitars: fiddle whistle pipes violins trumpet cello.
+# dark: on the villain's side. Slow, tuned down, filthy guitars, and the tune never comes home.
+The Dragon Answers | 172 E min | O R T V P C R V P C S T U E | choir brass | dragon, flying, final battle, glorious
+Six Strings of Thunder | 150 D min | I R V P C W D B S Q U E | organ harpsichord | duel, storm, archmage, showing off
+Hold Until Dawn | 160 A min | I R V P C T V P C S Q U E | choir strings cello | last stand, siege, sacrifice, hope, heroic
+Wings Over the Burning Keep | 180 D min | O T R V P C T V P C S B S U E | choir strings | dragon, castle on fire, siege, flying, chase
+The Lich King's Encore | 144 C hun | I W R V P C B D W V C S U E | organ choir harpsichord | lich, undead, necromancer, evil, throne room
+Hammer of the High Forge | 132 E min | O R V P C W V P C B S T U E | brass choir | dwarves, giants, forge, golem, heavy, stomping
+Race the Thunderhead | 176 G min | R T V P C T V P C S D U E | strings violins | chase, storm, lightning, mounted, racing against time
+Crown of a Thousand Swords | 164 B min | O R V P C T W V P C S Q U E | choir trumpet | army, warlord, duel, king, glorious
+Reels in the Dragon's Teeth | 168 E dor | T R V P C T W D T U E | fiddle | celtic, fey, wild, joyful, highlands, showing off
+Black Sails, Red Guitars | 112 D min jig | T R W V P C T W V P C S D T U R E | fiddle choir | pirates, ship battle, sea monster, kraken, swinging
+The Cello Burns Last | 152 C min | I R T V P C T V P C D Q U E | cello strings | tragic, betrayal, fallen friend, revenge, dark, cello
+Hellgate Overdrive | 188 E phd | R W V P C W V P C D B S U E | choir organ | demons, devils, hell, portal, frantic
+Nine Lives of the Hydra | 156 F# phr | R W V P C W B V P C S D U E | brass strings | hydra, monster, beast, poison, relentless
+Heaven's Last Artillery | 170 D maj | O T V P C T V P C S Q U E | choir organ brass | angels, paladin, holy, triumph, radiant, hopeful
+Midnight Toccata | 148 A min | I D R V P C D W V P C S U E | organ harpsichord violins | vampire, gothic, castle at night, duel, elegant
+Pipes at the Breach | 116 A min jig | I T R V P C T R V P C S T W T U E | pipes brass | clans, highlands, charge, siege, defiant, swinging
+Stormborn | 166 F# min | I R V P C T V P C S B U E | strings choir | storm giant, elemental, mountain top, lightning, epic
+A Song for the Fallen Sun | 138 B min | I O V P C R V P C Q S U E | piano choir cello | tragic, death of a hero, end of the world, sacrifice, dark
+Winter Has a War Horn | 158 C min | O R V P C T W V P C B S U E | brass choir | frost giants, white dragon, ice, snow, army
+The Clockwork Colossus | 140 E hun | W R V P C W D B V P C S U E | harpsichord strings | construct, golem, machine, wizard's tower, mechanical
+Every God Is Watching | 184 E min | I R T V P C T V P C S D B S U E | choir organ strings brass | god, final battle, end of a campaign, glorious, enormous
+We Do Not Kneel | 128 G min | O R V P C W V P C B Q U E | choir brass | tyrant, rebellion, last stand, defiant, heavy, marching
+Kneel or Rot | 96 B phr dark | R V P C W V C B U R E | choir brass | tyrant, warlord, brutal, party losing, stomping, menacing
+Your Heroes Are Late | 116 C phd dark | W R V P C T W D B U E | choir strings | gloating, swagger, mastermind, betrayal, city falling, mocking
+The Crown Fits Me Better | 82 A hun dark | I R V C B V U E | organ choir cello | dark lord, throne room, necromancer, vampire, ritual, doom

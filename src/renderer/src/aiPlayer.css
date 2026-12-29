@@ -1,0 +1,176 @@
+/* The AI player: the bar above the consoles, the Player console and the "Who plays" dialog. */
+.console-dock {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+.console-dock .console-stack {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.console-dock .console-layer {
+  position: absolute;
+  inset: 0;
+}
+/* The console not on show stays laid out (its terminal keeps its size) but out of sight and out of reach. */
+.console-dock .console-layer.back {
+  visibility: hidden;
+  pointer-events: none;
+}
+.ai-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 3px 10px;
+  background: var(--wood);
+  border-bottom: 1px solid var(--brass-dark);
+  font-size: 13px;
+  color: var(--muted);
+  flex: none;
+}
+.ai-bar .spacer {
+  flex: 1;
+}
+.ai-bar button {
+  padding: 2px 12px;
+  font-size: 12px;
+}
+.ai-tabs {
+  display: inline-flex;
+  gap: 2px;
+}
+.ai-tabs button {
+  border-radius: 4px 4px 0 0;
+  opacity: 0.7;
+}
+.ai-tabs button.on {
+  opacity: 1;
+  color: var(--accent);
+  border-color: var(--brass);
+}
+.ai-note {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-style: italic;
+}
+.player-console {
+  background: var(--player-bg);
+}
+.player-bar .label {
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+.player-bar button {
+  padding: 1px 10px;
+  font-size: 12px;
+}
+.player-empty {
+  padding: 18px 20px;
+  color: var(--text);
+  font-family: var(--serif);
+}
+.player-empty .hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+.player-console .terminal-host.idle {
+  visibility: hidden;
+}
+.who-plays-dialog {
+  width: min(640px, 92vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+}
+.who-plays-dialog .dialog-body {
+  overflow-y: auto;
+}
+.who-plays-dialog .hint {
+  font-size: 13px;
+  opacity: 0.8;
+}
+.who-row {
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+.who-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.who-name {
+  font-weight: bold;
+}
+.who-kind {
+  flex: 1;
+  font-size: 12px;
+  opacity: 0.7;
+}
+.who-note {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 13px;
+  resize: vertical;
+  padding: 6px 8px;
+  color: var(--ink);
+  background: rgba(255, 252, 240, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.who-stale,
+.who-error {
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.ai-bar button.ai-auto.on {
+  background: var(--brass, #b08d3c);
+  color: #1a120a;
+  border-color: var(--brass, #b08d3c);
+  font-weight: 600;
+}
+
+.who-books {
+  margin-top: 14px;
+  border-top: 1px solid var(--brass-dark);
+  padding-top: 10px;
+}
+.who-books-head {
+  font-weight: 600;
+}
+.who-books details {
+  margin: 6px 0;
+}
+.who-books summary {
+  cursor: pointer;
+}
+.who-book {
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 13px;
+  max-height: 220px;
+  overflow: auto;
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--brass-dark);
+  border-radius: 4px;
+}
+
+textarea.who-book {
+  white-space: pre-wrap;
+  max-height: none;
+  color: var(--ink);
+  background: rgba(255, 252, 240, 0.7);
+  border: 1px solid var(--border);
+}

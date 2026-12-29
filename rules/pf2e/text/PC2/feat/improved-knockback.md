@@ -1,0 +1,9 @@
+# Improved Knockback
+
+**Feat 12**  
+Traits: monk  
+Source: PC2 p. 126-126
+
+Prerequisites Knockback Strike
+
+When you successfully Shove a creature, increase both the distance you can push the creature and the distance you can move to follow along with the target by 5 feet on a success or 10 feet on a critical success. If you push the target into another creature or obstacle, they both take 1d6 bludgeoning damage per 5 feet of movement that was prevented.

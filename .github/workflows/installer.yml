@@ -1,0 +1,33 @@
+# Builds the Windows installer. Push a tag such as v1.0.1 to make a release with it, or run it by hand (Actions, Installer,
+# Run workflow) and take the installer from the run's page.
+name: Installer
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Solo-Tabletop-Setup
+          path: dist/Solo-Tabletop-Setup-*.exe
+      - if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sed -i "s#{{REPO}}#$GITHUB_REPOSITORY#g" docs/RELEASE.md
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --draft --title "Solo Tabletop $GITHUB_REF_NAME" --notes-file docs/RELEASE.md
+          gh release upload "$GITHUB_REF_NAME" dist/Solo-Tabletop-Setup-*.exe --clobber

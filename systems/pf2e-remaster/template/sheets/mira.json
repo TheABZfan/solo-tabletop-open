@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "id": "mira",
+  "name": "Mira",
+  "kind": "companion",
+  "subtitle": "Level 1 Human Cleric (cloistered), companion run by the GM",
+  "values": {
+    "level": 1,
+    "ancestry": "Human",
+    "heritage": "Skilled Human",
+    "background": "Herbalist",
+    "class_name": "Cleric",
+    "key_attribute": "wis",
+    "deity": "A goddess of healing (the GM names her)",
+    "str": 0,
+    "dex": 2,
+    "con": 1,
+    "int": 0,
+    "wis": 4,
+    "cha": 2,
+    "perception_rank": 1,
+    "fort_rank": 1,
+    "ref_rank": 1,
+    "will_rank": 2,
+    "class_dc_rank": 1,
+    "spell_rank": 1,
+    "spell_attribute": "wis",
+    "tradition": "divine",
+    "armor_rank": 1,
+    "unarmored_rank": 1,
+    "light_rank": 0,
+    "medium_rank": 0,
+    "heavy_rank": 0,
+    "unarmed_rank": 1,
+    "simple_rank": 1,
+    "martial_rank": 0,
+    "dex_cap": 99,
+    "prof_religion": 1,
+    "prof_medicine": 1,
+    "prof_nature": 1,
+    "prof_diplomacy": 1,
+    "prof_stealth": 1,
+    "lore1_name": "Herbalism Lore",
+    "prof_lore1": 1,
+    "speed": "25 feet",
+    "languages": "Common, Elven",
+    "hero_points": 0
+  },
+  "hp": {
+    "current": 17,
+    "max": 17,
+    "temp": 0
+  },
+  "conditions": [],
+  "resources": [
+    {
+      "id": "slots-1",
+      "name": "Rank 1 slots",
+      "kind": "slot",
+      "level": 1,
+      "current": 2,
+      "max": 2,
+      "reset": "long"
+    },
+    {
+      "id": "healing-font",
+      "name": "Healing font (heal only)",
+      "kind": "slot",
+      "level": 1,
+      "current": 4,
+      "max": 4,
+      "reset": "long",
+      "notes": "Divine font: 4 extra rank-1 slots for heal."
+    },
+    {
+      "id": "focus",
+      "name": "Focus Points",
+      "kind": "focus",
+      "current": 1,
+      "max": 1,
+      "reset": "refocus"
+    }
+  ],
+  "actions": [
+    {
+      "id": "staff",
+      "name": "Staff",
+      "effect": "slash",
+      "kind": "melee",
+      "attack": "str + simple",
+      "damage": "1d4+{str}",
+      "damageType": "bludgeoning",
+      "range": "reach 5 feet",
+      "notes": "Two-hand d8."
+    },
+    {
+      "id": "sling",
+      "name": "Sling",
+      "kind": "ranged",
+      "attack": "dex + simple",
+      "damage": "1d6",
+      "damageType": "bludgeoning",
+      "range": "50 feet",
+      "notes": "Propulsive, reload 1."
+    }
+  ],
+  "spells": [
+    {
+      "id": "heal",
+      "name": "Heal",
+      "level": 1,
+      "actions": "1 to 3",
+      "traits": [
+        "healing",
+        "manipulate",
+        "vitality"
+      ],
+      "effect": "healing-glow",
+      "damage": "1d8",
+      "range": "touch (1 action) or 30 feet",
+      "prepared": true,
+      "notes": "1 action: touch, 1d8 HP (+8 at rank 1 for the 2-action version's flat bonus). 2 actions: 30 feet, 1d8+8. 3 actions: 30-foot emanation, 1d8 to all living. Undead take void damage instead (basic Fortitude save)."
+    },
+    {
+      "id": "bless",
+      "name": "Bless",
+      "level": 1,
+      "actions": "2",
+      "traits": [
+        "aura",
+        "concentrate",
+        "manipulate",
+        "mental"
+      ],
+      "range": "emanation 15 feet",
+      "prepared": true
+    },
+    {
+      "id": "divine-lance",
+      "name": "Divine Lance",
+      "level": 0,
+      "actions": "2",
+      "traits": [
+        "attack",
+        "cantrip",
+        "concentrate",
+        "manipulate",
+        "sanctified",
+        "spirit"
+      ],
+      "attack": true,
+      "damage": "2d4",
+      "range": "30 feet",
+      "effect": "bolt"
+    },
+    {
+      "id": "stabilize",
+      "name": "Stabilize",
+      "level": 0,
+      "actions": "2",
+      "traits": [
+        "cantrip",
+        "concentrate",
+        "healing",
+        "manipulate",
+        "vitality"
+      ],
+      "range": "30 feet"
+    },
+    {
+      "id": "guidance",
+      "name": "Guidance",
+      "level": 0,
+      "actions": "1",
+      "traits": [
+        "cantrip",
+        "concentrate"
+      ],
+      "range": "30 feet"
+    },
+    {
+      "id": "light",
+      "name": "Light",
+      "level": 0,
+      "actions": "2",
+      "traits": [
+        "cantrip",
+        "concentrate",
+        "light",
+        "manipulate"
+      ],
+      "range": "touch"
+    },
+    {
+      "id": "shield",
+      "name": "Shield",
+      "level": 0,
+      "actions": "1",
+      "traits": [
+        "cantrip",
+        "concentrate",
+        "force"
+      ],
+      "range": "self"
+    }
+  ],
+  "features": [
+    {
+      "id": "divine-font",
+      "name": "Divine Font (healing)",
+      "source": "Cleric 1",
+      "text": "Four extra rank-1 slots each day, for heal only."
+    },
+    {
+      "id": "cloistered",
+      "name": "Doctrine: Cloistered Cleric",
+      "source": "Cleric 1",
+      "text": "Domain Initiate feat; better spellcasting as she levels, lighter martial training."
+    },
+    {
+      "id": "domain-initiate",
+      "name": "Domain Initiate (healing)",
+      "source": "Cleric feat 1",
+      "text": "A domain focus spell and a Focus Point (see Resources)."
+    }
+  ],
+  "inventory": [
+    {
+      "id": "staff-item",
+      "name": "Staff",
+      "qty": 1,
+      "equipped": true
+    },
+    {
+      "id": "sling-item",
+      "name": "Sling",
+      "qty": 1
+    },
+    {
+      "id": "religious-symbol",
+      "name": "Religious symbol (wooden)",
+      "qty": 1
+    },
+    {
+      "id": "healers-toolkit",
+      "name": "Healer's toolkit",
+      "qty": 1
+    }
+  ],
+  "notes": "Built for the starter by the app from Player Core's cleric. GM: check her against the book before the first fight.",
+  "gmNotes": "Loyal to the Hero, but owes Dellan a favour she hasn't mentioned."
+}

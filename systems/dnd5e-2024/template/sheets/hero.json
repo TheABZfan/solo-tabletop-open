@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "id": "hero",
+  "name": "Hero",
+  "kind": "pc",
+  "subtitle": "Level 3 Human Ranger (Hunter), Soldier",
+  "values": {
+    "level": 3,
+    "str": 12,
+    "dex": 17,
+    "con": 14,
+    "int": 10,
+    "wis": 14,
+    "cha": 8,
+    "str_save_prof": 1,
+    "dex_save_prof": 1,
+    "prof_athletics": 1,
+    "prof_intimidation": 1,
+    "prof_perception": 1,
+    "prof_stealth": 2,
+    "prof_survival": 1,
+    "prof_insight": 1,
+    "ac": 15,
+    "speed": "30 ft.",
+    "spell_ability": "wis",
+    "heroic_inspiration": 1,
+    "gp": 21,
+    "training": "Light and Medium armor, Shields; Simple and Martial weapons; Dice set",
+    "languages": "Common, Elvish, Halfling"
+  },
+  "hp": { "current": 28, "max": 28, "temp": 0 },
+  "conditions": [],
+  "concentration": null,
+  "resources": [
+    { "id": "slots-1", "name": "Level 1 slots", "kind": "slot", "level": 1, "current": 3, "max": 3, "reset": "long" },
+    {
+      "id": "favored-enemy",
+      "name": "Favored Enemy",
+      "kind": "feature",
+      "current": 2,
+      "max": 2,
+      "reset": "long",
+      "notes": "Cast Hunter's Mark without a slot."
+    },
+    { "id": "hit-dice", "name": "Hit dice", "kind": "hitdie", "die": "d10", "current": 3, "max": 3, "reset": "long" },
+    { "id": "arrows", "name": "Arrows", "kind": "ammo", "current": 20, "max": 20, "reset": "none" }
+  ],
+  "actions": [
+    {
+      "id": "longbow",
+      "effect": "arrow",
+      "name": "Longbow",
+      "kind": "ranged",
+      "attack": "dex_mod + prof + 2",
+      "damage": "1d8+{dex_mod}",
+      "damageType": "piercing",
+      "range": "150/600 ft.",
+      "ammo": "arrows",
+      "notes": "Archery adds +2 to hit. Mastery: Slow (on a hit, the target's Speed drops by 10 ft. until your next turn)."
+    },
+    {
+      "id": "shortsword",
+      "effect": "slash",
+      "name": "Shortsword",
+      "kind": "melee",
+      "attack": "dex_mod + prof",
+      "damage": "1d6+{dex_mod}",
+      "damageType": "piercing",
+      "range": "5 ft.",
+      "notes": "Finesse, Light. Mastery: Vex (on a hit, Advantage on your next attack roll against that target)."
+    },
+    {
+      "id": "scimitar",
+      "effect": "slash",
+      "name": "Scimitar",
+      "kind": "melee",
+      "attack": "dex_mod + prof",
+      "damage": "1d6+{dex_mod}",
+      "damageType": "slashing",
+      "range": "5 ft.",
+      "notes": "Finesse, Light."
+    }
+  ],
+  "spells": [
+    {
+      "id": "hunters-mark",
+      "name": "Hunter's Mark",
+      "effect": "mark",
+      "level": 1,
+      "school": "Divination",
+      "castingTime": "Bonus Action",
+      "range": "90 feet",
+      "components": "V",
+      "duration": "Concentration, up to 1 hour",
+      "concentration": true,
+      "uses": "favored-enemy",
+      "damage": "1d6",
+      "notes": "Always prepared. Extra 1d6 Force damage when you hit the marked creature."
+    },
+    {
+      "id": "cure-wounds",
+      "name": "Cure Wounds",
+      "effect": "healing-glow",
+      "level": 1,
+      "school": "Abjuration",
+      "castingTime": "Action",
+      "range": "Touch",
+      "components": "V, S",
+      "duration": "Instantaneous",
+      "damage": "2d8+{spell_mod}",
+      "notes": "Healing, not damage."
+    },
+    {
+      "id": "ensnaring-strike",
+      "name": "Ensnaring Strike",
+      "level": 1,
+      "school": "Conjuration",
+      "castingTime": "Bonus Action, right after you hit with a weapon",
+      "range": "Self",
+      "components": "V",
+      "duration": "Concentration, up to 1 minute",
+      "concentration": true,
+      "save": "Str",
+      "damage": "1d6"
+    },
+    {
+      "id": "goodberry",
+      "name": "Goodberry",
+      "level": 1,
+      "school": "Conjuration",
+      "castingTime": "Action",
+      "range": "Self",
+      "components": "V, S, M (a sprig of mistletoe)",
+      "duration": "24 hours"
+    },
+    {
+      "id": "alarm",
+      "name": "Alarm",
+      "level": 1,
+      "school": "Abjuration",
+      "castingTime": "1 minute or Ritual",
+      "range": "30 feet",
+      "components": "V, S, M (a bell and silver wire)",
+      "duration": "8 hours",
+      "ritual": true
+    }
+  ],
+  "features": [
+    { "id": "spellcasting", "name": "Spellcasting", "source": "Ranger 1", "text": "Wisdom is your spellcasting ability. You regain all spell slots on a Long Rest." },
+    { "id": "favored-enemy-feature", "name": "Favored Enemy", "source": "Ranger 1", "uses": "favored-enemy", "text": "Hunter's Mark is always prepared, and you can cast it twice without a spell slot. Both uses come back on a Long Rest." },
+    { "id": "weapon-mastery", "name": "Weapon Mastery", "source": "Ranger 1", "text": "You use the mastery properties of Longbows and Shortswords. You can change the choice on a Long Rest." },
+    { "id": "deft-explorer", "name": "Deft Explorer", "source": "Ranger 2", "text": "Expertise in Stealth, and two extra languages." },
+    { "id": "archery", "name": "Archery", "source": "Ranger 2 (Fighting Style)", "text": "+2 to attack rolls with Ranged weapons (already in the Longbow's bonus)." },
+    { "id": "hunters-lore", "name": "Hunter's Lore", "source": "Hunter 3", "text": "While a creature is marked by your Hunter's Mark, you know its Immunities, Resistances and Vulnerabilities." },
+    { "id": "colossus-slayer", "name": "Colossus Slayer", "source": "Hunter 3 (Hunter's Prey)", "text": "Once per turn, a weapon hit deals an extra 1d8 damage if the target is missing any Hit Points. You can swap this for Horde Breaker on a Short or Long Rest." },
+    { "id": "resourceful", "name": "Resourceful", "source": "Human", "text": "You gain Heroic Inspiration whenever you finish a Long Rest." },
+    { "id": "skillful", "name": "Skillful", "source": "Human", "text": "Proficiency in one skill (Insight)." },
+    { "id": "savage-attacker", "name": "Savage Attacker", "source": "Soldier (Origin feat)", "text": "Once per turn when you hit with a weapon, you can roll its damage dice twice and use either roll." }
+  ],
+  "inventory": [
+    { "id": "studded-leather-armor", "name": "Studded Leather Armor", "qty": 1, "weight": 13, "equipped": true },
+    { "id": "longbow-item", "name": "Longbow", "qty": 1, "weight": 2, "equipped": true },
+    { "id": "shortsword-item", "name": "Shortsword", "qty": 1, "weight": 2, "equipped": true },
+    { "id": "scimitar-item", "name": "Scimitar", "qty": 1, "weight": 3 },
+    { "id": "quiver", "name": "Quiver", "qty": 1, "weight": 1, "notes": "Holds the arrows (see Resources)." },
+    { "id": "druidic-focus", "name": "Druidic Focus (sprig of mistletoe)", "qty": 1 },
+    { "id": "explorers-pack", "name": "Explorer's Pack", "qty": 1, "weight": 55 },
+    { "id": "potion-of-healing", "name": "Potion of Healing", "qty": 2, "weight": 0.5, "notes": "Regain 2d4 + 2 HP." }
+  ],
+  "notes": "Write anything you want to keep here. The GM can read it.\n",
+  "gmNotes": ""
+}

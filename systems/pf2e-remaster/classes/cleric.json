@@ -1,0 +1,339 @@
+{
+ "system": "pf2e",
+ "id": "cleric",
+ "name": "Cleric",
+ "book": "PC",
+ "page": 111,
+ "keyAttribute": [
+  "wis"
+ ],
+ "hp": 8,
+ "initial": {
+  "ranks": {
+   "perception": 1,
+   "fort": 1,
+   "ref": 1,
+   "will": 2,
+   "simple": 1,
+   "unarmed": 1,
+   "unarmored": 1,
+   "spell": 1,
+   "class_dc": 1
+  },
+  "skills": [
+   "religion"
+  ],
+  "extraSkills": 3,
+  "skillNote": "Plus the skill your deity grants (pick it as one of your trained skills)."
+ },
+ "schedule": {
+  "classFeat": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "skillFeat": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "generalFeat": [
+   3,
+   7,
+   11,
+   15,
+   19
+  ],
+  "ancestryFeat": [
+   1,
+   5,
+   9,
+   13,
+   17
+  ],
+  "skillIncrease": [
+   3,
+   5,
+   7,
+   9,
+   11,
+   13,
+   15,
+   17,
+   19
+  ],
+  "boosts": [
+   5,
+   10,
+   15,
+   20
+  ]
+ },
+ "spellcasting": {
+  "tradition": "divine",
+  "kind": "prepared",
+  "attribute": "wis",
+  "table": "full",
+  "cantrips": 5
+ },
+ "choice": {
+  "name": "Doctrine",
+  "options": [
+   {
+    "name": "Cloistered Cleric",
+    "ranks": {
+     "3": {
+      "fort": 2
+     },
+     "7": {
+      "spell": 2
+     },
+     "11": {
+      "simple": 2,
+      "unarmed": 2
+     },
+     "15": {
+      "spell": 3
+     },
+     "19": {
+      "spell": 4
+     }
+    },
+    "text": "You are a cleric of the cloth, focusing on divine magic and your connection to your deity’s domains. First Doctrine (1st): You gain the Domain Initiate cleric feat (page 113). Second Doctrine (3rd): Your proficiency rank for Fortitude saves increases to expert. Third Doctrine (7th): Your proficiency ranks for the spell attack modifier and spell DC statistics increase to expert. Fourth Doctrine (11th): You gain expert proficiency with your deity’s favored weapon, simple weapons, and unarmed attacks. When you critically succeed at an attack roll using your deity’s favored weapon, you apply the weapon’s critical specialization effect; you can use your spell DC in place of your class DC. Fifth Doctrine (15th): Your proficiency ranks for the spell attack modifier and spell DC statistics increase to master. (more in the book)",
+    "ref": "PC"
+   },
+   {
+    "name": "Warpriest",
+    "ranks": {
+     "1": {
+      "light": 1,
+      "medium": 1,
+      "fort": 2
+     },
+     "3": {
+      "martial": 1
+     },
+     "7": {
+      "simple": 2,
+      "martial": 2,
+      "unarmed": 2
+     },
+     "11": {
+      "spell": 2
+     },
+     "13": {
+      "light": 2,
+      "medium": 2
+     },
+     "15": {
+      "fort": 3
+     },
+     "19": {
+      "spell": 3
+     }
+    },
+    "text": "You have trained in the more militant doctrine of your church, focusing on both spells and battle. First Doctrine (1st): You’re trained in light and medium armor, and you have expert proficiency in Fortitude saves. You gain the Shield Block general feat (page 262), a reaction to reduce damage with a shield. If your deity’s favored weapon is a simple weapon or an unarmed attack, you gain the Deadly Simplicity cleric feat (page 113). At 13th level, if you gain the divine defense class feature, you also gain expert proficiency in light and medium armor. Second Doctrine (3rd): You’re trained in martial weapons. Third Doctrine (7th): You gain expert proficiency with your deity’s favored weapon, martial weapons, simple weapons, and unarmed attacks. (more in the book)",
+    "ref": "PC"
+   }
+  ]
+ },
+ "extraChoices": [
+  {
+   "name": "Deity",
+   "free": true,
+   "note": "Name your deity (the GM's world may have its own). It sets your sanctification, favored weapon, divine skill and domains."
+  }
+ ],
+ "levels": [
+  {
+   "level": 1,
+   "features": [
+    {
+     "name": "Deity",
+     "text": "As a cleric, you are a mortal servitor of a deity you revere above all others. The most common deities in 2e appear on pages 35–39, along with their edicts, areas of concern, and the benefits you get for being a cleric of that deity. Your deity grants you the trained proficiency rank in one skill and with the deity’s favored weapon. If the favored weapon is uncommon, you also get access to that weapon. Your deity also adds spells to your spell list. You can prepare these just like you can any spell on the divine spell list once you can prepare spells of their rank as a cleric. Any of these spells that aren’t normally on the divine list are still divine spells if you prepare them this way. Sanctification\n\nDepending on your deity, their sanctification can make you holy or unholy. This gives you the holy or unholy trait, which commits you to one side of a struggle over the souls of the planes and may be referenced in other abilities. If you “can be” holy or unholy according to your deity, you make that choice, and if you “must be” holy or unholy you gain the trait automatically. If you gain the opposing trait in some way, you lose the previous trait until you complete an atone ritual (page 390). Anathema\n\nActs fundamentally opposed to your deity’s ideals are anathema to your faith. (more in the book)",
+     "ref": "PC p. 111"
+    },
+    {
+     "name": "Cleric spellcasting",
+     "text": "Your deity bestows on you the power to cast divine spells. You are a spellcaster, and you can cast spells of the divine tradition using the Cast a Spell activity (page 299). As a cleric, your chants generally invoke your deity and their powerful servants by name or title, while your gestures are followed by sacred symbols or other representations of your deity.\n\nCLERIC SPELLS PER DAY\n\nYour Spell Rank\n\nLevel Cantrips 1st 2nd 3rd 4th\n\n1 5 2* — — —\n\n2 5 3* — — —\n\n3 5 3 2* — —\n\n4 5 3 3* — —\n\n5 5 3 3 2* —\n\n6 5 3 3 3* —\n\n7 5 3 3 3 2*\n\n8 5 3 3 3 3*\n\n9 5 3 3 3 3\n\n10 5 3 3 3 3\n\n11 5 3 3 3 3\n\n12 5 3 3 3 3\n\n13 5 3 3 3 3\n\n14 5 3 3 3 3\n\n15 5 3 3 3 3\n\n16 5 3 3 3 3\n\n17 5 3 3 3 3\n\n18 5 3 3 3 3\n\n19 5 3 3 3 3\n\n20 5 3 3 3 3\n\n* Your divine font gives you additional heal or harm spells of this rank. The number is 4 at 1st level, 5 at 5th level, and 6 at 15th level.\n\n† The miraculous spell class feature gives you a 10th-rank spell slot that works a bit differently from other spell slots. At 1st level, you can prepare two 1st-rank spells and five cantrips each morning from the common spells on the divine spell list (page 307) or from other divine spells to which you gain access and learn via Learn a Spell. Prepared spells remain available to you until you cast them or until you prepare your spells again. The number of spells you can prepare each day is called your spell slots. (more in the book)",
+     "ref": "PC p. 111"
+    },
+    {
+     "name": "Divine font",
+     "text": "Through your deity’s blessing, you gain additional spells that channel either the life force called vitality or its counterforce, the void. When you prepare your spells each day, you can prepare additional heal or harm spells, depending on your deity. The divine font spell your deity provides is listed in the Divine Font entry for your deity on pages 35–39; if both are listed, you can choose between heal or harm. Once you choose, you can’t change your choice short of divine intervention.\n\nHealing Font: You gain 4 additional spell slots each day at your highest rank of cleric spell slots. You can prepare only heal spells (page 335) in these slots. At 5th level, the number of additional slots increases to 5, and at 15th level, the total number of additional slots increases to 6.\n\nHarmful Font: You gain 4 additional spell slots each day at your highest rank of cleric spell slots. You can prepare only harm spells (page 334) in these slots. At 5th level, the number of additional slots increases to 5, and at 15th level, the total number of additional slots increases to 6.",
+     "ref": "PC p. 112"
+    },
+    {
+     "name": "Doctrine",
+     "text": "Your doctrine (chosen when you build the character; its text is on your sheet).",
+     "ref": "PC"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "features": []
+  },
+  {
+   "level": 3,
+   "features": [
+    {
+     "name": "Second doctrine",
+     "text": "The second doctrine benefit of your doctrine (see your Doctrine choice).",
+     "ref": "PC"
+    }
+   ]
+  },
+  {
+   "level": 4,
+   "features": []
+  },
+  {
+   "level": 5,
+   "ranks": {
+    "perception": 2
+   },
+   "features": [
+    {
+     "name": "Perception expertise",
+     "text": "You remain alert to threats around you. Your proficiency rank for Perception increases to expert.",
+     "ref": "PC p. 114"
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "features": []
+  },
+  {
+   "level": 7,
+   "features": [
+    {
+     "name": "Third doctrine",
+     "text": "The third doctrine benefit of your doctrine (see your Doctrine choice).",
+     "ref": "PC"
+    }
+   ]
+  },
+  {
+   "level": 8,
+   "features": []
+  },
+  {
+   "level": 9,
+   "ranks": {
+    "will": 3
+   },
+   "features": [
+    {
+     "name": "Resolute faith",
+     "text": "Belief provides a bulwark against insidious thoughts. Your proficiency rank for Will saves increases to master. When you roll a success at a Will save, you get a critical success instead.",
+     "ref": "PC p. 114"
+    }
+   ]
+  },
+  {
+   "level": 10,
+   "features": []
+  },
+  {
+   "level": 11,
+   "ranks": {
+    "ref": 2
+   },
+   "features": [
+    {
+     "name": "Fourth doctrine",
+     "text": "The fourth doctrine benefit of your doctrine (see your Doctrine choice).",
+     "ref": "PC"
+    },
+    {
+     "name": "Lightning reflexes",
+     "text": "Your proficiency rank for Reflex saves increases to expert.",
+     "ref": "PC"
+    }
+   ]
+  },
+  {
+   "level": 12,
+   "features": []
+  },
+  {
+   "level": 13,
+   "ranks": {
+    "unarmored": 2
+   },
+   "features": [
+    {
+     "name": "Divine defense",
+     "text": "Your training and your deity protect you from harm. Your proficiency rank in unarmored defense increases to expert.",
+     "ref": "PC p. 114"
+    },
+    {
+     "name": "Weapon specialization",
+     "text": "You’ve learned how to inflict greater injuries with your weapons. You deal 2 additional damage with weapons and unarmed attacks in which you are an expert. This damage increases to 3 if you’re a master, and to 4 if you’re legendary.",
+     "ref": "PC p. 114"
+    }
+   ]
+  },
+  {
+   "level": 14,
+   "features": []
+  },
+  {
+   "level": 15,
+   "features": [
+    {
+     "name": "Fifth doctrine",
+     "text": "The fifth doctrine benefit of your doctrine (see your Doctrine choice).",
+     "ref": "PC"
+    }
+   ]
+  },
+  {
+   "level": 16,
+   "features": []
+  },
+  {
+   "level": 17,
+   "features": []
+  },
+  {
+   "level": 18,
+   "features": []
+  },
+  {
+   "level": 19,
+   "features": [
+    {
+     "name": "Final doctrine",
+     "text": "The final doctrine benefit of your doctrine (see your Doctrine choice).",
+     "ref": "PC"
+    },
+    {
+     "name": "Miraculous spell",
+     "text": "You’re exalted by your deity and gain truly incredible spells. You gain a single 10th-rank spell slot and can prepare a spell in that slot using cleric spellcasting. Unlike with other spell slots, you can’t use 10-rank slots with abilities that give you more spell slots or that let you cast spells without expending spell slots. You don’t gain more 10th-rank spells as you level up, but you can take the\n\nMaker of Miracles feat (page 121) to gain a second slot.",
+     "ref": "PC p. 114"
+    }
+   ]
+  },
+  {
+   "level": 20,
+   "features": []
+  }
+ ]
+}

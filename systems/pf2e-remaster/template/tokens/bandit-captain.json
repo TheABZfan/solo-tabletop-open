@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "bandit-captain",
+  "name": "Captain Vessa Rook",
+  "art": {
+    "kind": "svg",
+    "shape": "shield",
+    "color": "#5e1c1c",
+    "accent": "#c9a23a",
+    "pattern": "quarters",
+    "glyph": "crown",
+    "side": "enemy"
+  }
+}

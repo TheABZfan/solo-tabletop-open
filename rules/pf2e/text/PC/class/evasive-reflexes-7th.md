@@ -1,0 +1,5 @@
+# Evasive Reflexes 7th
+
+Source: PC p. 168-168
+
+You’ve learned to move quickly to avoid explosions, dragons’ breath, and worse. Your proficiency rank for Reflex saves increases to master. When you roll a success on a Reflex save, you get a critical success instead.

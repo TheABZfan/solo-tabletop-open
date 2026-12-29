@@ -1,0 +1,350 @@
+{
+ "system": "pf2e",
+ "id": "barbarian",
+ "name": "Barbarian",
+ "book": "PC2",
+ "page": 73,
+ "keyAttribute": [
+  "str"
+ ],
+ "hp": 12,
+ "initial": {
+  "ranks": {
+   "perception": 2,
+   "fort": 2,
+   "ref": 1,
+   "will": 2,
+   "simple": 1,
+   "martial": 1,
+   "unarmed": 1,
+   "light": 1,
+   "medium": 1,
+   "unarmored": 1,
+   "class_dc": 1
+  },
+  "skills": [
+   "athletics"
+  ],
+  "extraSkills": 3
+ },
+ "schedule": {
+  "classFeat": [
+   1,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "skillFeat": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "generalFeat": [
+   3,
+   7,
+   11,
+   15,
+   19
+  ],
+  "ancestryFeat": [
+   1,
+   5,
+   9,
+   13,
+   17
+  ],
+  "skillIncrease": [
+   3,
+   5,
+   7,
+   9,
+   11,
+   13,
+   15,
+   17,
+   19
+  ],
+  "boosts": [
+   5,
+   10,
+   15,
+   20
+  ]
+ },
+ "choice": {
+  "name": "Instinct",
+  "options": [
+   {
+    "name": "Animal Instinct",
+    "text": "Starting Feat Raging Intimidation Higher-Level Feats No Escape (2nd), Animal Skin (6th), Animalistic Brutality (8th), Terrifying Howl (10th), Predator’s Pounce (12th) You use your hatred of magic to lash out at a known spellcaster. Make a melee Strike against the required creature. If you hit and deal damage, the target is stupefied 1, or stupefied 2 on a critical hit, until the beginning of your next turn.",
+    "ref": "PC2"
+   },
+   {
+    "name": "Dragon Instinct",
+    "text": "You summon the fury of a mighty dragon and\n\nmanifest incredible abilities. Perhaps your culture reveres draconic majesty, or you gained insights by drinking or bathing in dragon’s blood or watching a marauding wyrm burn your village. Select a\n\ntype of dragon from the Dragon Instincts table as your instinct’s dragon type. These are the\n\ndragons from Monster Core, but your GM\n\nmight allow you to choose dragons from other\n\nsources and determine their tradition and\n\ndragon breath type.\n\nInstinct Ability—Draconic Rage While raging, you can increase the additional damage from Rage from 2 to 4 and change its damage type to match that of your instinct’s dragon breath instead of the Traits\n\nGrapple, unarmed\n\nUnarmed\n\nAgile, unarmed\n\nShove, unarmed\n\nUnarmed\n\nAgile, unarmed\n\nGrapple, unarmed\n\nUnarmed\n\nAgile, unarmed\n\nGrapple, unarmed\n\nGrapple, unarmed\n\nTrip, unarmed\n\ndamage type for your weapon or unarmed attack. If you do this, your Rage action gains the trait matching your dragon instinct’s tradition, as well as the trait matching the damage type where applicable.\n\nSpecialization Ability (7th) When you use draconic rage, you increase the additional damage from Rage from 4 to 8. If you have greater weapon specialization, instead increase the damage from Rage when using draconic rage from 8 to 16. (more in the book)",
+    "ref": "PC2 p. 75"
+   },
+   {
+    "name": "Fury Instinct",
+    "text": "Your rage comes from a deep and purely personal well within you. You use your rage as you choose.\n\nInstinct Ability—Unstoppable Frenzy Increase the additional damage from Rage from 2 to 3. You gain a bonus 1st-level barbarian feat.\n\nSpecialization Ability (7th) Increase the additional damage from Rage from 3 to 7. If you have greater weapon specialization, instead increase the additional damage from Rage to 13.\n\nRaging Resistance (9th) You resist physical weapon damage, but not physical damage from other sources (such as unarmed attacks).",
+    "ref": "PC2 p. 76"
+   },
+   {
+    "name": "Giant Instinct",
+    "text": "Your rage gives you the raw power and size of a giant. This doesn’t necessarily mean you revere giants—you might scoff at them or even aspire to slay them! You could instead seem like a giant to other people due to your exceptional strength or larger-than-life emotions and ego.\n\nInstinct Ability—Titan Mauler You can use a weapon built for a Large creature if you are Small or Medium (both normally and when raging). If you’re not Small or Medium, you can use a weapon built for a creature one size larger than you. You start with one such weapon, which you receive for free. It must be a common melee or ranged weapon, it must have a Price of 9 gp or less (not including the Price adjustment for being a larger weapon), and it must be common or you must otherwise have access to it. It is your personal weapon and has no value if sold unless you later add runes to it, and it has the normal Bulk for a weapon of its size (Player Core 270).\n\nKEY TERMS\n\nYou’ll see the following key terms in many barbarian class features.\n\nFlourish: Actions with the flourish trait are special techniques that require too much exertion for you to perform frequently. You can use only one action with the flourish trait per round.\n\nRage: You must be raging to use abilities with the rage trait, and they end automatically when you stop raging. (more in the book)",
+    "ref": "PC2 p. 76"
+   },
+   {
+    "name": "Spirit Instinct",
+    "text": "Whether you are emotionally sensitive to the spirits around you; worship ancestors or apparitions; or are haunted by the specter of an ancestor, relative, friend, or foe, your rage takes the form of a spiritual possession. Instinct Ability—Spirit Rage While raging, you can increase the additional damage from Rage from 2 to 3 and change its damage type to spirit, instead of the damage type for your weapon or unarmed attack (choose each time you Rage). If you choose to deal spirit damage, your weapon or unarmed attack gains the effects of the ghost touch property rune, which makes it more effective against incorporeal creatures, and your Rage action gains the divine and spirit traits. Specialization Ability (7th) When using spirit rage, increase the damage from Rage from 3 to 7. If you have greater weapon specialization, instead increase the damage when using spirit rage to 13.\n\nRaging Resistance (9th) You resist void damage, as well as damage dealt by the attacks and abilities of undead creatures, regardless of the damage type.",
+    "ref": "PC2 p. 76"
+   },
+   {
+    "name": "Superstition Instinct",
+    "text": "A deep distrust of magic drives you to forgo and counter the metaphysical nonsense of spellcasters. Whether you’re a member of a superstitious family or culture that distrusts magic, a warrior in constant battle against wizards and witches, a survivor of a magical accident that instilled an intense aversion in your mind and body, or a scion of a bloodline known for its magic resistance, your rage is inimical to magic. This makes you an excellent mage hunter but slow to trust practitioners of magical arts.\n\nBARBARIAN FEATS BY NAME\n\nFeat Level\n\nAcute Scent 2\n\nAcute Vision 1\n\nAdrenaline Rush 1\n\nAnimal Skin 6\n\nAnimalistic Brutality 8\n\nAnnihilating Swing 20\n\nAwesome Blow 14\n\nBarreling Charge 4\n\nBashing Charge 2\n\nBrutal Bully 6\n\nBrutal Critical 18\n\nCleave 6\n\nCollateral Thrash 16\n\nCome and Get Me 10\n\nContagious Rage 20\n\nDesperate Wrath 16\n\nDisarming Assault 8\n\nDraconic Arrogance 1\n\nDragon’s Rage Breath 6\n\nDragon’s Rage Wings 12\n\nDragon Transformation 16\n\nEmbrace the Pain 12\n\nFollow-Up Assault 8\n\nFriendly Toss 8\n\nFurious Bully 8\n\nFurious Finish 2\n\nFurious Grab 12\n\nFurious Sprint 10\n\nFurious Vengeance 16\n\nGiant’s Lunge 14\n\nGiant’s Stature 6\n\nGreat Cleave 10\n\nImpaling Thrust 14\n\nImpressive Landing 10\n\nInner Strength 6\n\nInstinctive Strike 8\n\nIntimidating Strike 2\n\nInvulnerable Rager 8\n\nKnockback 10\n\nMage Hunter 6\n\nMoment of Clarity 1 (more in the book)",
+    "ref": "PC2 p. 76"
+   },
+   {
+    "name": "Elemental Instinct",
+    "text": "Element Trait Damage\n\nAir Air Electricity or slashing\n\nEarth Earth Bludgeoning or piercing\n\nFire Fire Fire\n\nMetal Metal Piercing or slashing\n\nWater Water Bludgeoning or cold\n\nWood Wood Bludgeoning or piercing",
+    "ref": "PC2 p. 54"
+   }
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "features": [
+    {
+     "name": "Rage",
+     "text": "You gain the Rage action, which lets you fly into a frenzy.\n\nRAGE [one-action]\n\nRequirements You aren’t fatigued or raging.\n\nYou tap into your inner fury and begin raging. You gain a number of temporary Hit Points equal to your level plus your Constitution modifier. While you are raging:\n\n•  You deal 2 additional damage on melee Strikes. This additional damage is halved if your weapon or unarmed attack is agile.\n\n•  You can’t use actions with the concentrate trait unless they also have the rage trait. You can Seek while raging. Rage lasts for 1 minute, until you fall unconscious, or until the encounter ends, whichever comes first. You can’t voluntarily stop raging. When you stop raging, you lose any remaining temporary Hit Points from Rage, and can’t gain temporary Hit Points from using the Rage action again for 1 minute.",
+     "ref": "PC2 p. 73"
+    },
+    {
+     "name": "Quick-Tempered",
+     "text": "You gain the Quick-Tempered free action, which lets you Rage at the slightest provocation.\n\nQUICK-TEMPERED [free-action]\n\nTrigger You roll initiative.\n\nRequirements You are not encumbered or wearing heavy armor. So long as you are able to move freely, your fury is instinctive and instantaneous. You Rage.",
+     "ref": "PC2 p. 73"
+    },
+    {
+     "name": "Instinct",
+     "text": "Your instinct (chosen when you build the character; its text is on your sheet).",
+     "ref": "PC2"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "features": []
+  },
+  {
+   "level": 3,
+   "features": [
+    {
+     "name": "Furious footfalls",
+     "text": "The urge to fight drives you ever forward. You gain a +5foot status bonus to your Speed. This bonus increases to +10 feet while you’re raging.",
+     "ref": "PC2 p. 73"
+    }
+   ]
+  },
+  {
+   "level": 4,
+   "features": []
+  },
+  {
+   "level": 5,
+   "ranks": {
+    "simple": 2,
+    "martial": 2,
+    "unarmed": 2
+   },
+   "features": [
+    {
+     "name": "Brutality",
+     "text": "Your fury makes your weapons lethal. Your proficiency ranks for simple weapons, martial weapons, and unarmed attacks increase to expert. While raging, you have the critical specialization benefits for melee weapons and unarmed attacks.",
+     "ref": "PC2 p. 74"
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "features": []
+  },
+  {
+   "level": 7,
+   "ranks": {
+    "fort": 3
+   },
+   "features": [
+    {
+     "name": "Juggernaut",
+     "text": "Your body is accustomed to physical hardship and resistant to ailments. Your proficiency rank for Fortitude saves increases to master. When you roll a success on a Fortitude save, you get a critical success instead.",
+     "ref": "PC2 p. 74"
+    },
+    {
+     "name": "Weapon specialization",
+     "text": "Your rage helps you hit harder. You deal an additional 2 damage with weapons and unarmed attacks in which you have expert proficiency. This damage increases to 3 if you’re a master, and 4 if you’re legendary. You gain your instinct’s specialization ability.",
+     "ref": "PC2 p. 74"
+    }
+   ]
+  },
+  {
+   "level": 8,
+   "features": []
+  },
+  {
+   "level": 9,
+   "ranks": {
+    "ref": 2
+   },
+   "features": [
+    {
+     "name": "Raging resistance",
+     "text": "Repeated exposure and toughened skin allow you to fend off harm. While raging, you gain resistance equal to 3 + your Constitution modifier to damage types based on your instinct.",
+     "ref": "PC2 p. 74"
+    },
+    {
+     "name": "Reflex expertise",
+     "text": "You’ve developed a knack for dodging danger. Your proficiency rank for Reflex saves increases to expert.",
+     "ref": "PC2 p. 74"
+    }
+   ]
+  },
+  {
+   "level": 10,
+   "features": []
+  },
+  {
+   "level": 11,
+   "ranks": {
+    "class_dc": 2
+   },
+   "features": [
+    {
+     "name": "Mighty rage",
+     "text": "Your rage intensifies and lets you hit harder at the start of a fight. Your proficiency rank for your barbarian class DC increases to expert. In addition, when you use Quick‑Tempered, the first Strike you make during your first turn deals additional damage equal to your Rage damage.",
+     "ref": "PC2 p. 74"
+    }
+   ]
+  },
+  {
+   "level": 12,
+   "features": []
+  },
+  {
+   "level": 13,
+   "ranks": {
+    "fort": 4,
+    "light": 2,
+    "medium": 2,
+    "unarmored": 2,
+    "simple": 3,
+    "martial": 3,
+    "unarmed": 3
+   },
+   "features": [
+    {
+     "name": "Greater juggernaut",
+     "text": "You have a stalwart physiology. Your proficiency rank for Fortitude saves increases to legendary. When you roll a critical failure on a Fortitude save, you get a failure instead. When you roll a failure on a Fortitude save against an effect that deals damage, you halve the damage you take.",
+     "ref": "PC2 p. 74"
+    },
+    {
+     "name": "Medium armor expertise",
+     "text": "You’ve learned to defend yourself better against attacks. Your proficiency ranks for light armor, medium armor, and unarmored defense increase to expert.",
+     "ref": "PC2 p. 74"
+    },
+    {
+     "name": "Weapon mastery",
+     "text": "Your rage makes you even more effective with the weapons you wield. Your proficiency ranks for simple weapons, martial weapons, and unarmed attacks increase to master.",
+     "ref": "PC2 p. 74"
+    }
+   ]
+  },
+  {
+   "level": 14,
+   "features": []
+  },
+  {
+   "level": 15,
+   "ranks": {
+    "will": 3
+   },
+   "features": [
+    {
+     "name": "Greater weapon specialization",
+     "text": "The weapons you’ve mastered become truly fearsome in your hands. Your damage from weapon specialization increases to 4 with weapons and unarmed attacks in which you’re an expert, 6 if you’re a master, and 8 if you’re legendary. You gain a greater benefit from your instinct’s specialization ability.",
+     "ref": "PC2 p. 74"
+    },
+    {
+     "name": "Indomitable will",
+     "text": "Your rage makes it difficult to control you. Your proficiency rank for Will saves increases to master. When you roll a success on a Will save, you get a critical success instead.",
+     "ref": "PC2 p. 74"
+    }
+   ]
+  },
+  {
+   "level": 16,
+   "features": []
+  },
+  {
+   "level": 17,
+   "ranks": {
+    "perception": 3
+   },
+   "features": [
+    {
+     "name": "Perception mastery",
+     "text": "Your instinct heightens each of your senses further. Your proficiency rank for Perception increases to master.",
+     "ref": "PC2 p. 74"
+    },
+    {
+     "name": "Revitalizing rage",
+     "text": "Your rage sustains you more frequently, leaving you ready to jump into battle anew. Instead of needing to wait 1 minute before you can gain temporary Hit Points from Rage again, you need only to spend at least one full turn not in a Rage.",
+     "ref": "PC2 p. 74"
+    }
+   ]
+  },
+  {
+   "level": 18,
+   "features": []
+  },
+  {
+   "level": 19,
+   "ranks": {
+    "light": 3,
+    "medium": 3,
+    "unarmored": 3,
+    "class_dc": 3
+   },
+   "features": [
+    {
+     "name": "Armor mastery",
+     "text": "Your training and rage deepen your connection to your armor. Your proficiency ranks for light armor, medium armor, and unarmored defense increase to master.",
+     "ref": "PC2 p. 74"
+    },
+    {
+     "name": "Devastator",
+     "text": "Your Strikes are so devastating that you hardly care about resistance, and your barbarian abilities are unparalleled. Your proficiency rank for your barbarian class DC increases to master. Your melee Strikes ignore up to 10 resistance to the physical damage they deal.",
+     "ref": "PC2 p. 74"
+    }
+   ]
+  },
+  {
+   "level": 20,
+   "features": []
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+# Hematocritical
+
+**Feat 10** [free-action]  
+Traits: archetype, fortune, rage  
+Source: WOI lines 5682-5694 (printed page 61)
+
+Prerequisites Bloodrager Dedication
+
+Requirements Your last action was a Strike that critically hit a creature that isn’t immune to bleed damage.
+
+You bathe in the arterial fluids of your enemy, drinking deep of their freed essence to empower your magic and increase your spellcasting efficacy. If your next action is to Cast a Spell that requires a spell attack roll, you roll the spell attack roll twice and use the better result; this is a fortune effect. Alternatively, if your next action is to cast a spell that requires the creature damaged by the triggering strike to attempt a save, they roll twice and take the lower result; this is a misfortune effect.

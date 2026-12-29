@@ -1,0 +1,5 @@
+# Assured Evasion 13th
+
+Source: PC2 p. 163-163
+
+Your ability to elude danger is matchless. Your proficiency rank for Reflex saves increases to legendary. When you roll a critical failure on a Reflex save, you get a failure instead. When you roll a failure on a Reflex save against a damaging effect, you take half damage.

@@ -1,0 +1,19 @@
+# Disguise Magic
+
+**Spell 1**  
+Traits: concentrate, illusion, manipulate  
+Source: PC p. 325-326
+
+Traditions arcane, occult
+
+Cast 1 minute
+
+Range 30 feet; Targets 1 item or spell effect
+
+Duration until your next daily preparations
+
+You alter how an item’s or spell’s magical aura appears to effects like detect magic. You can hide the auras entirely, have an item register as a common item of lower level, or make a spell register as a common spell of the same or lower rank. You can Dismiss the spell.
+
+A caster using detect magic or read aura of a higher rank than disguise magic can attempt to disbelieve the illusion using the skill matching the tradition of the spell (Arcana for arcane, Religion for divine, Occultism for occult, or Nature for primal). Further attempts by the same caster get the same result as the initial check to disbelieve.
+
+Heightened (2nd) You can Cast this Spell on a creature, disguising all items and spell effects on it.

@@ -1,0 +1,11 @@
+# Shroud of Ghosts
+
+**Feat 16**  
+Traits: exemplar, ikon  
+Source: WOI lines 3655-3671 (printed page 41)
+
+Usage imbued into a worn ikon
+
+Your ikon is connected to the world of the spirits, allowing you to partially fade into their realm. The imbued ikon gains the following ability.
+
+Transcendence—Skirt the Underworld [two-actions] (concentrate, illusion, incapacitation, transcendence) You skirt into the world of the dead, becoming invisible for 1 round, then Fly up to your Speed. Each enemy adjacent to you at any point during this movement must succeed at a Fortitude save against your class DC or become blinded for 1 minute (or permanently on a critical failure). For each creature blinded by this effect, the duration of the granted invisibility extends by 1 round. Undead and other creatures with strong ties to the world of the dead, such as psychopomps, are immune to this effect.

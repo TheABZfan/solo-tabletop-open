@@ -1,0 +1,7 @@
+# Living Death Minor Gift
+
+Source: GMC lines 34555-34564 (printed page 312)
+
+Aspect death
+
+You stand on the threshold between the living and the dead. If you attempt a saving throw against an effect that would deal void damage to you, such as harm, your outcome is one degree of success better than what you rolled. If you roll a critical success and the effect is capable of healing undead, you regain HP equal to half the spell’s full damage. Any vitality spell or effect that would heal you has only half the normal effect. All these effects apply only if you are a living creature.

@@ -1,0 +1,66 @@
+{
+ "schemaVersion": 1,
+ "name": "The Eastmere reckoning",
+ "yearDays": 365,
+ "weekdays": [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday"
+ ],
+ "seasons": [
+  {
+   "name": "Winter",
+   "start": 1
+  },
+  {
+   "name": "Spring",
+   "start": 92
+  },
+  {
+   "name": "Summer",
+   "start": 183
+  },
+  {
+   "name": "Autumn",
+   "start": 274
+  }
+ ],
+ "feasts": [
+  {
+   "name": "Midwinter (first dawn)",
+   "dayOfYear": 1
+  },
+  {
+   "name": "Candlemas",
+   "dayOfYear": 40
+  },
+  {
+   "name": "Spring turn",
+   "dayOfYear": 92
+  },
+  {
+   "name": "Summer turn",
+   "dayOfYear": 183
+  },
+  {
+   "name": "Midsummer fire",
+   "dayOfYear": 184
+  },
+  {
+   "name": "Autumn turn",
+   "dayOfYear": 274
+  }
+ ],
+ "era": "AS",
+ "anchor": {
+  "day": 1591,
+  "year": 317,
+  "dayOfYear": 1,
+  "weekday": 6
+ },
+ "notes": "Made for the tests."
+}

@@ -1,0 +1,11 @@
+# Medium
+
+Source: GMC lines 23469-23483 (printed page 215)
+
+Price 3 gp Space 5 feet long, 1 foot wide, 3 feet high Crew 1 pilot Piloting Check Driving Lore (DC 14) or Nature (DC 16 to DC 24, depending on pulling creature)
+
+AC 10; Fort +6
+
+Hardness 5, HP 14 (BT 7); Immunities object immunities
+
+Speed the Speed of the slowest pulling creature (pulled by 2 Medium creatures or 4 Small creatures) Collision 1d12 (DC 14) Ice Traverser Ice and snow are not difficult terrain to a sled, but all other terrains are difficult terrain for it. Sluggish This vehicle must move twice its length for each 90-degree turn it makes.

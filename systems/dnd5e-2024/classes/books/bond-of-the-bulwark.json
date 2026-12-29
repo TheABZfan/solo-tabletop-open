@@ -1,0 +1,48 @@
+{
+ "schemaVersion": 1,
+ "id": "bond-of-the-bulwark",
+ "name": "Bond of the Bulwark",
+ "kind": "subclass",
+ "parent": "summoner",
+ "source": "The Summoner, playtest 3 (CC BY 4.0)",
+ "fullText": true,
+ "summary": "Tank bond: The thing you called through came to stand in front of you, and never stopped. L3 Aegis Form, L7 Face Me, L11 Bulwark of the Bond, L15 Immovable, L20 The Eternal Bastion (the level 20 form while Avatar of the Beyond is active).",
+ "levels": {
+  "3": [
+   {
+    "name": "Aegis Form",
+    "text": "Your eidolon's maximum Hit Points increase by twice your Summoner level. It gains proficiency in Constitution saving throws. If it has Guardian Reflex, refund those aspect points.\n\n**Challenge.** When your eidolon hits a creature with a natural weapon attack, that creature has Disadvantage on attack rolls against any target other than the eidolon until the start of your next turn. The effect ends early if the eidolon is banished.\n\nYour eidolon can use its Reaction in either of the following ways. Neither costs Bond Dice or has a separate use limit.\n\n**Deflect.** Before an attack roll is made against a creature within 5 feet of the eidolon, it can impose Disadvantage on that roll.\n\n**Intercept.** When an attack hits another creature the eidolon can see within range, the eidolon can use its Reaction after the hit is confirmed but before damage or other effects are resolved. It must be within 5 feet of that creature or move there as part of the Reaction.\n\n| Summoner level | Intercept range | Opportunity Attacks during interception |\n| --- | --- | --- |\n| 3–6 | 5 feet | Normal rules |\n| 7–10 | 10 feet | Normal rules |\n| 11–14 | 10 feet | None |\n| 15–20 | 15 feet | None |\n\n**Reaching the target.** The eidolon can move up to its Intercept range to an unoccupied space within 5 feet of the target, using a movement mode it has. It needs a traversable path and sufficient Speed. If interrupted before it arrives, it spends the Reaction and the original hit resolves normally.\n\n**Taking the hit.** The attack automatically hits the eidolon instead, regardless of its AC. A Critical Hit stays critical. The eidolon takes all damage and applicable effects of that hit, using its own saving throws, Resistances and Immunities. The protected creature suffers none of that hit's effects. Intercept doesn't redirect an area effect or damage without an attack roll, except as described in Sentinel Eternal.\n\nYou can use your own Reaction for Shield of the Bond on an intercepted hit. Apply its reduction before the eidolon's Resistance. Even if damage falls to 0, applicable secondary effects still resolve against the eidolon.",
+    "page": "SUM lines 475-499"
+   }
+  ],
+  "7": [
+   {
+    "name": "Face Me",
+    "text": "Your eidolon punishes any creature that ignores its Challenge. When a creature under your eidolon's Challenge makes an attack roll against a target other than the eidolon, and is within the eidolon's reach, the eidolon strikes first with one melee natural weapon attack. This needs no command and doesn't use the eidolon's Reaction.\n\n**Hit.** The creature's attack targets the eidolon instead, if the eidolon is within that attack's range. Resolve it against the eidolon's AC. The Disadvantage from Challenge doesn't apply to it.\n\n**Miss.** The creature's attack continues against its original target.\n\nEach challenged creature can trigger this once per round, so two creatures that both ignore the Challenge are both struck. The eidolon can't do this while it is Incapacitated. Because it isn't the eidolon's turn, features that work once on each of its turns don't add to this attack.",
+    "page": "SUM lines 500-505"
+   }
+  ],
+  "11": [
+   {
+    "name": "Bulwark of the Bond",
+    "text": "While at or below half its maximum Hit Points, your eidolon has Resistance to Bludgeoning, Piercing and Slashing damage, including damage it intercepts. Movement made as part of Intercept no longer provokes Opportunity Attacks.\n\nWhen you use Shield of the Bond, you can spend up to three Bond Dice. After the damage resolves, the eidolon can use its Reaction to move up to half its Speed. If it already spent its Reaction to Intercept, it can't use that same Reaction to move again.",
+    "page": "SUM lines 506-511"
+   }
+  ],
+  "15": [
+   {
+    "name": "Immovable",
+    "text": "Your eidolon can't be moved or teleported against its will or knocked Prone. It is immune to the Grappled and Restrained conditions. Allies within 5 feet of it have Half Cover. Its Intercept range increases to 15 feet.",
+    "page": "SUM lines 512-515"
+   }
+  ],
+  "20": [
+   {
+    "name": "The Eternal Bastion",
+    "text": "*Your guardian rests its hands on your shoulders. Plates of living armour close over your chest, and you feel its heartbeat settle into time with yours.*\n\nWhile Avatar of the Beyond is active, you gain the following benefits.\n\n**Adamantine Form.** You have Resistance to all damage except Psychic damage. You can't be moved against your will, knocked Prone, Grappled or Restrained.\n\n**Living Fortress.** You radiate a 15-foot Emanation. Allies of your choice within it have Three-Quarters Cover against attacks and effects originating outside it. This replaces the Half Cover granted by Immovable.\n\n**Sentinel Eternal.** You can Intercept for another creature you can see within 15 feet without moving. Against an attack, the usual Intercept rules apply, including the transfer of secondary effects.\n\nYou can also use Intercept when another such creature would take damage from any other source, including a spell or area effect. Resolve the protected creature's saving throw first, then take its resulting damage before applying its personal damage reductions, Resistances, Immunities or Vulnerabilities. Apply your own defences instead. Only the damage transfers. Conditions and other non-damage effects remain with the original creature.\n\nIf the same effect also hits you, resolve your own share separately. Each round you gain one extra Reaction usable only for Deflect or Intercept. You can't spend both Reactions on the same trigger.\n\n**Example • Dragon breath.** An ally succeeds on a save against 60 Fire damage and would take 30. You intercept that share and take 15 after your Resistance. If you also failed your own save, you take another 30 for a total of 45.\n\n**Unbreakable Challenge.** When you transform, and as a Bonus Action on subsequent turns, you can force hostile creatures of your choice within 30 feet to make a Wisdom saving throw against your spell save DC. On a failure, a creature has Disadvantage on attack rolls against targets other than you until the start of your next turn.",
+    "page": "SUM lines 516-535"
+   }
+  ]
+ },
+ "notes": "Revised Summoner (playtest draft 3), full text. Bond of the Bulwark: SUM lines 471-535."
+}

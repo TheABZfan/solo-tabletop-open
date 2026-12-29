@@ -1,0 +1,7 @@
+# Undaunted
+
+**Feat 1**  
+Traits: leshy  
+Source: PC p. 69-69
+
+Your spirit has endured many challenges over its long existence. You gain a +1 circumstance bonus to saves against emotion effects. If you roll a success on a saving throw against an emotion effect, you get a critical success instead.

@@ -1,0 +1,5 @@
+# Vague Senses
+
+Source: PC p. 434-434
+
+A character also has many vague senses—ones that can alert you that something is there but aren’t useful for zeroing in on it to determine exactly what it is. The most useful of these for a typical character is the sense of smell. At best, a vague sense can be used to detect the presence of an unnoticed creature, making it undetected. Even then, the vague sense isn’t sufficient to make the creature hidden or observed. When one creature might detect another, the GM almost always uses the most precise sense available. Some characters and creatures, however, have precise or imprecise senses that don’t match this assumption. For instance, a character with poor vision might treat that sense as imprecise, an animal with the scent ability can use its sense of smell as an imprecise sense, and a creature with echolocation or a similar ability can use hearing as a precise sense. Such senses are often given special names and appear as “echolocation (precise),” “scent (imprecise) 30 feet,” etc.

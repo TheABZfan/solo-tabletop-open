@@ -1,0 +1,23 @@
+# The quick checks (types and unit tests) on every push. The end-to-end tests need a window, so they run before an install.
+name: Checks
+on:
+  push:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      # No install scripts: these checks need neither the Electron program nor a built terminal.
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "mira",
+  "name": "Mira",
+  "art": {
+    "kind": "svg",
+    "shape": "circle",
+    "color": "#3f6a3a",
+    "accent": "#a8c878",
+    "pattern": "chevron",
+    "glyph": "leaf",
+    "side": "party"
+  }
+}

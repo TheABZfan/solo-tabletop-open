@@ -1,0 +1,153 @@
+/* The narrator voice: top-bar mute, its section in the Sound panel, the replay button on narration lines. */
+
+.narrator-mute {
+  white-space: nowrap;
+}
+.narrator-mute.on {
+  background: var(--oxblood);
+  color: var(--text);
+}
+.narrator-settings {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(44, 32, 20, 0.3);
+}
+.narrator-settings .small {
+  margin: 4px 0;
+}
+.narrator-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+.narrator-problem {
+  color: var(--oxblood);
+  margin: 6px 0 0;
+}
+.narr-replay {
+  margin-left: 6px;
+  padding: 0 5px;
+  font-style: normal;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid rgba(217, 174, 74, 0.35);
+  border-radius: 3px;
+  cursor: pointer;
+  opacity: 0.7;
+  vertical-align: middle;
+}
+.narr-replay:hover {
+  opacity: 1;
+  border-color: var(--accent);
+}
+.pron {
+  margin-top: 10px;
+}
+.pron-list {
+  list-style: none;
+  margin: 6px 0;
+  padding: 0;
+}
+.pron-list li {
+  display: grid;
+  grid-template-columns: minmax(70px, auto) 1fr auto auto auto;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+  border-bottom: 1px dotted rgba(44, 32, 20, 0.3);
+}
+.pron-list button {
+  padding: 0 6px;
+  font-size: 12px;
+}
+.pron-word {
+  font-weight: 700;
+  font-family: var(--display);
+}
+.pron-say {
+  font-style: italic;
+}
+.pron-tag {
+  margin-left: 6px;
+  padding: 0 4px;
+  font-size: 11px;
+  font-style: normal;
+  border: 1px solid var(--brass-dark);
+  border-radius: 3px;
+}
+.pron-edit {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0;
+  padding: 8px;
+  border: 1px dashed rgba(44, 32, 20, 0.4);
+  border-radius: 4px;
+}
+.pron-edit label {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  gap: 6px;
+}
+/* Clicking a word in the narration fixes how the narrator says it. */
+.narr-word {
+  cursor: pointer;
+  border-radius: 2px;
+}
+.narr-word:hover {
+  text-decoration: underline dotted var(--accent);
+  text-underline-offset: 3px;
+}
+.pron-fix {
+  position: fixed;
+  z-index: 80;
+  width: 310px;
+  padding: 10px 12px;
+  background: var(--parchment);
+  color: var(--ink);
+  border: 1px solid var(--brass);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  font-style: normal;
+}
+.pron-fix h4 {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: 14px;
+}
+.pron-fix label {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+}
+.pron-fix-ipa {
+  margin: 6px 0;
+  font-size: 13px;
+}
+.pron-fix-ipa summary {
+  cursor: pointer;
+  color: var(--brass-dark);
+}
+.pron-fix-ipa input {
+  width: 100%;
+  margin-top: 4px;
+  box-sizing: border-box;
+}
+.pron-fix-tired {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.pron-fix-lookalike {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(90, 60, 30, 0.3);
+}
+.pron-fix-lookalike .narrator-buttons {
+  flex-wrap: wrap;
+}

@@ -1,0 +1,11 @@
+# Trap Obstacle
+
+Source: GMC lines 21680-21721 (printed page 197)
+
+Infiltration Points 3 (group); Overcome hard or very hard Thievery A trap bars the characters’ passage. This obstacle follows the normal degrees of success for an obstacle, with the following modification for critical failure.
+
+Critical Failure The PCs accrue 2 AP as normal, and the PC who critically fails the Thievery check also triggers the trap. Awareness Points
+
+The trick to any infiltration is to get it done before anyone notices. Awareness Points measure the opposition’s awareness of the PCs’ efforts, helping you keep the pressure on and ramp up the urgency. While Infiltration Points are specific to a given obstacle, Awareness Points are a single pool spanning the entire infiltration and all participants. Awareness Points increase in three different ways. When a PC fails a check to overcome an obstacle, they incur 1 Awareness Point (or 2 on a critical failure). Other failed checks during the infiltration typically don’t increase the Awareness Point total unless the failure would reasonably cause a disruption. Awareness Points also increase by 1 at the end of each round of the infiltration, as the passage of time makes it more likely that the PCs will be discovered. Finally, the PCs earn Awareness Points whenever their activities are disruptive enough to draw attention to the infiltration, subject to GM discretion.
+
+The effects of Awareness Points occur when the PCs reach certain thresholds. The specific effects and thresholds are up to you and your story, but typically for every 5 AP the PCs accrue, the challenges become harder, and if the PCs accrue enough Awareness Points (usually equal to twice the number of Infiltration Points necessary for the party as a whole to overcome all necessary obstacles), the infiltration fails. Each threshold should have an effect. It might increase the DCs for obstacles, introduce a complication, spark a combat encounter, or have other effects. Reaching the highest tier of Awareness Points means that the PCs fail, but that doesn’t have to be the end of the story! Failed infiltrations are an opportunity to introduce new challenges and move the story forward in a different way. This basic Awareness Point scheme for an infiltration requiring the PCs to earn 10 IP can be used as is or tailored to your game.

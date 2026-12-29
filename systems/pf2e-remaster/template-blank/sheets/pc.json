@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "pc",
+  "name": "Your character",
+  "kind": "pc",
+  "subtitle": "Level 1 (ancestry, background and class still to choose)",
+  "values": {
+    "level": 1,
+    "hero_points": 1,
+    "speed": "25 feet",
+    "languages": "Common"
+  },
+  "hp": {
+    "current": 1,
+    "max": 1,
+    "temp": 0
+  },
+  "conditions": [],
+  "concentration": null,
+  "resources": [],
+  "actions": [
+    {
+      "id": "fist",
+      "name": "Fist",
+      "kind": "melee",
+      "attack": "str + unarmed",
+      "damage": "1d4+{str}",
+      "damageType": "bludgeoning",
+      "range": "reach 5 feet",
+      "notes": "Agile, finesse, nonlethal, unarmed."
+    }
+  ],
+  "spells": [],
+  "features": [],
+  "inventory": [],
+  "notes": "Write anything you want to keep here. The GM can read it."
+}

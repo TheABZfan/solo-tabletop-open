@@ -1,0 +1,379 @@
+{
+ "system": "pf2e",
+ "id": "champion",
+ "name": "Champion",
+ "book": "PC2",
+ "page": 89,
+ "keyAttribute": [
+  "str",
+  "dex"
+ ],
+ "hp": 10,
+ "initial": {
+  "ranks": {
+   "perception": 1,
+   "fort": 2,
+   "ref": 1,
+   "will": 2,
+   "simple": 1,
+   "martial": 1,
+   "unarmed": 1,
+   "light": 1,
+   "medium": 1,
+   "heavy": 1,
+   "unarmored": 1,
+   "spell": 1,
+   "class_dc": 1
+  },
+  "skills": [
+   "religion"
+  ],
+  "extraSkills": 3,
+  "skillNote": "Plus the skill your deity grants."
+ },
+ "schedule": {
+  "classFeat": [
+   1,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "skillFeat": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "generalFeat": [
+   3,
+   7,
+   11,
+   15,
+   19
+  ],
+  "ancestryFeat": [
+   1,
+   5,
+   9,
+   13,
+   17
+  ],
+  "skillIncrease": [
+   3,
+   5,
+   7,
+   9,
+   11,
+   13,
+   15,
+   17,
+   19
+  ],
+  "boosts": [
+   5,
+   10,
+   15,
+   20
+  ]
+ },
+ "spellcasting": {
+  "tradition": "divine",
+  "kind": "focus",
+  "attribute": "cha",
+  "table": "none",
+  "cantrips": 0
+ },
+ "focus": {
+  "start": 1
+ },
+ "choice": {
+  "name": "Cause",
+  "options": [
+   {
+    "name": "Grandeur",
+    "text": "The glowing grandeur of the immaculate celestial realms inspires you, and you exhort their virtues to bring humility to the denizens of other grim worlds.\n\nEdicts provide a shining example for others, enjoy and share the beauty around you, keep yourself tidy and well groomed Anathema despoil yourself by associating with fiends and unholy forces\n\nFlash of Grandeur [reaction] (champion, divine) Trigger An enemy damages your ally, and both are in your champion’s aura;\n\nEffect Imperious divine light flashes out from you to surround your foe. The ally gains resistance to all damage against the triggering damage equal to 2 + your level. For 1 round, the attacker is affected by revealing light.\n\nRelentless Reaction (9th Level) The enemy also takes persistent spirit damage equal to your Charisma modifier, and it can’t recover from this persistent damage while affected by the revealing light from your Flash of Grandeur.\n\nExalted Reaction (11th Level) In addition to the enemy affected by Flash of Grandeur, each other enemy in your champion’s aura is affected by the revealing light spell for 1 round.",
+    "ref": "PC2 p. 92"
+   },
+   {
+    "name": "Justice",
+    "text": "In your deity’s name you seek justice, following the law and punishing those who transgress it.\n\nEdicts follow the law, respect legitimate authorities or leadership Anathema take advantage of another, cheat\n\nRetributive Strike [reaction] (champion, divine) Trigger An enemy damages your ally, and both are in your champion’s aura;\n\nEffect You protect your ally and strike your enemy. The ally gains resistance to all damage against the triggering damage equal to 2 + your level. If the enemy is within reach, make a melee Strike against it.\n\nRelentless Reaction (9th Level) If your Strike hits, the target takes persistent spirit damage equal to your Charisma modifier. Exalted Reaction (11th Level) Each ally in your champion’s aura with the target in their melee reach can spend a reaction to Strike the target with a –5 penalty.",
+    "ref": "PC2 p. 93"
+   },
+   {
+    "name": "Liberation",
+    "text": "You will see all people free from bondage and prohibitions. Edicts oppose slavery and tyranny, fight for others’ freedom to make their own decisions, respect choices others make for their own lives\n\nAnathema force or threaten someone to act a certain way, engage in slavery or tyranny\n\nLiberating Step [reaction] (champion, divine) Trigger An enemy damages, grabs, or restrains your ally, and both are in your champion’s aura; Effect You free an ally from restraint. If the trigger was an ally taking damage, the ally gains resistance to all damage against the triggering damage equal to 2 + your level. The ally can attempt to break free of effects grabbing, restraining, immobilizing, or paralyzing them. They either attempt a new save against one such effect that allows a save, or attempt to Escape from one effect as a free action. Whether or not it needed to escape, the ally can then Step as a free action if it’s able to move.\n\nRelentless Reaction (9th Level) You punish those who ensnare your allies. If the triggering enemy was using any effects to make your ally grabbed, restrained, immobilized, or paralyzed when you used Liberating Step, that enemy takes persistent spirit damage equal to your Charisma modifier. Exalted Reaction (11th Level) In addition to the ally affected by Liberating Step, you and all other allies in your champion’s aura can Step as a free action. (more in the book)",
+    "ref": "PC2 p. 93"
+   },
+   {
+    "name": "Desecration",
+    "text": "You always take what pleases you, no matter who it hurts, and you spread a malign influence across all you touch. Edicts subvert or corrupt everything in your path that is pure or holy, sow doubt among those holding ideals of purity or holiness\n\nSelfish Shield [reaction] (champion, divine) Trigger An enemy in your champion’s aura damages you; Effect Your self-interest keeps you safe. You gain resistance against the triggering damage equal to 2 + half your level, regardless of damage type. In addition, your Strikes against the triggering creature deal 1 extra spirit damage until the end of your next turn. This extra damage increases to 2 at 9th level and 3 at 16th level. Relentless Reaction (9th) If your Charisma modifier is +3 or greater, your resistance against the triggering damage equals your Charisma modifier + half your level.\n\nExalted Reaction (11th) Each enemy in your champion’s aura takes a –1 status penalty to attack rolls against you until the start of your next turn.",
+    "ref": "PC2 p. 92"
+   },
+   {
+    "name": "Iniquity",
+    "text": "You’re dishonorable, dishonest, and committed to breaking the false hopes of kindness.\n\nCHAMPION FEATS BY NAME\n\nFeat Level\n\nAdvanced Deity’s Domain 8\n\nAffliction Mercy 12\n\nArmament Paragon 20\n\nAura of Courage 4\n\nAura of Despair 4\n\nAura of Determination 14\n\nAura of Faith 12\n\nAura of Life 14\n\nAura of Righteousness 14\n\nAuspicious Mount 16\n\nBlessed Counterstrike 12\n\nBrilliant Flash 1\n\nChampion’s Sacrifice 12\n\nCruelty 4\n\nDefensive Advance 1\n\nDeity’s Domain 1\n\nDesperate Prayer 1\n\nDevoted Focus 12\n\nDivine Grace 2\n\nDivine Health 2\n\nDivine Reflexes 14\n\nDivine Wall 12 Expand Aura 6 Faithful Steed 1 Greater Cruelty 8 Greater Mercy 8 Greater Security 8 Gruesome Strike 12 Edicts destroy that which offends you or stands in your way, take advantage of others, cheat, steal Anathema bind yourself with a law other than what your deity requires\n\nDestructive Vengeance [reaction] (champion, divine) Trigger An enemy in your champion’s aura damages you; Effect Bloodshed begets bloodshed as you drag your enemy toward oblivion. You increase the amount of damage you take by 1d6, and you deal 1d6 spirit damage to the triggering enemy. The damage you take and deal when you use this reaction increases to 2d6 at 5th level, 3d6 at 9th level, 4d6 at 12th level, 5d6 at 16th level, and 6d6 at 19th level. (more in the book)",
+    "ref": "PC2 p. 92"
+   },
+   {
+    "name": "Obedience",
+    "text": "Society is ordered with good reason, and people should conduct themselves as appropriate for their proper place. Edicts enforce proper hierarchies, topple illegitimate hierarchies, lead when you’re the most suited to the task\n\nAnathema let one who is lesser than you wield power over you or lead you\n\nIron Command [reaction] (champion, divine, emotion, mental) Trigger An enemy in your champion’s aura damages you; Effect You put an impertinent foe who dared harm you in their proper place. You command your enemy to kneel before you in obedience. If they dare to refuse, they must pay the price in pain and anguish. The enemy must choose one of the following options.\n\n•  Kneel The enemy drops prone as a free action.\n\n•  Refuse You deal 1d6 mental damage to the enemy. This damage increases to 2d6 at 5th level, 3d6 at 9th level, 4d6 at 12th level, 5d6 at 16th level, and 6d6 at 19th level. Regardless of which option the enemy chose, your Strikes against it deal 1 extra spirit damage until the end of your next turn. This extra damage increases to 2 at 9th level and 3 at 16th level.\n\nRelentless Reaction (9th Level) If the enemy refuses, it takes persistent spirit damage equal to your Charisma modifier. Exalted Reaction (11th Level) Each enemy in your champion’s aura other than the triggering creature must also either drop prone or take mental damage (each enemy chooses). (more in the book)",
+    "ref": "PC2 p. 94"
+   }
+  ]
+ },
+ "extraChoices": [
+  {
+   "name": "Deity",
+   "free": true,
+   "note": "Name your deity; it sets your sanctification, favored weapon and divine skill."
+  }
+ ],
+ "levels": [
+  {
+   "level": 1,
+   "features": [
+    {
+     "name": "Deity",
+     "text": "As a champion, you are a warrior in the name of a deity you revere above all others. The most common deities in 2e appear on pages 35–39 of Player Core, along with their edicts, areas of concern, and the benefits you get for being a devotee of that deity. Choose one deity. Skill\n\nYou become trained in the divine skill listed for your deity. As normal, if you’re already trained in that skill, you become trained in a different skill of your choice. Anathema\n\nChampions care deeply about the edicts and anathema they take from their deity, sanctification, and cause. As with any implementation of edicts and anathema in the rules, these are a tool for roleplaying between you, the GM, and the other players at the table—you’re still playing a nuanced character, not strictly following a script.\n\nActs fundamentally opposed to your deity’s ideals are anathema to your faith. Learning or casting spells, committing acts, and using items that are anathema to your deity remove you from your deity’s good graces. Similarly, using items, spells, or actions that are anathema to the tenets or goals of your faith could interfere with your connection to your deity. Many actions that are anathema don’t appear in any deity’s formal list. (more in the book)",
+     "ref": "PC2 p. 89"
+    },
+    {
+     "name": "Cause",
+     "text": "Your cause (chosen when you build the character; its text is on your sheet).",
+     "ref": "PC2"
+    },
+    {
+     "name": "Devotion spells",
+     "text": "Your deity’s power grants you special divine spells called devotion spells, which are a type of focus spell. Choose one of the spells appearing on page 256, either shields of the spirit or a spell based on your deity’s divine font (lay on hands if your deity allows heal, touch of the void if your deity allows harm).\n\nIt costs 1 Focus Point to cast a focus spell. When you gain your first devotion spell, you also gain a focus pool of 1 Focus Point. You refill your focus pool during your daily preparations, and you regain 1 Focus Point by spending 10 minutes using the Refocus activity to pray to your deity or do service toward their causes.\n\nYour devotion spells are divine spells. Your spellcasting attribute is Charisma.\n\nFocus spells are automatically heightened to half your level rounded up. Certain feats give you more focus spells. The maximum Focus Points your focus pool can hold is equal to the number of focus spells you have, but can never be more than 3 points. The full rules for focus spells appear on page 298 of Player Core.",
+     "ref": "PC2 p. 90"
+    },
+    {
+     "name": "Shield block",
+     "text": "You gain the Shield Block general feat (Player Core 262), a reaction that lets you reduce damage with your shield.",
+     "ref": "PC2 p. 90"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "features": []
+  },
+  {
+   "level": 3,
+   "features": [
+    {
+     "name": "Blessing of the devoted",
+     "text": "Your deity blesses your service with a boon. This might come in the form of a spirit that visits you and inhabits your items or body, a mysterious divine tattoo upon your body, or the like. Choose one of the following blessings, or any other to which you have access.\n\nBlessed Armament: Select one weapon or handwraps of mighty blows. You gain that armament’s critical specialization effect, and you grant the armament a property rune of your choice from the following list: fearsome, ghost touch, returning, shifting, or vitalizing. During your daily preparations, you can change the spirit to inhabit a different armament, grant a different rune, or both.\n\nBlessed Shield: In your hands, a shield gains the minor reinforcing rune. As you go up in level, the shield gains the reinforcing rune of your level (lesser at 7th level, moderate at 10th level, greater at 13th level, major at 16th level, and supreme at 19th level). If your shield already has the appropriate reinforcing rune for your level, or if it’s a sturdy shield of the same level as the appropriate reinforcing rune, the shield’s Hardness instead increases by 1.\n\nBlessed Swiftness: You gain a +5-foot status bonus to\n\nSpeed. If you’re mounted, your mount gains the bonus instead. (more in the book)",
+     "ref": "PC2 p. 90"
+    }
+   ]
+  },
+  {
+   "level": 4,
+   "features": []
+  },
+  {
+   "level": 5,
+   "ranks": {
+    "simple": 2,
+    "martial": 2,
+    "unarmed": 2
+   },
+   "features": [
+    {
+     "name": "Weapon expertise",
+     "text": "You’ve dedicated yourself to learning the intricacies of your weapons. Your proficiency ranks for simple weapons, martial weapons, and unarmed attacks increase to expert.",
+     "ref": "PC2 p. 91"
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "features": []
+  },
+  {
+   "level": 7,
+   "ranks": {
+    "light": 2,
+    "medium": 2,
+    "heavy": 2,
+    "unarmored": 2
+   },
+   "features": [
+    {
+     "name": "Armor expertise",
+     "text": "You have spent so much time in armor that you know how to make the most of its protection. Your proficiency ranks for light, medium, and heavy armor, as well as for unarmored defense, increase to expert. You gain the armor specialization effects of medium and heavy armor.",
+     "ref": "PC2 p. 91"
+    },
+    {
+     "name": "Weapon specialization",
+     "text": "You’ve learned how to inflict greater injuries with the weapons you know best. You deal 2 additional damage with weapons and unarmed attacks in\n\nwhich you’re an expert. This damage increases to 3 if you’re a master, and to 4 if you’re legendary.",
+     "ref": "PC2 p. 91"
+    }
+   ]
+  },
+  {
+   "level": 8,
+   "features": []
+  },
+  {
+   "level": 9,
+   "ranks": {
+    "class_dc": 2,
+    "spell": 2,
+    "ref": 2,
+    "fort": 3
+   },
+   "features": [
+    {
+     "name": "Champion expertise",
+     "text": "Prayers strengthen your divine power. Your\n\nproficiency ranks for your champion class DC, spell attack modifier, and spell DC increase to expert.",
+     "ref": "PC2 p. 91"
+    },
+    {
+     "name": "Reflex expertise",
+     "text": "You’ve developed a knack for dodging danger. Your proficiency rank for Reflex saves increases to expert.",
+     "ref": "PC2 p. 91"
+    },
+    {
+     "name": "Relentless reaction",
+     "text": "Your champion’s reaction improves, typically to punish the attacker with spiritual backlash. It gains the relentless reaction benefit listed in your cause below your champion’s reaction.",
+     "ref": "PC2 p. 91"
+    },
+    {
+     "name": "Sacred body",
+     "text": "The power of your deity keeps your body safe\n\nfrom harm, as true an edifice of the faith as a great temple. Your proficiency rank for Fortitude saves increases to master. When you roll a success on a Fortitude save, you get a critical success instead.",
+     "ref": "PC2 p. 91"
+    }
+   ]
+  },
+  {
+   "level": 10,
+   "features": []
+  },
+  {
+   "level": 11,
+   "ranks": {
+    "will": 3,
+    "perception": 2
+   },
+   "features": [
+    {
+     "name": "Divine will",
+     "text": "Your faith grants mastery of your will. Your proficiency rank for Will saves increases to master. When you roll a success on a Will save, you get a critical success instead.",
+     "ref": "PC2 p. 91"
+    },
+    {
+     "name": "Exalted reaction",
+     "text": "Your champion’s reaction exalts nearby allies, allowing them to benefit as well. When you use your champion’s reaction, you also get the effect listed for its exalted reaction.",
+     "ref": "PC2 p. 92"
+    },
+    {
+     "name": "Perception expertise",
+     "text": "You remain alert to threats around you. Your proficiency rank for Perception increases to expert.",
+     "ref": "PC2 p. 92"
+    }
+   ]
+  },
+  {
+   "level": 12,
+   "features": []
+  },
+  {
+   "level": 13,
+   "ranks": {
+    "light": 3,
+    "medium": 3,
+    "heavy": 3,
+    "unarmored": 3,
+    "simple": 3,
+    "martial": 3,
+    "unarmed": 3
+   },
+   "features": [
+    {
+     "name": "Armor mastery",
+     "text": "Your skill with armor improves, helping you avoid more blows. Your proficiency ranks for light, medium, and heavy armor, as well as for unarmored defense, increase to master.",
+     "ref": "PC2 p. 92"
+    },
+    {
+     "name": "Weapon mastery",
+     "text": "You fully understand your weapons. Your proficiency ranks for simple weapons, martial weapons, and unarmed attacks increase to master.",
+     "ref": "PC2 p. 92"
+    }
+   ]
+  },
+  {
+   "level": 14,
+   "features": []
+  },
+  {
+   "level": 15,
+   "features": [
+    {
+     "name": "Greater weapon specialization",
+     "text": "Your damage from weapon specialization increases to 4 with weapons and unarmed attacks in which you’re an expert, 6 if you’re a master, and 8 if you’re legendary.",
+     "ref": "PC2 p. 92"
+    }
+   ]
+  },
+  {
+   "level": 16,
+   "features": []
+  },
+  {
+   "level": 17,
+   "ranks": {
+    "class_dc": 3,
+    "spell": 3,
+    "light": 4,
+    "medium": 4,
+    "heavy": 4,
+    "unarmored": 4
+   },
+   "features": [
+    {
+     "name": "Champion mastery",
+     "text": "You’ve mastered your champion techniques and divine spells. Your proficiency ranks for your champion class DC, spell attack modifier, and spell DC increase to master.",
+     "ref": "PC2 p. 92"
+    },
+    {
+     "name": "Legendary armor",
+     "text": "You shield yourself with steel as easily as with faith. Your proficiency ranks for light, medium, and heavy armor, as well as for unarmored defense, increase to legendary.",
+     "ref": "PC2 p. 92"
+    }
+   ]
+  },
+  {
+   "level": 18,
+   "features": []
+  },
+  {
+   "level": 19,
+   "features": [
+    {
+     "name": "Hero’s defiance",
+     "text": "You can continue fighting as long as you have divine energy. You gain the hero’s defiance devotion spell (page 257).",
+     "ref": "PC2 p. 92"
+    }
+   ]
+  },
+  {
+   "level": 20,
+   "features": []
+  }
+ ]
+}

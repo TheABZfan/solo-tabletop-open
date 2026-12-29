@@ -1,0 +1,329 @@
+/*
+ * How the screens are laid out since the look was reworked (2026-12-25): the shorter top bar, the tools beside the turn
+ * order, the panel with three tabs, the GM's controls in the narration, and the sheet that fits.
+ */
+.ico {
+  vertical-align: -3px;
+  flex: none;
+}
+
+/* ---------------------------------------------------------------- the top bar */
+.topbar button {
+  min-height: 30px;
+}
+.more-menu {
+  position: relative;
+}
+.more-list {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 6px);
+  right: 0;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  padding: 6px;
+  background: var(--leather);
+  border: 1px solid var(--brass-dark);
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+}
+.more-list button {
+  padding: 7px 16px 7px 12px;
+  text-align: left;
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+.more-list button:hover:not(:disabled) {
+  background: rgba(184, 145, 63, 0.16);
+}
+.panes.console-hidden > :not(.map-pane) {
+  display: none;
+}
+.gm-waits {
+  color: var(--accent);
+  border-color: var(--accent);
+  border-radius: 15px;
+}
+
+/* ---------------------------------------------------------------- the tools on the map */
+.map-toolbar {
+  max-width: calc(100% - 280px);
+  flex-wrap: wrap;
+  box-sizing: border-box;
+}
+/* In a fight the turn order starts where the tools end; many tools make a second row, not a longer one. */
+.fighting .map-toolbar {
+  max-width: max(230px, 30%);
+}
+.gm-sign {
+  top: 12px;
+}
+.fighting .gm-sign {
+  top: 118px;
+}
+
+/* ---------------------------------------------------------------- dice, oracle and rolls in one panel */
+.tool-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.tool-tabs {
+  flex: 1;
+  display: flex;
+  gap: 2px;
+}
+.panel .tool-tabs button {
+  flex: 1;
+  padding: 3px 4px 4px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--muted);
+  font: inherit;
+  letter-spacing: inherit;
+  font-variant: inherit;
+  cursor: grab;
+}
+.panel.locked .tool-tabs button {
+  cursor: pointer;
+}
+.panel .tool-tabs button:hover {
+  color: var(--text);
+}
+.panel .tool-tabs button.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.panel-head > button.fold-title.tool-fold {
+  flex: none;
+  width: auto;
+  padding: 0 4px;
+}
+.tool-head::before {
+  content: none;
+}
+.tool-body {
+  overflow: auto;
+  min-height: 0;
+}
+.tool-body[hidden] {
+  display: none;
+}
+.tool-body.roll-log {
+  max-height: 300px;
+}
+.panel.sized > .tool-body {
+  max-height: none;
+}
+.tool-body .dice-buttons,
+.panel.dice-tray .dice-buttons {
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+.tool-body .dice-buttons button {
+  font-size: 13px;
+}
+.last-rolls {
+  display: grid;
+  gap: 4px;
+  flex: none;
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px 2px 0;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 13px;
+  text-align: left;
+}
+.last-rolls:hover {
+  background: none;
+}
+.last-rolls > span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.last-rolls span span {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.last-rolls b {
+  flex: none;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--accent);
+  font-size: 15px;
+}
+.quick-sheet {
+  flex: none;
+  max-height: none;
+  overflow: visible;
+}
+
+/* ---------------------------------------------------------------- the GM's turn, in the narration's title bar */
+.stage-bar {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.stage-label {
+  font-family: var(--display);
+  font-weight: 700;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.narration .stage-label {
+  color: var(--oxblood);
+}
+.stage-current {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stage-bar button,
+.stage-bar select {
+  padding: 2px 9px;
+  font-size: 12.5px;
+}
+.narration .stage-bar button,
+.narration .stage-bar select {
+  background: linear-gradient(180deg, #f5e7c4, #dcc595);
+  border: 1px solid #a8864a;
+  color: var(--ink);
+}
+.stage-strip {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 12px;
+  border-radius: 10px;
+  color: var(--text);
+}
+/* A tag in the corner of a page, opened with a click. */
+.bottom-dock.tagged {
+  left: auto;
+  right: 22px;
+  transform: none;
+  align-items: flex-end;
+  width: auto;
+  max-width: min(460px, 60%);
+}
+.narration-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  color: var(--text);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  animation: dock-in 300ms ease-out;
+}
+.narration-tag:disabled {
+  opacity: 1;
+}
+.narration-tag b {
+  color: var(--accent);
+  white-space: nowrap;
+}
+.narration-tag em {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.narration-tag.waiting {
+  border-color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- the character sheet's main page */
+.sheet-head {
+  display: grid;
+  grid-template-columns: auto minmax(220px, 1fr) minmax(220px, 260px) auto;
+  gap: 12px 16px;
+  align-items: start;
+}
+.sheet-head .head-boxes {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 8px;
+}
+.sheet-head .rest-buttons {
+  flex-direction: column;
+  align-self: stretch;
+  justify-content: center;
+}
+.sheet-page .skills {
+  columns: 2 190px;
+  column-gap: 30px;
+}
+.sheet-section:has(.skills) {
+  grid-column: span 2;
+}
+.sheet-sections {
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+}
+.ability > * + * {
+  margin-top: 5px;
+}
+/* The tag never hides the last lines of a page. */
+.on-page .sheet-page {
+  padding-bottom: 60px;
+}
+
+/* ---------------------------------------------------------------- one style throughout */
+select {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+option,
+optgroup {
+  background: var(--panel-2);
+  color: var(--text);
+}
+.notes-item,
+.sheet-list-item {
+  box-shadow: none !important;
+}
+.narration-grip button:not(.panel-tool, .narration-hide) {
+  background: linear-gradient(180deg, #f5e7c4, #dcc595);
+  border: 1px solid #a8864a;
+  color: var(--ink);
+}
+/* On a scene card the day stands in the corner, clear of the place's name. */
+.table-label[data-kind='card'] {
+  left: 10px;
+  top: 8px;
+  transform: none;
+}
+.quick-title .link-btn {
+  text-align: left;
+}
+.sound-pop button {
+  background: linear-gradient(180deg, #f5e7c4, #dcc595);
+  border-color: #a8864a;
+  color: var(--ink);
+}

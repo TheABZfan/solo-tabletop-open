@@ -1,0 +1,80 @@
+/* The Shapes tool's panel on the battlemap (leather and brass, like the ruler panel). */
+.shapes-panel {
+  /* Sits above the floating side panels while the tool is in use, and stays narrow so it hides little of the map. */
+  z-index: 5;
+  max-width: 330px;
+  min-width: 280px;
+}
+.shape-kinds {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+}
+.shapes-head {
+  font-family: var(--display);
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.shape-kinds,
+.shape-sizes,
+.shape-swatches,
+.shape-saved {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+.shape-kinds button.active,
+.shape-chip.active button {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.shape-swatch {
+  width: 20px;
+  height: 20px;
+  min-width: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+.shape-swatch.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(217, 174, 74, 0.5);
+}
+.shape-feet,
+.shape-name {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.shape-feet input {
+  width: 58px;
+}
+.shape-name input {
+  width: 140px;
+}
+.shape-feet input,
+.shape-name input,
+.shape-name select {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 5px;
+}
+.shape-chip {
+  display: inline-flex;
+  align-items: stretch;
+}
+.shape-chip button {
+  padding: 1px 7px;
+  font-size: 12px;
+}
+.shape-chip .shape-chip-x {
+  padding: 1px 5px;
+  margin-left: -1px;
+  opacity: 0.7;
+}

@@ -1,0 +1,118 @@
+/*
+ * What the recolouring in scripts/themeCss.ts can't work out for a theme: its lettering, and a few touches.
+ * Loaded last, and left exactly as written (its colours are not swapped).
+ */
+@font-face {
+  font-family: 'Cinzel';
+  font-weight: 400;
+  src: url('./fonts/cinzel-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cinzel';
+  font-weight: 700;
+  src: url('./fonts/cinzel-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant SC';
+  font-weight: 400;
+  src: url('./fonts/cormorant-sc-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Cormorant SC';
+  font-weight: 700;
+  src: url('./fonts/cormorant-sc-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-weight: 400;
+  src: url('./fonts/source-sans-3-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-weight: 700;
+  src: url('./fonts/source-sans-3-700.woff2') format('woff2');
+}
+
+/* Red as a filling: always dark enough for light letters. */
+:root[data-theme='candle'] {
+  --oxblood-fill: oklch(0.4 0.12 35);
+}
+:root[data-theme='frost'] {
+  --oxblood-fill: oklch(0.4 0.12 255);
+}
+:root[data-theme='green'] {
+  --oxblood-fill: oklch(0.4 0.08 150);
+}
+:root[data-theme='crypt'] {
+  --oxblood-fill: oklch(0.4 0.15 22);
+}
+:root[data-theme='astral'] {
+  --oxblood-fill: oklch(0.44 0.13 312);
+}
+:root[data-theme='day'] {
+  --oxblood-fill: oklch(0.43 0.075 205);
+}
+
+/* ---------------------------------------------------------------- lettering (when Letters is on Storybook) */
+:root[data-theme='frost'][data-letters='storybook'] {
+  --display: 'Cormorant SC', 'Palatino Linotype', serif;
+}
+:root[data-theme='frost'][data-letters='storybook'] :is(.brand, .panel-title, .sheet-section h2, .notes-view h1) {
+  font-weight: 700;
+  font-variant: normal;
+  font-variant-numeric: lining-nums;
+}
+:root:is([data-theme='crypt'], [data-theme='astral'])[data-letters='storybook'] {
+  --display: 'Cinzel', 'Palatino Linotype', serif;
+}
+:root:is([data-theme='crypt'], [data-theme='astral'])[data-letters='storybook'] :is(.brand, .panel-title, .sheet-section h2, .notes-view h1, .sheet-page h1, .sheet-page .name-input) {
+  font-variant: normal;
+  letter-spacing: 0.05em;
+  font-size: max(0.86em, 13px);
+}
+:root:is([data-theme='crypt'], [data-theme='astral'])[data-letters='storybook'] .sheet-page .name-input {
+  font-size: 22px;
+}
+/* Names in small places keep the reading letters. */
+:root:is([data-theme='frost'], [data-theme='crypt'], [data-theme='astral'])[data-letters='storybook'] :is(.companion-name, .quick-boxes) {
+  font-family: var(--serif);
+  font-variant: normal;
+  letter-spacing: 0;
+}
+
+/* Plain letters: the usual ones in Daylight, a choice in every other theme. */
+:root:is([data-theme='day'], [data-letters='plain']) {
+  --serif: 'Segoe UI', 'Source Sans 3', sans-serif;
+  --display: 'Segoe UI', 'Source Sans 3', sans-serif;
+}
+:root:is([data-theme='day'], [data-letters='plain']) :is(.topbar, .pane, .dialog, .popout-app) *:not(.paper, .paper *) {
+  font-variant-caps: normal;
+}
+:root:is([data-theme='day'], [data-letters='plain'])
+  :is(.brand, .panel-title, .sheet-section h2, .notes-view h1, .sheet-page h1, .sheet-page .name-input, .view-tabs button, .dialog-head, .head-box .muted.small, .sheet-tabs button, .ab-name, .notes-group-title, .strip-round, .act-you .mine, .table-label, .gm-memory) {
+  letter-spacing: 0;
+}
+:root:is([data-theme='day'], [data-letters='plain']) .view-tabs button {
+  font-size: 14px;
+}
+:root:is([data-theme='day'], [data-letters='plain']) :is(.sheet-page h1, .sheet-page .name-input) {
+  font-size: 23px;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- dark pages: empty dots still show */
+:root:is([data-theme='candle'], [data-theme='crypt'], [data-theme='astral']) .notes-view :is(.prof:not(.p1, .p2, .half), .pip:not(.on)) {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid oklch(0.68 0.03 60);
+}
+
+/* ---------------------------------------------------------------- Daylight: flat, no glow round light letters */
+:root[data-theme='day'] :is(.brand, .panel-title, .view-tabs button, .dialog-head, .sheet-tabs button, .strip-round, .table-label) {
+  text-shadow: none;
+}
+:root[data-theme='day'] .roll-btn {
+  color: #fff;
+}
+:root[data-theme='day'] :is(.sheet-section, .hp-block, .head-box, .ability) {
+  box-shadow: none;
+}

@@ -1,0 +1,11 @@
+# Zealous Inevitability
+
+**Feat 6** [one-action]  
+Traits: archetype, flourish  
+Source: WOI lines 5381-5395 (printed page 59)
+
+Prerequisites Avenger Dedication
+
+Requirements You are wielding your deity’s favored weapon
+
+You channel your zeal through a sacred weapon, bringing a foe closer to their demise. Strike a target with the required weapon. On a success, the target becomes doomed 1 or increases the value of their doomed condition by 1 (most living creatures die when they’ve reached doomed 4). Creatures doomed in this way take a status penalty to their saving throws against divine spells equal to their doomed value. A creature that would become doomed 4 by this Strike can attempt a Will saving throw against your class DC to avoid increasing the value of their doomed condition. When this occurs, this ability gains the incapacitation trait.

@@ -1,0 +1,430 @@
+{
+ "system": "pf2e",
+ "id": "investigator",
+ "name": "Investigator",
+ "book": "PC2",
+ "page": 103,
+ "keyAttribute": [
+  "int"
+ ],
+ "hp": 8,
+ "initial": {
+  "ranks": {
+   "perception": 2,
+   "fort": 1,
+   "ref": 2,
+   "will": 2,
+   "simple": 1,
+   "martial": 1,
+   "unarmed": 1,
+   "light": 1,
+   "unarmored": 1,
+   "class_dc": 1
+  },
+  "skills": [
+   "society"
+  ],
+  "extraSkills": 4
+ },
+ "schedule": {
+  "classFeat": [
+   1,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "skillFeat": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20
+  ],
+  "generalFeat": [
+   3,
+   7,
+   11,
+   15,
+   19
+  ],
+  "ancestryFeat": [
+   1,
+   5,
+   9,
+   13,
+   17
+  ],
+  "skillIncrease": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "boosts": [
+   5,
+   10,
+   15,
+   20
+  ],
+  "extra": [
+   {
+    "level": 3,
+    "name": "Skillful lesson",
+    "kind": "skill",
+    "note": "A skill feat for a skill tied to your methodology, or Deception, Diplomacy, Intimidation, Medicine, Society or Thievery? Check the book."
+   },
+   {
+    "level": 5,
+    "name": "Skillful lesson",
+    "kind": "skill",
+    "note": "A skill feat for a skill tied to your methodology, or Deception, Diplomacy, Intimidation, Medicine, Society or Thievery? Check the book."
+   },
+   {
+    "level": 7,
+    "name": "Skillful lesson",
+    "kind": "skill",
+    "note": "A skill feat for a skill tied to your methodology, or Deception, Diplomacy, Intimidation, Medicine, Society or Thievery? Check the book."
+   },
+   {
+    "level": 9,
+    "name": "Skillful lesson",
+    "kind": "skill",
+    "note": "A skill feat for a skill tied to your methodology, or Deception, Diplomacy, Intimidation, Medicine, Society or Thievery? Check the book."
+   },
+   {
+    "level": 11,
+    "name": "Skillful lesson",
+    "kind": "skill",
+    "note": "A skill feat for a skill tied to your methodology, or Deception, Diplomacy, Intimidation, Medicine, Society or Thievery? Check the book."
+   },
+   {
+    "level": 13,
+    "name": "Skillful lesson",
+    "kind": "skill",
+    "note": "A skill feat for a skill tied to your methodology, or Deception, Diplomacy, Intimidation, Medicine, Society or Thievery? Check the book."
+   },
+   {
+    "level": 15,
+    "name": "Skillful lesson",
+    "kind": "skill",
+    "note": "A skill feat for a skill tied to your methodology, or Deception, Diplomacy, Intimidation, Medicine, Society or Thievery? Check the book."
+   },
+   {
+    "level": 17,
+    "name": "Skillful lesson",
+    "kind": "skill",
+    "note": "A skill feat for a skill tied to your methodology, or Deception, Diplomacy, Intimidation, Medicine, Society or Thievery? Check the book."
+   },
+   {
+    "level": 19,
+    "name": "Skillful lesson",
+    "kind": "skill",
+    "note": "A skill feat for a skill tied to your methodology, or Deception, Diplomacy, Intimidation, Medicine, Society or Thievery? Check the book."
+   }
+  ]
+ },
+ "choice": {
+  "name": "Methodology",
+  "options": [
+   {
+    "name": "Alchemical Sciences",
+    "skills": [
+     "crafting"
+    ],
+    "text": "Your methodology emphasizes chemical and alchemical analysis, collecting information from unusual particles and fluids found on the scene. You possess enough",
+    "ref": "PC2"
+   },
+   {
+    "name": "Empiricism",
+    "extraSkills": 1,
+    "text": "Everything comes down to data. Calculating statistics, running numbers, and using inductive reasoning allows you to determine the most likely outcome of any scenario, and anything out of place draws your keen attention. You are trained in one Intelligence-based skill of your choice. You gain the That’s Odd investigator feat (page 107), and you gain the Expeditious Inspection free action. EXPEDITIOUS INSPECTION [free-action] Traits: INVESTIGATOR Frequency once per 10 minutes You observe and assess your surroundings with great speed. You Recall Knowledge, Seek, or Sense Motive.",
+    "ref": "PC2"
+   },
+   {
+    "name": "Forensic Medicine",
+    "skills": [
+     "medicine"
+    ],
+    "text": "You’ve learned that in most cases, especially murders, criminals tend to leave more evidence of the crime on the body than they’d like to believe. Information from bruising, bone fractures, blood spatters, and even the life cycle of carrion insects can provide valuable clues that help reconstruct the scene. You’re trained in Medicine and gain the Forensic Acumen (page 230) and Battle Medicine (Player Core 253) skill feats. When you use Battle Medicine, on a success the target recovers additional Hit Points equal to your level, and the target becomes temporarily immune for only 1 hour, not 1 day.",
+    "ref": "PC2"
+   },
+   {
+    "name": "Interrogation",
+    "skills": [
+     "diplomacy"
+    ],
+    "text": "People can’t help but trust you, whether through your inherent likableness or your firm insistence on sticking to the truth. You have a way about you that gets others talking, and you’ve developed interrogative techniques to help you get to the truth of your investigations. You are trained in Diplomacy. You gain the No Cause for Alarm skill feat (Player Core 259). You can also Pursue a Lead at the same time you Make an Impression, as long as you ask a question related to the creature with which you’re conversing or a topic of your conversation. You also gain the Pointed Question action. POINTED QUESTION [one-action] Traits: AUDITORY CONCENTRATE INVESTIGATOR LINGUISTIC MENTAL You ask a question that charms or needles someone in just the right way. Ask a question of a non-allied creature that you can see. Attempt a Diplomacy check against the creature’s Will DC. (more in the book)",
+    "ref": "PC2"
+   }
+  ]
+ },
+ "levels": [
+  {
+   "level": 1,
+   "features": [
+    {
+     "name": "On the case",
+     "text": "As an investigator, you think of your adventures as cases waiting to be solved. You gain one activity and one reaction you can use to investigate cases: Pursue a Lead and Clue In.\n\nPURSUE A LEAD\n\nYou name one detail you’ve identified that you think is part of a larger mystery, then spend 1 minute examining it. The detail is typically either obvious or something you’ve already discovered using Recall Knowledge, Sense Motive, Gather Information, or a similar action. After the minute passes, the GM either confirms there’s a larger mystery or tells you there’s nothing more to learn (the detail is inconsequential or you know all the information already). If there is in fact a larger mystery at play, you can’t Pursue a Lead again for 10 minutes, but you can choose to open an investigation. To do so, define the question at the heart of the mystery, such as “Where has the priceless work of art that was supposed to hang here been taken?” or “Who or what killed this priest?” Work with your GM to refine the question if need be. Investigation Bonus Whenever you attempt a Perception check or skill check to attempt to get closer to answering the question at the heart of an active investigation, you gain a +1 circumstance bonus to the check. (more in the book)",
+     "ref": "PC2 p. 103"
+    },
+    {
+     "name": "Devise a Stratagem",
+     "text": "You can play out a battle in your head, using brains rather than brawn to execute an attack.\n\nDEVISE A STRATAGEM [one-action] OR [free-action]\n\nFrequency once per round\n\nYou assess a foe’s weaknesses in combat and use them to formulate a plan of attack. Choose a creature you can see. You can Devise a Stratagem as a free action if you’re aware that creature could help answer the question at the heart of one of your active investigations. Roll a d20, then decide on an attack stratagem or skill stratagem.\n\nAttack Stratagem If you Strike the chosen creature before the start of your next turn, you must use the result of the d20 roll for your Strike’s attack roll instead of rolling. You make this substitution only for the first Strike you make against the creature this round, not any subsequent ones. When you make this substitution, you can add your Intelligence modifier to your attack roll instead of your Strength or Dexterity modifier, provided you Strike with an agile or finesse melee weapon, an agile or finesse unarmed attack, a ranged weapon (which must be agile or finesse if it’s a melee weapon with the thrown trait), or a sap. Skill Stratagem You can’t attempt to Strike the target until the start of your next turn. (more in the book)",
+     "ref": "PC2 p. 104"
+    },
+    {
+     "name": "Methodology",
+     "text": "Your methodology (chosen when you build the character; its text is on your sheet).",
+     "ref": "PC2"
+    },
+    {
+     "name": "Strategic strike 1d6",
+     "text": "When you strike carefully and with forethought, you deal a telling blow. When making a Strike that adds your Intelligence modifier to your attack roll due to Devising a Stratagem, you deal an additional 1d6 precision damage. As your investigator level increases, so too does the deadliness of your strategic strike. Increase the number of dice by one at 5th, 9th, 13th, and 17th levels.",
+     "ref": "PC2 p. 105"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "features": []
+  },
+  {
+   "level": 3,
+   "features": [
+    {
+     "name": "Keen recollection",
+     "text": "You can recall pertinent facts on topics that aren’t your specialty. Your proficiency bonus to untrained skill checks to Recall Knowledge is equal to your level instead of +0.",
+     "ref": "PC2 p. 106"
+    }
+   ]
+  },
+  {
+   "level": 4,
+   "features": []
+  },
+  {
+   "level": 5,
+   "ranks": {
+    "simple": 2,
+    "martial": 2,
+    "unarmed": 2
+   },
+   "features": [
+    {
+     "name": "Strategic strike 2d6",
+     "text": "Strategic strike 2d6: an improvement of a feature you already have."
+    },
+    {
+     "name": "Weapon expertise",
+     "text": "You’ve dedicated yourself to learning the intricacies of your weapons. Your proficiency ranks for simple weapons, martial weapons, and unarmed attacks\n\nincrease to expert.",
+     "ref": "PC2 p. 106"
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "features": []
+  },
+  {
+   "level": 7,
+   "ranks": {
+    "perception": 3
+   },
+   "features": [
+    {
+     "name": "Vigilant senses",
+     "text": "Your proficiency rank for Perception increases to master.",
+     "ref": "PC2"
+    },
+    {
+     "name": "Weapon specialization",
+     "text": "You can inflict greater injuries with the weapons you know best. You deal 2 additional damage with weapons and unarmed attacks in which you are an expert. This damage increases to 3 if you’re a master, and to 4 if you’re legendary.",
+     "ref": "PC2 p. 106"
+    }
+   ]
+  },
+  {
+   "level": 8,
+   "features": []
+  },
+  {
+   "level": 9,
+   "ranks": {
+    "fort": 2,
+    "class_dc": 2
+   },
+   "features": [
+    {
+     "name": "Fortitude expertise",
+     "text": "Your physique has grown hardy in your adventures. Your proficiency rank for Fortitude saves increases to expert.",
+     "ref": "PC2 p. 106"
+    },
+    {
+     "name": "Investigator expertise",
+     "text": "You’ve refined your investigative techniques to an exceptional degree. Your circumstance bonus from Pursue a Lead increases to +2. Your proficiency rank for your investigator class DC increases to expert.",
+     "ref": "PC2 p. 106"
+    },
+    {
+     "name": "Strategic strike 3d6",
+     "text": "Strategic strike 3d6: an improvement of a feature you already have."
+    }
+   ]
+  },
+  {
+   "level": 10,
+   "features": []
+  },
+  {
+   "level": 11,
+   "ranks": {
+    "will": 3
+   },
+   "features": [
+    {
+     "name": "Deductive improvisation",
+     "text": "You use your skills at deduction to perform whatever task is necessary to solve the case. You can attempt any check that requires you to be trained in a skill, even if you’re untrained in it; you can attempt any check that requires you to have expert proficiency in a skill so long as you’re trained in it; and you can attempt any check that requires you to have master proficiency in a skill as long as you have expert proficiency in it.",
+     "ref": "PC2 p. 106"
+    },
+    {
+     "name": "Dogged will",
+     "text": "In your pursuit of truth and knowledge, you won’t be dissuaded. Your proficiency rank for Will saves increases to master. When you roll a success on a Will save, you get a critical success instead.",
+     "ref": "PC2 p. 106"
+    }
+   ]
+  },
+  {
+   "level": 12,
+   "features": []
+  },
+  {
+   "level": 13,
+   "ranks": {
+    "perception": 4,
+    "light": 2,
+    "unarmored": 2,
+    "simple": 3,
+    "martial": 3,
+    "unarmed": 3
+   },
+   "features": [
+    {
+     "name": "Incredible senses",
+     "text": "Your proficiency rank for Perception increases to legendary.",
+     "ref": "PC2"
+    },
+    {
+     "name": "Light armor expertise",
+     "text": "You’ve learned how to dodge while wearing light or no armor. Your proficiency ranks for light armor and unarmored defense increase to expert.",
+     "ref": "PC2 p. 106"
+    },
+    {
+     "name": "Strategic strike 4d6",
+     "text": "Strategic strike 4d6: an improvement of a feature you already have."
+    },
+    {
+     "name": "Weapon mastery",
+     "text": "You fully understand your weapons. Your proficiency ranks for simple weapons, martial weapons, and unarmed attacks increase to master.",
+     "ref": "PC2 p. 106"
+    }
+   ]
+  },
+  {
+   "level": 14,
+   "features": []
+  },
+  {
+   "level": 15,
+   "ranks": {
+    "ref": 3
+   },
+   "features": [
+    {
+     "name": "Greater weapon specialization",
+     "text": "Your damage from weapon specialization increases to 4 with weapons and unarmed attacks in which you’re an expert, 6 if you’re a master, and 8 if you’re legendary.",
+     "ref": "PC2 p. 106"
+    },
+    {
+     "name": "Savvy reflexes",
+     "text": "With an eye for incoming danger, you masterfully keep yourself out of harm’s way. Your proficiency rank for Reflex saves increases to master. When you roll a success on a Reflex save, you get a critical success instead. INVESTIGATOR FEATS BY NAME\n\nFeat Level\n\nAlchemical Discoveries 4\n\nAthletic Strategist 2\n\nBlind-Fight 8\n\nCertain Stratagem 2\n\nClue Them All In 8\n\nConnect the Dots 6\n\nDefensive Stratagem 8\n\nDetective’s Readiness 4\n\nDidactic Strike 16\n\nEliminate Red Herrings 1\n\nEmpiricist’s Eye 12\n\nEveryone’s a Suspect 20\n\nExploit Blunder 2\n\nFlexible Studies 1\n\nForesee Danger 12\n\nImplausible Purchase 16\n\nJust As Planned 12\n\nJust One More Thing 10\n\nJust the Facts 20\n\nKnown Weaknesses 1\n\nLead Investigator 18\n\nLie Detector 4\n\nMake ’em Sweat 12",
+     "ref": "PC2 p. 106"
+    }
+   ]
+  },
+  {
+   "level": 16,
+   "features": []
+  },
+  {
+   "level": 17,
+   "ranks": {
+    "will": 4
+   },
+   "features": [
+    {
+     "name": "Greater dogged will",
+     "text": "Your willpower becomes truly unbreakable. Your proficiency rank for Will saves increases to legendary. When you roll a success on a Will save, you get a critical success. When you roll a critical failure on a Will save, you get a failure instead. When you fail a Will save against a damaging effect, you take half damage.",
+     "ref": "PC2 p. 107"
+    },
+    {
+     "name": "Strategic strike 5d6",
+     "text": "Strategic strike 5d6: an improvement of a feature you already have."
+    }
+   ]
+  },
+  {
+   "level": 18,
+   "features": []
+  },
+  {
+   "level": 19,
+   "ranks": {
+    "light": 3,
+    "unarmored": 3,
+    "class_dc": 3
+   },
+   "features": [
+    {
+     "name": "Light armor mastery",
+     "text": "Your skill with light armor improves, increasing your ability to dodge blows. Your proficiency ranks for light armor and unarmored defense increase to master.",
+     "ref": "PC2 p. 107"
+    },
+    {
+     "name": "Master detective",
+     "text": "As a master detective, you can solve any case and find all the clues available. Your reputation precedes you, and even the most skilled criminals and deceivers fear you. Your proficiency rank for your investigator class DC increases to master.\n\nIn addition, if you enter a new location that includes another clue toward answering the question at the heart of one of your active investigations, the GM informs you of the existence of the clue and its type: an object, person, spell effect, or the like. When you find the clue, the GM informs you that you’ve done so.\n\nIf there is more than one clue in the location, the GM chooses one to inform you about. When you find any of the clues in that location, the GM informs you that you’ve done so, even if it wasn’t the clue they’d chosen or there are other clues you haven’t found.\n\nOngoing Investigation 4\n\nOngoing Strategy 10\n\nPerson of Interest 2\n\nPlot the Future 14\n\nPredictive Purchase 6\n\nReason Rapidly 12\n\nReconstruct the Scene 16\n\nScalpel’s Point 4\n\nSense the Unseen 14\n\nShare Tincture 12\n\nShared Stratagem 2\n\nSolid Lead 2\n\nStrategic Assessment 4\n\nStrategic Bypass 14\n\nSurgical Shock 12\n\nSuspect of Opportunity 10\n\nTakedown Expert 1\n\nThat’s Odd 1\n\nThorough Research 6\n\nTrap Finder 1\n\nTrickster’s Ace 18\n\nUnderworld Investigator 1\n\nWhodunnit? 8",
+     "ref": "PC2 p. 107"
+    }
+   ]
+  },
+  {
+   "level": 20,
+   "features": []
+  }
+ ]
+}

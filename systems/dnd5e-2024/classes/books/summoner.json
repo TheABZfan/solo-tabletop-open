@@ -1,0 +1,2561 @@
+{
+ "schemaVersion": 1,
+ "id": "summoner",
+ "name": "Summoner",
+ "kind": "class",
+ "source": "The Summoner, playtest 3 (CC BY 4.0)",
+ "fullText": true,
+ "summary": "Homebrew Charisma half-caster who shares one soul with an eidolon: shape it with aspect points, pick one of five bonds, and draw on the pact when it falls. Revised playtest draft 3: the eidolon shares your turn; utility aspect points.",
+ "hitDie": "d8",
+ "primary": [
+  "cha"
+ ],
+ "primaryMode": "all",
+ "saves": [
+  "con",
+  "cha"
+ ],
+ "skills": {
+  "choose": 2,
+  "from": [
+   "Arcana",
+   "Deception",
+   "History",
+   "Insight",
+   "Investigation",
+   "Nature",
+   "Persuasion",
+   "Religion"
+  ]
+ },
+ "training": "Light armour and all Simple weapons. No tool proficiencies. Equipment: leather armour, one Simple weapon, a component pouch or Arcane Focus, a Scholar's or Explorer's Pack, and a bond token worth at least 10 GP.",
+ "multiclass": {
+  "training": "Light armour training and proficiency with Simple weapons (no skills or saves).",
+  "note": "Summoner multiclassing (needs Charisma 13): add half your Summoner levels, rounded up, to your spellcaster level. The eidolon, Bond Dice and aspect points use only your Summoner level, and the eidolon uses the PB of your Summoner level (its attack = that PB + Cha, its DC = 8 + that PB + Cha). Unbound Focus has limits while you have other classes; see the class file's Multiclassing section."
+ },
+ "subclassLevel": 3,
+ "spellcasting": {
+  "ability": "cha",
+  "progression": "half-up",
+  "cantrips": "Cantrips",
+  "prepared": "Spells Known",
+  "list": "Summoner",
+  "note": "Spells known from the Summoner list (in this class file). When you gain a Summoner level you may swap one levelled spell you know for another Summoner spell you can cast."
+ },
+ "spellList": {
+  "0": [
+   "Guidance",
+   "Mage Hand",
+   "Message",
+   "Minor Illusion",
+   "Prestidigitation",
+   "Rift Bolt",
+   "Spare the Dying",
+   "Vicious Mockery"
+  ],
+  "1": [
+   "Bane",
+   "Bless",
+   "Command",
+   "Comprehend Languages",
+   "Cure Wounds",
+   "Detect Magic",
+   "Faerie Fire",
+   "False Life",
+   "Find Familiar",
+   "Healing Word",
+   "Heroism",
+   "Hex",
+   "Mage Armor",
+   "Protection from Evil and Good",
+   "Sanctuary",
+   "Shield of Faith",
+   "Sleep",
+   "Unseen Servant"
+  ],
+  "2": [
+   "Aid",
+   "Blur",
+   "Calm Emotions",
+   "Darkness",
+   "Enhance Ability",
+   "Enthrall",
+   "Find Steed",
+   "Hold Person",
+   "Invisibility",
+   "Lesser Restoration",
+   "Mirror Image",
+   "Misty Step",
+   "Ray of Enfeeblement",
+   "Silence",
+   "Warding Bond",
+   "Web"
+  ],
+  "3": [
+   "Bestow Curse",
+   "Counterspell",
+   "Dispel Magic",
+   "Fear",
+   "Haste",
+   "Hypnotic Pattern",
+   "Magic Circle",
+   "Nondetection",
+   "Protection from Energy",
+   "Remove Curse",
+   "Revivify",
+   "Slow"
+  ],
+  "4": [
+   "Banishment",
+   "Confusion",
+   "Death Ward",
+   "Dimension Door",
+   "Freedom of Movement",
+   "Greater Invisibility",
+   "Guardian of Faith",
+   "Private Sanctum",
+   "Stoneskin"
+  ],
+  "5": [
+   "Dispel Evil and Good",
+   "Dominate Person",
+   "Greater Restoration",
+   "Hold Monster",
+   "Mass Cure Wounds",
+   "Planar Binding",
+   "Telekinesis",
+   "Wall of Force"
+  ]
+ },
+ "columns": {
+  "Aspect Points": [
+   2,
+   2,
+   3,
+   3,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10,
+   12,
+   12,
+   13,
+   14
+  ],
+  "Utility Aspect Points": [
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   4,
+   4,
+   4,
+   4,
+   5,
+   5,
+   5,
+   5
+  ],
+  "Bond Dice": [
+   null,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10,
+   10,
+   11
+  ],
+  "Cantrips": [
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "Spells Known": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10,
+   10,
+   11,
+   11,
+   12,
+   12,
+   13,
+   13
+  ]
+ },
+ "resources": [
+  {
+   "name": "Bond Dice",
+   "max": [
+    null,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    10,
+    10,
+    11
+   ],
+   "reset": "long",
+   "from": 2,
+   "die": "d8",
+   "notes": "d8s. Half your maximum (rounded up) come back on a Short Rest, all on a Long Rest.",
+   "shortRegain": "half"
+  },
+  {
+   "name": "Desperate Recall",
+   "max": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "reset": "long",
+   "notes": "Magic action, spend a Summoner slot: the fallen eidolon returns with 5 x slot level HP."
+  },
+  {
+   "name": "Reclaimed Vitality",
+   "max": [
+    null,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "reset": "long",
+   "from": 2,
+   "notes": "Temp HP (2 x Summoner level + Cha) when the eidolon drops to 0 HP."
+  },
+  {
+   "name": "Bond Step",
+   "max": "prof",
+   "reset": "long",
+   "from": 6
+  },
+  {
+   "name": "Unbroken Bond",
+   "max": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "reset": "long",
+   "from": 14
+  },
+  {
+   "name": "Avatar of the Beyond",
+   "max": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    1
+   ],
+   "reset": "long",
+   "from": 20
+  }
+ ],
+ "levels": {
+  "1": [
+   {
+    "name": "Spellcasting",
+    "text": "Charisma is your spellcasting ability. You can use your bond token or an Arcane Focus as a focus for your Summoner spells.\n\n**Cantrips.** Choose two cantrips from the list under Summoner Spells. You learn another at levels 4 and 10.\n\n**Spells Known.** Choose two level 1 Summoner spells. When the Known column increases, choose another spell from the list. Each spell you learn must be of a level for which you have spell slots.\n\nWhenever you gain a Summoner level, you may replace one levelled spell you know with another Summoner spell of an eligible level.\n\n**Spell Slots.** To cast a levelled spell, expend a slot of its level or higher. You regain all expended slots when you finish a Long Rest.\n\n**Spell Save DC.** 8 + your Proficiency Bonus + your Charisma modifier.\n\n**Spell Attack Modifier.** Your Proficiency Bonus + your Charisma modifier.",
+    "page": "SUM lines 53-68",
+    "choices": [
+     {
+      "kind": "cantrip",
+      "count": 2,
+      "label": "Choose 2 Summoner cantrips"
+     },
+     {
+      "kind": "spell",
+      "count": 2,
+      "label": "Choose 2 level 1 Summoner spells"
+     }
+    ]
+   },
+   {
+    "name": "Summon Eidolon",
+    "text": "Choose a permanent form for your eidolon. It is friendly to you and your companions and obeys your commands.\n\nAs a Magic action, summon it in an unoccupied space you can see within 30 feet or banish it. It vanishes if you die. If you are ever more than 1 mile apart, it is banished at the end of your next turn.\n\nSummoning a dismissed eidolon preserves its Hit Points. For a fallen eidolon, see the recall options under A Fallen Eidolon, including Desperate Recall.\n\n#### Sharing a Turn\n\nYour eidolon shares your Initiative and acts during your turn. It doesn't roll Initiative or take a separate turn. You and your eidolon can move and act in any order, alternating between you and splitting up each creature's movement. Each uses its own Speed, action, Bonus Action and Reaction. Neither can spend the other's movement or actions.\n\n**Commands.** Your eidolon can move and use its Reaction without a command. As a Bonus Action, you can command it to take one action during the current turn. Choose Attack, Dash, Disengage, Dodge, Help, Hide, Search or an action granted by an aspect or your Eidolon Bond. Without a command, it takes the Dodge action unless a feature allows another choice. A command never grants an extra action.\n\n**Timing.** The start and end of your turn are also the start and end of your eidolon's turn. Track each creature's once-per-turn abilities separately. An eidolon summoned or recalled during your turn can act immediately, but returning doesn't refresh spent movement, actions or limited uses, or trigger the start of another turn.",
+    "page": "SUM lines 69-76",
+    "choices": [
+     {
+      "kind": "option",
+      "tag": "Eidolon Form",
+      "label": "Choose your eidolon's form (permanent)"
+     }
+    ]
+   },
+   {
+    "name": "The Eidolon",
+    "text": "*Medium or Large outsider, unaligned*\n\n**Speed.** See your form below.\n\n**AC.** 12 + your PB + aspect bonuses. For a Humanoid wielding a Shield, see Shield Training.\n\n**HP.** 6 + four times your Summoner level, modified by your form, aspects and bond.\n\n**Abilities.** Your form sets Strength, Dexterity and Constitution. Intelligence 10 (+0), Wisdom 12 (+1), Charisma 10 (+0).\n\n**Proficiencies.** Use your PB for the two saves and one skill listed for your form. At level 17, add it to all saves.\n\n**Actions.** Use Natural Weapons below or, for a Humanoid, Bound Armaments. You can attack twice when commanded at level 5 (see Eidolon Onslaught). For mounted combat, see the Bond of the Courser.\n\n**Senses.** Darkvision 30 feet. Passive Perception 11 plus relevant bonuses.\n\n**Languages.** Understands your languages. Can't speak unless a feature allows it.\n\n**Bound Being.** Immune to poison and disease. Needs no food, drink or air. Can't be raised, resurrected or possessed. See Bond Dice and A Fallen Eidolon for healing and recall.\n\n**Shared Magic.** Spells limited to Humanoids or Beasts can't target it. Effects that dismiss summoned creatures banish it instead.\n\n**Natural Weapons.** Melee attack using your spell attack modifier, reach 5 feet, one target. On a hit, deal 1d8 + your Charisma modifier in the form's damage type. The die becomes 1d10 at level 10 and 1d12 at level 17.",
+    "page": "SUM lines 221-246"
+   },
+   {
+    "name": "Eidolon Aspects",
+    "text": "Spend the points shown in the Summoner table on Eidolon Aspects. You gain one Utility Aspect Point at each of Summoner levels 1, 5, 9, 13 and 17, for a total of five. These points are in addition to your regular aspect points.\n\n- **Regular points** can buy any eligible aspect.\n- **Utility Aspect Points (UAP)** can buy only aspects in the Utility table. You can combine both pools to pay for a single Utility aspect.\n- **Redistribution.** After a Long Rest, spend 10 minutes in communion with your eidolon to reassign both pools together. Its form stays the same. Changing, losing or reacquiring an aspect never restores expended uses. Only its stated recovery conditions do that.\n\n**Example • Level 3 Humanoid Bulwark.** Orsa spends 1 UAP on Bond Speech and 3 regular points on Natural Armour and Sturdy twice. With his Shield, he has AC 17 and 30 HP. At level 7, a Summoner could instead combine 2 UAP and 1 regular point to buy Universal Speech.\n\nChoose each aspect once unless it says otherwise. Level means minimum Summoner level. You must meet all form and aspect prerequisites. Only the **Utility** table accepts UAP. All other tables require regular points.\n\n**Timing and saves.** The eidolon uses its own actions, Bonus Actions and Reactions unless an aspect specifies yours. “On command” uses the normal command rules. Your turns are shared. Saves against eidolon effects use your spell save DC, subject to the Eidolon Progression rules under Multiclassing. PB uses means a number of uses equal to your Proficiency Bonus. A Short Rest recharge also refreshes on a Long Rest.\n\n**Damage.** If multiple aspects would add damage dice to the same hit, use only the largest extra die. Energy Strikes and Soul Rend cannot be selected together. Before Summoner level 11, Savage Strikes and an aspect's extra damage dice must apply to separate hits.\n\n**Survival.** If Last Stand and Unbroken Bond would both activate, choose one and keep the other for a later hit. They cannot both trigger from the same damage. Neither activates Reclaimed Vitality because the eidolon stays at 1 HP.\n\n### Utility\n\nSpend UAP, regular points or a combination. Practised Hands requires the Humanoid form. Tool proficiency does not supply the tools.\n\n| Aspect | Points | Level | Effect |\n| --- | --- | --- | --- |\n| Bond Speech | 1 | 1 | It speaks your languages. You can communicate telepathically with each other within 120 feet. |\n| Shared Senses | 1 | 1 | As an action, see and hear through it within 1 mile until you dismiss the link or take another action. |\n| Powerful Build | 1 | 1 | Count as one size larger for carrying capacity and the weight the eidolon can push, drag or lift. |\n| Prehensile Tail | 1 | 1 | Use a tail to manipulate objects weighing up to 10 lb. It cannot wield weapons or Shields. |\n| Compact Form | 1 | 1 | The eidolon can be Small when summoned and has Advantage on Dexterity (Stealth) checks while Small. |\n| Bloodhound | 1 | 1 | Gain Advantage on Wisdom (Survival) checks to track creatures and Wisdom (Perception) checks relying on smell. |\n| Empathic Bond | 1 | 1 | On the same plane, you each sense the other's emotional state, general direction and whether the other is injured, unconscious or in immediate danger. This conveys neither thoughts nor specific surroundings. |\n| Guardian's Vigil | 1 | 1 | While conscious within 30 feet, your eidolon can instantly wake you through the bond without an action. If it detects danger and wakes you before Initiative is rolled, you avoid Surprise from sleeping. |\n| Skilled | 1 | 1 | Gain proficiency in one additional skill. You can take this twice, choosing different skills. |\n| Linguist | 1 | 1 | Speak, read and write two additional standard languages of your choice. |\n| Artisan | 1 | 1 | Gain proficiency with one type of Artisan's Tools and the ability to manipulate them. |\n| Mimicry | 1 | 1 | Reproduce voices and sounds the eidolon has heard. A listener can recognise the imitation with a successful Wisdom (Insight) check against the eidolon's save DC. |\n| Illumination | 1 | 1 | At will, emit Bright Light in a 20-foot radius and Dim Light for another 20 feet, or extinguish the light. |\n| Perfect Recall | 1 | 3 | Recall anything personally seen or heard while manifested in the last 30 days, including exact words, visual details and writing examined. This cannot recover lost memories, reveal missed details or grant understanding of unfamiliar languages or concepts. |\n| Cartographer | 1 | 3 | Always know north and accurately recall routes travelled while manifested. |\n| Guiding Presence | 1 | 3 | When using Help on your ability check, the eidolon can assist from up to 30 feet away if you can communicate and it could reasonably help with the task. |\n| Practised Hands | 1 | 3 | **Humanoid only.** Gain Sleight of Hand proficiency and proficiency with Thieves' Tools, one type of Artisan's Tools, one Gaming Set, one Musical Instrument, a Disguise Kit or a Forgery Kit. For checks with that tool, the eidolon may substitute your Charisma modifier for its ability modifier. Choose again when redistributing points. No tools are supplied. |\n| Arcane Sight | 2 | 3 | On command, cast Detect Magic as a Magic action without components or a spell slot. The eidolon maintains its own Concentration. |\n| Unassuming Presence | 2 | 5 | On command, cast Disguise Self on itself at will as a Magic action, subject to the spell's normal limitations. |\n| Borrowed Expertise | 2 | 5 | Gain Expertise in one skill in which the eidolon is proficient. |\n| Silent Sentinel | 2 | 5 | Movement makes no sound from the eidolon's body, worn gear or belongings. Gain Advantage on Dexterity (Stealth) checks primarily about avoiding detection by sound. Speech, attacks and disturbances such as creaking doors remain audible. |\n| Universal Speech | 3 | 7 | Understand all spoken languages. Any creature that knows a language and hears the eidolon understands it. This grants no ability to read or write unfamiliar languages. |\n\n### Physical adaptations\n\n| Aspect | Points | Level | Effect |\n| --- | --- | --- | --- |\n| Swift | 1 | 1 | Increase walking speed by 10 feet. |\n| Amphibious | 1 | 1 | It can breathe underwater and gains a Swim Speed equal to its walking speed. |\n| Climber | 1 | 1 | Gain a Climb Speed equal to walking speed. |\n| Grasping Limbs | 1 | 1 | Replace one attack with a grapple or shove, using your spell save DC. |\n| Sure-Footed | 1 | 1 | Gain Advantage on checks and saves to avoid falling Prone. Nonmagical Difficult Terrain costs no extra movement. |\n| Wings | 2 | 5 | Gain a Fly Speed of 40 feet without Hover. A Winged eidolon instead adds 20 feet to its Fly Speed. |\n| Elastic Limbs | 2 | 5 | Add 5 feet to melee attack reach. |\n| Additional Limbs | 2 | 5 | Two extra arms can handle objects and maintain Grapples. They cannot wield weapons or Shields and grant no extra attacks. |\n| Burrower | 2 | 7 | Gain a Burrow Speed of 15 feet through nonmagical earth, sand and loose soil. Leave no permanent tunnel. |\n| Amorphous Body | 2 | 9 | While carrying no external equipment, move through openings as narrow as 1 inch. Gain Advantage on checks to escape Grapples. |\n| Titanic | 2 | 13 | It can be Huge when summoned. Its reach increases by 5 feet and it has Advantage on saves and checks against being moved or knocked Prone. |\n\n### Senses\n\n| Aspect | Points | Level | Effect |\n| --- | --- | --- | --- |\n| Keen Senses | 1 | 1 | Gain Darkvision 60 feet and Advantage on Wisdom (Perception) checks. |\n| Unblinking Watch | 1 | 1 | While stationary and conscious, add 5 to Passive Perception. This bonus doesn't stack with Advantage on Perception. |\n| Tremorsense | 2 | 5 | Gain Tremorsense out to 30 feet while touching the same surface as the source of the vibrations. |\n| Soul Sight | 2 | 7 | See Invisible creatures and objects within 30 feet unless behind Total Cover. |\n| Blindsight | 3 | 9 | Gain Blindsight out to 15 feet. |\n| Pierce the Veil | 3 | 15 | Gain Truesight out to 30 feet. |\n\n### Defensive adaptations\n\n| Aspect | Points | Level | Effect |\n| --- | --- | --- | --- |\n| Natural Armour | 1 | 1 | Increase AC by 1. You can take this twice, but only one rank applies while wielding a Shield. |\n| Sturdy | 1 | 1 | Add your Summoner level to maximum HP. You can take this twice. |\n| Vigilant Mind | 1 | 1 | It can't be Charmed or Frightened. |\n| Hardened Mind | 1 | 1 | Gain proficiency in one saving throw. You can take this twice, choosing different saves. |\n| Anchored | 1 | 1 | Gain Advantage on checks and saves against forced movement. |\n| Quick Reflexes | 1 | 3 | When the eidolon Dodges, it can also Disengage as a Bonus Action. |\n| Elemental Hide | 1 | 5 | Gain Resistance to acid, cold, fire, lightning, poison or thunder (choose one). |\n| Elemental Absorption | 2 | 5 | **Requires Elemental Hide.** After taking damage of the chosen type, use a Reaction to gain Temporary HP equal to your Summoner level. Once per Short Rest. |\n| Defensive Stance | 2 | 5 | When explicitly commanded to Dodge, gain +2 AC until the start of your next turn. Automatic Dodge does not qualify. Opportunity Attacks remain available. |\n| Guardian Reflex | 2 | 7 | Use its Reaction to impose Disadvantage on one attack roll against a creature within 5 feet of it. |\n| Adaptive Carapace | 2 | 7 | As a Reaction to taking acid, cold, fire, lightning or thunder damage, gain Resistance to the triggering damage and that type until the start of your next turn. PB uses per Long Rest. |\n| Unyielding | 2 | 9 | After failing a saving throw, the eidolon can reroll it with its usual modifiers plus your Summoner level. It must use the new result. Once per Short or Long Rest. |\n| Limited Regeneration | 2 | 11 | At the start of each of its turns, if your eidolon has at least 1 HP, it regains HP equal to your Proficiency Bonus or the total HP it lost since the start of its previous turn, whichever is lower. Loss of Temporary HP does not count. |\n| Warded Hide | 2 | 11 | Gain Advantage on saves against spells and other magical effects. |\n| Evasion | 3 | 11 | Unless Incapacitated, when making a Dexterity save for half damage, take no damage on a success and half on a failure. |\n| Last Stand | 3 | 13 | Once per Long Rest, when the eidolon would drop to 0 HP without being killed outright, it drops to 1 HP instead. See the survival rule above. |\n\n### Offensive adaptations\n\n| Aspect | Points | Level | Effect |\n| --- | --- | --- | --- |\n| Versatile Strikes | 1 | 1 | Choose Bludgeoning, Piercing or Slashing damage for each natural weapon attack. |\n| Predatory Instinct | 1 | 3 | Gain Advantage on the first attack against a creature that hasn't yet taken a turn in this combat. |\n| Reactive Hunter | 1 | 3 | Once per turn, after reducing a creature to 0 HP, move up to 10 feet without provoking Opportunity Attacks. |\n| Energy Strikes | 2 | 5 | Choose acid, cold, fire, lightning or thunder. Natural weapons deal that type. Once on each of its turns, one hit deals an extra 1d6 of that type (1d8 at level 11). Incompatible with Soul Rend. |\n| Pounce | 2 | 5 | Once on each of its turns when it hits a creature up to one size larger, the target must pass a Strength save against your spell save DC or fall Prone. |\n| Venomous | 2 | 5 | Once on each of its turns, a creature it hits must pass a Constitution save against your spell save DC or be Poisoned until the end of its next turn. |\n| Rending Strikes | 2 | 5 | Once per turn on a hit, prevent the target from regaining HP until the start of your next turn. |\n| Forceful Blows | 2 | 5 | Once per turn on a hit against a creature up to one size larger, force a Strength save. On a failure, push it up to 10 feet away. |\n| Soul Rend | 2 | 5 | Choose Psychic or Necrotic damage. Natural weapons deal that type. Once on each of its turns, one hit deals an extra 1d6 of that type (1d8 at level 11). Incompatible with Energy Strikes. |\n| Lethal Precision | 2 | 7 | Weapon attacks score a Critical Hit on 19–20. With Rending Fangs, the range expands to 18–20 against targets at or below half their maximum HP. Perfect Predator grants 18–20 against all targets during fusion. These ranges don't stack. |\n| Spellbreaker | 2 | 7 | Once per turn, impose Disadvantage on a Concentration save caused by the eidolon's damage. |\n| Devastating Critical | 2 | 9 | Once per turn on a Critical Hit, roll one additional weapon damage die. |\n| Executioner | 3 | 11 | Once per turn on hitting a creature already at or below half its maximum HP, deal an extra 1d10 damage. |\n\n### Bond enhancements\n\n| Aspect | Points | Level | Effect |\n| --- | --- | --- | --- |\n| Reciprocal Bond | 2 | 3 | Once per turn when your Bond Dice actually restore HP to the eidolon, you regain HP equal to your PB. |\n| Spell Conduit | 2 | 5 | When you cast a Summoner spell with a range of Touch, your eidolon within 120 feet can use its Reaction to deliver it from its space. Use your own spellcasting ability, attack modifier and save DC. |\n| Call to Heel | 2 | 5 | As a Bonus Action, you teleport your manifested eidolon from within 120 feet to an unoccupied space within 5 feet of you. PB uses per Long Rest. |\n| Shared Resistance | 2 | 7 | **Requires Elemental Hide.** While within 10 feet of the eidolon, you also gain the Resistance from its Elemental Hide. |\n| Twin Instincts | 2 | 7 | When rolling Initiative with your manifested eidolon within 30 feet, you can add your PB to your roll. |\n| Take My Strength | 2 | 7 | As a Bonus Action, spend and roll one of your Hit Dice. Take that much Necrotic damage, which can't be reduced or prevented. Your eidolon regains twice that amount in HP. If the damage would drop you to 0 HP, cancel the transfer without spending the die. |\n| Vengeful Guardian | 2 | 7 | When a creature damages you or an ally within 5 feet of the eidolon, the eidolon can use its Reaction to make one melee attack against the attacker if within reach. |\n| Lifeline | 2 | 9 | When you fail a Death Saving Throw, your eidolon within 60 feet can use its Reaction to spend a Bond Die and add the roll to your save, potentially turning failure into success. |\n| Reversal of Fate | 3 | 11 | When your eidolon fails a save within 60 feet, you can use your Reaction and spend two Bond Dice to let it reroll. Once per Short or Long Rest. |\n| Until My Last Breath | 3 | 11 | When you drop to 0 HP, your eidolon can use its Reaction to move up to its Speed towards you without provoking Opportunity Attacks. Until you regain consciousness, it can act without commands, must prioritise your survival and has Advantage on attacks against creatures within 5 feet of you. Once per Long Rest. |\n| Inseparable | 3 | 15 | If teleported or transported to another plane against your will, you can be accompanied by your eidolon using its Reaction. It appears in an unoccupied space within 5 feet of you. Once per Long Rest. |\n\n### Supernatural abilities\n\n| Aspect | Points | Level | Effect |\n| --- | --- | --- | --- |\n| Elemental Breath | 2 | 5 | Choose Acid, Cold, Fire, Lightning or Thunder when selected. On command, use an action to exhale a 15-foot Cone. Creatures there make a Dexterity save, taking 3d6 damage of that type on a failure or half on a success. Damage becomes 5d6 at level 11 and 7d6 at level 17. PB uses per Long Rest. |\n| Veil of Shadows | 2 | 5 | While in Dim Light or Darkness, Hide as a Bonus Action. |\n| Blink Step | 2 | 7 | As part of its move, teleport up to 30 feet to a space it can see. Uses equal your PB per Long Rest. |\n| Dread Aspect | 2 | 7 | On command, use an action to force chosen creatures within 15 feet to make a Wisdom save against your spell save DC or be Frightened of it until the end of its next turn. Once per Short Rest. |\n| Spectral Chains | 2 | 7 | On command, use an action to target a creature within 30 feet. On a failed Strength save, pull it up to 20 feet towards the eidolon. If it ends this movement within 5 feet, its Speed becomes 0 until the start of your next turn. PB uses per Long Rest. |\n| Silence of the Beyond | 3 | 9 | On command, use an action to create a 10-foot Emanation of silence centred on the eidolon until the start of your next turn. No sound can originate inside or pass through it. Spells requiring Verbal components can't be cast inside. PB uses per Long Rest. |\n| Ethereal Movement | 3 | 11 | As a Bonus Action until the end of the turn, move through creatures and nonmagical objects as Difficult Terrain. If the eidolon ends its turn inside an object, it is shunted into the nearest unoccupied space and takes 2d10 Force damage. PB uses per Long Rest. |\n| Antimagic Howl | 3 | 13 | On command, use an action to force each chosen hostile creature within 20 feet that is concentrating on a spell to make a Constitution save. On a failure it loses Concentration. Once per Short or Long Rest. |\n\nForm-only aspects are listed with your eidolon form.",
+    "page": "SUM lines 85-94"
+   },
+   {
+    "name": "A Fallen Eidolon",
+    "text": "When your eidolon drops to 0 Hit Points, it is banished. You suffer no penalty to spell attack rolls. You can restore it in any of the following ways.\n\n#### Rushed Recall\n\nWhen you finish a Short Rest, you may restore your fallen eidolon with half its maximum Hit Points, rounded down. This costs no gold or Bond Dice.\n\n#### Full Recall\n\nWhen you finish a Long Rest, your eidolon regains all its Hit Points whether manifested, dismissed or banished. A fallen eidolon also returns at no cost.\n\n#### Desperate Recall\n\nAs a Magic action, expend a Summoner spell slot to restore your fallen eidolon in an unoccupied space you can see within 30 feet. It returns with Hit Points equal to five times the slot's level, up to its maximum.\n\nOnce you use Desperate Recall, you can't use it again until you finish a Long Rest.\n\n#### Restorative Magic\n\nRevivify, Greater Restoration or a similar spell of level 3 or higher cast on your bond token restores your fallen eidolon with half its maximum Hit Points, rounded down.",
+    "page": "SUM lines 113-134"
+   }
+  ],
+  "2": [
+   {
+    "name": "Bond Dice",
+    "text": "You gain a pool of d8s as shown in the class table. As a Bonus Action, spend one or more dice, up to your Proficiency Bonus. Your eidolon, which must be within 60 feet of you, regains Hit Points equal to the total rolled plus your Charisma modifier.\n\nOnly Bond Dice and Summoner class features can restore its Hit Points. Healing spells, potions and Hit Dice have no effect on it.\n\n**Recovery.** Regain half your maximum number of Bond Dice (round up) after a Short Rest, or all expended dice after a Long Rest.",
+    "page": "SUM lines 95-102"
+   },
+   {
+    "name": "Unbound Focus",
+    "text": "While your eidolon is banished, including when you dismiss it willingly, you gain the following benefits.\n\n**Manifested Protection.** If you wear light armour or no armour and wield no Shield, you can use this formula for your AC instead of your normal calculation.\n\n**AC = 10 + your Dexterity modifier + your Charisma modifier.**\n\n**Unbound Magic.** Add your Charisma modifier to one damage roll of each Summoner cantrip you cast.\n\n**Unbroken Concentration.** You have Advantage on Constitution saving throws to maintain Concentration.\n\n**Reclaimed Vitality.** When your eidolon drops to 0 Hit Points, you gain Temporary Hit Points equal to twice your Summoner level plus your Charisma modifier. Once you gain these Temporary Hit Points, you can't gain them again from this feature until you finish a Long Rest. Voluntary dismissal doesn't trigger this benefit.\n\n**Channel the Bond.** As a Bonus Action, spend Bond Dice to heal yourself using the same limit and calculation as in Bond Dice.\n\n**Empowered Restoration.** Once on each of your turns when a spell you cast restores Hit Points or grants Temporary Hit Points, add your Charisma modifier to the amount one target receives.\n\n**At the table   /   Level 3 Humanoid Bulwark** — With Dexterity 14, Charisma 16 and leather armour, your AC is 13. The first time your eidolon falls after a Long Rest, your AC becomes 15 and you gain 9 Temporary Hit Points. You can spend both Bond Dice to heal yourself for 2d8 + 3 HP, then use a level 1 slot to bring it back with 5 HP on the same turn. Your AC returns to 13. If it falls again before your next Long Rest, your AC rises to 15 again, but you gain no further Temporary Hit Points from Reclaimed Vitality.",
+    "page": "SUM lines 135-154"
+   },
+   {
+    "name": "New spells",
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Learn a new Summoner spell"
+     }
+    ],
+    "marker": true
+   }
+  ],
+  "3": [
+   {
+    "name": "Eidolon Bond",
+    "text": "Choose the Bulwark or Talon, Ward or Snare, or Courser. Your bond grants features at levels 3, 7, 11 and 15 and determines your transformation at level 20.\n\n**Creating your pact** — What came through the rift? An ancestor's guardian, a stranger who struck a bargain or a piece of your own soul? Decide what your eidolon wants from you. Give it a reason to stay.",
+    "page": "SUM lines 103-108",
+    "choices": [
+     {
+      "kind": "subclass",
+      "label": "Choose your Eidolon Bond"
+     }
+    ]
+   },
+   {
+    "name": "New spells",
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Learn a new Summoner spell"
+     }
+    ],
+    "marker": true
+   }
+  ],
+  "4": [
+   {
+    "name": "Ability Score Improvement",
+    "text": "You gain the Ability Score Improvement feat or another feat of your choice for which you qualify. You gain this feature again at Summoner levels 8, 12 and 16.",
+    "page": "SUM lines 157-160",
+    "choices": [
+     {
+      "kind": "asi",
+      "label": "Ability Score Improvement or a feat"
+     }
+    ]
+   },
+   {
+    "name": "New spells",
+    "choices": [
+     {
+      "kind": "cantrip",
+      "count": 1,
+      "label": "Choose a new Summoner cantrip"
+     },
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Learn a new Summoner spell"
+     }
+    ],
+    "marker": true
+   }
+  ],
+  "5": [
+   {
+    "name": "Eidolon Onslaught",
+    "text": "Beginning at 5th level, when you command your eidolon to take the Attack action, it can make two attacks instead of one. If you are a Courser riding your eidolon, use Warbound and Coordinated Assault instead.",
+    "page": "SUM lines 161-164"
+   },
+   {
+    "name": "New spells",
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Learn a new Summoner spell"
+     }
+    ],
+    "marker": true
+   }
+  ],
+  "6": [
+   {
+    "name": "Bond Step",
+    "text": "At 6th level, the space between you thins. As a bonus action, you and your eidolon can swap places if you are within 60 feet of each other and both of you have a clear space to appear in. Neither of you provokes opportunity attacks from this movement. You can do this a number of times equal to your proficiency bonus, and regain all uses on a long rest.",
+    "page": "SUM lines 165-168"
+   }
+  ],
+  "7": [
+   {
+    "name": "Eidolon Bond feature",
+    "marker": true
+   },
+   {
+    "name": "New spells",
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Learn a new Summoner spell"
+     }
+    ],
+    "marker": true
+   }
+  ],
+  "8": [
+   {
+    "name": "Ability Score Improvement",
+    "text": "You gain the Ability Score Improvement feat or another feat of your choice for which you qualify. You gain this feature again at Summoner levels 8, 12 and 16.",
+    "page": "SUM lines 157-160",
+    "choices": [
+     {
+      "kind": "asi",
+      "label": "Ability Score Improvement or a feat"
+     }
+    ]
+   }
+  ],
+  "9": [
+   {
+    "name": "Shield of the Bond",
+    "text": "At 9th level, when your eidolon within 60 feet of you takes damage, you can use your reaction to expend up to two Bond Dice and reduce that damage by the total rolled + your Charisma modifier. If this reduces the damage to 0, your eidolon takes no damage and any effect that would ride along with the hit (such as being knocked prone or grappled) still applies normally.",
+    "page": "SUM lines 169-172"
+   },
+   {
+    "name": "New spells",
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Learn a new Summoner spell"
+     }
+    ],
+    "marker": true
+   }
+  ],
+  "10": [
+   {
+    "name": "Evolved Form",
+    "text": "At 10th level, your eidolon's natural weapons deal 1d10 damage instead of 1d8, and if it is Medium, you can make it Large (or return it to Medium) when you summon it. Its attacks count as magical for the purpose of overcoming resistance and immunity to nonmagical attacks.",
+    "page": "SUM lines 173-176"
+   },
+   {
+    "name": "New spells",
+    "choices": [
+     {
+      "kind": "cantrip",
+      "count": 1,
+      "label": "Choose a new Summoner cantrip"
+     }
+    ],
+    "marker": true
+   }
+  ],
+  "11": [
+   {
+    "name": "Eidolon Bond feature",
+    "marker": true
+   },
+   {
+    "name": "New spells",
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Learn a new Summoner spell"
+     }
+    ],
+    "marker": true
+   }
+  ],
+  "12": [
+   {
+    "name": "Ability Score Improvement",
+    "text": "You gain the Ability Score Improvement feat or another feat of your choice for which you qualify. You gain this feature again at Summoner levels 8, 12 and 16.",
+    "page": "SUM lines 157-160",
+    "choices": [
+     {
+      "kind": "asi",
+      "label": "Ability Score Improvement or a feat"
+     }
+    ]
+   }
+  ],
+  "13": [
+   {
+    "name": "Instinctive Bond",
+    "text": "Your eidolon can Dodge, Disengage, Dash, Help, Hide or Search without a command. Once on each of your turns, you may command it as part of any action you take, without spending a Bonus Action.",
+    "page": "SUM lines 177-180"
+   },
+   {
+    "name": "New spells",
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Learn a new Summoner spell"
+     }
+    ],
+    "marker": true
+   }
+  ],
+  "14": [
+   {
+    "name": "Unbroken Bond",
+    "text": "At 14th level, when your eidolon would drop to 0 hit points, it instead drops to 1 hit point and gains temporary hit points equal to five times your Summoner level. Once you use this feature, you can't use it again until you finish a long rest.",
+    "page": "SUM lines 181-184"
+   }
+  ],
+  "15": [
+   {
+    "name": "Eidolon Bond feature",
+    "marker": true
+   },
+   {
+    "name": "New spells",
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Learn a new Summoner spell"
+     }
+    ],
+    "marker": true
+   }
+  ],
+  "16": [
+   {
+    "name": "Ability Score Improvement",
+    "text": "You gain the Ability Score Improvement feat or another feat of your choice for which you qualify. You gain this feature again at Summoner levels 8, 12 and 16.",
+    "page": "SUM lines 157-160",
+    "choices": [
+     {
+      "kind": "asi",
+      "label": "Ability Score Improvement or a feat"
+     }
+    ]
+   }
+  ],
+  "17": [
+   {
+    "name": "Greater Eidolon",
+    "text": "At 17th level, your eidolon's natural weapons deal 1d12 damage instead of 1d10, and it becomes proficient in all saving throws (using your proficiency bonus). At this level the table grants 2 additional regular aspect points and your fifth Utility Aspect Point.",
+    "page": "SUM lines 185-188"
+   },
+   {
+    "name": "New spells",
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Learn a new Summoner spell"
+     }
+    ],
+    "marker": true
+   }
+  ],
+  "18": [
+   {
+    "name": "Perfect Symbiosis",
+    "text": "At 18th level, you and your eidolon share senses and instincts completely. While it is within 120 feet of you, you can see through its eyes and hear what it hears as a bonus action (until the start of your next turn), you can command it without spending an action of any kind, and each of you adds your Charisma modifier to saving throws while the other is within 30 feet.",
+    "page": "SUM lines 189-192"
+   }
+  ],
+  "19": [
+   {
+    "name": "Epic Boon",
+    "text": "You gain an Epic Boon feat or another feat of your choice for which you qualify.",
+    "page": "SUM lines 193-196",
+    "choices": [
+     {
+      "kind": "feat",
+      "featCategory": "Epic Boon",
+      "label": "Choose an Epic Boon feat (or another feat you qualify for)"
+     }
+    ]
+   },
+   {
+    "name": "New spells",
+    "choices": [
+     {
+      "kind": "spell",
+      "count": 1,
+      "label": "Learn a new Summoner spell"
+     }
+    ],
+    "marker": true
+   }
+  ],
+  "20": [
+   {
+    "name": "Avatar of the Beyond",
+    "text": "*For years, you have shared a soul with a being from beyond the boundaries of reality. At last, you understand how it crosses into your world. You are the door.*\n\nAs a Bonus Action while your eidolon is within 120 feet of you, you can fuse with it for 1 minute. You can end the transformation early as a Bonus Action. Once you use this feature, you can't use it again until you finish a Long Rest.\n\nYour eidolon disappears into you. Record its current Hit Points, excluding Temporary Hit Points. While fused, you gain the benefits below and the level 20 transformation of your Eidolon Bond.\n\n**Otherworldly Form.** You gain Temporary Hit Points equal to **half your eidolon's current Hit Points, rounded down**. You gain its speeds, senses, form traits, aspects and natural weapons. You can use its AC in place of yours if higher, and you can assume its size or retain your own. Include any bonuses to the eidolon's AC and maximum Hit Points just once, when determining its statistics before fusion.\n\n**Perfect Union.** You retain your Eidolon Bond features. For those features and your inherited traits and aspects, you count as both the Summoner and the eidolon. You are a single creature with one position, one pool of Hit Points and one Reaction unless a feature grants another. Your eidolon's recorded Hit Points stay unchanged. You keep the Charisma bonus to saving throws from Perfect Symbiosis. Fusion doesn't banish your eidolon or activate Unbound Focus.\n\n**Twin Souls.** Once on each of your turns, you can take one additional action that your eidolon could normally take. You need no command. For features triggered by a command, treat this action as if you had commanded it. If you choose Attack, make your eidolon's full sequence of natural weapon attacks, including Eidolon Onslaught. You can still use your regular action to cast a spell.\n\nTwin Souls uses the eidolon's action for the turn. If it has already acted when you fuse, you can first use Twin Souls on your next turn. If you use Twin Souls and then separate, the eidolon has already used its action for that turn. Fusion and separation don't refresh limited uses.\n\n**Immortal Will.** You have Immunity to the Charmed and Frightened conditions.\n\n**Ending the Transformation.** When the fusion ends, any Temporary Hit Points remaining from Otherworldly Form disappear. Your eidolon reappears in an unoccupied space within 5 feet of you with its recorded Hit Points.\n\n**Example • The Eternal Bastion.** A Bulwark with 166 HP grants 83 Temporary Hit Points. If it has only 91 HP when you fuse, it grants 45 Temporary Hit Points and returns with 91 HP when you separate.",
+    "page": "SUM lines 197-218"
+   }
+  ]
+ },
+ "options": {
+  "Eidolon Form": [
+   {
+    "name": "Eidolon Form: Bestial",
+    "text": "**STR / DEX / CON** 16 / 12 / 15 · **Speed** 40 ft. · **Saves** Str, Con · **Skill** Athletics · **Damage** Slashing\n\n**Charge.** If it moves at least 20 feet straight toward a target before hitting it, that hit deals an extra 1d6 damage of its type.\n\n#### Bestial-only aspects\n\n| Aspect | Points | Level | Effect |\n| --- | --- | --- | --- |\n| Pack Hunter | 2 | 5 | Once per turn, gain Advantage on an attack against a creature within 5 feet of a conscious ally other than the eidolon. |\n| Trampling Charge | 2 | 7 | When Charge applies, the target must succeed on a Strength save or fall Prone. |\n| Ferocious Pursuit | 2 | 7 | When a creature within 30 feet moves away, use a Reaction to move up to half Speed towards it. |\n| Bloodlust | 3 | 11 | Once per turn when the eidolon reduces a hostile creature to 0 HP, it can immediately make an additional natural weapon attack. |",
+    "page": "SUM lines 247-252"
+   },
+   {
+    "name": "Eidolon Form: Serpentine",
+    "text": "**STR / DEX / CON** 14 / 16 / 13 · **Speed** 30 ft., climb 30 ft., swim 30 ft. · **Saves** Dex, Con · **Skill** Stealth · **Damage** Piercing\n\n**Coiling Reach.** Its natural weapons have a reach of 10 feet. It can move through spaces as narrow as 1 foot without squeezing. It can replace one attack with a Grapple attempt within its natural weapon reach, using your spell save DC. It can maintain one Grapple with its coils without a free hand. Grasping Limbs still allows Shoves.\n\n#### Serpentine-only aspects\n\n| Aspect | Points | Level | Effect |\n| --- | --- | --- | --- |\n| Crushing Coils | 2 | 5 | A creature Grappled by the eidolon takes 1d8 Bludgeoning damage at the start of each of its turns. |\n| Shed Skin | 2 | 7 | As a Bonus Action, end the Grappled condition on the eidolon or escape a nonmagical restraint. Once per Short Rest. |\n| Overwhelming Constriction | 3 | 11 | Creatures have Disadvantage on checks to escape the eidolon's Grapples. |",
+    "page": "SUM lines 253-258"
+   },
+   {
+    "name": "Eidolon Form: Winged",
+    "text": "**STR / DEX / CON** 12 / 16 / 12 · **Speed** 25 ft., fly 40 ft. · **Saves** Dex, Wis · **Skill** Perception · **Damage** Slashing\n\n**Fragile Wings.** Its 40-foot Fly Speed includes Hover. Reduce its maximum HP by your Summoner level. Once per turn, it can Disengage as part of its movement.\n\n#### Winged-only aspects\n\n| Aspect | Points | Level | Effect |\n| --- | --- | --- | --- |\n| Eagle Eye | 1 | 3 | Gain Advantage on sight-based Perception checks. In clear conditions, distinguish fine details up to 1 mile away. |\n| Diving Strike | 2 | 5 | Once per turn after descending at least 20 feet towards a target, a melee hit against it deals an extra 1d8 damage. |\n| Wind Buffet | 2 | 7 | On command, use an action to force chosen creatures within 10 feet to make a Strength save. On a failure, push them 15 feet away. PB uses per Long Rest. |",
+    "page": "SUM lines 259-264"
+   },
+   {
+    "name": "Eidolon Form: Aberrant",
+    "text": "**STR / DEX / CON** 15 / 13 / 15 · **Speed** 30 ft. · **Saves** Con, Cha · **Skill** Insight · **Damage** Bludgeoning\n\n**Unmooring Touch.** Once on each of its turns when it hits, the target has Disadvantage on its next save before the start of the eidolon's next turn.\n\n#### Aberrant-only aspects\n\n| Aspect | Points | Level | Effect |\n| --- | --- | --- | --- |\n| Alien Anatomy | 1 | 3 | Gain Advantage on saving throws against being Stunned or Paralysed. |\n| Thought Sense | 2 | 5 | Sense the presence of creatures with Intelligence 4 or higher within 30 feet without learning their exact location or identity. |\n| Disturbing Visage | 2 | 7 | On a hit, force the target to make a Wisdom save or be Frightened of the eidolon until the end of the target's next turn. PB uses per Long Rest. |\n| Spatial Distortion | 3 | 11 | When hit by an attack, use a Reaction to teleport up to 30 feet to a visible unoccupied space, causing the attack to miss. Once per Short Rest. |",
+    "page": "SUM lines 265-270"
+   },
+   {
+    "name": "Eidolon Form: Humanoid",
+    "text": "**STR / DEX / CON** 14 / 14 / 14 · **Speed** 30 ft. · **Saves** Dex, Cha · **Skill** Any one skill · **Damage** Bludgeoning\n\n**Deft Hands.** Your eidolon can speak one language you know, wear clothing, handle objects and use tools. It has proficiency with all Simple and Martial weapons and training with Shields. Its armour is cosmetic, whether it looks like a travelling coat or a knight's full plate. It gains no armour training or Fighting Style.\n\n**Manifested Equipment.** When you choose this form, choose one nonmagical weapon and a Shield, or a ranged weapon with suitable ammunition. You can change this choice after each Long Rest when you redistribute aspects. The chosen equipment appears whenever you summon or recall the eidolon. It must still have the hands needed to use each item.\n\nManifested items disappear when the eidolon is banished or after 1 minute apart from it. They have no monetary value and can't be sold, salvaged for materials or used as costly spell components.\n\n**Bound Armaments.** For melee and ranged weapon attacks, use the same attack modifier as Natural Weapons. Use your Charisma modifier for damage in place of Strength or Dexterity. On each attack, the eidolon can replace the weapon's normal damage dice with one Natural Weapons die (1d8, increasing to 1d10 at level 10 and 1d12 at level 17). The weapon keeps its damage type and properties unless another feature changes them.\n\nAll of its weapon attacks, including attacks with ranged, manifested and magical weapons, count as natural weapon attacks for Summoner features, aspects and Eidolon Bonds. Apply normal weapon restrictions, including Ammunition, Heavy, Loading and Two-Handed. The eidolon needs the Weapon Mastery aspect to use a mastery property and the Dual Wielder aspect to make the extra attack from Light.\n\n**Shield Training.** While wielding a Shield, the eidolon adds the Shield's AC bonus but benefits from only one rank of Natural Armour. A mundane Shield and one rank together give +3 AC.\n\n**Adventuring Equipment.** The eidolon can use equipment you provide, including magic items whose requirements it meets. It can attune to one item independently of you. Items that don't require attunement follow their normal rules. When banished, it takes its equipped weapons, wielded Shield, worn clothing and attuned item with it. Other physical items fall in its space. It returns with the same items, never copies.\n\n**A knight's choice.** A spear wielded alongside a Shield can deal 1d8 Piercing damage at level 1. A longsword can deal 1d8 Slashing damage instead. Both improve with the eidolon's Natural Weapons die.\n\n#### Humanoid-only aspects\n\n| Aspect | Points | Level | Effect |\n| --- | --- | --- | --- |\n| Weapon Mastery | 2 | 5 | Humanoid only. Choose one weapon type the eidolon is proficient with. It can use that type's mastery property. You can change the type after a Long Rest. Nick still requires Dual Wielder. |\n| Dual Wielder | 2 | 5 | Humanoid only. After attacking with a Light weapon as part of the Attack action, the eidolon can use its own Bonus Action for one extra attack with a different Light weapon. Omit your Charisma modifier from that attack's damage unless negative. Nick moves this attack into the Attack action and never grants another. |\n| Shield Bash | 2 | 5 | Once per turn while wielding a Shield, after hitting a creature up to one size larger with a melee weapon, force a Strength save. On a failure, push it 5 feet or knock it Prone, your choice. |\n| Soulbound Weapon | 2 | 5 | A thrown weapon immediately returns to the eidolon's hand after its attack resolves. As a Bonus Action, recall a dropped or disarmed weapon it had equipped within 60 feet to its hand. |\n| Spectral Arsenal | 2 | 7 | As a Bonus Action, change the manifested weapon and Shield configuration to another permitted choice. The previous manifested equipment disappears. |",
+    "page": "SUM lines 271-290"
+   }
+  ]
+ },
+ "notes": "Revised Summoner (playtest draft 3), full text. The eidolon shares your initiative and acts on your turn; it never rolls its own. Multiclassing details: SUM lines 738-787; DM advice: SUM lines 788-797; sample eidolons: SUM lines 838-874.",
+ "eidolon": {
+  "hpBase": 6,
+  "hpPerLevel": 4,
+  "acBase": 12,
+  "int": 10,
+  "wis": 12,
+  "cha": 10,
+  "darkvision": 30,
+  "dice": [
+   [
+    1,
+    "1d8"
+   ],
+   [
+    10,
+    "1d10"
+   ],
+   [
+    17,
+    "1d12"
+   ]
+  ],
+  "attacksTwiceAt": 5,
+  "largeAt": 10,
+  "allSavesAt": 17,
+  "pointsColumn": "Aspect Points",
+  "utilityColumn": "Utility Aspect Points",
+  "traits": [
+   {
+    "name": "Bound Being",
+    "text": "Immune to poison and disease. Needs no food, drink or air. Can't be raised, resurrected or possessed. See Bond Dice and A Fallen Eidolon for healing and recall."
+   },
+   {
+    "name": "Shared Magic",
+    "text": "Spells limited to Humanoids or Beasts can't target it. Effects that dismiss summoned creatures banish it instead."
+   }
+  ],
+  "forms": [
+   {
+    "id": "bestial",
+    "name": "Bestial",
+    "str": 16,
+    "dex": 12,
+    "con": 15,
+    "speed": {
+     "walk": 40
+    },
+    "saves": [
+     "str",
+     "con"
+    ],
+    "damageType": "slashing",
+    "traits": [
+     {
+      "name": "Charge",
+      "text": "If it moves at least 20 feet straight toward a target before hitting it, that hit deals an extra 1d6 damage of its type."
+     }
+    ],
+    "skill": "athletics",
+    "attack": "Claws"
+   },
+   {
+    "id": "serpentine",
+    "name": "Serpentine",
+    "str": 14,
+    "dex": 16,
+    "con": 13,
+    "speed": {
+     "walk": 30,
+     "climb": 30,
+     "swim": 30
+    },
+    "saves": [
+     "dex",
+     "con"
+    ],
+    "damageType": "piercing",
+    "traits": [
+     {
+      "name": "Coiling Reach",
+      "text": "Its natural weapons have a reach of 10 feet. It can move through spaces as narrow as 1 foot without squeezing. It can replace one attack with a Grapple attempt within its natural weapon reach, using your spell save DC. It can maintain one Grapple with its coils without a free hand. Grasping Limbs still allows Shoves."
+     }
+    ],
+    "skill": "stealth",
+    "attack": "Bite",
+    "reach": 5
+   },
+   {
+    "id": "winged",
+    "name": "Winged",
+    "str": 12,
+    "dex": 16,
+    "con": 12,
+    "speed": {
+     "walk": 25,
+     "fly": 40
+    },
+    "saves": [
+     "dex",
+     "wis"
+    ],
+    "damageType": "slashing",
+    "traits": [
+     {
+      "name": "Fragile Wings",
+      "text": "Its 40-foot Fly Speed includes Hover. Reduce its maximum HP by your Summoner level. Once per turn, it can Disengage as part of its movement."
+     }
+    ],
+    "skill": "perception",
+    "attack": "Talons",
+    "hover": true,
+    "hpPerLevel": -1
+   },
+   {
+    "id": "aberrant",
+    "name": "Aberrant",
+    "str": 15,
+    "dex": 13,
+    "con": 15,
+    "speed": {
+     "walk": 30
+    },
+    "saves": [
+     "con",
+     "cha"
+    ],
+    "damageType": "bludgeoning",
+    "traits": [
+     {
+      "name": "Unmooring Touch",
+      "text": "Once on each of its turns when it hits, the target has Disadvantage on its next save before the start of the eidolon's next turn."
+     }
+    ],
+    "skill": "insight",
+    "attack": "Tendril"
+   },
+   {
+    "id": "humanoid",
+    "name": "Humanoid",
+    "str": 14,
+    "dex": 14,
+    "con": 14,
+    "speed": {
+     "walk": 30
+    },
+    "saves": [
+     "dex",
+     "cha"
+    ],
+    "damageType": "bludgeoning",
+    "traits": [
+     {
+      "name": "Deft Hands",
+      "text": "Your eidolon can speak one language you know, wear clothing, handle objects and use tools. It has proficiency with all Simple and Martial weapons and training with Shields. Its armour is cosmetic, whether it looks like a travelling coat or a knight's full plate. It gains no armour training or Fighting Style."
+     },
+     {
+      "name": "Manifested Equipment",
+      "text": "When you choose this form, choose one nonmagical weapon and a Shield, or a ranged weapon with suitable ammunition. You can change this choice after each Long Rest when you redistribute aspects. The chosen equipment appears whenever you summon or recall the eidolon. It must still have the hands needed to use each item.\n\nManifested items disappear when the eidolon is banished or after 1 minute apart from it. They have no monetary value and can't be sold, salvaged for materials or used as costly spell components."
+     },
+     {
+      "name": "Bound Armaments",
+      "text": "For melee and ranged weapon attacks, use the same attack modifier as Natural Weapons. Use your Charisma modifier for damage in place of Strength or Dexterity. On each attack, the eidolon can replace the weapon's normal damage dice with one Natural Weapons die (1d8, increasing to 1d10 at level 10 and 1d12 at level 17). The weapon keeps its damage type and properties unless another feature changes them.\n\nAll of its weapon attacks, including attacks with ranged, manifested and magical weapons, count as natural weapon attacks for Summoner features, aspects and Eidolon Bonds. Apply normal weapon restrictions, including Ammunition, Heavy, Loading and Two-Handed. The eidolon needs the Weapon Mastery aspect to use a mastery property and the Dual Wielder aspect to make the extra attack from Light."
+     },
+     {
+      "name": "Shield Training",
+      "text": "While wielding a Shield, the eidolon adds the Shield's AC bonus but benefits from only one rank of Natural Armour. A mundane Shield and one rank together give +3 AC."
+     },
+     {
+      "name": "Adventuring Equipment",
+      "text": "The eidolon can use equipment you provide, including magic items whose requirements it meets. It can attune to one item independently of you. Items that don't require attunement follow their normal rules. When banished, it takes its equipped weapons, wielded Shield, worn clothing and attuned item with it. Other physical items fall in its space. It returns with the same items, never copies."
+     }
+    ],
+    "attack": "Fists",
+    "armed": true
+   }
+  ],
+  "aspects": [
+   {
+    "id": "bond-speech",
+    "name": "Bond Speech",
+    "points": 1,
+    "level": 1,
+    "group": "Utility",
+    "text": "It speaks your languages. You can communicate telepathically with each other within 120 feet.",
+    "utility": true
+   },
+   {
+    "id": "shared-senses",
+    "name": "Shared Senses",
+    "points": 1,
+    "level": 1,
+    "group": "Utility",
+    "text": "As an action, see and hear through it within 1 mile until you dismiss the link or take another action.",
+    "utility": true
+   },
+   {
+    "id": "powerful-build",
+    "name": "Powerful Build",
+    "points": 1,
+    "level": 1,
+    "group": "Utility",
+    "text": "Count as one size larger for carrying capacity and the weight the eidolon can push, drag or lift.",
+    "utility": true
+   },
+   {
+    "id": "prehensile-tail",
+    "name": "Prehensile Tail",
+    "points": 1,
+    "level": 1,
+    "group": "Utility",
+    "text": "Use a tail to manipulate objects weighing up to 10 lb. It cannot wield weapons or Shields.",
+    "utility": true
+   },
+   {
+    "id": "compact-form",
+    "name": "Compact Form",
+    "points": 1,
+    "level": 1,
+    "group": "Utility",
+    "text": "The eidolon can be Small when summoned and has Advantage on Dexterity (Stealth) checks while Small.",
+    "utility": true,
+    "effects": {
+     "size": "Small"
+    }
+   },
+   {
+    "id": "bloodhound",
+    "name": "Bloodhound",
+    "points": 1,
+    "level": 1,
+    "group": "Utility",
+    "text": "Gain Advantage on Wisdom (Survival) checks to track creatures and Wisdom (Perception) checks relying on smell.",
+    "utility": true
+   },
+   {
+    "id": "empathic-bond",
+    "name": "Empathic Bond",
+    "points": 1,
+    "level": 1,
+    "group": "Utility",
+    "text": "On the same plane, you each sense the other's emotional state, general direction and whether the other is injured, unconscious or in immediate danger. This conveys neither thoughts nor specific surroundings.",
+    "utility": true
+   },
+   {
+    "id": "guardians-vigil",
+    "name": "Guardian's Vigil",
+    "points": 1,
+    "level": 1,
+    "group": "Utility",
+    "text": "While conscious within 30 feet, your eidolon can instantly wake you through the bond without an action. If it detects danger and wakes you before Initiative is rolled, you avoid Surprise from sleeping.",
+    "utility": true
+   },
+   {
+    "id": "skilled",
+    "name": "Skilled",
+    "points": 1,
+    "level": 1,
+    "group": "Utility",
+    "text": "Gain proficiency in one additional skill. You can take this twice, choosing different skills.",
+    "utility": true,
+    "ranks": 2,
+    "choose": {
+     "label": "Skill",
+     "kind": "skill"
+    },
+    "effects": {
+     "skill": true
+    }
+   },
+   {
+    "id": "linguist",
+    "name": "Linguist",
+    "points": 1,
+    "level": 1,
+    "group": "Utility",
+    "text": "Speak, read and write two additional standard languages of your choice.",
+    "utility": true,
+    "choose": {
+     "label": "Two languages",
+     "kind": "text"
+    }
+   },
+   {
+    "id": "artisan",
+    "name": "Artisan",
+    "points": 1,
+    "level": 1,
+    "group": "Utility",
+    "text": "Gain proficiency with one type of Artisan's Tools and the ability to manipulate them.",
+    "utility": true,
+    "choose": {
+     "label": "Artisan's Tools",
+     "kind": "text"
+    }
+   },
+   {
+    "id": "mimicry",
+    "name": "Mimicry",
+    "points": 1,
+    "level": 1,
+    "group": "Utility",
+    "text": "Reproduce voices and sounds the eidolon has heard. A listener can recognise the imitation with a successful Wisdom (Insight) check against the eidolon's save DC.",
+    "utility": true
+   },
+   {
+    "id": "illumination",
+    "name": "Illumination",
+    "points": 1,
+    "level": 1,
+    "group": "Utility",
+    "text": "At will, emit Bright Light in a 20-foot radius and Dim Light for another 20 feet, or extinguish the light.",
+    "utility": true
+   },
+   {
+    "id": "perfect-recall",
+    "name": "Perfect Recall",
+    "points": 1,
+    "level": 3,
+    "group": "Utility",
+    "text": "Recall anything personally seen or heard while manifested in the last 30 days, including exact words, visual details and writing examined. This cannot recover lost memories, reveal missed details or grant understanding of unfamiliar languages or concepts.",
+    "utility": true
+   },
+   {
+    "id": "cartographer",
+    "name": "Cartographer",
+    "points": 1,
+    "level": 3,
+    "group": "Utility",
+    "text": "Always know north and accurately recall routes travelled while manifested.",
+    "utility": true
+   },
+   {
+    "id": "guiding-presence",
+    "name": "Guiding Presence",
+    "points": 1,
+    "level": 3,
+    "group": "Utility",
+    "text": "When using Help on your ability check, the eidolon can assist from up to 30 feet away if you can communicate and it could reasonably help with the task.",
+    "utility": true
+   },
+   {
+    "id": "practised-hands",
+    "name": "Practised Hands",
+    "points": 1,
+    "level": 3,
+    "group": "Utility",
+    "text": "**Humanoid only.** Gain Sleight of Hand proficiency and proficiency with Thieves' Tools, one type of Artisan's Tools, one Gaming Set, one Musical Instrument, a Disguise Kit or a Forgery Kit. For checks with that tool, the eidolon may substitute your Charisma modifier for its ability modifier. Choose again when redistributing points. No tools are supplied.",
+    "utility": true,
+    "form": "humanoid",
+    "choose": {
+     "label": "Tool, set, instrument or kit",
+     "kind": "text"
+    },
+    "effects": {
+     "skills": [
+      "sleight_of_hand"
+     ]
+    }
+   },
+   {
+    "id": "arcane-sight",
+    "name": "Arcane Sight",
+    "points": 2,
+    "level": 3,
+    "group": "Utility",
+    "text": "On command, cast Detect Magic as a Magic action without components or a spell slot. The eidolon maintains its own Concentration.",
+    "utility": true
+   },
+   {
+    "id": "unassuming-presence",
+    "name": "Unassuming Presence",
+    "points": 2,
+    "level": 5,
+    "group": "Utility",
+    "text": "On command, cast Disguise Self on itself at will as a Magic action, subject to the spell's normal limitations.",
+    "utility": true
+   },
+   {
+    "id": "borrowed-expertise",
+    "name": "Borrowed Expertise",
+    "points": 2,
+    "level": 5,
+    "group": "Utility",
+    "text": "Gain Expertise in one skill in which the eidolon is proficient.",
+    "utility": true,
+    "choose": {
+     "label": "Skill (one it is proficient in)",
+     "kind": "proficient-skill"
+    },
+    "effects": {
+     "expertise": true
+    }
+   },
+   {
+    "id": "silent-sentinel",
+    "name": "Silent Sentinel",
+    "points": 2,
+    "level": 5,
+    "group": "Utility",
+    "text": "Movement makes no sound from the eidolon's body, worn gear or belongings. Gain Advantage on Dexterity (Stealth) checks primarily about avoiding detection by sound. Speech, attacks and disturbances such as creaking doors remain audible.",
+    "utility": true
+   },
+   {
+    "id": "universal-speech",
+    "name": "Universal Speech",
+    "points": 3,
+    "level": 7,
+    "group": "Utility",
+    "text": "Understand all spoken languages. Any creature that knows a language and hears the eidolon understands it. This grants no ability to read or write unfamiliar languages.",
+    "utility": true
+   },
+   {
+    "id": "swift",
+    "name": "Swift",
+    "points": 1,
+    "level": 1,
+    "group": "Physical adaptations",
+    "text": "Increase walking speed by 10 feet.",
+    "effects": {
+     "walk": 10
+    }
+   },
+   {
+    "id": "amphibious",
+    "name": "Amphibious",
+    "points": 1,
+    "level": 1,
+    "group": "Physical adaptations",
+    "text": "It can breathe underwater and gains a Swim Speed equal to its walking speed.",
+    "effects": {
+     "swim": "walk"
+    }
+   },
+   {
+    "id": "climber",
+    "name": "Climber",
+    "points": 1,
+    "level": 1,
+    "group": "Physical adaptations",
+    "text": "Gain a Climb Speed equal to walking speed.",
+    "effects": {
+     "climb": "walk"
+    }
+   },
+   {
+    "id": "grasping-limbs",
+    "name": "Grasping Limbs",
+    "points": 1,
+    "level": 1,
+    "group": "Physical adaptations",
+    "text": "Replace one attack with a grapple or shove, using your spell save DC."
+   },
+   {
+    "id": "sure-footed",
+    "name": "Sure-Footed",
+    "points": 1,
+    "level": 1,
+    "group": "Physical adaptations",
+    "text": "Gain Advantage on checks and saves to avoid falling Prone. Nonmagical Difficult Terrain costs no extra movement."
+   },
+   {
+    "id": "wings",
+    "name": "Wings",
+    "points": 2,
+    "level": 5,
+    "group": "Physical adaptations",
+    "text": "Gain a Fly Speed of 40 feet without Hover. A Winged eidolon instead adds 20 feet to its Fly Speed.",
+    "effects": {
+     "fly": 40,
+     "flyBonusIfFlying": 20
+    }
+   },
+   {
+    "id": "elastic-limbs",
+    "name": "Elastic Limbs",
+    "points": 2,
+    "level": 5,
+    "group": "Physical adaptations",
+    "text": "Add 5 feet to melee attack reach.",
+    "effects": {
+     "reach": 5
+    }
+   },
+   {
+    "id": "additional-limbs",
+    "name": "Additional Limbs",
+    "points": 2,
+    "level": 5,
+    "group": "Physical adaptations",
+    "text": "Two extra arms can handle objects and maintain Grapples. They cannot wield weapons or Shields and grant no extra attacks."
+   },
+   {
+    "id": "burrower",
+    "name": "Burrower",
+    "points": 2,
+    "level": 7,
+    "group": "Physical adaptations",
+    "text": "Gain a Burrow Speed of 15 feet through nonmagical earth, sand and loose soil. Leave no permanent tunnel.",
+    "effects": {
+     "burrow": 15
+    }
+   },
+   {
+    "id": "amorphous-body",
+    "name": "Amorphous Body",
+    "points": 2,
+    "level": 9,
+    "group": "Physical adaptations",
+    "text": "While carrying no external equipment, move through openings as narrow as 1 inch. Gain Advantage on checks to escape Grapples."
+   },
+   {
+    "id": "titanic",
+    "name": "Titanic",
+    "points": 2,
+    "level": 13,
+    "group": "Physical adaptations",
+    "text": "It can be Huge when summoned. Its reach increases by 5 feet and it has Advantage on saves and checks against being moved or knocked Prone.",
+    "effects": {
+     "size": "Huge",
+     "reachIfHuge": 5
+    }
+   },
+   {
+    "id": "keen-senses",
+    "name": "Keen Senses",
+    "points": 1,
+    "level": 1,
+    "group": "Senses",
+    "text": "Gain Darkvision 60 feet and Advantage on Wisdom (Perception) checks.",
+    "effects": {
+     "darkvision": 60,
+     "passiveAdvantage": true
+    }
+   },
+   {
+    "id": "unblinking-watch",
+    "name": "Unblinking Watch",
+    "points": 1,
+    "level": 1,
+    "group": "Senses",
+    "text": "While stationary and conscious, add 5 to Passive Perception. This bonus doesn't stack with Advantage on Perception.",
+    "effects": {
+     "passive": 5
+    }
+   },
+   {
+    "id": "tremorsense",
+    "name": "Tremorsense",
+    "points": 2,
+    "level": 5,
+    "group": "Senses",
+    "text": "Gain Tremorsense out to 30 feet while touching the same surface as the source of the vibrations.",
+    "effects": {
+     "sense": "Tremorsense 30 ft."
+    }
+   },
+   {
+    "id": "soul-sight",
+    "name": "Soul Sight",
+    "points": 2,
+    "level": 7,
+    "group": "Senses",
+    "text": "See Invisible creatures and objects within 30 feet unless behind Total Cover.",
+    "effects": {
+     "sense": "sees Invisible within 30 ft."
+    }
+   },
+   {
+    "id": "blindsight",
+    "name": "Blindsight",
+    "points": 3,
+    "level": 9,
+    "group": "Senses",
+    "text": "Gain Blindsight out to 15 feet.",
+    "effects": {
+     "sense": "Blindsight 15 ft."
+    }
+   },
+   {
+    "id": "pierce-the-veil",
+    "name": "Pierce the Veil",
+    "points": 3,
+    "level": 15,
+    "group": "Senses",
+    "text": "Gain Truesight out to 30 feet.",
+    "effects": {
+     "sense": "Truesight 30 ft."
+    }
+   },
+   {
+    "id": "natural-armour",
+    "name": "Natural Armour",
+    "points": 1,
+    "level": 1,
+    "group": "Defensive adaptations",
+    "text": "Increase AC by 1. You can take this twice, but only one rank applies while wielding a Shield.",
+    "ranks": 2,
+    "effects": {
+     "ac": 1,
+     "ranksWithShield": 1
+    }
+   },
+   {
+    "id": "sturdy",
+    "name": "Sturdy",
+    "points": 1,
+    "level": 1,
+    "group": "Defensive adaptations",
+    "text": "Add your Summoner level to maximum HP. You can take this twice.",
+    "ranks": 2,
+    "effects": {
+     "hpPerLevel": 1
+    }
+   },
+   {
+    "id": "vigilant-mind",
+    "name": "Vigilant Mind",
+    "points": 1,
+    "level": 1,
+    "group": "Defensive adaptations",
+    "text": "It can't be Charmed or Frightened."
+   },
+   {
+    "id": "hardened-mind",
+    "name": "Hardened Mind",
+    "points": 1,
+    "level": 1,
+    "group": "Defensive adaptations",
+    "text": "Gain proficiency in one saving throw. You can take this twice, choosing different saves.",
+    "ranks": 2,
+    "choose": {
+     "label": "Saving throw",
+     "kind": "save"
+    },
+    "effects": {
+     "save": true
+    }
+   },
+   {
+    "id": "anchored",
+    "name": "Anchored",
+    "points": 1,
+    "level": 1,
+    "group": "Defensive adaptations",
+    "text": "Gain Advantage on checks and saves against forced movement."
+   },
+   {
+    "id": "quick-reflexes",
+    "name": "Quick Reflexes",
+    "points": 1,
+    "level": 3,
+    "group": "Defensive adaptations",
+    "text": "When the eidolon Dodges, it can also Disengage as a Bonus Action."
+   },
+   {
+    "id": "elemental-hide",
+    "name": "Elemental Hide",
+    "points": 1,
+    "level": 5,
+    "group": "Defensive adaptations",
+    "text": "Gain Resistance to acid, cold, fire, lightning, poison or thunder (choose one).",
+    "choose": {
+     "label": "Damage type",
+     "kind": "list",
+     "from": [
+      "Acid",
+      "Cold",
+      "Fire",
+      "Lightning",
+      "Poison",
+      "Thunder"
+     ]
+    }
+   },
+   {
+    "id": "elemental-absorption",
+    "name": "Elemental Absorption",
+    "points": 2,
+    "level": 5,
+    "group": "Defensive adaptations",
+    "text": "**Requires Elemental Hide.** After taking damage of the chosen type, use a Reaction to gain Temporary HP equal to your Summoner level. Once per Short Rest.",
+    "uses": {
+     "max": 1,
+     "reset": "short"
+    },
+    "requires": [
+     "elemental-hide"
+    ]
+   },
+   {
+    "id": "defensive-stance",
+    "name": "Defensive Stance",
+    "points": 2,
+    "level": 5,
+    "group": "Defensive adaptations",
+    "text": "When explicitly commanded to Dodge, gain +2 AC until the start of your next turn. Automatic Dodge does not qualify. Opportunity Attacks remain available."
+   },
+   {
+    "id": "guardian-reflex",
+    "name": "Guardian Reflex",
+    "points": 2,
+    "level": 7,
+    "group": "Defensive adaptations",
+    "text": "Use its Reaction to impose Disadvantage on one attack roll against a creature within 5 feet of it."
+   },
+   {
+    "id": "adaptive-carapace",
+    "name": "Adaptive Carapace",
+    "points": 2,
+    "level": 7,
+    "group": "Defensive adaptations",
+    "text": "As a Reaction to taking acid, cold, fire, lightning or thunder damage, gain Resistance to the triggering damage and that type until the start of your next turn. PB uses per Long Rest.",
+    "uses": {
+     "max": "prof",
+     "reset": "long"
+    }
+   },
+   {
+    "id": "unyielding",
+    "name": "Unyielding",
+    "points": 2,
+    "level": 9,
+    "group": "Defensive adaptations",
+    "text": "After failing a saving throw, the eidolon can reroll it with its usual modifiers plus your Summoner level. It must use the new result. Once per Short or Long Rest.",
+    "uses": {
+     "max": 1,
+     "reset": "short"
+    }
+   },
+   {
+    "id": "limited-regeneration",
+    "name": "Limited Regeneration",
+    "points": 2,
+    "level": 11,
+    "group": "Defensive adaptations",
+    "text": "At the start of each of its turns, if your eidolon has at least 1 HP, it regains HP equal to your Proficiency Bonus or the total HP it lost since the start of its previous turn, whichever is lower. Loss of Temporary HP does not count."
+   },
+   {
+    "id": "warded-hide",
+    "name": "Warded Hide",
+    "points": 2,
+    "level": 11,
+    "group": "Defensive adaptations",
+    "text": "Gain Advantage on saves against spells and other magical effects."
+   },
+   {
+    "id": "evasion",
+    "name": "Evasion",
+    "points": 3,
+    "level": 11,
+    "group": "Defensive adaptations",
+    "text": "Unless Incapacitated, when making a Dexterity save for half damage, take no damage on a success and half on a failure."
+   },
+   {
+    "id": "last-stand",
+    "name": "Last Stand",
+    "points": 3,
+    "level": 13,
+    "group": "Defensive adaptations",
+    "text": "Once per Long Rest, when the eidolon would drop to 0 HP without being killed outright, it drops to 1 HP instead. See the survival rule above.",
+    "uses": {
+     "max": 1,
+     "reset": "long"
+    }
+   },
+   {
+    "id": "versatile-strikes",
+    "name": "Versatile Strikes",
+    "points": 1,
+    "level": 1,
+    "group": "Offensive adaptations",
+    "text": "Choose Bludgeoning, Piercing or Slashing damage for each natural weapon attack.",
+    "effects": {
+     "physicalChoice": true
+    }
+   },
+   {
+    "id": "predatory-instinct",
+    "name": "Predatory Instinct",
+    "points": 1,
+    "level": 3,
+    "group": "Offensive adaptations",
+    "text": "Gain Advantage on the first attack against a creature that hasn't yet taken a turn in this combat."
+   },
+   {
+    "id": "reactive-hunter",
+    "name": "Reactive Hunter",
+    "points": 1,
+    "level": 3,
+    "group": "Offensive adaptations",
+    "text": "Once per turn, after reducing a creature to 0 HP, move up to 10 feet without provoking Opportunity Attacks."
+   },
+   {
+    "id": "energy-strikes",
+    "name": "Energy Strikes",
+    "points": 2,
+    "level": 5,
+    "group": "Offensive adaptations",
+    "text": "Choose acid, cold, fire, lightning or thunder. Natural weapons deal that type. Once on each of its turns, one hit deals an extra 1d6 of that type (1d8 at level 11). Incompatible with Soul Rend.",
+    "choose": {
+     "label": "Damage type",
+     "kind": "list",
+     "from": [
+      "Acid",
+      "Cold",
+      "Fire",
+      "Lightning",
+      "Thunder"
+     ]
+    },
+    "effects": {
+     "damageType": true
+    },
+    "excludes": [
+     "soul-rend"
+    ]
+   },
+   {
+    "id": "pounce",
+    "name": "Pounce",
+    "points": 2,
+    "level": 5,
+    "group": "Offensive adaptations",
+    "text": "Once on each of its turns when it hits a creature up to one size larger, the target must pass a Strength save against your spell save DC or fall Prone."
+   },
+   {
+    "id": "venomous",
+    "name": "Venomous",
+    "points": 2,
+    "level": 5,
+    "group": "Offensive adaptations",
+    "text": "Once on each of its turns, a creature it hits must pass a Constitution save against your spell save DC or be Poisoned until the end of its next turn."
+   },
+   {
+    "id": "rending-strikes",
+    "name": "Rending Strikes",
+    "points": 2,
+    "level": 5,
+    "group": "Offensive adaptations",
+    "text": "Once per turn on a hit, prevent the target from regaining HP until the start of your next turn."
+   },
+   {
+    "id": "forceful-blows",
+    "name": "Forceful Blows",
+    "points": 2,
+    "level": 5,
+    "group": "Offensive adaptations",
+    "text": "Once per turn on a hit against a creature up to one size larger, force a Strength save. On a failure, push it up to 10 feet away."
+   },
+   {
+    "id": "soul-rend",
+    "name": "Soul Rend",
+    "points": 2,
+    "level": 5,
+    "group": "Offensive adaptations",
+    "text": "Choose Psychic or Necrotic damage. Natural weapons deal that type. Once on each of its turns, one hit deals an extra 1d6 of that type (1d8 at level 11). Incompatible with Energy Strikes.",
+    "choose": {
+     "label": "Damage type",
+     "kind": "list",
+     "from": [
+      "Psychic",
+      "Necrotic"
+     ]
+    },
+    "effects": {
+     "damageType": true
+    },
+    "excludes": [
+     "energy-strikes"
+    ]
+   },
+   {
+    "id": "lethal-precision",
+    "name": "Lethal Precision",
+    "points": 2,
+    "level": 7,
+    "group": "Offensive adaptations",
+    "text": "Weapon attacks score a Critical Hit on 19–20. With Rending Fangs, the range expands to 18–20 against targets at or below half their maximum HP. Perfect Predator grants 18–20 against all targets during fusion. These ranges don't stack."
+   },
+   {
+    "id": "spellbreaker",
+    "name": "Spellbreaker",
+    "points": 2,
+    "level": 7,
+    "group": "Offensive adaptations",
+    "text": "Once per turn, impose Disadvantage on a Concentration save caused by the eidolon's damage."
+   },
+   {
+    "id": "devastating-critical",
+    "name": "Devastating Critical",
+    "points": 2,
+    "level": 9,
+    "group": "Offensive adaptations",
+    "text": "Once per turn on a Critical Hit, roll one additional weapon damage die."
+   },
+   {
+    "id": "executioner",
+    "name": "Executioner",
+    "points": 3,
+    "level": 11,
+    "group": "Offensive adaptations",
+    "text": "Once per turn on hitting a creature already at or below half its maximum HP, deal an extra 1d10 damage."
+   },
+   {
+    "id": "reciprocal-bond",
+    "name": "Reciprocal Bond",
+    "points": 2,
+    "level": 3,
+    "group": "Bond enhancements",
+    "text": "Once per turn when your Bond Dice actually restore HP to the eidolon, you regain HP equal to your PB."
+   },
+   {
+    "id": "spell-conduit",
+    "name": "Spell Conduit",
+    "points": 2,
+    "level": 5,
+    "group": "Bond enhancements",
+    "text": "When you cast a Summoner spell with a range of Touch, your eidolon within 120 feet can use its Reaction to deliver it from its space. Use your own spellcasting ability, attack modifier and save DC."
+   },
+   {
+    "id": "call-to-heel",
+    "name": "Call to Heel",
+    "points": 2,
+    "level": 5,
+    "group": "Bond enhancements",
+    "text": "As a Bonus Action, you teleport your manifested eidolon from within 120 feet to an unoccupied space within 5 feet of you. PB uses per Long Rest.",
+    "uses": {
+     "max": "prof",
+     "reset": "long"
+    }
+   },
+   {
+    "id": "shared-resistance",
+    "name": "Shared Resistance",
+    "points": 2,
+    "level": 7,
+    "group": "Bond enhancements",
+    "text": "**Requires Elemental Hide.** While within 10 feet of the eidolon, you also gain the Resistance from its Elemental Hide.",
+    "requires": [
+     "elemental-hide"
+    ]
+   },
+   {
+    "id": "twin-instincts",
+    "name": "Twin Instincts",
+    "points": 2,
+    "level": 7,
+    "group": "Bond enhancements",
+    "text": "When rolling Initiative with your manifested eidolon within 30 feet, you can add your PB to your roll."
+   },
+   {
+    "id": "take-my-strength",
+    "name": "Take My Strength",
+    "points": 2,
+    "level": 7,
+    "group": "Bond enhancements",
+    "text": "As a Bonus Action, spend and roll one of your Hit Dice. Take that much Necrotic damage, which can't be reduced or prevented. Your eidolon regains twice that amount in HP. If the damage would drop you to 0 HP, cancel the transfer without spending the die."
+   },
+   {
+    "id": "vengeful-guardian",
+    "name": "Vengeful Guardian",
+    "points": 2,
+    "level": 7,
+    "group": "Bond enhancements",
+    "text": "When a creature damages you or an ally within 5 feet of the eidolon, the eidolon can use its Reaction to make one melee attack against the attacker if within reach."
+   },
+   {
+    "id": "lifeline",
+    "name": "Lifeline",
+    "points": 2,
+    "level": 9,
+    "group": "Bond enhancements",
+    "text": "When you fail a Death Saving Throw, your eidolon within 60 feet can use its Reaction to spend a Bond Die and add the roll to your save, potentially turning failure into success."
+   },
+   {
+    "id": "reversal-of-fate",
+    "name": "Reversal of Fate",
+    "points": 3,
+    "level": 11,
+    "group": "Bond enhancements",
+    "text": "When your eidolon fails a save within 60 feet, you can use your Reaction and spend two Bond Dice to let it reroll. Once per Short or Long Rest.",
+    "uses": {
+     "max": 1,
+     "reset": "short"
+    }
+   },
+   {
+    "id": "until-my-last-breath",
+    "name": "Until My Last Breath",
+    "points": 3,
+    "level": 11,
+    "group": "Bond enhancements",
+    "text": "When you drop to 0 HP, your eidolon can use its Reaction to move up to its Speed towards you without provoking Opportunity Attacks. Until you regain consciousness, it can act without commands, must prioritise your survival and has Advantage on attacks against creatures within 5 feet of you. Once per Long Rest.",
+    "uses": {
+     "max": 1,
+     "reset": "long"
+    }
+   },
+   {
+    "id": "inseparable",
+    "name": "Inseparable",
+    "points": 3,
+    "level": 15,
+    "group": "Bond enhancements",
+    "text": "If teleported or transported to another plane against your will, you can be accompanied by your eidolon using its Reaction. It appears in an unoccupied space within 5 feet of you. Once per Long Rest.",
+    "uses": {
+     "max": 1,
+     "reset": "long"
+    }
+   },
+   {
+    "id": "elemental-breath",
+    "name": "Elemental Breath",
+    "points": 2,
+    "level": 5,
+    "group": "Supernatural abilities",
+    "text": "Choose Acid, Cold, Fire, Lightning or Thunder when selected. On command, use an action to exhale a 15-foot Cone. Creatures there make a Dexterity save, taking 3d6 damage of that type on a failure or half on a success. Damage becomes 5d6 at level 11 and 7d6 at level 17. PB uses per Long Rest.",
+    "uses": {
+     "max": "prof",
+     "reset": "long"
+    },
+    "choose": {
+     "label": "Damage type",
+     "kind": "list",
+     "from": [
+      "Acid",
+      "Cold",
+      "Fire",
+      "Lightning",
+      "Thunder"
+     ]
+    },
+    "effects": {
+     "action": {
+      "name": "Elemental Breath",
+      "range": "15-foot Cone",
+      "damage": [
+       [
+        5,
+        "3d6"
+       ],
+       [
+        11,
+        "5d6"
+       ],
+       [
+        17,
+        "7d6"
+       ]
+      ],
+      "save": "Dexterity"
+     }
+    }
+   },
+   {
+    "id": "veil-of-shadows",
+    "name": "Veil of Shadows",
+    "points": 2,
+    "level": 5,
+    "group": "Supernatural abilities",
+    "text": "While in Dim Light or Darkness, Hide as a Bonus Action."
+   },
+   {
+    "id": "blink-step",
+    "name": "Blink Step",
+    "points": 2,
+    "level": 7,
+    "group": "Supernatural abilities",
+    "text": "As part of its move, teleport up to 30 feet to a space it can see. Uses equal your PB per Long Rest.",
+    "uses": {
+     "max": "prof",
+     "reset": "long"
+    }
+   },
+   {
+    "id": "dread-aspect",
+    "name": "Dread Aspect",
+    "points": 2,
+    "level": 7,
+    "group": "Supernatural abilities",
+    "text": "On command, use an action to force chosen creatures within 15 feet to make a Wisdom save against your spell save DC or be Frightened of it until the end of its next turn. Once per Short Rest.",
+    "uses": {
+     "max": 1,
+     "reset": "short"
+    }
+   },
+   {
+    "id": "spectral-chains",
+    "name": "Spectral Chains",
+    "points": 2,
+    "level": 7,
+    "group": "Supernatural abilities",
+    "text": "On command, use an action to target a creature within 30 feet. On a failed Strength save, pull it up to 20 feet towards the eidolon. If it ends this movement within 5 feet, its Speed becomes 0 until the start of your next turn. PB uses per Long Rest.",
+    "uses": {
+     "max": "prof",
+     "reset": "long"
+    }
+   },
+   {
+    "id": "silence-of-the-beyond",
+    "name": "Silence of the Beyond",
+    "points": 3,
+    "level": 9,
+    "group": "Supernatural abilities",
+    "text": "On command, use an action to create a 10-foot Emanation of silence centred on the eidolon until the start of your next turn. No sound can originate inside or pass through it. Spells requiring Verbal components can't be cast inside. PB uses per Long Rest.",
+    "uses": {
+     "max": "prof",
+     "reset": "long"
+    }
+   },
+   {
+    "id": "ethereal-movement",
+    "name": "Ethereal Movement",
+    "points": 3,
+    "level": 11,
+    "group": "Supernatural abilities",
+    "text": "As a Bonus Action until the end of the turn, move through creatures and nonmagical objects as Difficult Terrain. If the eidolon ends its turn inside an object, it is shunted into the nearest unoccupied space and takes 2d10 Force damage. PB uses per Long Rest.",
+    "uses": {
+     "max": "prof",
+     "reset": "long"
+    }
+   },
+   {
+    "id": "antimagic-howl",
+    "name": "Antimagic Howl",
+    "points": 3,
+    "level": 13,
+    "group": "Supernatural abilities",
+    "text": "On command, use an action to force each chosen hostile creature within 20 feet that is concentrating on a spell to make a Constitution save. On a failure it loses Concentration. Once per Short or Long Rest.",
+    "uses": {
+     "max": 1,
+     "reset": "short"
+    }
+   },
+   {
+    "id": "pack-hunter",
+    "name": "Pack Hunter",
+    "points": 2,
+    "level": 5,
+    "group": "Bestial only",
+    "text": "Once per turn, gain Advantage on an attack against a creature within 5 feet of a conscious ally other than the eidolon.",
+    "form": "bestial"
+   },
+   {
+    "id": "trampling-charge",
+    "name": "Trampling Charge",
+    "points": 2,
+    "level": 7,
+    "group": "Bestial only",
+    "text": "When Charge applies, the target must succeed on a Strength save or fall Prone.",
+    "form": "bestial"
+   },
+   {
+    "id": "ferocious-pursuit",
+    "name": "Ferocious Pursuit",
+    "points": 2,
+    "level": 7,
+    "group": "Bestial only",
+    "text": "When a creature within 30 feet moves away, use a Reaction to move up to half Speed towards it.",
+    "form": "bestial"
+   },
+   {
+    "id": "bloodlust",
+    "name": "Bloodlust",
+    "points": 3,
+    "level": 11,
+    "group": "Bestial only",
+    "text": "Once per turn when the eidolon reduces a hostile creature to 0 HP, it can immediately make an additional natural weapon attack.",
+    "form": "bestial"
+   },
+   {
+    "id": "crushing-coils",
+    "name": "Crushing Coils",
+    "points": 2,
+    "level": 5,
+    "group": "Serpentine only",
+    "text": "A creature Grappled by the eidolon takes 1d8 Bludgeoning damage at the start of each of its turns.",
+    "form": "serpentine"
+   },
+   {
+    "id": "shed-skin",
+    "name": "Shed Skin",
+    "points": 2,
+    "level": 7,
+    "group": "Serpentine only",
+    "text": "As a Bonus Action, end the Grappled condition on the eidolon or escape a nonmagical restraint. Once per Short Rest.",
+    "form": "serpentine",
+    "uses": {
+     "max": 1,
+     "reset": "short"
+    }
+   },
+   {
+    "id": "overwhelming-constriction",
+    "name": "Overwhelming Constriction",
+    "points": 3,
+    "level": 11,
+    "group": "Serpentine only",
+    "text": "Creatures have Disadvantage on checks to escape the eidolon's Grapples.",
+    "form": "serpentine"
+   },
+   {
+    "id": "eagle-eye",
+    "name": "Eagle Eye",
+    "points": 1,
+    "level": 3,
+    "group": "Winged only",
+    "text": "Gain Advantage on sight-based Perception checks. In clear conditions, distinguish fine details up to 1 mile away.",
+    "form": "winged"
+   },
+   {
+    "id": "diving-strike",
+    "name": "Diving Strike",
+    "points": 2,
+    "level": 5,
+    "group": "Winged only",
+    "text": "Once per turn after descending at least 20 feet towards a target, a melee hit against it deals an extra 1d8 damage.",
+    "form": "winged"
+   },
+   {
+    "id": "wind-buffet",
+    "name": "Wind Buffet",
+    "points": 2,
+    "level": 7,
+    "group": "Winged only",
+    "text": "On command, use an action to force chosen creatures within 10 feet to make a Strength save. On a failure, push them 15 feet away. PB uses per Long Rest.",
+    "form": "winged",
+    "uses": {
+     "max": "prof",
+     "reset": "long"
+    }
+   },
+   {
+    "id": "alien-anatomy",
+    "name": "Alien Anatomy",
+    "points": 1,
+    "level": 3,
+    "group": "Aberrant only",
+    "text": "Gain Advantage on saving throws against being Stunned or Paralysed.",
+    "form": "aberrant"
+   },
+   {
+    "id": "thought-sense",
+    "name": "Thought Sense",
+    "points": 2,
+    "level": 5,
+    "group": "Aberrant only",
+    "text": "Sense the presence of creatures with Intelligence 4 or higher within 30 feet without learning their exact location or identity.",
+    "form": "aberrant"
+   },
+   {
+    "id": "disturbing-visage",
+    "name": "Disturbing Visage",
+    "points": 2,
+    "level": 7,
+    "group": "Aberrant only",
+    "text": "On a hit, force the target to make a Wisdom save or be Frightened of the eidolon until the end of the target's next turn. PB uses per Long Rest.",
+    "form": "aberrant",
+    "uses": {
+     "max": "prof",
+     "reset": "long"
+    }
+   },
+   {
+    "id": "spatial-distortion",
+    "name": "Spatial Distortion",
+    "points": 3,
+    "level": 11,
+    "group": "Aberrant only",
+    "text": "When hit by an attack, use a Reaction to teleport up to 30 feet to a visible unoccupied space, causing the attack to miss. Once per Short Rest.",
+    "form": "aberrant",
+    "uses": {
+     "max": 1,
+     "reset": "short"
+    }
+   },
+   {
+    "id": "weapon-mastery",
+    "name": "Weapon Mastery",
+    "points": 2,
+    "level": 5,
+    "group": "Humanoid only",
+    "text": "Humanoid only. Choose one weapon type the eidolon is proficient with. It can use that type's mastery property. You can change the type after a Long Rest. Nick still requires Dual Wielder.",
+    "form": "humanoid",
+    "choose": {
+     "label": "Weapon",
+     "kind": "list",
+     "from": [
+      "Club",
+      "Dagger",
+      "Greatclub",
+      "Handaxe",
+      "Javelin",
+      "Light Hammer",
+      "Mace",
+      "Quarterstaff",
+      "Sickle",
+      "Spear",
+      "Dart",
+      "Light Crossbow",
+      "Shortbow",
+      "Sling",
+      "Battleaxe",
+      "Flail",
+      "Glaive",
+      "Greataxe",
+      "Greatsword",
+      "Halberd",
+      "Lance",
+      "Longsword",
+      "Maul",
+      "Morningstar",
+      "Pike",
+      "Rapier",
+      "Scimitar",
+      "Shortsword",
+      "Trident",
+      "Warhammer",
+      "War Pick",
+      "Whip",
+      "Hand Crossbow",
+      "Heavy Crossbow",
+      "Longbow"
+     ]
+    }
+   },
+   {
+    "id": "dual-wielder",
+    "name": "Dual Wielder",
+    "points": 2,
+    "level": 5,
+    "group": "Humanoid only",
+    "text": "Humanoid only. After attacking with a Light weapon as part of the Attack action, the eidolon can use its own Bonus Action for one extra attack with a different Light weapon. Omit your Charisma modifier from that attack's damage unless negative. Nick moves this attack into the Attack action and never grants another.",
+    "form": "humanoid",
+    "choose": {
+     "label": "Second Light weapon",
+     "kind": "list",
+     "from": [
+      "Club",
+      "Dagger",
+      "Handaxe",
+      "Light Hammer",
+      "Sickle",
+      "Scimitar",
+      "Shortsword",
+      "Hand Crossbow"
+     ]
+    },
+    "effects": {
+     "offhand": true
+    }
+   },
+   {
+    "id": "shield-bash",
+    "name": "Shield Bash",
+    "points": 2,
+    "level": 5,
+    "group": "Humanoid only",
+    "text": "Once per turn while wielding a Shield, after hitting a creature up to one size larger with a melee weapon, force a Strength save. On a failure, push it 5 feet or knock it Prone, your choice.",
+    "form": "humanoid"
+   },
+   {
+    "id": "soulbound-weapon",
+    "name": "Soulbound Weapon",
+    "points": 2,
+    "level": 5,
+    "group": "Humanoid only",
+    "text": "A thrown weapon immediately returns to the eidolon's hand after its attack resolves. As a Bonus Action, recall a dropped or disarmed weapon it had equipped within 60 feet to its hand.",
+    "form": "humanoid"
+   },
+   {
+    "id": "spectral-arsenal",
+    "name": "Spectral Arsenal",
+    "points": 2,
+    "level": 7,
+    "group": "Humanoid only",
+    "text": "As a Bonus Action, change the manifested weapon and Shield configuration to another permitted choice. The previous manifested equipment disappears.",
+    "form": "humanoid"
+   }
+  ],
+  "bonds": {
+   "bond-of-the-bulwark": {
+    "hpPerLevel": 2,
+    "saves": [
+     "con"
+    ],
+    "given": [
+     "guardian-reflex"
+    ],
+    "replace": [
+     "Aegis Form"
+    ],
+    "traits": [
+     {
+      "name": "Challenge",
+      "kind": "trait",
+      "text": "When your eidolon hits a creature with a natural weapon attack, that creature has Disadvantage on attack rolls against any target other than the eidolon until the start of your next turn. The effect ends early if the eidolon is banished."
+     },
+     {
+      "name": "Deflect",
+      "kind": "reaction",
+      "text": "Before an attack roll is made against a creature within 5 feet of the eidolon, it can impose Disadvantage on that roll."
+     },
+     {
+      "name": "Intercept",
+      "kind": "reaction",
+      "text": "When an attack hits another creature it can see, the eidolon moves up to {range} feet to within 5 feet of that creature and takes the hit instead, whatever its own AC. A Critical Hit stays critical. It takes all the damage and effects, with its own saves and Resistances. This happens after the hit is confirmed and before damage. {provoke}",
+      "byLevel": [
+       [
+        3,
+        {
+         "range": "5",
+         "provoke": "The movement can provoke Opportunity Attacks."
+        }
+       ],
+       [
+        7,
+        {
+         "range": "10",
+         "provoke": "The movement can provoke Opportunity Attacks."
+        }
+       ],
+       [
+        11,
+        {
+         "range": "10",
+         "provoke": "The movement provokes no Opportunity Attacks."
+        }
+       ],
+       [
+        15,
+        {
+         "range": "15",
+         "provoke": "The movement provokes no Opportunity Attacks."
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "bond-of-the-talon": {},
+   "bond-of-the-ward": {
+    "uses": [
+     {
+      "name": "Soul Tether",
+      "level": 7,
+      "max": "prof",
+      "reset": "long"
+     },
+     {
+      "name": "Called Back",
+      "level": 15,
+      "max": 1,
+      "reset": "short"
+     }
+    ]
+   },
+   "bond-of-the-snare": {
+    "given": [
+     "grasping-limbs"
+    ],
+    "showGiven": true,
+    "uses": [
+     {
+      "name": "Snarl of Thorns",
+      "level": 7,
+      "max": "prof",
+      "reset": "long"
+     },
+     {
+      "name": "Binding Gaze",
+      "level": 11,
+      "max": 1,
+      "reset": "short"
+     },
+     {
+      "name": "Tactical Retrieval",
+      "level": 15,
+      "max": "prof",
+      "reset": "long",
+      "feature": "Nothing Escapes"
+     }
+    ]
+   },
+   "bond-of-the-courser": {
+    "size": "Large",
+    "riddenAttacks": true,
+    "uses": [
+     {
+      "name": "Mutual Defence",
+      "level": 15,
+      "max": "prof",
+      "reset": "long",
+      "feature": "Rider of the Outer Roads"
+     },
+     {
+      "name": "Dimensional Charge",
+      "level": 15,
+      "max": 1,
+      "reset": "long",
+      "feature": "Rider of the Outer Roads"
+     }
+    ]
+   }
+  },
+  "weapons": [
+   {
+    "name": "Club",
+    "dice": "1d4",
+    "type": "bludgeoning",
+    "range": "5 ft.",
+    "props": "Light",
+    "mastery": "Slow"
+   },
+   {
+    "name": "Dagger",
+    "dice": "1d4",
+    "type": "piercing",
+    "range": "5 ft. · thrown 20/60 ft.",
+    "props": "Finesse, Light, Thrown",
+    "mastery": "Nick"
+   },
+   {
+    "name": "Greatclub",
+    "dice": "1d8",
+    "type": "bludgeoning",
+    "range": "5 ft.",
+    "props": "Two-Handed",
+    "mastery": "Push"
+   },
+   {
+    "name": "Handaxe",
+    "dice": "1d6",
+    "type": "slashing",
+    "range": "5 ft. · thrown 20/60 ft.",
+    "props": "Light, Thrown",
+    "mastery": "Vex"
+   },
+   {
+    "name": "Javelin",
+    "dice": "1d6",
+    "type": "piercing",
+    "range": "5 ft. · thrown 30/120 ft.",
+    "props": "Thrown",
+    "mastery": "Slow"
+   },
+   {
+    "name": "Light Hammer",
+    "dice": "1d4",
+    "type": "bludgeoning",
+    "range": "5 ft. · thrown 20/60 ft.",
+    "props": "Light, Thrown",
+    "mastery": "Nick"
+   },
+   {
+    "name": "Mace",
+    "dice": "1d6",
+    "type": "bludgeoning",
+    "range": "5 ft.",
+    "mastery": "Sap"
+   },
+   {
+    "name": "Quarterstaff",
+    "dice": "1d6",
+    "type": "bludgeoning",
+    "range": "5 ft.",
+    "props": "Versatile",
+    "mastery": "Topple"
+   },
+   {
+    "name": "Sickle",
+    "dice": "1d4",
+    "type": "slashing",
+    "range": "5 ft.",
+    "props": "Light",
+    "mastery": "Nick"
+   },
+   {
+    "name": "Spear",
+    "dice": "1d6",
+    "type": "piercing",
+    "range": "5 ft. · thrown 20/60 ft.",
+    "props": "Thrown, Versatile",
+    "mastery": "Sap"
+   },
+   {
+    "name": "Dart",
+    "dice": "1d4",
+    "type": "piercing",
+    "range": "20/60 ft.",
+    "props": "Finesse, Thrown",
+    "mastery": "Vex"
+   },
+   {
+    "name": "Light Crossbow",
+    "dice": "1d8",
+    "type": "piercing",
+    "range": "80/320 ft.",
+    "props": "Ammunition, Loading, Two-Handed",
+    "mastery": "Slow"
+   },
+   {
+    "name": "Shortbow",
+    "dice": "1d6",
+    "type": "piercing",
+    "range": "80/320 ft.",
+    "props": "Ammunition, Two-Handed",
+    "mastery": "Vex"
+   },
+   {
+    "name": "Sling",
+    "dice": "1d4",
+    "type": "bludgeoning",
+    "range": "30/120 ft.",
+    "props": "Ammunition",
+    "mastery": "Slow"
+   },
+   {
+    "name": "Battleaxe",
+    "dice": "1d8",
+    "type": "slashing",
+    "range": "5 ft.",
+    "props": "Versatile",
+    "mastery": "Topple"
+   },
+   {
+    "name": "Flail",
+    "dice": "1d8",
+    "type": "bludgeoning",
+    "range": "5 ft.",
+    "mastery": "Sap"
+   },
+   {
+    "name": "Glaive",
+    "dice": "1d10",
+    "type": "slashing",
+    "range": "10 ft.",
+    "props": "Heavy, Reach, Two-Handed",
+    "mastery": "Graze"
+   },
+   {
+    "name": "Greataxe",
+    "dice": "1d12",
+    "type": "slashing",
+    "range": "5 ft.",
+    "props": "Heavy, Two-Handed",
+    "mastery": "Cleave"
+   },
+   {
+    "name": "Greatsword",
+    "dice": "2d6",
+    "type": "slashing",
+    "range": "5 ft.",
+    "props": "Heavy, Two-Handed",
+    "mastery": "Graze"
+   },
+   {
+    "name": "Halberd",
+    "dice": "1d10",
+    "type": "slashing",
+    "range": "10 ft.",
+    "props": "Heavy, Reach, Two-Handed",
+    "mastery": "Cleave"
+   },
+   {
+    "name": "Lance",
+    "dice": "1d10",
+    "type": "piercing",
+    "range": "10 ft.",
+    "props": "Heavy, Reach, Two-Handed (unless mounted)",
+    "mastery": "Topple"
+   },
+   {
+    "name": "Longsword",
+    "dice": "1d8",
+    "type": "slashing",
+    "range": "5 ft.",
+    "props": "Versatile",
+    "mastery": "Sap"
+   },
+   {
+    "name": "Maul",
+    "dice": "2d6",
+    "type": "bludgeoning",
+    "range": "5 ft.",
+    "props": "Heavy, Two-Handed",
+    "mastery": "Topple"
+   },
+   {
+    "name": "Morningstar",
+    "dice": "1d8",
+    "type": "piercing",
+    "range": "5 ft.",
+    "mastery": "Sap"
+   },
+   {
+    "name": "Pike",
+    "dice": "1d10",
+    "type": "piercing",
+    "range": "10 ft.",
+    "props": "Heavy, Reach, Two-Handed",
+    "mastery": "Push"
+   },
+   {
+    "name": "Rapier",
+    "dice": "1d8",
+    "type": "piercing",
+    "range": "5 ft.",
+    "props": "Finesse",
+    "mastery": "Vex"
+   },
+   {
+    "name": "Scimitar",
+    "dice": "1d6",
+    "type": "slashing",
+    "range": "5 ft.",
+    "props": "Finesse, Light",
+    "mastery": "Nick"
+   },
+   {
+    "name": "Shortsword",
+    "dice": "1d6",
+    "type": "piercing",
+    "range": "5 ft.",
+    "props": "Finesse, Light",
+    "mastery": "Vex"
+   },
+   {
+    "name": "Trident",
+    "dice": "1d8",
+    "type": "piercing",
+    "range": "5 ft. · thrown 20/60 ft.",
+    "props": "Thrown, Versatile",
+    "mastery": "Topple"
+   },
+   {
+    "name": "Warhammer",
+    "dice": "1d8",
+    "type": "bludgeoning",
+    "range": "5 ft.",
+    "props": "Versatile",
+    "mastery": "Push"
+   },
+   {
+    "name": "War Pick",
+    "dice": "1d8",
+    "type": "piercing",
+    "range": "5 ft.",
+    "props": "Versatile",
+    "mastery": "Sap"
+   },
+   {
+    "name": "Whip",
+    "dice": "1d4",
+    "type": "slashing",
+    "range": "10 ft.",
+    "props": "Finesse, Reach",
+    "mastery": "Slow"
+   },
+   {
+    "name": "Hand Crossbow",
+    "dice": "1d6",
+    "type": "piercing",
+    "range": "30/120 ft.",
+    "props": "Ammunition, Light, Loading",
+    "mastery": "Vex"
+   },
+   {
+    "name": "Heavy Crossbow",
+    "dice": "1d10",
+    "type": "piercing",
+    "range": "100/400 ft.",
+    "props": "Ammunition, Heavy, Loading, Two-Handed",
+    "mastery": "Push"
+   },
+   {
+    "name": "Longbow",
+    "dice": "1d8",
+    "type": "piercing",
+    "range": "150/600 ft.",
+    "props": "Ammunition, Heavy, Two-Handed",
+    "mastery": "Slow"
+   }
+  ]
+ }
+}

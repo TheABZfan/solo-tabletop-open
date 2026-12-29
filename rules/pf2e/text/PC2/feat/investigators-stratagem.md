@@ -1,0 +1,9 @@
+# Investigator’s Stratagem
+
+**Feat 4**  
+Traits: archetype  
+Source: PC2 p. 179-179
+
+Prerequisites Investigator Dedication
+
+You play out battles in your head, allowing you to strike when the time is right. You gain the Devise a Stratagem action (page 103); however, when you substitute its result for your attack roll, you can’t use your Intelligence modifier in place of your Strength or Dexterity modifier. You also can’t use your Intelligence modifier on other rolls from abilities that expand Devise a Stratagem, such as the Athletic Strategist feat.

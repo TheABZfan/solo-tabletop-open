@@ -1,0 +1,48 @@
+{
+ "schemaVersion": 1,
+ "id": "bond-of-the-ward",
+ "name": "Bond of the Ward",
+ "kind": "subclass",
+ "parent": "summoner",
+ "source": "The Summoner, playtest 3 (CC BY 4.0)",
+ "fullText": true,
+ "summary": "Support bond: It learned your friends' names before it learned yours. L3 Mending Aura, L7 Soul Tether, L11 Aura of the Beyond, L15 Called Back, L20 The Divine Vessel (the level 20 form while Avatar of the Beyond is active).",
+ "levels": {
+  "3": [
+   {
+    "name": "Mending Aura",
+    "text": "When you spend Bond Dice as a Bonus Action to restore Hit Points, divide the total rolled as healing among your eidolon and any willing creatures within 10 feet of it, including yourself.\n\nApply your Charisma bonus once per expenditure. If your eidolon receives healing, you can add your full Charisma modifier to its share. Alternatively, add half your Charisma modifier (round up) to the share of one other recipient, which can be you.\n\nYour eidolon can take the Help action without a command.",
+    "page": "SUM lines 582-589"
+   }
+  ],
+  "7": [
+   {
+    "name": "Soul Tether",
+    "text": "As a Bonus Action, link your eidolon to yourself or one other willing creature within 30 feet of it for 10 minutes. You can use this feature a number of times equal to your Proficiency Bonus, regaining all expended uses when you finish a Long Rest.\n\n**Within 30 feet.** The linked creature has Resistance to all damage. Whenever it takes damage, your eidolon takes an equal amount based on the damage the creature actually took. Nothing can reduce, prevent or redirect this transferred damage. Shield of the Bond can still reduce damage dealt directly to the eidolon, even by the same effect.\n\n**Beyond 30 feet.** Both Resistance and damage transfer are suspended. They resume automatically when the two are within 30 feet of each other again. The duration continues to run.\n\n**Ending the link.** The link ends immediately if the two are more than 60 feet apart, either drops to 0 Hit Points, the eidolon is banished or you establish another link.",
+    "page": "SUM lines 590-599"
+   }
+  ],
+  "11": [
+   {
+    "name": "Aura of the Beyond",
+    "text": "When you or another ally within 10 feet of your eidolon fails a saving throw, your eidolon can use its Reaction to add 1d6 to the result, potentially turning the failure into a success.\n\nYou and your allies have Advantage on Death Saving Throws while within 10 feet of your eidolon.",
+    "page": "SUM lines 600-605"
+   }
+  ],
+  "15": [
+   {
+    "name": "Called Back",
+    "text": "When a creature within 30 feet of your eidolon drops to 0 hit points, you can use your reaction to expend three Bond Dice. That creature instead drops to a number of hit points equal to the total rolled + your Charisma modifier. Once you use this feature, you can't use it again until you finish a short or long rest.",
+    "page": "SUM lines 606-609"
+   }
+  ],
+  "20": [
+   {
+    "name": "The Divine Vessel",
+    "text": "*Your eidolon dissolves into threads of golden light. With each beat of your heart, the threads reach out to stitch the wounds of those beside you.*\n\nWhile Avatar of the Beyond is active, you gain the following benefits.\n\n**Aura of Renewal.** At the start of each of your turns, choose up to a number of creatures equal to your Charisma modifier in a 30-foot Emanation originating from you. You can include yourself. Each chosen creature with at least 1 Hit Point regains 1d8 + your Charisma modifier Hit Points.\n\n**Boundless Compassion.** Whenever you spend Bond Dice to restore Hit Points, use the maximum value of each die. You can divide the healing among creatures within 30 feet of you, including yourself.\n\n**Death Denied.** When another creature within 30 feet of you would drop to 0 Hit Points without being killed outright, you can use your Reaction to have it drop to 1 Hit Point instead. It then regains 4d8 + your Charisma modifier Hit Points. During this transformation, you can use this benefit a number of times equal to your Charisma modifier.\n\n**Sanctuary of Souls.** Aura of the Beyond extends to 30 feet. During fusion, you and your allies in the aura can add 1d6 to saving throws without using a Reaction. This replaces the aura's usual intervention. Creatures of your choice within the aura have Advantage on Death Saving Throws.\n\n**Soul Tether during fusion.** You can't link to yourself. A link between you and your eidolon ends when you fuse. A link to another creature continues under its normal rules, with you taking the transferred damage in your eidolon's place. Nothing can reduce, prevent or redirect this damage, including Shield of the Bond.",
+    "page": "SUM lines 610-625"
+   }
+  ]
+ },
+ "notes": "Revised Summoner (playtest draft 3), full text. Bond of the Ward: SUM lines 578-625."
+}
