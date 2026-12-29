@@ -4,4 +4,4 @@ protected your PC"), because the installer isn't signed: choose **More info**, t
 You also need Claude Code or Codex, signed in to your own plan: they are the Game Master. The
 [setup guide](https://github.com/{{REPO}}/blob/main/docs/SETUP.md) goes through it step by step.
 
-**The recorded music** is a separate download, about 1 GB. Without it the app plays its own simpler music.
+**The recorded music** is a separate download, `Solo-Tabletop-Music.zip`, about 1 GB. Without it the app plays its own simpler music.

@@ -31,8 +31,9 @@ wishes down. Start a **New session** when the memory gauge fills up; the GM hand
 
 ## 4. If you want them
 
-- **Recorded music** (about 1 GB, 346 tracks played by recorded instruments). Download the music zips from the Releases page
-  and unpack them into `Documents\Solo Tabletop\Music`, so that `music.json` is right inside that folder. Start the app again.
+- **Recorded music** (about 1 GB, 346 tracks played by recorded instruments). Download
+  `Solo-Tabletop-Music.zip` from the Releases page and unpack it into `Documents\Solo Tabletop`, so that
+  `Documents\Solo Tabletop\Music\music.json` exists. Start the app again.
   Without it, the app plays simpler music of its own.
 - **The narrator's voice.** Turn it on in the Sound panel. The first time, it downloads the voice (about 330 MB). It runs on your own computer.
 - **Your own rules books.** The free rules are built in. The app can read a library of your own instead: `rules/README.md` says how.
