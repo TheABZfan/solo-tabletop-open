@@ -197,10 +197,10 @@ describe('dice', () => {
     expect((await swing()).formula).toMatch(/^2d20kh1/)
     await step({ type: 'roll', formula: '1d20+4', mode: 'disadvantage', attacker: 'mira', target: 'bandit-1' })
     expect(lastRoll().formula).toBe('1d20+4')
-    // A bow gets nothing from it.
+    // A bow gets nothing from it, only the disadvantage of a foe right beside him.
     await playerEffect(table, 'hero', 'longbow', 'bandit-1')
     await playerSheetAction(table, 'hero', { type: 'roll', what: { kind: 'attack', id: 'longbow' } })
-    expect(lastRoll().formula).not.toMatch(/2d20/)
+    expect(lastRoll().formula).toMatch(/^2d20kl1/)
     dropPendingAim('hero')
     // Mira is flanked herself, or down: no help.
     await put('bandit-2', 'M6')

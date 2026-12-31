@@ -14,7 +14,7 @@ import type { Join } from '../shared/stage'
 import {
   counted, countedStatus, critExtras, critFrom, floors, grazes, ignoresResistance, incrementOf, leaning, masteryOn, offGuardTo, penaltyStep, rangePenalty, rememberStrike, rerollsOnes, ridesAlong,
   savage, sensesPast, sneaks, strikeMods, statusOn } from './attackSkills'
-import { knows, pastCover, shootsFar, shootsUpClose, shotKind, type Shot } from './coverSkills'
+import { MELEE_SPELL, knows, pastCover, shootsFar, shootsUpClose, shotKind, type Shot } from './coverSkills'
 import { defencesOf } from './defences'
 import { effectStep, type EffectPlay } from './effectsRun'
 import { flankingWith, withFlanking } from './flanking'
@@ -288,6 +288,16 @@ export interface Circumstances {
 /** What an attack is made with, as far as the roll goes. */
 export type Bearing = Omit<Weapon, 'bonus' | 'parts'> & { kind?: Shot['kind'] }
 
+/** 5e: the foes within 5 ft of a shooter that spoil its aim: up, able to act, and seeing it (not through a wall). */
+export function closeFoes(t: Table, by: Token): Token[] {
+  const unseen = by.hidden || has(conditionsOf(t, by), 'invisible')
+  return (t.scene?.tokens ?? []).filter((x) => {
+    if (x.id === by.id || x.hidden || x.kind === 'object' || party(t, x) === party(t, by) || !alert(t, x) || has(conditionsOf(t, x), 'blinded')) return false
+    const line = sightLine(t, tokenSpot(x), tokenSpot(by))
+    return line.feet <= 5 && line.cover !== 'total' && !line.unseen && (!unseen || sensesPast(t, x, line.feet, 'invisible'))
+  })
+}
+
 /** Everything about where they stand and how they are that bears on the roll. Refuses what can't be done from here. */
 export function circumstances(t: Table, p: { by: Token; target: Token; weapon: Bearing }, a: Pick<AttackInput, 'mode'>, line: SightLine | null, ranged: boolean, feet: number): Circumstances {
   const { by, target, weapon } = p
@@ -333,8 +343,8 @@ export function circumstances(t: Table, p: { by: Token; target: Token; weapon: B
   if (ranged) {
     const shot: Shot = { ...shotOf(weapon, ranged), kind }
     if (r.far && feet > r.far && !shootsFar(t, weapon.sheet, shot)) bad.push('long range')
-    const near = (t.scene?.tokens ?? []).find((x) => x.id !== by.id && party(t, x) !== party(t, by) && (t.tokenState(x).hp?.current ?? 1) > 0 && !has(conditionsOf(t, x), 'blinded', 'paralyzed', 'petrified', 'stunned', 'unconscious', 'incapacitated') && !x.hidden && sightLine(t, tokenSpot(by), tokenSpot(x)).feet <= 5 && x.kind !== 'object')
-    if (near && !shootsUpClose(t, weapon.sheet, shot)) bad.push(`${near.name} is right beside ${by.name}`)
+    const near = shootsUpClose(t, weapon.sheet, shot) ? undefined : closeFoes(t, by)[0]
+    if (near) bad.push(`${near.name} is right beside ${by.name}`)
   }
   if (good.length) notes.push(`advantage: ${good.join(', ')}`)
   if (bad.length) notes.push(`disadvantage: ${bad.join(', ')}`)
@@ -667,6 +677,27 @@ export function playerMods(t: Table, sheet: Sheet, item: string, by: Token | und
   }
   const c = circumstances(t, { by, target, weapon: w }, {}, line, goesFar(t, by, w, line.feet).ranged, line.feet)
   return { mod: `${plus(map.penalty)}${plus(c.mod)}`, notes: [map.note, ...c.notes].filter(Boolean) }
+}
+
+/**
+ * 5e: the player's ranged attack with a foe right beside them has disadvantage, whomever they shoot at; it cancels an advantage.
+ * Only a foe they can see counts, so that the roll never gives away one they can't. `cancelled`: the two have met already.
+ */
+export function withCloseFoe(t: Table, formula: string, sheet: Sheet, item: string, by: Token | undefined, target: Token | undefined, cancelled = false): { formula: string; note: string; cancelled: boolean } {
+  const none = { formula, note: '', cancelled }
+  const f = formula.replace(/\s+/g, '')
+  const w = playerBearing(sheet, item)
+  if (cancelled || t.family() === 'pf2e' || !w || !by || !/^1?d20\b|^2d20k[hl]1\b/i.test(f)) return none
+  const kind = w.kind ?? shotKind(sheet, w.action)
+  if (kind === 'spell' && MELEE_SPELL.test(w.name)) return none
+  // Without a target on the map nobody knows whether a dagger was thrown: it counts as swung.
+  const ranged = target ? goesFar(t, by, w, sightLine(t, tokenSpot(by), tokenSpot(target)).feet).ranged : w.ranged && !w.swings
+  if (!ranged || shootsUpClose(t, sheet, { ...shotOf(w, ranged), kind })) return none
+  const near = closeFoes(t, by).find((x) => t.canSee(x))
+  if (!near) return none
+  const why = `${near.name} is right beside ${by.name}`
+  if (/^2d20kh1/i.test(f)) return { formula: f.replace(/^2d20kh1/i, '1d20'), note: `${why}, which cancels the advantage`, cancelled: true }
+  return { formula: /^2d20kl1/i.test(f) ? formula : withMode(f, 'disadvantage'), note: `${why}, with disadvantage`, cancelled: false }
 }
 
 export function rememberHit(t: Table, sheetId: string, hit: Omit<Landed, 'at'> | null): void {

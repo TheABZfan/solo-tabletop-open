@@ -23,7 +23,7 @@ import { withFlanking } from './flanking'
 import { withChallenge } from './challenged'
 import { luckyRoll, plus, stageRoll } from './stageDice'
 import { critExtras, critFrom, floors, ignoresResistance, rerollsOnes, ridesAlong, saveSkill } from './attackSkills'
-import { pastCover, type Shot } from './coverSkills'
+import { MELEE_SPELL, pastCover, type Shot } from './coverSkills'
 import { acAgainst, attackPenalty, circumstances, countAttack, flatCheck, guards, stopText, type Circumstances } from './tableAttack'
 import { faceMe, turnedNote } from './faceMe'
 import { HeldError, ask, boons, conditionsOf, critParts, firstTime, getsPast, has, playersOwn, flavour, keepAnswer, land, lasting, playersPc, party, pick as at, rollDamage, rollSave, saveBonusQuestion, saveName, saveQuestions, saveShare, targetQuestions } from './tableDamage'
@@ -438,9 +438,6 @@ function outOfBlast(t: Table, e: SpellEntry, a: CastSpellInput, caster: Token): 
   })
   if (bits.length && firstTime(t, `blast:${e.id}:${from.cell}:${bits.join()}`)) throw new HeldError(`${e.name} at ${a.at} doesn't reach everyone named: ${bits.join('; ')}. Leave them out or pick another square, or send it again as it is if it really gets there.`)
 }
-
-/** Melee spell attacks, for a caster without a sheet that says so. */
-const MELEE_SPELL = /^(shocking grasp|chill touch|inflict wounds|vampiric touch|thorn whip|flame blade|spiritual weapon|contagion|primal savagery|harm|gouging claw|tangle vine|steel wind strike|arcane hand|blade of disaster)/i
 
 /** The attack roll (or skill check) for one target. Returns hit or miss, and whether it was a critical hit. */
 async function attackFor(c: CastCtx, target: Token, i: number): Promise<{ hit: boolean; crit: boolean }> {

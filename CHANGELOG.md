@@ -26,6 +26,8 @@ sheet has that feat by name. The app holds the feat's name and what it does to t
   ranges, Pack Tactics, Sneak Attack, Great Weapon Fighting, weapon masteries, Evasion. In 2e: agile, sweep, forceful, volley, deadly,
   the hunter's edges, Gang Up.
 - In 2e your own aimed attacks now carry the multiple attack penalty and your conditions.
+- In 5e, your own ranged attacks get disadvantage by themselves when a foe is right beside you (*own book*: Sharpshooter, Crossbow
+  Expert and Spell Sniper lift it).
 - Feats that let you shoot past cover are counted, for you and for companions (*own book*: Sharpshooter, Spell Sniper).
 - Feats that change opportunity attacks are counted, for both sides (*own book*: Polearm Master, Sentinel, Speedy and others).
 - Heavy Armor Master, Piercer, Elemental Adept and similar feats are counted in damage (*own book*).

@@ -10,7 +10,8 @@ import { changeHouseRules } from '../../src/main/houseRules'
 import { acAgainst, attackPenalty, playerDamageRolled, playerMods, playerParts, rememberHit } from '../../src/main/tableAttack'
 import { sightReport, tokenSpot } from '../../src/main/tableCover'
 import { coverOnSave, newFight } from '../../src/main/tableDamage'
-import { playerAttackRolled, playerEffect } from '../../src/main/tablePlayer'
+import { playerSheetAction } from '../../src/main/sheetActions'
+import { dropPendingAim, playerAttackRolled, playerEffect } from '../../src/main/tablePlayer'
 import { checkStep, isMultiStep, runMultiStep, runStep, type Step } from '../../src/main/steps'
 import { cleanDefences, critTraits, parseDamage, parseDefences, settle, type DicePart } from '../../src/shared/defences'
 import type { Token } from '../../src/shared/scene'
@@ -183,6 +184,55 @@ describe('an attack step in 5e', () => {
       await playerAttackRolled(table, 'hero', { item: 'longbow', total: 13, nat: 8 })
       expect(undelivered()).toMatch(says)
     }
+  })
+
+  it('a foe right beside the player spoils his own shot, unless it cannot, or his feats say otherwise', async () => {
+    await put('bandit-1', { cell: 'D11', hidden: false, conditions: [] })
+    await put('bandit-2', { cell: 'K10', hidden: false, conditions: [] })
+    for (const [id, cell] of [['captain', 'B2'], ['ogre', 'T3'], ['barkeep', 'C2'], ['mira', 'M13'], ['hero', 'K11']]) await put(id, { cell })
+    const shoot = async (o: { item?: string; mode?: 'advantage' | 'disadvantage'; feat?: [string, string]; at?: string | null } = {}): Promise<{ formula: string; reason?: string }> => {
+      const { item = 'bow', mode, feat, at = 'bandit-1' } = o
+      await table.sheets.update('hero', (x) => ({ ...x, conditions: [], features: feat ? [{ id: 'f', name: feat[0], text: feat[1] }] : [], actions: [
+        { id: 'bow', name: 'Longbow', kind: 'ranged', attack: 5, damage: '1d8', damageType: 'piercing', range: '150/600 ft.' },
+        { id: 'xbow', name: 'Hand Crossbow', kind: 'ranged', attack: 5, damage: '1d6', damageType: 'piercing', range: '30/120 ft.' },
+        { id: 'dagger', name: 'Dagger', attack: 5, damage: '1d4', damageType: 'piercing', range: '20/60 ft.', notes: 'Finesse, light, thrown' },
+        { id: 'bolt', name: 'Fire Bolt', kind: 'spell', attack: 5, damage: '1d10', damageType: 'fire', range: '120 ft.', effect: 'arrow' },
+        { id: 'whip', name: 'Thorn Whip', kind: 'spell', attack: 5, damage: '1d6', damageType: 'piercing', range: '30 ft.', effect: 'arrow' }
+      ] }) as unknown as typeof x)
+      dropPendingAim('hero')
+      if (at) expect(await playerEffect(table, 'hero', item, at)).toBe('pending')
+      const r = await playerSheetAction(table, 'hero', { type: 'roll', what: { kind: 'attack', id: item }, ...(mode ? { mode } : {}) })
+      expect(r).toEqual({ ok: true })
+      return table.view().rolls.at(-1)!
+    }
+    const beside = await shoot()
+    expect(beside.formula).toBe('2d20kl1+5')
+    expect(beside.reason).toMatch(/Bandit 2 is right beside .*, with disadvantage/)
+    const text = 'Being within 5 feet of an enemy doesn’t impose Disadvantage on your ranged attack rolls.'
+    const cases: [string, Parameters<typeof shoot>[0], string][] = [
+      ['advantage cancels', { mode: 'advantage' }, '1d20+5'],
+      ['chosen as well', { mode: 'disadvantage' }, '2d20kl1+5'],
+      ['at the foe beside him', { at: 'bandit-2' }, '2d20kl1+5'],
+      ['not aimed', { at: null }, '2d20kl1+5'],
+      ['a spell', { item: 'bolt' }, '2d20kl1+5'],
+      ['a melee spell', { item: 'whip' }, '1d20+5'],
+      ['a dagger thrown', { item: 'dagger' }, '2d20kl1+5'],
+      ['a dagger in the hand', { item: 'dagger', at: 'bandit-2' }, '1d20+5'],
+      ['Sharpshooter', { feat: ['Sharpshooter', ''] }, '1d20+5'],
+      ['Sharpshooter, a spell', { item: 'bolt', feat: ['Sharpshooter', ''] }, '2d20kl1+5'],
+      ['Spell Sniper', { item: 'bolt', feat: ['Spell Sniper', ''] }, '1d20+5'],
+      ['Crossbow Expert', { item: 'xbow', feat: ['Crossbow Expert', ''] }, '1d20+5'],
+      ['Crossbow Expert, a bow', { feat: ['Crossbow Expert', text] }, '2d20kl1+5'],
+      ['in words', { feat: ['Steady Hands', text] }, '1d20+5']
+    ]
+    for (const [name, o, formula] of cases) expect.soft((await shoot(o)).formula, name).toBe(formula)
+    // Who can't act or see, stands off, is no foe, or that the player doesn't know of.
+    const foes: [string, Partial<Token>][] = [['stunned', { conditions: ['Stunned'] }], ['blinded', { conditions: ['Blinded'] }], ['ten feet off', { cell: 'K9' }], ['a friend', { side: 'ally' }], ['hidden', { hidden: true }]]
+    for (const [name, x] of foes) {
+      await put('bandit-2', { cell: 'K10', hidden: false, conditions: [], side: 'enemy', ...x })
+      expect.soft((await shoot()).formula, name).toBe('1d20+5')
+    }
+    dropPendingAim('hero')
   })
 
   it('spells and other damage: one roll, half on a save, each by what it resists', async () => {

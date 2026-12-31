@@ -85,6 +85,9 @@ export function shotKind(sheet: Sheet | undefined, a: Pick<Action, 'name' | 'kin
   return e && !e.feature && e.attack && e.attack !== 'weapon' ? 'spell' : 'weapon'
 }
 
+/** Spell attacks made in melee, whatever range the sheet gives them. */
+export const MELEE_SPELL = /^(shocking grasp|chill touch|inflict wounds|vampiric touch|thorn whip|flame blade|spiritual weapon|contagion|primal savagery|harm|gouging claw|tangle vine|steel wind strike|arcane hand|blade of disaster)/i
+
 /** For the GM, beside a report of cover: whose attacks don't mind it. '' when there is nothing to say. */
 export function coverSkillNote(t: Table, tok: Token | null | undefined): string {
   if (!tok) return ''
@@ -94,8 +97,21 @@ export function coverSkillNote(t: Table, tok: Token | null | undefined): string 
   return said.length ? `${tok.name}'s ${[...new Set(said)].join('; ')}: don't add it to the AC.` : ''
 }
 
-/** Sharpshooter, Spell Sniper and Crossbow Expert: a foe right beside the shooter is no disadvantage. */
+/** "Being within 5 feet of an enemy doesn't impose Disadvantage on your attack rolls with ..." (Gunner and its like). */
+const closeByText = (sheet: Sheet | undefined, shot: Shot): boolean =>
+  !!sheet?.features.some((f) =>
+    !/\b(?:sharpshooter|spell sniper|crossbow expert)\b/i.test(f.name) &&
+    (f.text ?? '').replace(/\bft\./gi, 'ft').split(/[.;\n]+/).some((s) => {
+      if (!/\bwithin (?:5|five)[- ](?:feet|ft|foot)\b.*\b(?:doesn['’]t|does not|don['’]t|do not|no|never|without)\b.*\bdisadvantage\b/i.test(s)) return false
+      if (/\bcrossbows?\b/i.test(s)) return /\bcrossbow\b/i.test(shot.name ?? '')
+      if (/\bfirearms?\b/i.test(s)) return /\b(?:pistol|musket|rifle|revolver|shotgun|gun|blunderbuss)\b/i.test(shot.name ?? '')
+      return /\bspells?\b/i.test(s) ? shot.kind === 'spell' || /\bweapons?\b/i.test(s) : shot.kind === 'weapon' || !/\bweapons?\b/i.test(s)
+    })
+  )
+
+/** Sharpshooter, Spell Sniper, Crossbow Expert and whatever says so on the sheet: a foe right beside the shooter is no disadvantage. */
 export function shootsUpClose(t: Table, sheet: Sheet | undefined, shot: Shot): boolean {
+  if (closeByText(sheet, shot)) return true
   const names = coverSkills(t, sheet).map((s) => s.name)
   if (shot.kind === 'spell') return names.includes('Spell Sniper')
   const expert = /\bcrossbow\b/i.test(shot.name ?? '') && !!knows(sheet, /\bcrossbow expert\b/i)
