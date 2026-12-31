@@ -189,7 +189,7 @@ describe('an Eidolon in play', () => {
       return `${r?.formula.replace(/\s/g, '')} ${r?.reason}`
     }
     const swing = (target: string, x = {}): Step => ({ type: 'attack', attacker: 'bandit-1', target, weapon: 'Club', attack_bonus: 3, damage: '1d4 bludgeoning', no_reaction: true, ...x }) as Step
-    const spell = (x = {}): Step => ({ type: 'cast_spell', spell: 'Fire Bolt', caster: 'bandit-1', target: 'hero', attack_bonus: 3, spend: false, ...x }) as Step
+    const spell = (x = {}): Step => ({ type: 'cast_spell', spell: 'Shocking Grasp', caster: 'bandit-1', target: 'hero', attack_bonus: 3, spend: false, ...x }) as Step
     const plain = (target: string, x = {}): Step => ({ type: 'roll', formula: '1d20+3', reason: 'Bite', attacker: 'bandit-1', target, ...x }) as Step
     expect(await roll(swing('hero'))).toMatch(/^1d20\+3 /)
     await table.stage.section(() => addStatus(table, { name: 'Challenged', caster: 'mira', targets: ['bandit-1'], look: 'challenged', until: 'start_of_caster_turn' }))
@@ -250,7 +250,7 @@ describe('an Eidolon in play', () => {
     expect(await rolls(swing('bandit-1'))).toEqual([expect.stringMatching(/^2d20kl1\+3 /)])
     expect(await rolls(swing('bandit-2'))).toEqual(struck)
     await round(2)
-    expect(await rolls({ type: 'cast_spell', spell: 'Fire Bolt', caster: 'bandit-1', target: 'hero', attack_bonus: 3, spend: false } as Step)).toEqual([expect.stringMatching(/Longsword at/), expect.stringMatching(/^1d20\+3 .*Fire Bolt at Mira/)])
+    expect(await rolls({ type: 'cast_spell', spell: 'Shocking Grasp', caster: 'bandit-1', target: 'hero', attack_bonus: 3, spend: false } as Step)).toEqual([expect.stringMatching(/Longsword at/), expect.stringMatching(/^1d20\+3 .*Shocking Grasp at Mira/)])
     // A miss leaves the attack where it was; so does an Eidolon that can't reach it, or one attacked itself.
     await round(3)
     await put('bandit-1', { ac: 40 })

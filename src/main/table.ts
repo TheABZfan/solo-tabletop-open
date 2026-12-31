@@ -8,7 +8,7 @@ import { CombatSchema, EMPTY_COMBAT, combatView, type Combat, type InitiativeEnt
 import { EMPTY_STATUSES, StatusFileSchema } from '../shared/statuses'
 import { checkStatusConcentration, playerEndStatus, statusChips } from './tableStatuses'
 import type { DiagonalRule } from '../shared/geometry'
-import type { GmPath, InitiativeAction, RollRecord, TableState } from '../shared/ipc'
+import type { GmPath, InitiativeAction, MoveAnswer, RollRecord, TableState } from '../shared/ipc'
 import { JsonStore, TableError } from './jsonStore'
 import { SceneStore } from './sceneStore'
 import { exists } from './fileStore'
@@ -56,7 +56,7 @@ import { applyHands, dropLost, loadoutRow, playerLoadout, type LoadoutChoice } f
 import { GmPaths } from './tablePaths'
 import { playerRoof } from './tableMapLook'
 import type { MagicItem } from '../shared/magicItems'
-import { playerEffect, playerElevation, playerMove, playerSheetLook, playerTokenArt, type MoveAs } from './tablePlayer'
+import { playerEffect, playerElevation, playerMove, playerSheetLook, playerTokenArt, type MoveAs, type PastFoes } from './tablePlayer'
 import { describeTable } from './tableDescribe'
 import { turnMoveView, type TurnMove } from './tableTurn'
 import { markViews } from './tableMarks'
@@ -137,8 +137,8 @@ export class Table extends EventEmitter {
   readonly visits: VisitStore
   /** Pictures the player puts in the campaign's images/ folder. */
   readonly images: Images
-  /** The paper on their screen now. */
-  handoutOpen: string | null = null
+  /** The papers on their screen, in the order they came: a new one never pushes out one they haven't dealt with. */
+  handoutPile: string[] = []
   /** The roll the GM has asked the player for. */
   rollAsk: RollAsk | null = null
   readonly loot: LootStore
@@ -800,8 +800,8 @@ export class Table extends EventEmitter {
   }
 
   /** The player moves one of their own tokens. The rule is enforced here, not in the window. */
-  playerMove(tokenId: string, steps: string[], as?: MoveAs): Promise<void> {
-    return playerMove(this, tokenId, steps, as)
+  playerMove(tokenId: string, steps: string[], as?: MoveAs, past?: PastFoes): Promise<MoveAnswer> {
+    return playerMove(this, tokenId, steps, as, past)
   }
 
   async gmMove(ref: string, to: string, via: string[] = []) {

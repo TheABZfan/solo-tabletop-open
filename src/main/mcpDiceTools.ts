@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
-import { DICE_MATERIALS, DICE_PATTERNS, DICE_PRESETS, diceLookSchema, outlineFor, preset, readable, type DiceLook } from '../shared/diceLook'
+import { DICE_MATERIALS, DICE_PATTERNS, DICE_PRESETS, darker, diceLookSchema, drain, outlineFor, preset, readable, type DiceLook } from '../shared/diceLook'
 import { TableError } from './jsonStore'
 import { text, type Guard } from './mcpToolKit'
 
@@ -19,7 +19,7 @@ export function registerDiceTools(server: McpServer, guard: Guard): void {
         set: z.enum(DICE_PRESETS.map((p) => p.id) as [string]).optional().describe('A ready-made set to start from'),
         material: z.enum(Object.keys(DICE_MATERIALS) as [string]).optional(),
         pattern: z.enum(Object.keys(DICE_PATTERNS).filter((p) => p !== 'picture') as [string]).optional(),
-        colours: z.array(colour).length(4).optional().describe('Body, second, accent, numbers: "#rrggbb" each'),
+        colours: z.array(colour).length(4).optional().describe('Body, second, accent, numbers (on a liquid set: shell, liquid, flakes, numbers): "#rrggbb" each'),
         glow: z.number().min(0).max(1.5).optional(),
         remove: z.boolean().optional()
       }
@@ -29,18 +29,19 @@ export function registerDiceTools(server: McpServer, guard: Guard): void {
       const key = a.name.toLowerCase()
       const had = t.diceLooks.npcs.current?.npcs[key]?.look
       if (!a.set && !a.material && !a.pattern && !a.colours && a.glow === undefined) throw new TableError(`Say what they look like: set (${DICE_PRESETS.map((p) => p.id).join(', ')}), or material (${names(DICE_MATERIALS)}), pattern and colours.`)
-      const base = a.set ? preset(a.set) : (had ?? preset('oxblood'))
+      const was = a.set ? preset(a.set) : (had ?? preset('oxblood'))
+      const base = a.material || a.pattern ? drain(was) : was
       const [body, second, accent, ink] = a.colours ?? []
       const look = diceLookSchema.parse({
         ...base,
         ...(a.material ? { material: a.material, sound: undefined } : {}),
         ...(a.pattern ? { pattern: a.pattern } : {}),
-        ...(a.colours ? { body, second, accent, ink, outline: '' } : {}),
+        ...(a.colours ? { body, second, accent, ink, outline: '', ...(base.core ? { core: { ...base.core, deep: darker(second) } } : {}) } : {}),
         ...(a.glow !== undefined ? { glow: a.glow } : {})
       }) as DiceLook
       if (!readable(look)) look.outline = outlineFor(look.ink)
       await t.diceLooks.setNpc(a.name, look)
-      return text(`${a.name} has their own dice now: ${DICE_MATERIALS[look.material].toLowerCase()}, ${DICE_PATTERNS[look.pattern].toLowerCase()}. They show on public rolls whose reason starts with "${a.name}".`)
+      return text(`${a.name} has their own dice now: ${look.core ? 'a ball of liquid in clear resin' : `${DICE_MATERIALS[look.material].toLowerCase()}, ${DICE_PATTERNS[look.pattern].toLowerCase()}`}. They show on public rolls whose reason starts with "${a.name}".`)
     })
   )
 }

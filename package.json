@@ -1,6 +1,6 @@
 {
   "name": "solo-tabletop-open",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A solo tabletop for two fantasy roleplaying games, with an AI agent as the Game Master",
   "main": "./out/main/index.js",
   "type": "commonjs",
@@ -21,6 +21,7 @@
     "cannon-es": "^0.20.0",
     "chokidar": "^4.0.3",
     "clipper-lib": "^6.4.2",
+    "compromise": "^14.22.1",
     "earcut": "^3.2.5",
     "kokoro-js": "^1.2.1",
     "node-pty": "^1.1.0",

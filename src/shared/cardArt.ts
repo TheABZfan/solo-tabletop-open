@@ -39,7 +39,8 @@ import {
   type Move,
   type Pt
 } from './cardDraw'
-import { belongsOutdoors, boxOf, boxed, canStand, cardFaults, fenceLine, inTheRow, lampRect, onWallRect, onLane, overlap, rectOf, roadLine, say, size, standing, midOf, footOf, wallHeight, wallRect, wallSpan, stripOf, worldOf, type Rect } from './cardSpace'
+import { belongsOutdoors, boxOf, boxed, canStand, cardFaults, lampDrop, roomNear, fenceLine, inTheRow, lampRect, onWallRect, onLane, overlap, rectOf, roadLine, say, size, standing, midOf, footOf, wallHeight, wallRect, wallSpan, stripOf, worldOf, type Rect } from './cardSpace'
+import { colonnade, cutaway, drawBays, fitting, roomAir, sized, trusses } from './cardSize'
 import { grow, settle } from './cardSettle'
 import { inItsHouse, ofTheRow, planStreet, type FarWindow, type HousePlan } from './cardStreet'
 import { atHome, eastern, greatOf, isEast, landOf, type EastKind } from './cardEast'
@@ -56,6 +57,7 @@ import { NEAR_TO, drawNearRoad, earthAt, farHills, farRoad, nearShapes, openings
 import { bridgeOver, pastBridge, riverAlone, viewOf } from './cardWays'
 import { breakOff, charOf, drawHarmed, flamesOn, harmFor, isLow } from './cardBroken'
 import { BUILDS, NEARS } from './cardBuilds'
+import { atWork, awaits, bareSpire, canBuild, readWorks, stageOf, workParts, workRoom } from './cardWorks'
 import { holyHouse } from './cardHoly'
 import { drawHome, type Home } from './cardHome'
 import { grazer } from './cardFigures'
@@ -114,8 +116,9 @@ function setting(layout: string, look: CardLook, art: CardArt): Setting {
     s.deep *= look.deep
     if (look.wealth === 'poor') s.ceil *= 0.92
     if (look.wallKind && (s.wallStyle === 'plaster' || s.wallStyle === 'planks')) s.wallStyle = look.wallKind
-  } else if (s.kind === 'street' && !s.deck && !s.docks) s.half = Math.max(s.market || s.yard ? 7 : 3.4, s.half * look.wide)
-  return s
+  }
+  if (s.kind === 'street' && !s.deck && !s.docks) s.half = Math.max(s.market || s.yard ? 7 : 3.4, s.half * look.wide)
+  return { ...sized(s, art.size), ...(art.roof ? { roof: art.roof } : {}) }
 }
 
 function layoutSetting(layout: string, look: CardLook): Setting {
@@ -297,7 +300,7 @@ export function sideDepth(p: CardPart, kind: Kind, horizon = 70): { side: Side; 
 /** The z range (metres) of a depth band. */
 function band(s: Setting, d: Depth): [number, number] {
   if (s.kind === 'room') {
-    const a = 3.5
+    const a = roomNear(s)
     const b = s.deep - 0.8
     const t = (b - a) / 3
     return d === 'front' ? [a, a + t] : d === 'middle' ? [a + t, a + 2 * t] : [a + 2 * t, b]
@@ -351,16 +354,16 @@ export function placeScene(art: CardArt, seedText = 'card'): { set: Setting; ite
   const look = cardLook(art, seed)
   const set = setting(art.layout ?? 'blank', look, art)
   const r = rng(seed ^ 0x2545f491)
-  const [own, unfit] = [(art.parts ?? []).map((p) => eastern(readDamage(p), art.houses)), new Set<string>()]
+  const [own, unfit] = [(art.parts ?? []).map((p) => eastern(readWorks(readDamage(p)), art.houses)), new Set<string>()]
   if (set.view) for (let i = own.length - 1; i >= 0; i--) if (!fitsView(own[i]) || (set.view.indoors && belongsOutdoors(set, own[i].part, false))) unfit.add(own.splice(i, 1)[0].part)
-  const preset = (set.view || (art as CardArt & { noPreset?: boolean }).noPreset ? [] : presetParts(art.layout ?? 'blank', look, !own.some((p) => FURNITURE.has(p.part)))).filter((p) => !leavesWith(p.part, damageOf(art))).map((p, i) => atHome(p, i, art.houses))
+  const preset = (set.view || (art as CardArt & { noPreset?: boolean }).noPreset ? [] : fitting(presetParts(art.layout ?? 'blank', look, !own.some((p) => FURNITURE.has(p.part))), set.size)).filter((p) => !(art.roof === 'gone' && p.part === 'lantern') && !leavesWith(p.part, damageOf(art)) && !awaits(p.part, art.works, set.kind === 'room')).map((p, i) => atHome(p, i, art.houses))
   // On a farm "crops: bare vines" with no place of its own says what the layout's fields are.
   const dyed = GROWING.has(art.layout ?? '') && preset.some((q) => q.part === 'crops') ? own.findIndex((q) => q.part === 'crops' && !q.side && !q.depth && !q.at) : -1
   const mine = new Set<string>(own.filter((_, i) => i !== dyed).map((p) => p.part).filter((k) => k !== 'building' && k !== 'tree'))
   // A hallway of the GM's is the way out of the room, in place of the layout's arch.
   if (own.some((p) => p.part === 'hallway' && !atTheTop(p))) mine.add('arch')
   // A few things of the town's own, last, so they take only the room that is left.
-  const dress = preset.length ? [...wreckParts(damageOf(art), art.layout ?? 'blank', set.kind === 'room', seed), ...dressParts(art, look, 4 - Math.floor(own.length / 2), [...preset, ...own])].filter((p) => !mine.has(p.part)).map((p) => eastern(p, art.houses)) : []
+  const dress = preset.length ? [...workParts(art, set.kind === 'room', seed), ...wreckParts(damageOf(art), art.layout ?? 'blank', set.kind === 'room', seed), ...dressParts(art, look, (set.size === 'tiny' ? 0 : set.size === 'small' ? 1 : 4) - Math.floor(own.length / 2), [...preset, ...own]).filter((p) => !awaits(p.part, art.works, set.kind === 'room'))].filter((p) => !mine.has(p.part)).map((p) => eastern(p, art.houses)) : []
   // Trees of the GM's take the place of the layout's on their side.
   const same = (a: CardPart, b: CardPart): boolean => sideDepth(a, set.kind).side === sideDepth(b, set.kind).side
   // The layout's own trees keep off a knoll's slopes (the GM's things go there).
@@ -512,10 +515,21 @@ export function placeScene(art: CardArt, seedText = 'card'): { set: Setting; ite
   if (set.kind === 'room') onTheSteps(set, items)
   set.damage = damageOf(art)
   set.ruined = set.damage === 'ruined' || set.damage === 'destroyed'
+  set.works = art.works
+  // No fire in the hearth of a house without a roof.
+  if (set.kind === 'room' && awaits('table', set.works, true)) for (const it of items) if (it.own < 0 && it.p.part === 'hearth') it.p = { ...it.p, lit: false }
   for (const it of items) {
+    // What is being built is not lying in pieces: the works come after the fire.
+    if (canBuild(it.p.part) && !greatOf(it.p.style)?.floats) it.work = growsOf(it.p, stageOf(it.p.works ?? (it.p.damage ? undefined : art.works), it.p.works !== undefined || it.p.part === 'wall' || it.p.part === 'bridge', hashSeed(`${seed} ${it.p.part} ${it.X.toFixed(1)} ${it.z.toFixed(1)}`)))
+    if (it.work) continue
     const harm = readDamage(set.damage && !it.p.damage ? { ...it.p, damage: set.damage } : it.p).damage
     if (harm) it.harm = harm
     if (harm && harm !== 'burning') it.ruined = true
+  }
+  // Somebody is at work somewhere, however few houses there are.
+  if (set.works && set.kind === 'open' && !items.some((i) => i.work)) {
+    const it = items.filter((i) => canBuild(i.p.part) && !i.harm && !greatOf(i.p.style)?.floats).sort((p, q) => q.own - p.own)[0]
+    if (it) it.work = growsOf(it.p, set.works)
   }
   // A bridge always has water to go over, and a road to go over it.
   const over = items.find((i) => i.p.part === 'bridge')
@@ -524,6 +538,12 @@ export function placeScene(art: CardArt, seedText = 'card'): { set: Setting; ite
     const more = (part: 'water' | 'road'): number => items.unshift({ p: { part, side, depth }, own: -1, side, depth, X, z, on: 'none', span: [0, 0] })
     if (!items.some((i) => i.p.part === 'water') && !items.some((i) => i.p.part === 'cliff' || i.p.part === 'ditch')) more('water')
     if (set.kind === 'open' && !items.some((i) => i.p.part === 'road')) more('road')
+  }
+  if (set.bay && items.some((i) => i.p.part === 'pillar')) {
+    const like = items.find((i) => i.p.part === 'pillar' && i.own >= 0) ?? items.find((i) => i.p.part === 'pillar')!
+    for (let i = items.length - 1; i >= 0; i--) if (items[i].p.part === 'pillar') items.splice(i, 1)
+    // Where the GM has furnished a hall, its own pillars leave the view to that.
+    if (like.own >= 0 || art.layout === 'temple-inside' || own.length < 3) for (const q of colonnade(set)) items.push({ ...like, ...q, side: q.X < 0 ? 'left' : 'right', depth: 'middle', on: 'none', span: [0, 0] })
   }
   giveSpins(items, seed)
   const site = set.kind === 'open' ? siteScene(set, items, r, art.palette?.wall) : {}
@@ -612,6 +632,7 @@ function siteScene(set: Setting, items: Item[], r: () => number, wallCol?: strin
     }
     const col = wall.p.color ?? wallCol ?? '#a49a88'
     const towerPart = towers[0]?.p
+    const rising = wall.work === 'foundations' || wall.work === 'half-built' || wall.work === 'abandoned'
     const base = {
       e: 0,
       Hw: wall.p.style === 'low' ? 3.5 : 6,
@@ -626,10 +647,12 @@ function siteScene(set: Setting, items: Item[], r: () => number, wallCol?: strin
       ditch: members.some((i) => i.p.part === 'ditch'),
       inner: [] as FortPlan['inner'],
       // A wall that was only damaged still stands, but for a tower or two.
-      ruined: !!wall.ruined && wall.harm !== 'damaged' && wall.harm !== 'burnt',
-      ...(wall.harm ? { harm: wall.harm } : {})
+      ruined: (!!wall.ruined && wall.harm !== 'damaged' && wall.harm !== 'burnt') || rising,
+      ...(wall.harm ? { harm: wall.harm } : {}),
+      ...(wall.work ? { work: wall.work } : {})
     }
-    if (wall.ruined) base.banners = []
+    if (wall.ruined || (wall.work && wall.work !== 'repairs')) base.banners = []
+    if (wall.work === 'foundations') Object.assign(base, { Hw: 1.8, gatehouse: false, gate: false })
     if (ring) {
       const z = knoll && onKnoll ? knoll.z : CURTAIN_Z[wall.depth] + 18
       const X = knoll && onKnoll ? knoll.X : { left: -0.4, centre: 0, right: 0.4 }[wall.side] * halfView(z)
@@ -646,7 +669,7 @@ function siteScene(set: Setting, items: Item[], r: () => number, wallCol?: strin
         th: sign * (0.3 + r() * 0.12),
         towers: towers.length ? towers.reduce((n, t) => n + (t.p.count ?? 1), 0) : 4,
         towerAt: [],
-        inner: wall.ruined ? [] : buildings.slice(1).map((b) => ({ col: b.p.color, roof: b.p.color2, style: b.p.style }))
+        inner: wall.ruined || rising ? [] : buildings.slice(1).map((b) => ({ col: b.p.color, roof: b.p.color2, style: b.p.style }))
       }
       fort.e = knoll && onKnoll ? knoll.H : 0
       for (const m of members) m.fort = true
@@ -822,8 +845,17 @@ function treeline(c: Ctx, z: number, hMin: number, hMax: number, kind: 'pine' | 
 const footOfHouse = (s: Setting, hs: HousePlan, r: () => number, n = 3): [number, number][] =>
   Array.from({ length: n }, (_, i) => [hs.sign * (s.half - (0.35 + r() * 0.5)), Math.max(hs.z0 + 0.3, hs.z0 + ((i + 0.1 + r() * 0.8) / n) * (hs.z1 - hs.z0))])
 
+/** How high the scaffolding of a great building goes: to its eaves, not to the tip of its spires. */
+const heightOf = (style?: string): { high: number; cut?: number } => {
+  const high = greatOf(style)?.high
+  return high ? { high: high * 0.6, cut: Math.min(high * 0.44, 7) } : { high: 9 }
+}
+/** An old tree is not built: what men have hung in it can only be mended. */
+const growsOf = (p: CardPart, work: Item['work']): Item['work'] => (work && greatOf(p.style)?.name === 'spirit tree' ? 'repairs' : work)
 const inEast = (kind?: string): { land?: EastKind } => (isEast(kind) ? { land: kind } : {})
 
+/** Its wall does not stand to its full height yet: nothing hangs on it, and the next house can be seen past it. */
+const unwalled = (work: Item['work']): boolean => work === 'foundations' || work === 'half-built' || work === 'abandoned'
 /** A side of a ruined street: a roofless shell with a ragged top, gaping holes and rubble at its foot. */
 function ruinedHouse(c: Ctx, s: Setting, hs: HousePlan, g: Ravage): void {
   const X = hs.sign * s.half
@@ -915,6 +947,7 @@ function frontHouse(c: Ctx, x0: number, x1: number, z: number, h: number, wallCo
       }
     } else if (style !== 'flat') {
       const tip = h + w * (style === 'cone' ? 1.1 : 0.5)
+      if (c.wreck?.work === 'roofing') return bareSpire(c, c.wreck.timber, [[P(c, x0 - 0.3, h, z), P(c, x1 + 0.3, h, z)]], P(c, xm, tip, z), z)
       poly(
         c,
         style === 'cone'
@@ -1041,7 +1074,9 @@ function archedWindow(c: Ctx, at: (u: number, y: number) => Pt, a: number, b: nu
 }
 
 /** What is broken or burnt gives no light any more, unless the GM says it does. */
-const goneOut = (it: Item): Item => (it.harm && it.harm !== 'burning' ? { ...it, p: { ...it.p, lit: it.own < 0 ? false : (it.p.lit ?? false) } } : it)
+/** Fires people keep going in a place that is only knocked about; its lamps are out. */
+const KEPT = new Set<CardPart['part']>(['forge', 'hearth', 'campfire', 'brazier', 'oven'])
+const goneOut = (it: Item): Item => (it.harm && it.harm !== 'burning' ? { ...it, p: { ...it.p, lit: it.own < 0 ? false : (it.p.lit ?? (it.harm === 'damaged' && KEPT.has(it.p.part))) } } : it)
 
 function wallThing(c: Ctx, it: Item, s: Setting): void {
   if (!it.harm) return wallThingWhole(c, it, s)
@@ -1293,7 +1328,7 @@ function builtAt(c: Ctx, it: Item, s: Setting): Solid {
   const turn = turnOf(s, it)
   const fall = fallAt(it, turn)
   const S = solid(c, X, it.z + midOf(s, it), turn, fall ? { fall } : {})
-  S.harm = harmFor(it, c.r)
+  S.harm = harmFor(it, c.r) ?? (c.wreck?.work ? { r: c.wreck.r, much: 0, stone: true, soft: true, roof: c.wreck.roof, wood: c.wreck.timber, dark: '#241c16', burnt: false, empty: true, work: c.wreck.work } : undefined)
   return S
 }
 
@@ -1336,6 +1371,14 @@ function drawStanding(c: Ctx, it: Item, s: Setting, weather: string): void {
   const z = it.z
   const X = it.X
   const col = (d: string): string => tint(c, p.color ?? d, z)
+  if (it.work && p.part !== 'bridge' && BUILDS[p.part]) {
+    const solidWalls = ['gatehouse', 'guard-house', 'watermill', 'windmill', 'kiln'].includes(p.part)
+    const as = { ...it, work: undefined, p: { ...it.p, lit: false } }
+    const [a, b, n, d, h] = footOf(s, as)
+    const turn = turnOf(s, it)
+    const off = (a + b) / 2
+    return atWork(c, { is: it.work, seed: Math.floor(c.r() * 0xffffffff), X: X + off * Math.cos(turn), z: z + (n + d) / 2 + off * Math.sin(turn), turn, wide: b - a, deep: d - n, high: p.part === 'barn' || p.part === 'watermill' ? h * 0.64 : p.part === 'windmill' ? 10 : h, wall: p.color ?? '#a89e8c', kind: p.part === 'barn' && !/hut|stone/.test(p.style ?? '') ? 'timber' : landOf(p.style) ?? 'stone', ...(solidWalls ? {} : { open: true }), ...(p.part === 'well' ? { cut: 0.95 } : {}), ...(p.part === 'windmill' ? { lean: 0.13 } : p.part === 'kiln' ? { lean: 0.1 } : {}) }, (q) => void drawBuilt(q, as, s), p.part !== 'barn')
+  }
   if (drawBuilt(c, it, s) || drawCity(c, it, s)) return
   switch (p.part) {
     case 'tree':
@@ -1388,6 +1431,7 @@ function drawStanding(c: Ctx, it: Item, s: Setting, weather: string): void {
       if (isHoly(p)) {
         const [wide, deep] = [holyRoom(p.style)![0] * 2, holyRoom(p.style)![1]]
         const draw = (q: Ctx): void => (greatOf(p.style) ? eastGreat : holyHouse)(q, p, X, z, !g && isLit(c, p), turn, midOf(s, it))
+        if (it.work) return atWork(c, { is: it.work, seed: Math.floor(c.r() * 0xffffffff), X, z: z + deep / 2, turn, wide, deep, ...heightOf(p.style), wall: p.color ?? '#d2ccbe', kind: landOf(p.style) ?? 'stone' }, draw, true)
         if (!g) return draw(c)
         if (!g.fate.shell) return ravaged(c, g, draw, { foot: foot(wide, deep), stone: p.color ?? '#d2ccbe', top: [X, 6, z + deep * 0.6] })
       }
@@ -1410,6 +1454,7 @@ function drawStanding(c: Ctx, it: Item, s: Setting, weather: string): void {
         kind: own ?? s.look.houses,
         flue: it.smoke && !tower ? (...at) => (it.flue = at) : undefined
       }
+      if (it.work) return atWork(c, { is: it.work, seed: Math.floor(c.r() * 0xffffffff), X, z: home.z, turn, wide: w, deep, high: h, wall: home.wall, kind: tower ? 'stone' : home.kind!, along: home.style === 'turned' }, (q) => drawHome(q, { ...home, lit: home.lit && it.work === 'repairs' }))
       if (!g) return drawHome(c, home)
       const where = { foot: foot(w, deep), stone: home.wall, top: [X, g.fate.shell ? h * g.fate.shell[1] * 0.7 : h - (tower ? 1 : 0.6), z + deep / 2] as [number, number, number] }
       if (g.fate.shell) fallen(c, g, (q, look) => drawHome(q, { ...home, broken: { ...look, brick: home.kind === 'brick' && !tower, ...inEast(home.kind) } }), { ...where, ...(g.fate.shell[1] < 0.8 && !tower ? { chimney: [X, z + deep * 0.6, h] } : {}) })
@@ -1540,14 +1585,14 @@ function drawStanding(c: Ctx, it: Item, s: Setting, weather: string): void {
         const top = Math.min(s.ceil - 0.3, c.cam.CH + 1 + ((c.cam.HZ - 60) * z) / c.cam.F)
         // The chain reaches the ceiling above it, which curves up under a vault.
         const arch = (s.ceiling === 'barrel' ? 1.5 : s.ceiling === 'vault' ? 2 : 0) * Math.sqrt(Math.max(0, 1 - (X / s.half) ** 2))
-        line(c, [P(c, X, s.ceil + arch, z), P(c, X, top - 0.7, z)], z, { sw: 1 })
+        line(c, [P(c, X, s.ceil + arch, z), P(c, X, top - lampDrop(s) + 0.55, z)], z, { sw: 1 })
         if (land) {
           eastHanging(land, solid(c, X, z, 0, { Y: top - 1.25 }), lit, p.color)
           if (lit) light(c, ...P(c, X, top - 1, z), 3.2 * K(c, z), 0.9)
           return
         }
         // Four panes between iron corners, turned on its chain, under a little roof.
-        const S = solid(c, X, z, (it.spin?.[0] ?? 0.3) * Math.PI, { Y: top - 1.25 })
+        const S = solid(c, X, z, (it.spin?.[0] ?? 0.3) * Math.PI, { Y: top - lampDrop(s) })
         S.boxNow(-0.15, 0.15, 0, 0.05, -0.15, 0.15, '#2a2422', { thin: 0.5 })
         S.boxNow(-0.12, 0.12, 0.05, 0.45, -0.12, 0.12, glass, { thin: 0.9 })
         S.gable(-0.17, 0.17, -0.17, 0.17, 0.45, 0.16, '#2a2422', { hip: 0.17, rows: 1 })
@@ -1726,7 +1771,7 @@ export function crowds(art: CardArt, set: Setting, items: Item[], site: Site, r:
   const strip = set.view && ([band(set, 'front')[0], band(set, 'back')[1]] as const)
   // Where a landmark has seats, its painter fills those instead.
   const lines = set.view?.queues ?? []
-  const n = set.view?.seats ? 0 : { none: 0, thin: room ? 3 : 6, busy: room ? 8 : 18, packed: room ? 14 : 36 }[art.crowd ?? (set.market ? 'busy' : 'none')] * (lines.length ? 1.75 : 1)
+  const n = set.view?.seats ? 0 : { none: 0, thin: room ? 3 : 6, busy: room ? 8 : 18, packed: room ? 14 : 36 }[art.crowd ?? (set.market && set.works !== 'abandoned' ? 'busy' : 'none')] * (set.size ? { tiny: 0.25, small: 0.5, medium: 1, large: 2, huge: 3.5 }[set.size] : 1) * (lines.length ? 1.75 : 1)
   for (let i = 0; i < n; i++) {
     // Three in four wait their turn, each line filling from its head.
     const line = lines.length && i % 4 !== 3 ? lines[(i - Math.floor(i / 4)) % lines.length] : null
@@ -1882,7 +1927,11 @@ function render(art: CardArt, seedText: string, moving = false): CardPicture & {
 
   if (set.deck) drawDeck(c, set, items, weather, woodCol, add)
   else if (set.kind === 'street') drawStreet(c, set, items, weather, add, wallCol, groundCol)
-  if (set.kind === 'room') drawRoom(c, set, items, wallCol, woodCol, groundCol)
+  if (set.kind === 'room') {
+    drawRoom(c, set, items, wallCol, woodCol, groundCol)
+    if (set.wallStyle !== 'rock') roomAir(c, set)
+    if (set.open && !set.bay && set.wallStyle !== 'rock') add(-1, () => cutaway(c, set, wallCol ?? '#8a7e6c'))
+  }
 
   // A knoll and a fort, in slices and pieces, so they sort in with everything else.
   const sunItem = items.find((i) => i.p.part === 'sun')
@@ -2026,7 +2075,7 @@ function render(art: CardArt, seedText: string, moving = false): CardPicture & {
   }
   for (const h of smokers) {
     const sp = h.smoke
-    if (!sp && !(h.p.part === 'kiln' && h.p.lit !== false)) continue
+    if (!sp && !(h.p.part === 'kiln' && h.p.lit !== false && !h.work)) continue
     const top = h.p.part === 'kiln' ? 3.8 : h.p.part === 'campfire' ? 1 : h.p.part === 'tower' ? 16 : 8.5
     const X = h.p.part === 'building' ? h.X + 1.6 : h.X
     add(h.z - 0.02, () => raised(c, h.e ?? 0, () => smoke(c, ...(h.flue ?? ([X, top, h.z] as const)), { col: sp?.color ?? (h.p.part === 'kiln' ? '#ece8e0' : '#cfcac2'), size: h.p.part === 'kiln' ? 1.15 : h.p.part === 'campfire' ? 0.6 : 0.8 })))
@@ -2064,7 +2113,7 @@ function render(art: CardArt, seedText: string, moving = false): CardPicture & {
   // Light: darken everything except round each light, then a warm glow.
   const roomDark = { dawn: 0.34, day: 0.24, dusk: 0.5, night: 0.62 }[time]
   const roofed = set.kind === 'room' || !!set.view?.indoors
-  const dark = set.view?.indoors ? { dawn: 0.14, day: 0.05, dusk: 0.24, night: 0.34 }[time] : set.kind === 'room' ? Math.min(0.78, roomDark + (set.look.wealth === 'poor' ? 0.06 : 0) + (set.gloom ?? 0)) : sky.dark
+  const dark = set.view?.indoors ? { dawn: 0.14, day: 0.05, dusk: 0.24, night: 0.34 }[time] : set.kind === 'room' ? Math.min(0.78, roomDark * (set.roof && (time === 'day' || time === 'dawn') ? 0.6 : 1) + (set.look.wealth === 'poor' ? 0.06 : 0) + (set.gloom ?? 0)) : sky.dark
   const darkCol = roofed ? '#140a06' : sky.darkCol
   const glow = (l: Light, o: number): string =>
     l.s >= 0.5 && (dark > 0.05 || l.r > 60) ? `<circle cx="${f(l.x)}" cy="${f(l.y)}" r="${f(l.r * 0.7)}" fill="url(#${glowName(l.color)}${id})" opacity="${(o * l.s).toFixed(2)}" style="mix-blend-mode:screen"/>` : ''
@@ -2361,6 +2410,7 @@ function drawStreet(c: Ctx, s: Setting, items: Item[], weather: string, add: Add
     // The town wall and its gate suffer with the town.
     const struck = (X: number, half: number, z: number, h: number, draw: () => void): void => {
       const from = c.out.length
+      if (s.works && half < 6) return atWork(c, { is: s.works === 'foundations' ? 'half-built' : s.works, seed: s.look.seed, X, z: z + 1.5, turn: 0, wide: half * 2, deep: 3, high: Math.min(h, 9.5), wall: '#b0a694', kind: 'stone', row: true }, draw, true)
       draw()
       if (!s.damage) return
       const whole = s.damage === 'burning' || s.damage === 'burnt'
@@ -2376,20 +2426,27 @@ function drawStreet(c: Ctx, s: Setting, items: Item[], weather: string, add: Add
     // With a guard room on top the tower under it is lower, so that all of it is in the picture.
     const stone = s.gate?.p?.color ?? '#b0a694'
     const high = s.gate?.top ? 6.2 : 9.5
-    struck(0, 3.4, zEnd - 0.5, s.gate?.top ? 99 : high, () => frontHouse(c, -3.4, 3.4, zEnd - 0.5, high, stone, '#a49a88', { lit: false, door: false, roof: s.gate?.top ? 'flat' : 'battlement', deep: 3 }))
+    /** The way through it, and its grating. */
+    const way = (): void => {
+      const mouth: Pt[] = [P(c, -1.6, 0, zEnd - 0.5)]
+      for (let i = 0; i <= 10; i++) {
+        const t = Math.PI - (i / 10) * Math.PI
+        mouth.push(P(c, Math.cos(t) * 1.6, 3 + Math.sin(t) * 1.6, zEnd - 0.5))
+      }
+      mouth.push(P(c, 1.6, 0, zEnd - 0.5))
+      poly(c, mouth, '#1e1610', zEnd)
+      for (let x = -1.3; x <= 1.3; x += 0.43) line(c, [P(c, x, 0.6, zEnd - 0.5), P(c, x, 4.4, zEnd - 0.5)], zEnd, { sw: 1.2, ink: '#5a5a60' })
+    }
+    struck(0, 3.4, zEnd - 0.5, s.gate?.top ? 99 : high, () => {
+      frontHouse(c, -3.4, 3.4, zEnd - 0.5, high, stone, '#a49a88', { lit: false, door: false, roof: s.gate?.top ? 'flat' : 'battlement', deep: 3 })
+      if (s.works) way()
+    })
     if (s.gate?.top) {
       const S = solid(c, 0, zEnd - 0.5)
       roomOnTop(S, { ...s.gate.top, color2: s.gate.top.color2 ?? s.look.roofs[0] }, stone, 3.4, 0, 3, high)
       S.done()
     }
-    const mouth: Pt[] = [P(c, -1.6, 0, zEnd - 0.5)]
-    for (let i = 0; i <= 10; i++) {
-      const t = Math.PI - (i / 10) * Math.PI
-      mouth.push(P(c, Math.cos(t) * 1.6, 3 + Math.sin(t) * 1.6, zEnd - 0.5))
-    }
-    mouth.push(P(c, 1.6, 0, zEnd - 0.5))
-    poly(c, mouth, '#1e1610', zEnd)
-    for (let x = -1.3; x <= 1.3; x += 0.43) line(c, [P(c, x, 0.6, zEnd - 0.5), P(c, x, 4.4, zEnd - 0.5)], zEnd, { sw: 1.2, ink: '#5a5a60' })
+    if (!s.works) way()
     }
   } else {
     if (s.yard) treeline(c, 34, 8, 12, 'mixed', s.look.seed % 9973)
@@ -2399,7 +2456,8 @@ function drawStreet(c: Ctx, s: Setting, items: Item[], weather: string, add: Add
       const own = h.own
       if (own && isHoly(own) && !h.harm?.fate.shell) {
         const draw = (q: Ctx): void => (greatOf(own.style) ? eastGreat : holyHouse)(q, own, (h.x0 + h.x1) / 2, zEnd, !h.harm && isLit(c, own), 0, holyRoom(own.style)![1] / 2)
-        if (h.harm) ravaged(c, h.harm, draw, { foot: Array.from({ length: 4 }, () => [h.x0 + h.harm!.r() * (h.x1 - h.x0), zEnd - 0.6]), stone: own.color ?? '#d2ccbe', top: [(h.x0 + h.x1) / 2, 6, zEnd + 4] })
+        if (h.work) atWork(c, { is: h.work, seed: h.seed, X: (h.x0 + h.x1) / 2, z: zEnd + holyRoom(own.style)![1] / 2, turn: 0, wide: h.x1 - h.x0, deep: holyRoom(own.style)![1], ...heightOf(own.style), wall: h.wall, kind: h.kind ?? 'stone' }, draw, true)
+        else if (h.harm) ravaged(c, h.harm, draw, { foot: Array.from({ length: 4 }, () => [h.x0 + h.harm!.r() * (h.x1 - h.x0), zEnd - 0.6]), stone: own.color ?? '#d2ccbe', top: [(h.x0 + h.x1) / 2, 6, zEnd + 4] })
         else draw(c)
         continue
       }
@@ -2413,7 +2471,8 @@ function drawStreet(c: Ctx, s: Setting, items: Item[], weather: string, add: Add
         windows: h.windows,
         busy: h.busy
       }
-      if (h.harm) harmedFront(c, h.harm, h.x0, h.x1, zEnd, h.h, h.wall, h.roof, opts)
+      if (h.work) atWork(c, { is: h.work, seed: h.seed, X: (h.x0 + h.x1) / 2, z: zEnd + 2, turn: 0, wide: h.x1 - h.x0, deep: 4, high: h.h, wall: h.wall, kind: h.own?.part === 'tower' ? 'stone' : (opts.kind ?? 'timber'), row: true, along: h.style === 'turned' }, (q) => frontHouse(q, h.x0, h.x1, zEnd, h.h, h.wall, h.roof, { ...opts, lit: opts.lit && h.work === 'repairs' }))
+      else if (h.harm) harmedFront(c, h.harm, h.x0, h.x1, zEnd, h.h, h.wall, h.roof, opts)
       else frontHouse(c, h.x0, h.x1, zEnd, h.h, h.wall, h.roof, opts)
     }
     c.r = rng(s.look.seed ^ 0x2f0b4c47)
@@ -2421,6 +2480,7 @@ function drawStreet(c: Ctx, s: Setting, items: Item[], weather: string, add: Add
   for (const it of endThings) {
     if (inItsHouse(plan.end, it)) continue
     const at = plan.end.find((h) => it.X >= h.x0 && it.X < h.x1)
+    if (unwalled(at?.work) && it.own < 0) continue
     onHurtHouse(c, { ...it }, { ...s, deep: zEnd - 0.05 }, at?.harm, at?.h ?? 6)
   }
   // The road and its cobbles.
@@ -2459,17 +2519,21 @@ function drawStreet(c: Ctx, s: Setting, items: Item[], weather: string, add: Add
       () => {
         c.r = rng(hs.seed)
         const g = hs.harm
-        const mine = wallItems.filter((i) => i.span[1] > hs.z0 && i.span[0] < hs.z1)
+        const mine = wallItems.filter((i) => i.span[1] > hs.z0 && i.span[0] < hs.z1 && !(unwalled(hs.work) && i.own < 0))
+        // The house before it is no more than a frame or a trench: its end wall shows.
+        const before = plan.sides.find((q) => q.sign === hs.sign && Math.abs(q.z1 - hs.z0) < 0.01)
+        const whole = (q: Ctx): void => rowHouse(before && unwalled(before.work) ? { ...q, endBare: true } : q)
         // Its own windows and the GM's burn with it.
         const inRow = (it: Item): boolean => kind !== 'timber' && !hs.yardWall && ofTheRow(it) && !g?.fate.shell
-        const whole = (q: Ctx): void => {
+        const rowHouse = (q: Ctx): void => {
           if (hs.yardWall) yardWall(q, hs.sign * H, hs)
           else if (isEast(kind)) return eastSide(q, hs.sign * H, hs, kind, s.look.wealth, lamps, busy, mine.filter(inRow).map((it) => ({ u: (it.span[0] + it.span[1]) / 2, lit: it.p.lit })))
           else if (kind !== 'timber') regionalSide(q, hs.sign * H, hs, kind, s.look.wealth, lamps, busy)
           else richHouse(q, hs.sign * H, hs, s.look.wealth, !!c.snow, lamps, busy)
           for (const it of mine) if (kind !== 'timber' && !isEast(kind) && inRow(it)) hungWindow(q, kind, hs.sign * H, hs.sign, it.span, s.look.wealth, lamps, it.p.lit)
         }
-        if (!g) whole(c)
+        if (hs.work && !hs.yardWall) atWork(c, { is: hs.work, seed: hs.seed, X: hs.sign * (H + 2.5), z: (hs.z0 + hs.z1) / 2, turn: (-hs.sign * Math.PI) / 2, wide: hs.z1 - hs.z0, deep: 5, high: hs.h, wall: hs.wall, kind: hs.h === 14 ? 'stone' : kind, row: true, along: true }, whole)
+        else if (!g) whole(c)
         else if (g.fate.shell) ruinedHouse(c, s, hs, g)
         else {
           const z = (hs.z0 + hs.z1) / 2
@@ -2486,7 +2550,7 @@ function drawStreet(c: Ctx, s: Setting, items: Item[], weather: string, add: Add
     )
   }
   // Bunting over a market.
-  if (s.market && (!s.damage || s.damage === 'burning')) {
+  if (s.market && s.works !== 'abandoned' && (!s.damage || s.damage === 'burning')) {
     for (const zz of [7, 14]) {
       add(zz - 0.5, () => {
         const a = P(c, -H, 7.5, zz)
@@ -2531,6 +2595,7 @@ function drawCaveInside(c: Ctx, s: Setting, items: Item[], rock: string, floor: 
   // Ribs of rock from far to near: each a ragged ring with a hole the shape of the cave.
   const rings: number[] = []
   for (let z = D - 1.5; z > zn; z -= 2 + r() * 1.2) rings.push(z)
+  if (s.bay) for (let i = rings.length - 1; i > 0; i--) if (i % 3) rings.splice(i, 1)
   for (const z of rings) {
     const k = 1 + (D - z) * 0.015
     const hole: Pt[] = []
@@ -2602,7 +2667,7 @@ function drawRoom(c: Ctx, s: Setting, items: Item[], wallCol?: string, woodCol =
   const H = s.half
   const D = s.deep
   const C = s.ceil
-  const zn = 1.4
+  const zn = s.open ?? 1.4
   const land = isEast(s.look.houses) && s.wallStyle !== 'rock' && s.ceiling !== 'barrel' ? s.look.houses : undefined
   const grand = s.wallStyle === 'stone' || s.floorStyle === 'flags'
   if (land && woodCol === '#5a3820') woodCol = { chinese: '#8a2f26', japanese: '#5e4230', indian: '#8a5a38' }[land]
@@ -2671,11 +2736,13 @@ function drawRoom(c: Ctx, s: Setting, items: Item[], wallCol?: string, woodCol =
       for (let x = -H + 1; x < H; x += 1) line(c, [P(c, x, 0, zn), P(c, x, 0, D)], 6, { sw: 0.7, ink: fl, extra: ' opacity="0.6"' })
       for (let z = zn + 1; z < D; z += 1) line(c, [P(c, -H, 0, z), P(c, H, 0, z)], z, { sw: 0.7, ink: fl, extra: ' opacity="0.6"' })
     }
-    richWalls(c, H, D, C, wall, s.wallStyle, woodCol, s.look, hangsAt)
+    richWalls(c, H, D, C, wall, s.wallStyle, woodCol, s.look, hangsAt, zn)
+    drawBays(c, s, wall, woodCol, hangsAt)
     richFloor(c, -H, H, zn, D, s.floorStyle === 'planks')
   }
   // Beams across the ceiling, or ribs of a vault.
-  if (s.ceiling === 'beams') {
+  if (s.ceiling === 'beams' && s.bay) trusses(c, s, woodCol)
+  else if (s.ceiling === 'beams') {
     for (let z = 3; z <= D; z += 2.5) {
       poly(c, [P(c, -H, C, z), P(c, H, C, z), P(c, H, C - 0.35, z), P(c, -H, C - 0.35, z)], tint(c, woodCol, z), z, { sw: 1.4 })
     }
@@ -2690,16 +2757,17 @@ function drawRoom(c: Ctx, s: Setting, items: Item[], wallCol?: string, woodCol =
       line(c, pts, z, { sw: Math.max(2, 0.15 * K(c, z)), ink: '#6a6258' })
     }
   }
+  workRoom(c, s, wall, items.filter((i) => i.p.part === 'lantern').map((i) => i.X))
   wreckedRoom(c, s, wall, woodCol, items.filter((i) => i.p.part === 'lantern').map((i) => i.X))
   litter(c, s, floor)
-  const shown = s.damage ? [] : [...decorate(c, s, items), ...items.filter((i) => i.on !== 'none').map((i) => onWallRect(s, i)), ...items.filter((i) => i.p.part === 'lantern').map((i) => lampRect(s, i.X, i.z))]
+  const shown = s.damage || s.works ? [] : [...decorate(c, s, items), ...items.filter((i) => i.on !== 'none').map((i) => onWallRect(s, i)), ...items.filter((i) => i.p.part === 'lantern').map((i) => lampRect(s, i.X, i.z))]
   // Things on the walls (the hearth is drawn with the standing things on its wall).
   for (const it of items.filter((i) => i.on !== 'none')) {
     if (it.p.part === 'hearth') charred(c, it.harm === 'burning' ? undefined : it.harm, () => drawHearth(c, goneOut(it), s))
     else if (it.p.part === 'rack') drawStanding(c, it.on === 'back' ? { ...it, z: s.deep - 0.3 } : { ...it, X: it.X - Math.sign(it.X) * 0.95 }, s, 'clear')
     else onTheWall(c, it, s, { wall, floor, wood: woodCol })
   }
-  if (s.ceiling === 'beams' && !s.damage) hanging(c, H, C, C > 5 ? 8 : 5.5, s.look.hang, items.filter((i) => i.p.part === 'lantern').map((i) => P(c, i.X, C, i.z)[0]), shown)
+  if (s.ceiling === 'beams' && !s.damage && !(s.works && awaits('table', s.works, true))) hanging(c, H, C, C > 5 ? 8 : 5.5, s.look.hang, items.filter((i) => i.p.part === 'lantern').map((i) => P(c, i.X, C, i.z)[0]), shown)
 }
 
 const DECOR_WIDTH: Partial<Record<string, number>> = { painting: 0.5, chart: 0.5, pegs: 0.65, shields: 0.6, antlers: 0.6 }
@@ -2723,7 +2791,9 @@ function decorate(c: Ctx, s: Setting, items: Item[]): Rect[] {
     }
     return gaps.sort((x, y) => y[1] - y[0] - (x[1] - x[0])).flatMap(([a, b]) => (b - a > 4 ? [a + (b - a) * 0.3, a + (b - a) * 0.7] : [(a + b) / 2]))
   }
-  const sides = (['left', 'right'] as const).flatMap((on) => free(on, 4.2, s.deep - 0.4).map((u) => ({ on, u })))
+  const sides = (['left', 'right'] as const).flatMap((on) => free(on, roomNear(s) + 0.7, s.deep - 0.4).map((u) => ({ on, u })))
+  // Between the piers of a big room.
+  if (s.bay) for (const q of sides) q.u = s.deep - s.bay * (Math.max(0, Math.round((s.deep - q.u) / s.bay - 0.5)) + 0.5)
   const back = free('back', -s.half + 0.3, s.half - 0.3).map((u) => ({ on: 'back' as const, u }))
   const spots = r() < 0.5 ? [...back.slice(0, 1), ...sides, ...back.slice(1)] : [...sides.slice(0, 1), ...back, ...sides.slice(1)]
   const inFront = items.filter((i) => standing(i) && !['table', 'bench', 'lantern'].includes(i.p.part)).map((i) => rectOf(s, i, boxOf(s, i)))

@@ -1,4 +1,4 @@
-import { TOPS, alongWall, area, behindBridge, belongsOutdoors, boxOf, clash, covers, doorRect, footOf, halfView, hangs, hearthBox, inTheRow, inView, lampRect, mayBlock, midOf, onWallRect, onLane, overlap, rectAlong, rectOf, roadLine, say, shared, size, standing, standsIn, stripOf, topOf, wallClash, wallRect, wallWidth, worldOf, type Box, type Rect, type World } from './cardSpace'
+import { roomNear, TOPS, alongWall, area, behindBridge, belongsOutdoors, boxOf, clash, covers, doorRect, footOf, halfView, hangs, hearthBox, inTheRow, inView, lampRect, mayBlock, midOf, onWallRect, onLane, overlap, rectAlong, rectOf, roadLine, say, shared, size, standing, standsIn, stripOf, topOf, wallClash, wallRect, wallWidth, worldOf, type Box, type Rect, type World } from './cardSpace'
 import { knollHeight } from './cardFort'
 import { nearCourse } from './cardWays'
 import { greatOf } from './cardEast'
@@ -187,7 +187,7 @@ function upTheStairs(set: Setting, items: Item[]): Item[] {
 /** Hearths first, then doors, then the rest: each on a free stretch of its wall, or of another. */
 function hangOnWalls(set: Setting, items: Item[], drop: Work['drop'], moved: string[], done: Item[]): void {
   const room = set.kind === 'room'
-  const range = (on: Item['on']): [number, number] => (on === 'back' ? (room ? [-set.half + 0.25, set.half - 0.25] : [-set.half * 0.9, set.half * 0.9]) : [room ? 3.3 : 4.4, set.deep - (room ? 0.25 : 1)])
+  const range = (on: Item['on']): [number, number] => (on === 'back' ? (room ? [-set.half + 0.25, set.half - 0.25] : [-set.half * 0.9, set.half * 0.9]) : [room ? roomNear(set) - 0.2 : 4.4, set.deep - (room ? 0.25 : 1)])
   // Doors and windows keep off the corner where two houses meet.
   const joints = set.kind === 'street' ? planStreet(set, items).sides : []
   const corners = (it: Item, on: Item['on']): number[] => (['door', 'window', 'arch'].includes(it.p.part) ? joints.filter((h) => on === (h.sign < 0 ? 'left' : 'right')).map((h) => h.z0) : [])
@@ -293,9 +293,11 @@ function onTheHill(work: Work): void {
 /** The metres of ground from near to far that a depth means. */
 function band(set: Setting, d: Depth): [number, number] {
   if (set.kind === 'room') {
-    const step = (set.deep - 4.4) / 3
+    const from = roomNear(set) + 0.1
+    // In a big room things keep to its nearer part, where they can be made out.
+    const step = ((set.deep - 0.8 - from) * (set.bay ? 0.62 : 1)) / 3
     const i = d === 'front' ? 0 : d === 'middle' ? 1 : 2
-    return [3.6 + step * i, 3.6 + step * (i + 1)]
+    return [from + step * i, from + step * (i + 1)]
   }
   if (set.kind === 'street') return d === 'front' ? [5, 9] : d === 'middle' ? [9.5, Math.min(16, set.deep - 2)] : [Math.min(16.5, set.deep - 3), set.deep - 2]
   if (set.view) return stripOf(set, d)
@@ -306,7 +308,7 @@ function onTheGround(work: Work): void {
   const { set, items, placed } = work
   // Stairs go where what they lead to is.
   // A guard house by a gate has its place there.
-  for (const it of items) if (it.built && !it.gone) put(work, it, it.X, it.z)
+  for (const it of items) if ((it.built || it.thick) && !it.gone) put(work, it, it.X, it.z)
   for (const it of items) if (it.flight && !it.gone) {
     const asked = where(it)
     put(work, it, it.X, it.z)
@@ -467,7 +469,7 @@ function search(work: Work, it: Item, wish: { X: number; z: number }): Spot | nu
     const [z0, z1] = tier === 0 ? [near, far] : tier === 1 ? [near - (room ? 1.2 : 2.5), far + (room ? 1.4 : 4)] : ends
     for (let i = 0; i < (tier ? 160 : 90); i++) {
       const first = tier === 0 && i === 0
-      const z = first ? wish.z : Math.max(room ? 3.4 : 5, z0 + r() * (z1 - z0))
+      const z = first ? wish.z : Math.max(room ? roomNear(set) - 0.1 : 5, z0 + r() * (z1 - z0))
       let X = wish.X
       if (along) X = sign * (set.half - (k === 'bed' ? 1.08 : k === 'bench' ? 0.35 : 0.75))
       else if (set.docks && k === 'boat') X = first ? wish.X : -set.half - 1 - r() * 9
@@ -479,7 +481,7 @@ function search(work: Work, it: Item, wish: { X: number; z: number }): Spot | nu
       const cost = price(work, it, X, z, wish)
       if (cost !== null && (!best || cost < best.cost)) best = { X, z, cost }
     }
-    if (tier < 2) for (const [X, z] of goodSpots(set, it, work.placed, Math.max(room ? 3.4 : 5, z0), z1)) {
+    if (tier < 2) for (const [X, z] of goodSpots(set, it, work.placed, Math.max(room ? roomNear(set) - 0.1 : 5, z0), z1)) {
       const cost = price(work, it, X, z, wish)
       if (cost !== null && (!best || cost < best.cost)) best = { X, z, cost }
     }
@@ -493,7 +495,7 @@ function search(work: Work, it: Item, wish: { X: number; z: number }): Spot | nu
     for (let i = 0; i < 30; i++) {
       const z = set.deep * 0.62 + ((i % 2 ? 1 : -1) * Math.ceil(i / 2)) / 5
       const X = side === 'centre' ? 0 : (side === 'left' ? -1 : 1) * (set.half - 0.75)
-      if (z > 3.6 && z < set.deep - 0.5 && price(work, { ...it, side }, X, z, { X, z }) !== null) return { X, z, cost: 1, side }
+      if (z > roomNear(set) && z < set.deep - 0.5 && price(work, { ...it, side }, X, z, { X, z }) !== null) return { X, z, cost: 1, side }
     }
   return null
 }
@@ -645,7 +647,7 @@ function together(work: Work, all: Item[]): void {
   const foot = boxOf(set, it, 0, 0)
   const wide = it.p.part === 'tree' ? 3 : foot.x1 - foot.x0
   const [near, far] = band(set, it.depth)
-  const least = Math.max(set.kind === 'room' ? 3.4 : 5, near)
+  const least = Math.max(set.kind === 'room' ? roomNear(set) - 0.1 : 5, near)
   const road = tie?.to === 'road' && (tie.how === 'on' || tie.how === 'across') ? roadLine(set, work.items, work.site) : null
   const host = tie && !road ? work.items.filter((i) => i.p.part === tie.to && i.p !== it.p && !i.gone && !i.fort).map((h) => groundOf(work, h)).find((b) => b) : null
   if (tie && !road && !host) moved.push(`There is no ${tie.to} in the picture to put the ${say(it)} ${tie.how}, so it stands ${asked}.`)

@@ -1154,6 +1154,15 @@ button.primary {
 }
 
 /* Taking linked stairs: a small question over the map. */
+/* Above the action bar, which is up in a fight. */
+.stairs-ask.passing-ask {
+  bottom: 150px;
+  width: max-content;
+  max-width: 90%;
+}
+.passing-ask button {
+  white-space: nowrap;
+}
 .stairs-ask {
   position: absolute;
   left: 50%;

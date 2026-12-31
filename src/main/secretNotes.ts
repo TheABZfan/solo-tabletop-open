@@ -7,12 +7,17 @@ import { TableError } from './jsonStore'
 // Claude Code prints what its Write and Edit tools put in a file (and asks permission showing all of it), right
 // there in the console the player is looking at. A table tool's call folds into one "Called tabletop" line, so secrets
 // written this way never pass in front of them. The console settings deny the file tools on gm-secrets/ to match.
+// Reading goes the same way (secret_read): a shell command prints the note in the console, and Claude Code takes some
+// that only read (sed from one heading to the next) for edits and refuses them under that same rule.
 
 export const SECRETS_DIR = 'gm-secrets'
 /** Kinds of file the GM keeps notes in. */
 const NOTE_EXT = new Set(['.md', '.txt', '.json'])
 /** Biggest note the tools will write, in characters. */
 export const MAX_NOTE = 300_000
+
+/** Most of a note one reading gives back, in characters (Claude Code cuts a tool's answer at 25,000 tokens). */
+export const MAX_READ = 50_000
 
 /** Files the app keeps itself: the GM changes them through their own tools, never by hand. */
 function appKept(rel: string): string | null {
@@ -27,17 +32,17 @@ function appKept(rel: string): string | null {
 
 /**
  * The note's path inside gm-secrets/ ("handover.md", "bosses/the-ram.md"), checked: no way out of the folder,
- * only note files, nothing the app keeps itself. A leading "gm-secrets/" is fine and dropped.
+ * only note files, nothing the app keeps itself (those may be read). A leading "gm-secrets/" is fine and dropped.
  */
-export function secretPath(campaignDir: string, file: string): { abs: string; rel: string } {
+export function secretPath(campaignDir: string, file: string, reading = false): { abs: string; rel: string } {
   let rel = file.trim().split('\\').join('/')
   rel = rel.replace(/^\.\//, '').replace(/^gm-secrets\//i, '')
   if (!rel) throw new TableError('Give the note a file name inside gm-secrets/, e.g. "handover.md" or "bosses/the-ram.md".')
   if (rel.startsWith('/') || /^[a-z]:/i.test(rel) || rel.split('/').some((p) => p === '..' || p === '.' || p === ''))
     throw new TableError(`"${file}" isn't a path inside gm-secrets/. Use a plain relative name such as "plans/the-east-war.md".`)
   const ext = path.extname(rel).toLowerCase()
-  if (!NOTE_EXT.has(ext)) throw new TableError(`gm-secrets notes are .md, .txt or .json files; "${file}" isn't one.`)
-  const kept = appKept(rel)
+  if (!NOTE_EXT.has(ext) && !(reading && ext === '.jsonl')) throw new TableError(`gm-secrets notes are .md, .txt or .json files; "${file}" isn't one.`)
+  const kept = reading ? null : appKept(rel)
   if (kept) throw new TableError(kept)
   const root = path.resolve(campaignDir, SECRETS_DIR)
   const abs = path.resolve(root, ...rel.split('/'))
@@ -55,6 +60,59 @@ function checkJson(rel: string, text: string): void {
   } catch (err) {
     throw new TableError(`gm-secrets/${rel} would no longer be valid JSON (${(err as Error).message}); nothing was saved.`)
   }
+}
+
+/** How deep a heading is: 1-6 for "#" lines, 7 for a line that opens in bold, 0 for ordinary text. */
+function headingLevel(line: string): number {
+  const m = /^\s{0,3}(#{1,6})\s/.exec(line)
+  return m ? m[1].length : /^\s{0,3}\*\*[^*]/.test(line) ? 7 : 0
+}
+
+/** Every note in gm-secrets/, by its path inside it, with its length in lines (no saved instructions, no pictures). */
+async function listSecrets(campaignDir: string): Promise<string> {
+  const root = path.resolve(campaignDir, SECRETS_DIR)
+  const names = await fs.readdir(root, { recursive: true }).catch(() => [] as string[])
+  const out: string[] = []
+  for (const rel of names.map((n) => n.split('\\').join('/')).sort()) {
+    if (!NOTE_EXT.has(path.extname(rel).toLowerCase()) || /^(old-instructions|looks|moves)\//i.test(rel)) continue
+    out.push(`- ${rel} (${(await readText(path.join(root, rel))).split('\n').length} lines)`)
+  }
+  return out.length ? `Notes in gm-secrets/:\n${out.join('\n')}` : 'There are no notes in gm-secrets/ yet.'
+}
+
+/** A note, or the part of it under one heading or between two lines. Without a file: the list of notes. */
+export async function readSecret(
+  campaignDir: string,
+  a: { file?: string; section?: string; from_line?: number; to_line?: number }
+): Promise<string> {
+  if (!a.file) return listSecrets(campaignDir)
+  const { abs, rel } = secretPath(campaignDir, a.file, true)
+  if (!(await exists(abs))) throw new TableError(`There is no gm-secrets/${rel}. secret_read without a file lists the notes.`)
+  const lines = (await readText(abs)).replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n')
+  let start = 0
+  let end = lines.length
+  if (a.section) {
+    const want = a.section.replace(/^[#\s]+/, '').trim().toLowerCase()
+    const heads = lines.map((l, i) => ({ i, level: headingLevel(l), text: l })).filter((h) => h.level > 0)
+    const hit = heads.find((h) => h.text.toLowerCase().includes(want))
+    if (!hit) {
+      const list = heads.filter((h) => h.level < 7).map((h) => `${h.i + 1}: ${h.text.trim()}`)
+      // An ordinary answer, not an error: the console shows errors in red, and the headings are secrets too.
+      return `No heading in gm-secrets/${rel} has "${a.section}". ${list.length ? `Its headings, by line:\n${list.join('\n')}` : `It has no headings; it is ${lines.length} lines long.`}`
+    }
+    start = hit.i
+    end = heads.find((h) => h.i > hit.i && h.level <= hit.level)?.i ?? lines.length
+  }
+  if (a.from_line) start = Math.max(start, a.from_line - 1)
+  if (a.to_line) end = Math.min(end, a.to_line)
+  if (start >= end) throw new TableError(`There is nothing there: gm-secrets/${rel} has ${lines.length} lines.`)
+  let stop = start
+  for (let size = 0; stop < end && (size += lines[stop].length + 1) <= MAX_READ; ) stop++
+  // One line longer than a whole reading: its beginning, rather than nothing.
+  const body = stop > start ? lines.slice(start, stop).join('\n') : `${lines[start].slice(0, MAX_READ)} [this line is cut]`
+  stop = Math.max(stop, start + 1)
+  const more = stop < end ? `\n\n[Not all of it: go on with from_line ${stop + 1}${a.section ? `, to_line ${end}, without section` : ''}.]` : ''
+  return `gm-secrets/${rel}, lines ${start + 1}-${stop} of ${lines.length} (GM ONLY)\n\n${body}${more}`
 }
 
 /** Write a whole note, or add to the end of one. The answer never repeats the note. */

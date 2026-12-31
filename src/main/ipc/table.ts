@@ -1,5 +1,5 @@
 import { ipcMain } from 'electron'
-import type { InitiativeAction } from '../../shared/ipc'
+import type { InitiativeAction, MoveAnswer } from '../../shared/ipc'
 import { STAGE_SPEEDS, type StageControl } from '../../shared/stage'
 import { parseFloorCell } from '../../shared/floors'
 import { isPlayersEntry } from '../../shared/combat'
@@ -15,11 +15,18 @@ export function registerTableIpc(ctx: IpcContext): void {
     if (table && typeof m === 'string') table.audio.problem = m.slice(0, 400)
   })
   ipcMain.handle('table:getState', () => ctx.currentState())
-  ipcMain.handle('table:moveToken', (_e, id: unknown, steps: unknown) => {
-    if (typeof id !== 'string' || !Array.isArray(steps) || !steps.every((s) => typeof s === 'string') || steps.length > 100) {
+  ipcMain.handle('table:moveToken', async (_e, id: unknown, steps: unknown, past: unknown) => {
+    if ((past !== undefined && past !== 'go' && past !== 'safe') || typeof id !== 'string' || !Array.isArray(steps) || !steps.every((s) => typeof s === 'string') || steps.length > 100) {
       return { ok: false, error: 'Bad move request.' }
     }
-    return act(ctx, (t) => t.playerMove(id, steps as string[]))
+    let done: MoveAnswer = {}
+    let gm: 'sent' | 'waiting' | 'off' | null = null
+    const r = await act(ctx, async (t) => {
+      done = await t.playerMove(id, steps as string[], undefined, past)
+      // The events tell the GM what may strike and how to go on.
+      if (done.stopped) gm = ctx.aiPlayer.relay.tableSend(`${done.stopped.name} moves on towards ${done.stopped.to}, past ${done.stopped.by}.`, { known: true })
+    })
+    return { ...r, ...done, gm }
   })
   ipcMain.handle('table:roll', async (_e, formula: unknown, reason: unknown) => {
     if (typeof formula !== 'string' || formula.length > 200) return { ok: false, error: 'Bad roll request.' }

@@ -1,7 +1,7 @@
 import { conditionValue, parseCondition, setConditionValue } from '../shared/gameSystems'
 import { pendingAim, playerAttackRolled } from './tablePlayer'
 import { naturalD20 } from './tableDice'
-import { playerDamageRolled, playerParts } from './tableAttack'
+import { playerDamageRolled, playerMods, playerParts, swung } from './tableAttack'
 import { flavour } from './tableDamage'
 import { z } from 'zod'
 import { INSPIRATION, critStyle, freeAmmo, inspirationCap, inspirationOnOne, naturalsCount } from './houseRules'
@@ -43,7 +43,7 @@ export const SheetActionSchema: z.ZodType<SheetAction> = z.discriminatedUnion('t
     current: z.number().int().min(0).max(100000).optional(),
     max: z.number().int().min(0).max(100000).optional()
   }),
-  z.object({ type: z.literal('condition'), name: z.string().min(1).max(30), on: z.boolean() }),
+  z.object({ type: z.literal('condition'), name: z.string().min(1).max(30), on: z.boolean(), value: z.number().int().min(0).max(20).optional() }),
   z.object({ type: z.literal('concentration'), spell: z.string().max(80).nullable() }),
   z.object({ type: z.literal('cast'), spell: z.string().max(80), using: z.string().max(80).nullable(), dropConcentration: z.boolean().optional() }),
   z.object({
@@ -289,7 +289,8 @@ export async function playerSheetAction(t: Table, sheetId: string, raw: unknown,
         // Challenged by somebody else than whom they aim at: disadvantage.
         const dare = aim ? withChallenge(t, plain, token(aim.from), token(aim.target)) : { formula: plain, note: '', cancelled: false }
         const flank = aim && melee ? withFlanking(t, dare.formula, token(aim.from), token(aim.target), dare.cancelled) : { formula: dare.formula, note: '' }
-        const formula = flank.formula
+        const mods = aim ? playerMods(t, sheet, a.what.kind === 'attack' || a.what.kind === 'spellAttack' ? a.what.id : '', token(aim.from), token(aim.target)) : { mod: '', notes: [] }
+        const formula = `${flank.formula}${mods.mod}`
         const how = a.mode === 'advantage' ? ' with advantage' : a.mode === 'disadvantage' ? ' with disadvantage' : ''
         const dc = a.what.kind === 'concentration' ? t.sheets.concentrationChecks.get(sheet.id) : undefined
         const hurts = a.what.kind === 'damage' || a.what.kind === 'spellDamage'
@@ -297,7 +298,7 @@ export async function playerSheetAction(t: Table, sheetId: string, raw: unknown,
         // More kinds of damage on top (a flaming sword's fire) are thrown with it; then it comes off whoever they just hit.
         const thrown = parts.filter((x) => !x.persistent)
         const swing = a.what.kind === 'attack' || a.what.kind === 'spellAttack' ? flavour(playerParts(t, sheet, { kind: a.what.kind === 'attack' ? 'damage' : 'spellDamage', id: a.what.id }, false)) : undefined
-        const [rolled, ...more] = await t.roll([{ damage: thrown[0]?.type ?? swing, formula: thrown[0]?.dice ?? formula, reason: `${sheet.name}: ${spec.label}${how}${dc ? ` (DC ${dc})` : ''}${[dare.note, flank.note].filter(Boolean).map((n) => ` (${n})`).join('')}` }, ...thrown.slice(1).map((x) => ({ formula: x.dice, reason: `${sheet.name}: ${x.type ?? 'more'} damage`, damage: x.type }))], 'player')
+        const [rolled, ...more] = await t.roll([{ damage: thrown[0]?.type ?? swing, formula: thrown[0]?.dice ?? formula, reason: `${sheet.name}: ${spec.label}${how}${dc ? ` (DC ${dc})` : ''}${[dare.note, flank.note, ...mods.notes].filter(Boolean).map((n) => ` (${n})`).join('')}` }, ...thrown.slice(1).map((x) => ({ formula: x.dice, reason: `${sheet.name}: ${x.type ?? 'more'} damage`, damage: x.type }))], 'player')
         const nat = rolled ? naturalD20(rolled) : null
         await inspirationOnOne(t, sheet, nat)
         if (a.what.kind === 'concentration') {
@@ -321,7 +322,8 @@ export async function playerSheetAction(t: Table, sheetId: string, raw: unknown,
         if (hurts && rolled) {
           void playerDamageRolled(t, sheet.id, (a.what as { id: string }).id, parts, [rolled, ...more].map((x) => x.total), { crit: !!a.crit, waitMs: t.lastThrowMs + 250 }).catch((err) => console.error('damage', err))
         }
-        if (spec.ammo) {
+        // A javelin struck with isn't gone.
+        if (spec.ammo && !(aim && swung(t, sheet, a.what as { id: string }, token(aim.from), token(aim.target)))) {
           const ammo = findIn(sheet.resources, spec.ammo)
           if (ammo && !freeAmmo(t, ammo.name)) {
             let text = ''

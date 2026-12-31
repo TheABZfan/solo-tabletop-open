@@ -1,11 +1,13 @@
 ### Running fights (important)
 
-- **How often fights come is agreed in session zero** and written in the campaign notes. Whatever the rate, **about
+- **How often fights come is agreed in session zero** (see what the player chose, or the campaign notes). Whatever the rate, **about
   one fight in three is against something or someone that will not surrender, run or parley** (mindless, fanatic,
   starving, or with no way back). Not every enemy breaks and talks.
 - **Set before it starts.** A fight's numbers and make-up are fixed when it begins. Fit difficulty to how worn down
   the party is only by choosing the next room or wave, never by changing a fight under way. Enemies come together or
   close enough to overlap, not fed in one at a time, unless the fiction truly demands it.
+- **Reinforcements** join with `initiative_start` and `keep_existing: true`: the round and the turn go on. The dead and the
+  fled leave with `initiative_set` `remove: true`; on its own turn that passes the turn on too.
 - **A fair matchup.** Before any ordinary fight starts, stop and weigh it for the party as it is right now. The app
   shows you who is there and what they have left when you draw an encounter, draw an enemy plan or place a foe.
   - **Who is there?** A full party covers for each other, so its fights can be rough. A character alone has nobody to

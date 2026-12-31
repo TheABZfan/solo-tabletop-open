@@ -215,7 +215,9 @@ export const CARD_PARTS = [
   'chimney',
   'broken-wall',
   'crater',
-  'battle-remains'
+  'battle-remains',
+  // What builders need (cardWorks.ts)
+  'materials'
 ] as const
 
 /** How several of one part stand together. */
@@ -231,6 +233,15 @@ export type CardAir = (typeof CARD_AIR)[number]
 /** What happened to a place or a thing: on fire, burnt just now, burnt years ago, knocked about, smashed to pieces, or fallen into ruin with age. */
 export const CARD_DAMAGE = ['burning', 'burnt', 'burnt-long-ago', 'damaged', 'destroyed', 'ruined'] as const
 export type Damage = (typeof CARD_DAMAGE)[number]
+/** How far builders have come with a place or a house, from the first trench to the last tile; mending an old one; or given up years ago. */
+export const CARD_WORKS = ['foundations', 'half-built', 'roofing', 'nearly-done', 'repairs', 'abandoned'] as const
+export type Works = (typeof CARD_WORKS)[number]
+export const CARD_SIZES = ['tiny', 'small', 'medium', 'large', 'huge'] as const
+export type CardSize = (typeof CARD_SIZES)[number]
+export const SIZE_WAY = /^\s*(?:tiny|small|medium|large|huge|\d{1,3}(?:\s*(?:x|×|by)\s*\d{1,3}){1,2}\s*(?:ft|feet|foot|')?)\s*$/i
+/** What is missing of a room's roof: a hole, one half of it, or all. */
+export const CARD_ROOFS = ['hole', 'half', 'gone'] as const
+export type CardRoof = (typeof CARD_ROOFS)[number]
 export const CARD_CROWDS = ['none', 'thin', 'busy', 'packed'] as const
 /** How well off a place is, and what sort of place: they pick its walls, furniture, lamps and what hangs about. */
 export const CARD_WEALTH = ['poor', 'plain', 'rich'] as const
@@ -272,7 +283,9 @@ export const CardPartSchema = z.object({
   lit: z.boolean().optional(),
   flip: z.boolean().optional(),
   /** What happened to this one thing; the whole card has its own. */
-  damage: z.enum(CARD_DAMAGE).optional()
+  damage: z.enum(CARD_DAMAGE).optional(),
+  /** This one building is going up or being mended; the whole card has its own. */
+  works: z.enum(CARD_WORKS).optional()
 })
 export type CardPart = z.infer<typeof CardPartSchema>
 
@@ -288,6 +301,14 @@ export const CardArtSchema = z.object({
   moon: z.number().min(0).max(1).optional(),
   /** Keep the time and weather above whatever the campaign's clock says (a lasting night, a vision, a memory). */
   hold: z.boolean().optional(),
+  /** One of CARD_SIZES, or its width, length and height in feet. Read by `readSize` (cardSize.ts). */
+  size: z
+    .string()
+    .max(30)
+    .regex(SIZE_WAY, 'Say tiny, small, medium, large or huge, or give feet: "40 x 80 ft" (width x length) or "40 x 80 x 30 ft" (and height).')
+    .optional()
+    .describe('How big a room is: tiny, small, medium, large, huge, or feet as "40 x 80 ft" (width x length, x height)'),
+  roof: z.enum(CARD_ROOFS).optional().describe('A room with a hole in its roof, half of it gone, or open to the sky'),
   wealth: z.enum(CARD_WEALTH).optional(),
   flavour: z.enum(CARD_FLAVOURS).optional(),
   houses: z.enum(CARD_HOUSES).optional().describe('How houses are built here; keep it the same across a region'),
@@ -297,6 +318,8 @@ export const CardArtSchema = z.object({
   ruined: z.boolean().optional(),
   /** What happened to the whole place: every house, tree and thing in it shows it, each in its own way. */
   damage: z.enum(CARD_DAMAGE).optional(),
+  /** Builders are at work on the place: every building shows it, not all as far along. With `damage`: being rebuilt. */
+  works: z.enum(CARD_WORKS).optional(),
   /** Which way shadows fall from the sun or moon; anything but "away" is a clue that something is wrong. */
   shadows: z.enum(CARD_SHADOWS).optional(),
   palette: z

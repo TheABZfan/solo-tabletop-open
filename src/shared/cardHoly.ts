@@ -1,3 +1,4 @@
+import { bareSpire } from './cardWorks'
 import { K, P, clamp, ellipse, eyeOf, flat, inkW, light, line, mix, onto, poly, shade, tint, type Ctx, type Pt } from './cardDraw'
 import { sidesOf, type Side } from './cardHome'
 import { arch, glassOf, many, patch, rubble, strokes, type At } from './cardHouses'
@@ -50,6 +51,10 @@ function spire(p: Plan, mid: Spot, half: number, y: number, tip: number, col: st
     const j = (i + 1) % 4
     const lit = 0.8 + 0.2 * Math.max(0, -n[0] * Math.sin(p.turn) - n[1] * Math.cos(p.turn)) + 0.05 * (n[0] * Math.cos(p.turn) - n[1] * Math.sin(p.turn)) * sunSide(c)
     const tone = shade(slate, Math.min(1.03, lit))
+    if (c.wreck?.work === 'roofing') {
+      bareSpire(c, c.wreck.timber, rings.map((q) => [q[i], q[j]]), top, z)
+      continue
+    }
     poly(c, [rings[0][i], rings[0][j], ...rings.slice(1).map((q) => q[j]), top, ...rings.slice(1).map((q) => q[i]).reverse()], tone, z)
     const ribs: Pt[][] = []
     for (let t = 0.12; t < 0.9; t += 0.09) {
@@ -60,6 +65,7 @@ function spire(p: Plan, mid: Spot, half: number, y: number, tip: number, col: st
     for (const k of [0.3, 0.7]) ribs.push([[foot[i][0] + (foot[j][0] - foot[i][0]) * k, foot[i][1] + (foot[j][1] - foot[i][1]) * k], top])
     strokes(c, ribs, shade(tone, 0.7), Math.max(0.4, inkW(c, z) * 0.35), 0.6)
   }
+  if (c.wreck?.work === 'roofing') return
   const gold = tint(c, '#d8ac48', z)
   const k = K(c, z)
   const [x, by] = P(c, X, tip + 0.1, z)

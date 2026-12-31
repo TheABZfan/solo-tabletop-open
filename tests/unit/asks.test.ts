@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { Table } from '../../src/main/table'
 import { seededRng } from '../../src/main/dicePhysics'
 import { answerRollAsk, askRoll, rerolled, rollAskNote, rollAskView } from '../../src/main/rollAsk'
-import { handoutsView, loseHandout, playerHandout, writeHandout } from '../../src/main/handouts'
-import { markedParts, readWords } from '../../src/shared/handwriting'
+import { handoutsView, loseHandout, playerHandout, whereShown, writeHandout } from '../../src/main/handouts'
+import { inMood, markedParts, readWords } from '../../src/shared/handwriting'
 import { paperHtml } from '../../src/shared/paperHtml'
 import { playerSell, sellOffers } from '../../src/main/selling'
 import { albumPages } from '../../src/main/album'
@@ -14,6 +14,9 @@ import { pricesFromRules } from '../../src/shared/loot'
 import { howFar, squareName } from '../../src/shared/squareName'
 import type { NpcCard } from '../../src/shared/notes'
 import { SYSTEMS, tempCampaign } from './helpers'
+import { bookLeaves, withEmpty } from '../../src/shared/book'
+import { coverHtml, sideHtml } from '../../src/shared/bookHtml'
+import { markBook, openBookAt, writeBook } from '../../src/main/books'
 
 describe('what the GM puts in his hands, and what he sells and looks back at', () => {
   let cleanup: () => Promise<void>
@@ -55,7 +58,7 @@ describe('what the GM puts in his hands, and what he sells and looks back at', (
 
   it('a letter: only what he keeps is in the Journal, and a lost one keeps its words', async () => {
     const { id } = await writeHandout(table, { name: 'A note', kind: 'note', text: 'Come alone.' })
-    expect(handoutsView(table)).toMatchObject({ open: { id, text: 'Come alone.' }, kept: [] })
+    expect(handoutsView(table)).toMatchObject({ open: [{ id, text: 'Come alone.' }], kept: [], read: [] })
     // One prepared for later is not his to open.
     const later = await writeHandout(table, { name: 'A note', kind: 'note', text: 'Not yet.', show: false })
     expect(later.id).toBe(`${id}-2`)
@@ -63,8 +66,16 @@ describe('what the GM puts in his hands, and what he sells and looks back at', (
     await playerHandout(table, id, { type: 'keep' })
     await loseHandout(table, id, 'burned')
     expect(JSON.stringify(handoutsView(table))).not.toContain('Not yet')
-    expect(handoutsView(table)).toMatchObject({ open: null, kept: [{ id, gone: 'burned', text: 'Come alone.' }] })
+    expect(handoutsView(table)).toMatchObject({ open: [], kept: [{ id, gone: 'burned', text: 'Come alone.' }] })
     await expect(playerHandout(table, id, { type: 'show', to: 'Mira' })).rejects.toThrow(/no longer have it/)
+
+    // Two at once: the second doesn't push out the first, and one he puts down can be read again.
+    const one = await writeHandout(table, { name: 'First', kind: 'note', text: 'One.' })
+    const two = await writeHandout(table, { name: 'Second', kind: 'note', text: 'Two.' })
+    expect(whereShown(table, two.id)).toContain('"First"')
+    expect(handoutsView(table).open.map((h) => h.id)).toEqual([one.id, two.id])
+    await playerHandout(table, two.id, { type: 'leave' })
+    expect(handoutsView(table)).toMatchObject({ open: [{ id: one.id }], read: [{ id: two.id, text: 'Two.' }] })
   })
 
   it('handwriting: remembered per person in secret, copied by a forger, and drawn on', async () => {
@@ -98,6 +109,51 @@ describe('what the GM puts in his hands, and what he sells and looks back at', (
     // A line to sign on is no underlining.
     expect(markedParts('Signed ______ on __this__ day')).toEqual([{ text: 'Signed ______ on ' }, { text: 'this', mark: 'under' }, { text: ' day' }])
     await expect(writeHandout(table, { id: 'not-yet', text: 'x' })).rejects.toThrow(/name, kind and text/)
+  })
+
+  it('a book: covers and pages laid on leaves, looked up later, and written in by the player', async () => {
+    const { id, wrote } = await writeBook(table, {
+      name: 'The <log>',
+      writer: 'Osric',
+      length: 300,
+      cover: { title: 'Log', back_text: 'Return <me>' },
+      pages: [{ text: 'A log.' }, { number: 1, text: 'Calm.', stains: [{ kind: 'wine', soaks: true }] }, { number: 88, mood: 'hurried', text: 'A ~~<light>~~ lamp.', notes: [{ text: 'He lied.', writer: 'Bram' }] }]
+    })
+    const book = () => table.handouts.get(id)!.book!
+    expect(wrote).toEqual([0, 1, 2])
+    expect(book().pages[2].pen).toEqual(inMood(book().pen!, 'hurried'))
+    // Page 1 lies right and 88 left, with some leaves nobody reads between them and after them.
+    const leaves = bookLeaves(book())
+    const at = (page: number, side: 'front' | 'back') => leaves.findIndex((l) => typeof l[side] !== 'string' && l[side].page === page)
+    expect([at(0, 'front'), at(1, 'front'), at(2, 'back')].every((i) => i >= 0)).toBe(true)
+    expect(leaves.slice(at(1, 'front') + 1, at(2, 'back')).filter((l) => l.filler)).toHaveLength(5)
+    const html = leaves.map((l, i) => sideHtml(book(), l.front, false, l.back, `${i}f`) + sideHtml(book(), l.back, true, l.front, `${i}b`)).join('') + coverHtml(book(), 'The <log>', 'back', 'color')
+    expect(html).toContain('&lt;me&gt;')
+    expect(html).not.toMatch(/<light|<me>|<log|NaN|undefined/)
+
+    // He looks something up: the page joins the others, one with the same number takes its place.
+    await writeBook(table, { id, pages: [{ number: 40, text: 'Storm.' }, { number: 1, text: 'Calm sea.' }] })
+    expect(book().pages.map((p) => [p.number, p.text])).toEqual([[undefined, 'A log.'], [1, 'Calm sea.'], [40, 'Storm.'], [88, 'A ~~<light>~~ lamp.']])
+    await openBookAt(table, id, 40)
+    await expect(openBookAt(table, id, 41)).rejects.toThrow(/not written yet/)
+    await expect(writeHandout(table, { id, text: 'x' })).rejects.toThrow(/write_book/)
+
+    // Only in a book he has; the GM's changes leave his words alone.
+    await expect(markBook(table, id, { type: 'write', page: '40', text: 'Mine.' })).rejects.toThrow(/a book you have/)
+    await playerHandout(table, id, { type: 'keep' })
+    expect(await markBook(table, id, { type: 'write', page: '40', text: 'Mine.', at: [10, 20], tell: true })).toEqual({ say: 'I write on page 40 of "The <log>": "Mine."' })
+    await markBook(table, id, { type: 'write', page: '40', lines: [[1, 1, 9, 9]] })
+    await expect(markBook(table, id, { type: 'write', page: '41', text: 'x' })).rejects.toThrow(/not in the book/)
+    await markBook(table, id, { type: 'rub', page: '40' })
+    await writeBook(table, { id, pages: [{ number: 40, text: 'Storm again.' }] })
+    expect(table.handouts.get(id)!.text).toMatch(/Storm again\.\n\nAdded by the reader: Mine\./)
+    expect(book().mine).toHaveLength(1)
+
+    // A journal to fill always has clean pages to turn to.
+    const own = await writeBook(table, { name: 'Journal', empty: true, length: 6, pages: [{ number: 1 }] })
+    await playerHandout(table, own.id, { type: 'keep' })
+    await markBook(table, own.id, { type: 'write', page: '3', text: 'Rain.' })
+    expect(withEmpty(table.handouts.get(own.id)!.book!).pages.map((p) => p.number)).toEqual([1, 2, 3, 4, 5, 6])
   })
 
   it("selling: the shop's rate on known prices, the rest is a question, and Undo gives it back", async () => {

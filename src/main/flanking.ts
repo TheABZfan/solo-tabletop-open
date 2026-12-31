@@ -4,9 +4,12 @@ import { floorOf } from '../shared/floors'
 import { parseCell } from '../shared/grid'
 import type { Token } from '../shared/scene'
 import { sideOfFacts } from '../shared/spriteRules'
-import { withMode } from '../shared/sheetRolls'
+import { isRanged, withMode } from '../shared/sheetRolls'
+import { hasTrait, traitNumber } from '../shared/weaponTraits'
+import { deniesAdvantage, seesAllAround } from './attackSkills'
+import { knows } from './coverSkills'
 import { houseRule } from './houseRules'
-import { sightLine, tokenSpot } from './tableCover'
+import { feetBetween, sightLine, tokenSpot } from './tableCover'
 import type { Table } from './table'
 
 // The flanking house rule: two allies on exactly opposite sides or corners of an enemy's space.
@@ -63,18 +66,26 @@ function sideOf(t: Table, tok: Token): Side | null {
   return s === 'party' || s === 'ally' ? 'us' : s === 'enemy' ? 'them' : null
 }
 
-/** Who stands opposite `a` across `target`, by position alone. */
-function across(t: Table, a: Token, target: Token): Token[] {
+/** 2e: how far it strikes in melee, by the longest reach on its sheet. */
+const reachOf = (t: Table, tok: Token): number =>
+  t.family() !== 'pf2e' ? 5 : Math.max(5, ...(t.linkedSheet(tok)?.actions ?? []).filter((a) => a.attack !== undefined && !isRanged(a)).map((a) => (hasTrait(a, 'reach') ? (traitNumber(a, 'reach') ?? 10) : 5)))
+
+const threatens = (t: Table, a: Token, target: Token, reach: number): boolean => nextTo(a, target) || (reach > 5 && floorOf(a) === floorOf(target) && feetBetween(t, a, target) <= reach)
+
+const GANG_UP = /^gang up\b/i
+
+/** Who stands opposite `a` across `target`, by position alone. `beside`: anywhere in reach will do (Gang Up). */
+function across(t: Table, a: Token, target: Token, reach = 5, beside = false): Token[] {
   const side = sideOf(t, a)
-  if (!side || !able(t, a) || !nextTo(a, target)) return []
+  if (!side || !able(t, a) || !threatens(t, a, target, reach)) return []
   return (t.scene?.tokens ?? []).filter(
     (b) =>
       b.id !== a.id &&
       b.id !== target.id &&
       sideOf(t, b) === side &&
       able(t, b) &&
-      nextTo(b, target) &&
-      opposite(a, b, target) &&
+      threatens(t, b, target, reachOf(t, b)) &&
+      (beside || (t.family() === 'pf2e' && !!knows(t.linkedSheet(b), GANG_UP)) || opposite(a, b, target)) &&
       // A wall between them and it: no threat.
       sightLine(t, tokenSpot(b), tokenSpot(target)).cover !== 'total'
   )
@@ -89,10 +100,14 @@ const flanked = (t: Table, tok: Token): boolean => {
   })
 }
 
-/** The ally that flanks `target` together with `attacker` (a flanked creature can't flank), or null. */
-export function flankingWith(t: Table, attacker: Token, target: Token): Token | null {
+/** The ally that flanks `target` together with `attacker` (by the 5e house rule a flanked creature can't flank), or null. `reach`: of the attacker's weapon, in 2e. */
+export function flankingWith(t: Table, attacker: Token, target: Token, reach = 5): Token | null {
   const side = sideOf(t, attacker)
   if (!side || sideOf(t, target) === side) return null
+  if (t.family() === 'pf2e') {
+    if (seesAllAround(t, target) || deniesAdvantage(t, attacker, target)) return null
+    return across(t, attacker, target, reach, !!knows(t.linkedSheet(attacker), GANG_UP))[0] ?? null
+  }
   const with_ = across(t, attacker, target)
   if (!with_.length || flanked(t, attacker)) return null
   return with_.find((b) => !flanked(t, b)) ?? null

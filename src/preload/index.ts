@@ -65,7 +65,7 @@ const api: TabletopApi = {
     onState: (cb) => subscribe<GmSessionView>('gm:state', cb)
   },
   table: {
-    moveToken: (id, path) => ipcRenderer.invoke('table:moveToken', id, path),
+    moveToken: (id, path, past) => ipcRenderer.invoke('table:moveToken', id, path, past),
     roll: (formula, reason) => ipcRenderer.invoke('table:roll', formula, reason),
     initiative: (action) => ipcRenderer.invoke('table:initiative', action),
     endTurn: () => ipcRenderer.invoke('table:endTurn'),
@@ -138,6 +138,12 @@ const api: TabletopApi = {
     study: (itemId, how) => ipcRenderer.invoke('loot:study', itemId, how),
     stash: (edit) => ipcRenderer.invoke('loot:stash', edit)
   },
+  sessionZero: {
+    get: () => ipcRenderer.invoke('sessionZero:get'),
+    keep: (answers, closed) => ipcRenderer.invoke('sessionZero:keep', answers, closed),
+    change: (answers) => ipcRenderer.invoke('sessionZero:change', answers),
+    send: (answers, talk) => ipcRenderer.invoke('sessionZero:send', answers, talk)
+  },
   houseRules: {
     get: () => ipcRenderer.invoke('houseRules:get'),
     act: (action) => ipcRenderer.invoke('houseRules:act', action)
@@ -166,6 +172,7 @@ const api: TabletopApi = {
     deletePronunciation: (word, world) => ipcRenderer.invoke('narrator:deletePronunciation', word, world === true),
     voiceFor: (text, trying) => ipcRenderer.invoke('narrator:voiceFor', text, trying ?? null),
     lineSound: (text, word, nth, as) => ipcRenderer.invoke('narrator:lineSound', text, word, nth, as),
+    lookalikes: (text) => ipcRenderer.invoke('narrator:lookalikes', text),
     explain: (req) => ipcRenderer.invoke('narrator:explain', req)
   },
   prose: {
@@ -181,7 +188,7 @@ const api: TabletopApi = {
   art: {
     onSvg: (cb) => subscribe<{ id: string; svg: string; width: number; height: number }>('svg:render', cb),
     onRender: (cb) => subscribe<{ id: string; art: import('../shared/tokenArt').ArtRecipe }>('art:render', cb),
-    onPaper: (cb) => subscribe<{ id: string; paper: import('../shared/handouts').HandoutView }>('paper:render', cb),
+    onPaper: (cb) => subscribe<{ id: string; paper: import('../shared/handouts').HandoutView; pages?: number[] }>('paper:render', cb),
     onFilm: (cb) => subscribe<import('../shared/look').MoveFilmRequest>('move:film', cb),
     rendered: (id, png) => ipcRenderer.send('art:rendered', id, png),
     onSnapshot: (cb) => subscribe<import('../shared/look').MapSnapshotRequest>('map:snapshot', cb),

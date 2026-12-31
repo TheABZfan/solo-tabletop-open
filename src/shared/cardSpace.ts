@@ -19,6 +19,10 @@ import type { CardPart } from './places'
  */
 
 type Part = CardPart['part']
+/** Where the first things in a room stand. */
+/** How far under its hook a hanging lamp's foot is: close under a low ceiling of a small room. */
+export const lampDrop = (set: Setting): number => (set.open && !set.bay ? 0.62 : 1.25)
+export const roomNear = (set: Setting): number => set.near ?? 3.5
 const HALF_W = CARD_W / 2
 
 /** Things that take up no ground of their own, or that the picture sees to itself. */
@@ -141,7 +145,7 @@ export function footOf(set: Setting, it: Item): Foot {
     // The layout's own tables have stools at both ends.
     if (k === 'table' && it.own < 0) [a, b] = [-1.65, 1.65]
     if (k === 'steps') d = set.deep - it.z
-    if (k === 'pillar') h = set.ceil
+    if (k === 'pillar') [a, b, c, d, h] = [-0.5 * (it.thick ?? 1), 0.5 * (it.thick ?? 1), -0.5 * (it.thick ?? 1), 0.5 * (it.thick ?? 1), set.ceil]
   }
   if (k === 'building' && isHoly(it.p)) {
     const [half, deep] = holyRoom(it.p.style)!
@@ -163,6 +167,8 @@ export function footOf(set: Setting, it: Item): Foot {
     if (back) [a, b] = it.side === 'centre' ? [-1, 1] : it.side === 'left' ? [-0.6, 1.45] : [-1.45, 0.6]
   }
   if (it.scale) [a, b, h] = [a * it.scale, b * it.scale, h * it.scale]
+  // Room round it for the scaffolding.
+  if (it.work && h > 3 && k !== 'bridge') return [a - 1.3, b + 1.3, c - 1.3, d + 1.3, it.work === 'foundations' ? 0.7 : it.work === 'half-built' || it.work === 'abandoned' ? h * 0.6 : h]
   return [a, b, c, d, h]
 }
 /** How far behind where it stands the middle of a thing is: it turns about that. */
@@ -467,7 +473,7 @@ export function doorRect(set: Setting, h: Item): Rect {
 /** Where a hanging lamp shows. */
 export function lampRect(set: Setting, X: number, z: number): Rect {
   const top = Math.min(set.ceil - 0.3, set.cam.CH + 1 + ((set.cam.HZ - 60) * z) / set.cam.F)
-  return { x0: px(set, X - 0.2, z), x1: px(set, X + 0.2, z), y0: py(set, top - 0.6, z), y1: py(set, top - 1.3, z), z }
+  return { x0: px(set, X - 0.2, z), x1: px(set, X + 0.2, z), y0: py(set, top - lampDrop(set) + 0.65, z), y1: py(set, top - lampDrop(set) - 0.05, z), z }
 }
 /** Where a thing shows that runs away from us, near end and far end: a bench along a street, a hitching post. */
 export function rectAlong(set: Setting, b: Box): Rect {

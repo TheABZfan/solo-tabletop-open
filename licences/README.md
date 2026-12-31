@@ -10,7 +10,8 @@ Different parts of Solo Tabletop have different licences. All of them let you us
 | The Summoner class (`docs/The Summoner.md`, `systems/dnd5e-2024/classes/books`) | CC BY 4.0. Credit: "The Summoner, from Solo Tabletop" |
 | Second system's rules (`rules/pf2e`, `systems/pf2e-remaster`) | ORC License (`ORC-NOTICE.md`) |
 | Fonts (`src/renderer/src/fonts`) | SIL Open Font License or Apache 2.0, named in the licence file beside each font |
-| Dice sounds (`src/renderer/src/audio/dice`) | CC0, made from recordings by Kenney (kenney.nl) |
+| Dice sounds (`src/renderer/src/audio/dice`) | CC0, made from recordings by Kenney (kenney.nl); the slosh of liquid dice from CC0 recordings of water |
+| Book sounds (`src/renderer/src/audio/book`) | CC0, recordings by Kenney (kenney.nl) |
 | The recorded music (a separate download) | See "The recorded music" below |
 | The packages the app is built with | Their own licences (`third-party.txt`) |
 

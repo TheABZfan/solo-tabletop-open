@@ -238,6 +238,18 @@ export class SceneStore extends JsonStore<typeof SceneSchema> {
     })
   }
 
+  /** The squares a move would take, start first, without making it. Null when it isn't possible. */
+  wayOf(token: Token, steps: string[], route: RouteOpts): string[] | null {
+    const scene = this.current
+    if (!scene) return null
+    try {
+      return planRoute(onFloor(scene, floorOf(token)), token, steps.map((s) => parseFloorCell(s)?.cell ?? s), route).path
+    } catch (err) {
+      if (err instanceof MoveError || err instanceof CellError) return null
+      throw err
+    }
+  }
+
   addToken(token: Token): Promise<Token> {
     return this.update((scene) => {
       if (scene.tokens.some((t) => t.id.toLowerCase() === token.id.toLowerCase())) {

@@ -5,7 +5,7 @@
 **Read `gm_guide scene-cards` before you draw or redraw a card's picture.** The picture is all words: a layout, the
 time, weather, a crowd, and parts placed by side (left, centre, right) and depth (front, middle, back); the app does
 the sizes and positions (a hill is a `knoll`; a `wall` in open land is a fort with towers, gatehouse and ditch;
-`damage` sets a whole place or one thing burning, burnt, burnt-long-ago, damaged, destroyed or ruined; there are layouts for cellars, caves, bridges, passes, shores, marshes, fields,
+`damage` sets a whole place or one thing burning, burnt, burnt-long-ago, damaged, destroyed or ruined; `works` has builders at it (foundations, half-built, roofing, nearly-done, repairs, abandoned); there are layouts for cellars, caves, bridges, passes, shores, marshes, fields,
 vineyards, orchards, farmyards, pastures, water mills, village greens, graveyards and a ship's deck; see the guide). Individual people are never drawn: they go in `npcs`. Say what sort of place it is with
 `wealth` and `flavour`. A place keeps its look, and its picture follows the clock and today's weather by itself (set
 them with `pass_time` or `travel`): never redraw a card because the hour or the weather changed. Fix every picture note it sends back,

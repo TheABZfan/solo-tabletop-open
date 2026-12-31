@@ -93,7 +93,9 @@ export class TableDice {
           const { reason, damage: said } = requests[i]
           const damage = said ?? (list.some((d) => d.kind === 'd20') ? undefined : damageInWords(reason))
           // More damage in the same throw doesn't name its roller again.
-          const by = who === 'gm' ? t.diceLooks.roller(t, requests[i].by ?? requests[0].reason) : {}
+          const { companion, ...foe } = t.diceLooks.roller(t, requests[i].by ?? requests[0].reason)
+          // The player or the AI player may roll for a companion too; what else is known of a roller is for the GM's dice.
+          const by = { ...(companion ? { companion } : {}), ...(who === 'gm' ? foe : {}) }
           return list.map((d) => ({ ...d, ...(damage ? { damage } : {}), ...by }))
         }),
         values: faces,

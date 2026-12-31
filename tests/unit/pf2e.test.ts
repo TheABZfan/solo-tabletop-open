@@ -1,3 +1,4 @@
+import { playerSheetAction } from '../../src/main/sheetActions'
 import { afterEach, describe, expect, it } from 'vitest'
 import { mkdtemp, mkdir, readFile, rm, writeFile, cp } from 'node:fs/promises'
 import os from 'node:os'
@@ -225,6 +226,11 @@ describe('the 2e game system', () => {
       expect(table.sheets.find('mira')!.conditions).toContain('Frightened 1')
       const hero = combatView(table.combat.current!).entries.find((e) => e.name === 'Hero')!
       expect(hero.actions).toBe(3)
+      // The player's own + and - on a condition with a number.
+      for (const [on, value, now] of [[true, 1, ['Sickened 1']], [true, 2, ['Sickened 2']], [false, 0, []]] as const) {
+        await playerSheetAction(table, 'hero', { type: 'condition', name: 'Sickened', on, value })
+        expect(table.sheets.find('hero')!.conditions).toEqual(now)
+      }
     } finally {
       await table.close()
     }

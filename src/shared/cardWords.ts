@@ -1,5 +1,8 @@
+import { readWorks } from './cardWorks'
 import type { CardPart, SceneCard } from './places'
 import { placeScene } from './cardArt'
+import { ROOMS, lookFromWords } from './cardLook'
+import { sizeInWords } from './cardSize'
 
 /**
  * Does the picture show what the words say? A gentle check for the GM (2026-12-22): things the card's name, mood and
@@ -83,6 +86,12 @@ const NAMED: [string, RegExp, Part[]][] = [
 /** Words of a place, or a part of it, that fire or war has been to. */
 const BLAZE = /\b(?:on fire|ablaze|in flames|(?:houses?|buildings?|roofs?|village|town|street|city) (?:is |are |still )?(?:burn(?:s|ing|t|ed)|smoulder(?:s|ing)|destroyed)|(?:burnt|burned)[- ](?:out|down)|charred (?:ruins?|shells?|houses?)|razed)\b/i
 
+/** Words of builders at work on a place. */
+const BUILDERS = /\b(?:under construction|scaffold(?:ing|ed)|half[- ](?:built|finished|roofed)|unfinished (?:houses?|buildings?|walls?|towers?|church|cathedral|bridge|roofs?)|building sites?|being (?:re)?built|(?:under|being) repair(?:s|ed)?|freshly (?:dug|laid) (?:foundations?|footings?))\b/i
+
+/** Words of a room that is open above. */
+const OPEN_ROOF = /\b(?:(?:half|part|most|much|all) (?:of )?(?:its|the) (?:roof|ceiling) (?:is |has |was )?(?:gone|missing|fallen|open|caved|collapsed)|(?:roof|ceiling) (?:is |has )?(?:gone|fallen in|caved in|collapsed)|roofless|open to the sky|hole in (?:the|its) (?:roof|ceiling))\b/i
+
 /** Parts a layout draws by itself, beyond its placed things. */
 const DRAWN: Partial<Record<string, Part[]>> = { docks: ['water', 'boat'], deck: ['water', 'boat'], 'cave-mouth': ['cliff'], 'cave-inside': ['cliff'], gate: ['banner', 'gatehouse'], shore: ['water'], marsh: ['water'] }
 
@@ -99,7 +108,11 @@ export function missingFromPicture(card: Pick<SceneCard, 'name' | 'subtitle' | '
   if (art.damage && art.damage !== 'damaged') for (const k of ['rubble', 'wreckage'] as const) shown.add(k)
   // Said to be on fire, or to have been.
   const fire = !art.damage && !(art.parts ?? []).some((p) => p.damage || p.part === 'fire' || BLAZE.test(p.style ?? '')) && BLAZE.test(there)
-  return [...(fire ? ['the fire or the ruin (give `damage`)'] : []), ...NAMED.filter(([, re, parts]) => re.test(there) && !parts.some((x) => shown.has(x)))
+  const works = !art.works && !(art.parts ?? []).some((p) => readWorks(p).works || p.part === 'scaffold') && BUILDERS.test(there)
+  const room = ROOMS.has(art.layout ?? '')
+  const how = room && !lookFromWords(art, `${card.name} ${card.subtitle ?? ''}`).size && sizeInWords(there)
+  const roof = room && !art.roof && !art.ruined && !['ruined', 'destroyed', 'burnt', 'burnt-long-ago'].includes(art.damage ?? '') && OPEN_ROOF.test(there)
+  return [...(how ? [`how big the room is (give \`size\`: ${how}?)`] : []), ...(roof ? ['the open roof (give `roof`: hole, half or gone)'] : []), ...(fire ? ['the fire or the ruin (give `damage`)'] : []), ...(works ? ['the building work (give `works`: foundations, half-built, roofing, nearly-done, repairs or abandoned)'] : []), ...NAMED.filter(([, re, parts]) => re.test(there) && !parts.some((x) => shown.has(x)))
     .map(([name]) => name)]
     .slice(0, 4)
 }

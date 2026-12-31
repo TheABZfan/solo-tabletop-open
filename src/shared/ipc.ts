@@ -61,7 +61,7 @@ export interface DiceThrow {
   /** The roll log entries this throw decides. */
   rollIds: string[]
   who: 'player' | 'gm'
-  /** Each die, with what may change its look: the damage it rolls, the kind of creature rolling (only what the player can see), an NPC's own dice. */
+  /** Each die, with what may change its look: the damage it rolls, the companion or the kind of creature rolling (only what the player can see), an NPC's own dice. */
   dice: DieContext[]
   /** Face value each die settled on (the physics' answer). */
   values: number[]
@@ -107,6 +107,8 @@ export interface TableState {
   oracleWait?: string | null
   /** The roll the GM is asking the player for (null: none). */
   rollAsk?: import('./rollAsk').RollAskView | null
+  /** The session zero form: waiting (open), put away (later), done; null in a campaign that never had one. */
+  sessionZero?: import('./sessionZero').SessionZeroState | null
   /** How the campaign's AGENTS.md compares with the app's current GM brief. */
   brief: BriefStatus['state']
   /** Loot piles in reach, the party stash, and whether carrying weight is tracked. */
@@ -159,6 +161,14 @@ export interface ProseApi {
 export interface ActionResult {
   ok: boolean
   error?: string
+}
+
+/** How the player's walk went when foes on the way may strike. */
+export interface MoveAnswer {
+  /** Not moved yet: these may strike as they leave their reach. They say what they do. */
+  provokes?: string[]
+  /** They stand where they strike; the GM plays it and finishes the walk. */
+  stopped?: { name: string; by: string; to: string }
 }
 
 export type InitiativeAction =
@@ -253,7 +263,8 @@ export interface TabletopApi {
   }
   table: {
     /** Move one of the player's tokens. `path` lists the waypoints after the start, ending at the destination. */
-    moveToken(id: string, path: string[]): Promise<ActionResult>
+    /** `past`: what they say about foes who may strike on the way ("go": risk it, "safe": they Disengaged). */
+    moveToken(id: string, path: string[], past?: 'go' | 'safe'): Promise<ActionResult & MoveAnswer & { gm?: 'sent' | 'waiting' | 'off' | null }>
     roll(formula: string, reason?: string): Promise<ActionResult & { roll?: RollRecord }>
     initiative(action: InitiativeAction): Promise<ActionResult>
     /** End my turn: the turn passes and the GM is told. gm: typed to it now, waiting for it to be free, or its console is off. */
@@ -367,7 +378,7 @@ export interface TabletopApi {
     /** The same for an SVG (scene card and map previews); answered with rendered(). */
     onSvg(cb: (req: { id: string; svg: string; width: number; height: number }) => void): () => void
     /** The same for a letter or paper. */
-    onPaper(cb: (req: { id: string; paper: import('./handouts').HandoutView }) => void): () => void
+    onPaper(cb: (req: { id: string; paper: import('./handouts').HandoutView; pages?: number[] }) => void): () => void
     /** Stills of a signature move, for the GM who made it. */
     onFilm(cb: (req: import('./look').MoveFilmRequest) => void): () => void
     rendered(id: string, png: string | null): void
@@ -410,6 +421,14 @@ export interface TabletopApi {
     ask(sheetId: string, itemId: string): Promise<ActionResult & { text?: string }>
     study(itemId: string, how: 'rest' | 'identify'): Promise<ActionResult & { text?: string }>
     stash(edit: { op: 'add'; name: string; qty: number; weight?: number } | { op: 'qty'; id: string; qty: number } | { op: 'remove'; id: string }): Promise<ActionResult & { text?: string }>
+  }
+  /** The session zero form of a new campaign (campaign.json "sessionZero"). */
+  sessionZero: {
+    get(): Promise<import('./sessionZero').SessionZeroView | null>
+    keep(answers: import('./sessionZero').Answers, closed: boolean): Promise<ActionResult>
+    change(answers: import('./sessionZero').Answers): Promise<ActionResult>
+    /** talk: skip the form, the GM asks in the chat. gm: whether it started, was told, will be told once free, or isn't running. */
+    send(answers: import('./sessionZero').Answers, talk: boolean): Promise<ActionResult & { gm: 'started' | 'told' | 'waiting' | 'off' | null }>
   }
   /** Per-campaign switches (campaign.json "options"). */
   houseRules: {

@@ -1,19 +1,20 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
-import { cardPicture, cardSvg, checkCardArt, crowds, oldRoom, placeScene, sideDepth } from '../../src/shared/cardArt'
+import { cardPicture, cardSvg, checkCardArt, crowds, movingCard, oldRoom, placeScene, sideDepth } from '../../src/shared/cardArt'
 import { landmarkHint } from '../../src/shared/cardLandmark'
 import { LANDMARKS } from '../../src/shared/landmarks'
 import { CITY } from '../../src/shared/cardCity'
 import { eastern, greatOf } from '../../src/shared/cardEast'
 import { readDamage } from '../../src/shared/cardDamage'
+import { canBuild, readWorks } from '../../src/shared/cardWorks'
 import { rng } from '../../src/shared/cardDraw'
 import { skyFor } from '../../src/shared/cardSky'
 import { planStreet } from '../../src/shared/cardStreet'
 import { lookFromWords } from '../../src/shared/cardLook'
 import { missingFromPicture } from '../../src/shared/cardWords'
 import { mapFromCard } from '../../src/shared/mapgen/fromCard'
-import { CARD_AIR, CARD_DAMAGE, CARD_HOUSES, CARD_LAYOUTS, CARD_PARTS, CARD_WEATHER, CardArtSchema, SceneCardSchema, TIMES, artNow, type CardAir, type CardArt, type CardPart } from '../../src/shared/places'
+import { CARD_AIR, CARD_DAMAGE, CARD_HOUSES, CARD_LAYOUTS, CARD_PARTS, CARD_WEATHER, CARD_WORKS, CardArtSchema, SceneCardSchema, TIMES, artNow, type CardAir, type CardArt, type CardPart } from '../../src/shared/places'
 import { TEMPLATE } from './helpers'
 
 const item = (art: CardArt, n: number) => placeScene(art, 't').items.find((i) => i.own === n)!
@@ -238,6 +239,43 @@ describe('scene card pictures: drawing', () => {
   }, 40_000)
 })
 
+describe('scene card pictures: the size of a room', () => {
+  const ROOM_LAYOUTS = ['tavern-inside', 'shop-inside', 'temple-inside', 'hall', 'house-inside', 'cellar', 'cave-inside'] as const
+  it('draws every room at every size and under every roof, and leaves a room with no size as it was', () => {
+    for (const layout of ROOM_LAYOUTS) {
+      const deep = ['tiny', 'small', undefined, 'large', 'huge', '8 x 8 ft', '10 x 100 ft', '300 x 300 x 90 ft'].map((size, i) => {
+        const art: CardArt = { layout, size, time: i % 2 ? 'night' : 'day', roof: ([undefined, 'hole', 'half', 'gone'] as const)[i % 4], damage: i === 3 ? 'damaged' : undefined, crowd: 'thin', parts: [{ part: 'chest', side: 'left' }] }
+        const { svg, faults } = cardPicture(art, layout)
+        expect(faults, `${layout} ${size}`).toEqual([])
+        expect(svg, `${layout} ${size}`).not.toMatch(/NaN|undefined/)
+        expect(placeScene(art, layout).items.some((q) => q.p.part === 'chest' && q.own === 0), `${layout} ${size}`).toBe(true)
+        return placeScene(art, layout).set.deep
+      })
+      expect(deep.slice(0, 5), layout).toEqual([...deep.slice(0, 5)].sort((a, b) => a - b))
+      expect(cardSvg({ layout, size: 'medium' }, 'm'), layout).toBe(cardSvg({ layout }, 'm'))
+    }
+    // A street has no such size.
+    expect(cardSvg({ layout: 'street', size: 'huge' }, 's')).toBe(cardSvg({ layout: 'street' }, 's'))
+  }, 60_000)
+
+  it('reads a size in feet or from the name, and asks for one the words speak of', () => {
+    expect(placeScene({ layout: 'hall', size: '40 x 80 x 30 ft' }, 's').set).toMatchObject({ half: 6.096, ceil: 9.144, size: 'medium' })
+    for (const size of ['Large', '40x80', '40 by 80 feet']) expect(CardArtSchema.safeParse({ layout: 'hall', size }).success, size).toBe(true)
+    for (const size of ['enormous', '40', 'forty feet']) expect(CardArtSchema.safeParse({ layout: 'hall', size }).success, size).toBe(false)
+    const named = (name: string, layout: CardArt['layout'] = 'hall'): string | undefined => lookFromWords({ layout }, name).size
+    expect([named('The big hall'), named('A vast old cavern', 'cave-inside'), named('Cramped cell', 'cellar'), named('Town Hall'), named('The Great Stag', 'tavern-inside'), named('The big hall', 'street')]).toEqual(['large', 'huge', 'tiny', undefined, undefined, undefined])
+    expect(lookFromWords({ layout: 'hall', size: 'small' }, 'The big hall').size).toBe('small')
+    const says = (mood: string, art: CardArt): string => missingFromPicture({ name: 'Foundry', mood, art }, 's').join()
+    expect(says('A vast stone hall with half its roof gone.', { layout: 'hall' })).toMatch(/size.*huge.*roof/)
+    expect(says('A vast stone hall with half its roof gone.', { layout: 'hall', size: 'huge', roof: 'half' })).toBe('')
+  })
+
+  it('keeps the fires the GM asks for in a damaged place, and none in a burnt one', () => {
+    const coals = (damage: CardArt['damage'], lit?: boolean): number => movingCard({ layout: 'hall', damage, parts: (['front', 'middle', 'back'] as const).map((depth) => ({ part: 'forge', side: 'left', depth, lit })) }, 'f').motion?.moves.filter((m) => m.kind === 'coals').length ?? 0
+    expect([coals(undefined), coals('damaged'), coals('damaged', false), coals('burnt')]).toEqual([3, 3, 0, 0])
+  })
+})
+
 describe('scene card pictures: more places', () => {
   it('puts a bridge over the river and breaks a ruined place down', () => {
     const scene = placeScene({ layout: 'bridge' }, 't')
@@ -457,6 +495,51 @@ describe('scene card pictures: fire, war and ruin', () => {
     const blaze = (art: CardArt): string => missingFromPicture({ name: 'The Mill', mood: 'The whole village is on fire.', art }, 's').join()
     expect(blaze({ layout: 'street' })).toMatch(/damage/)
     expect(blaze({ layout: 'street', damage: 'burning' })).toBe('')
+  })
+})
+
+describe('scene card pictures: building and mending', () => {
+  it('draws every place and every kind of building at every stage', () => {
+    const land = (style: string): CardPart => ({ part: 'building', style })
+    const kinds: CardPart[] = [...CARD_PARTS.filter(canBuild).map((part) => ({ part })), ...[...CARD_HOUSES, 'church', 'abbey', ...CARD_HOUSES.slice(5).flatMap((k) => (['temple', 'palace', 'pagoda', 'shrine'] as const).map((n) => `${k} ${n}`))].map(land), { part: 'materials' }, { part: 'materials', style: 'timber' }]
+    const cards: CardArt[] = [
+      ...CARD_LAYOUTS.flatMap((layout, i) => [0, 3].map((from): CardArt => ({ layout, works: CARD_WORKS[(i + from) % 6], houses: CARD_HOUSES[i % 8] }))),
+      ...kinds.flatMap((p, i) => [0, 2, 4].map((from): CardArt => ({ layout: 'blank', parts: [{ ...p, side: 'centre', depth: 'middle', works: CARD_WORKS[(i + from) % 6] }] }))),
+      { layout: 'street', works: 'repairs', damage: 'burnt' }
+    ]
+    for (const art of cards) {
+      const { svg, faults } = cardPicture(art, 'w')
+      const what = JSON.stringify(art)
+      expect(faults, what).toEqual([])
+      expect(svg, what).not.toMatch(/NaN|undefined|Infinity/)
+      expect(svg.length, what).toBeLessThan(2_600_000)
+      const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1])
+      expect(ids.length, what).toBe(new Set(ids).size)
+    }
+
+    // Each stage looks its own.
+    for (const part of ['building', 'tower', 'barn', 'bridge', 'wall'] as const) {
+      const looks = [undefined, ...CARD_WORKS].map((works) => cardSvg({ layout: 'blank', parts: [{ part, side: 'left', depth: 'middle', works }] }, 'w'))
+      expect(new Set(looks).size, part).toBe(looks.length)
+    }
+    // The words may stand in the style; a table is never under construction.
+    expect(readWorks({ part: 'building', style: 'half-built brick' })).toEqual({ part: 'building', works: 'half-built', style: 'brick' })
+    expect(readWorks({ part: 'building', style: 'unfinished, overgrown' })).toMatchObject({ works: 'abandoned' })
+    expect(readWorks({ part: 'table', style: 'half-built' })).toEqual({ part: 'table', style: 'half-built' })
+
+    // One building leaves the rest of the street alone; what is rebuilt after a fire stands beside what still lies burnt.
+    const plan = (art: CardArt): ReturnType<typeof planStreet>['sides'] => {
+      const { set, items } = placeScene(art, 's')
+      return planStreet(set, items).sides
+    }
+    expect(plan({ layout: 'street', parts: [{ part: 'building', side: 'left', depth: 'middle', works: 'roofing' }] }).filter((h) => h.work).length).toBe(1)
+    const both = ['a', 'b', 'c'].flatMap((_, seed) => plan({ layout: 'street', works: 'repairs', damage: 'burnt', seed }))
+    expect(both.some((h) => h.work) && both.some((h) => h.harm)).toBe(true)
+    expect(both.some((h) => h.work && h.harm)).toBe(false)
+
+    const ask = (art: CardArt): string => missingFromPicture({ name: 'New Row', mood: 'Half the street is still under construction.', art }, 's').join()
+    expect(ask({ layout: 'street' })).toMatch(/works/)
+    expect(ask({ layout: 'street', works: 'half-built' })).toBe('')
   })
 })
 

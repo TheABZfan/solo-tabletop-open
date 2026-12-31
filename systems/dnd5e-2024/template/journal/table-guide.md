@@ -44,7 +44,8 @@ order: 50
 - **Letters and papers** open over the table. **Keep it** puts one in your Journal under Letters and papers; **Plain
   text** makes it easier to read; **Show it to** hands it to someone in the scene.
   Everyone has their own handwriting, so you can come to know who wrote something. **Compare with** lays another paper
-  you kept beside it.
+  you kept beside it. When several come at once, they wait for you one by one. Those you put down can
+  still be read in the Journal, under Read, not kept.
 - **Selling**: in a shop, press **Sell** above the wares. Ordinary things show what the shop pays; **Ask** puts the
   question to the shopkeeper, for magic, odd things, or a shop with no set prices.
 

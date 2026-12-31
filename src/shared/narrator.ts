@@ -77,6 +77,8 @@ export interface NarratorApi {
   voiceFor(text: string, trying?: import('./pronunciations').Pronunciation): Promise<string>
   /** For one line, how a look-alike word sounds the `nth` time it comes up (as: one of its spelled-out sounds). */
   lineSound(text: string, word: string, nth: number, as: string): Promise<{ ok: boolean; error?: string }>
+  /** How each look-alike word in a line is said now, and who decided it (the player, the GM, the app's guess). */
+  lookalikes(text: string): Promise<import('./heteronyms').LookalikeChoice[]>
   /** Double-clicked word in the narration: what the table already knows about it (never anything secret). */
   explain(req: import('./explain').ExplainRequest): Promise<import('./explain').Explanation | null>
 }

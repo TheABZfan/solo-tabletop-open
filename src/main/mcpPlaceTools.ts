@@ -4,7 +4,7 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import type { Table } from './table'
 import { checkStepFull, runStep, stepOnMap, type Step } from './steps'
 import type { ToolResult, Content } from './mcpTools'
-import { CARD_AIR, CARD_DAMAGE, CARD_CROWDS, CARD_FLAVOURS, CARD_LAYOUTS, CARD_PARTS, CARD_WEALTH, CARD_WEATHER, FEATURE_KINDS, MARKS, PACES, TIMES, WEATHER, mapView, wareId, type RegionMap } from '../shared/places'
+import { CARD_AIR, CARD_DAMAGE, CARD_CROWDS, CARD_FLAVOURS, CARD_LAYOUTS, CARD_PARTS, CARD_WEALTH, CARD_WEATHER, CARD_WORKS, FEATURE_KINDS, MARKS, PACES, TIMES, WEATHER, mapView, wareId, type RegionMap } from '../shared/places'
 import { landmarkHint } from '../shared/cardLandmark'
 import { cardSvg, checkCardArt, movedInCard, CARD_H, CARD_W } from '../shared/cardArt'
 import { mapLayers, mapSvg } from '../shared/mapArt'
@@ -43,7 +43,7 @@ const CARD_HELP =
   `Picture (art), all in words: layout (${CARD_LAYOUTS.join(', ')}; it sets the camera: a street seen down the road, a room ` +
   'from its doorway, or open land), time (' + TIMES.join(', ') + `), weather (${CARD_WEATHER.join(', ')}), air (${CARD_AIR.join(', ')}: stars, haze and lamplight on the sky; it fits the place by itself), crowd (${CARD_CROWDS.join(', ')}; ` +
   `individual people are never drawn, put them in npcs), wealth (${CARD_WEALTH.join(', ')}) and flavour (${CARD_FLAVOURS.join(', ')}): ` +
-  `they pick its walls, furniture, lamps and what hangs about, damage (${CARD_DAMAGE.join(', ')}: what fire, war or time did to the whole place; a part can have its own), palette {sky, ground, wall, wood}, ` +
+  `they pick its walls, furniture, lamps and what hangs about, damage (${CARD_DAMAGE.join(', ')}: what fire, war or time did to the whole place; a part can have its own), works (${CARD_WORKS.join(', ')}: builders at work on the place, or on one building of it), in rooms size (tiny, small, medium, large, huge, or feet: "40 x 80 ft") and roof (hole, half, gone), palette {sky, ground, wall, wood}, ` +
   `and parts: {part (${CARD_PARTS.join(', ')}), side (left, centre, right), depth (front, middle, back), color, color2, style, ` +
   'count, text, lit, at, damage}. No positions or sizes: every part has its real size and the app finds it a free spot. at ties it to another ' +
   'part: "on cart", "beside building", "behind tent", "in front of hearth", "across road", "around campfire"; use it whenever the words say so. ' +

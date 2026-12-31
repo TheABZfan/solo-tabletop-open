@@ -1,3 +1,5 @@
+**What's new:** see the [changelog](https://github.com/{{REPO}}/blob/main/CHANGELOG.md).
+
 **To install:** download `Solo-Tabletop-Setup-….exe` below and run it. Windows will say it doesn't know the program ("Windows
 protected your PC"), because the installer isn't signed: choose **More info**, then **Run anyway**.
 

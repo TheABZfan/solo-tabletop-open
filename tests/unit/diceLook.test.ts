@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CREATURE_LOOKS, DAMAGE_LOOKS, DICE_PRESETS, damageInWords, diceFileSchema, dieLookFor, emptyBox, lookFromText, outlineFor, preset, readable } from '../../src/shared/diceLook'
+import { CREATURE_LOOKS, DAMAGE_LOOKS, DICE_PRESETS, damageInWords, diceFileSchema, dieLookFor, drain, emptyBox, lookFromText, outlineFor, pour, preset, readable, wetness } from '../../src/shared/diceLook'
 import type { DiceThrow } from '../../src/shared/ipc'
 import { seededRng } from '../../src/main/dicePhysics'
 import { rollDamage } from '../../src/main/tableDamage'
@@ -31,6 +31,18 @@ describe('which look a die gets', () => {
     expect(gms({ kind: 'd6', creature: 'humanoid' })).toBe(box.gm)
   })
 
+  it("gives a companion's rolls the companion's own dice, but for the damage", () => {
+    const usual = preset('brass')
+    const box = { ...emptyBox(), all: preset('ink'), gm: preset('oxblood') }
+    const own = { mira: { all: preset('oak'), die: { d20: preset('gold') } }, bo: { die: { d20: preset('ruby') } } }
+    const look = (who: 'player' | 'gm', c: Parameters<typeof dieLookFor>[2]): unknown => dieLookFor(box, who, c, usual, true, own)
+    expect(look('gm', { kind: 'd20', companion: 'mira' })).toBe(own.mira.die.d20)
+    expect(look('player', { kind: 'd6', companion: 'mira' })).toBe(own.mira.all)
+    expect(look('gm', { kind: 'd6', companion: 'mira', damage: 'fire' })).toBe(DAMAGE_LOOKS.fire.look)
+    expect(look('gm', { kind: 'd6', companion: 'bo' })).toBe(box.gm)
+    expect(look('player', { kind: 'd20', companion: 'somebody' })).toBe(box.all)
+  })
+
   it('finds the damage in the words of a roll', () => {
     expect(['fire', 'Torvin: Longsword damage (slashing)', '2 cold damage', 'Nolan: Electric damage'].map(damageInWords)).toEqual(['fire', 'slashing', 'cold', 'electricity'])
     expect([undefined, 'Stealth', 'Fire Bolt', 'Fall damage'].map(damageInWords)).toEqual([undefined, undefined, undefined, undefined])
@@ -47,6 +59,27 @@ describe('which look a die gets', () => {
     const odd = diceFileSchema.parse({ box: { all: { ...preset('oak'), pattern: 'no such thing', scale: 99, picture: 'https://example.com/x.png' } } })
     expect(odd.box.all).toMatchObject({ material: 'wood', pattern: 'plain', scale: 1 })
     expect(odd.box.all?.picture).toBeUndefined()
+  })
+})
+
+describe('liquid in a die', () => {
+  it('is poured in and taken out again, and travels with the look', () => {
+    const wet = pour(preset('ink'))
+    expect(wet.second).toBe(preset('ink').body)
+    expect(readable(wet)).toBe(true)
+    expect(pour(wet)).toBe(wet)
+    expect(drain(wet)).toMatchObject({ core: undefined, body: preset('ink').body })
+    expect(lookFromText(JSON.stringify(preset('moonwell')))).toEqual(preset('moonwell'))
+    // An odd file: the numbers it can't use fall back, and a liquid it can't read at all is left out.
+    const odd = (core: unknown): unknown => lookFromText(JSON.stringify({ ...preset('moonwell'), core }))?.core
+    expect(odd({ fill: 9, thick: 0.9 })).toMatchObject({ fill: 1, thick: 0.9, deep: '#101010' })
+    expect(odd('water')).toBeUndefined()
+  })
+
+  it('sloshes when it is thin and has room, and not in a silent or solid die', () => {
+    expect(wetness(preset('quicksilver'))).toBeGreaterThan(wetness(preset('wyrm')))
+    expect(wetness({ ...preset('quicksilver'), sound: 'silent' })).toBe(0)
+    expect(wetness(preset('gold'))).toBe(0)
   })
 })
 
@@ -81,6 +114,19 @@ describe('what a throw says of its dice', () => {
       // A burning sword: steel and fire in one throw.
       await rollDamage(t, [{ dice: '1d8', type: 'slashing' }, { dice: '2d6', type: 'fire' }], 'Aldo: Flametongue damage', false)
       expect(thrown.at(-1)!.dice.map((d) => d.damage)).toEqual(['slashing', 'fire', 'fire'])
+
+      // A companion, by the name on the sheet or on a token of it, whoever rolls; a hidden sheet's owner stays unnamed.
+      const sheet = (id: string, name: string, more = {}): Promise<unknown> => t.sheets.create({ ...t.sheets.require('mira'), id, name, ...more })
+      await sheet('bo', 'Bo Underhill')
+      await sheet('shade', 'Shade', { shown: false })
+      await add({ id: 'botok', name: 'Bo', cell: 'G2', sheet: 'bo' })
+      await add({ id: 'bear', name: "Mira's Bear", cell: 'H2', kind: 'beast' })
+      expect((await dice('Mira: longbow at Skeleton 1'))[0].companion).toBe('mira')
+      expect((await dice('Initiative (Bo)', '1d20', 'Bo'))[0].companion).toBe('bo')
+      expect((await dice("Mira's Bear: claws"))[0]).toEqual({ kind: 'd20', creature: 'beast' })
+      expect((await dice('Shade: knife'))[0].companion).toBeUndefined()
+      await t.roll([{ formula: '1d20', reason: 'Mira, Stealth' }], 'player')
+      expect(thrown.at(-1)!.dice).toEqual([{ kind: 'd20', companion: 'mira' }])
 
       await t.diceLooks.setNpc('Aldo', preset('gold'))
       expect((await dice('Aldo: knife'))[0].look).toEqual(preset('gold'))

@@ -12,6 +12,7 @@ import { TableError } from './jsonStore'
 import { currentView } from './places'
 import { newId } from './tableDice'
 import { newFight } from './tableDamage'
+import { reactionBack } from './tableAttack'
 import type { Table } from './table'
 import { runStep } from './steps'
 import { pf2eCombatStarted, pf2eTurnStart, spendActions } from './pf2eTurns'
@@ -52,10 +53,19 @@ export async function initiativeStart(
 ): Promise<Combat> {
   // Fights happen on the battlemap.
   if (currentView(t).kind !== 'battlemap') await t.campaign.update((c) => ({ next: { ...c, view: { kind: 'battlemap' } }, result: null }))
-  const asked: (InitiativeEntry & { bonus: number })[] = entries.map((e) => {
+  // Reinforcements join a fight that goes on: the round and the turn stay as they are.
+  const joining = keepExisting && !!t.combat.current?.active && t.combat.current.entries.length > 0
+  const taken = new Set(joining ? t.combat.current!.entries.flatMap((e) => e.tokenId ?? []) : [])
+  const asked: (InitiativeEntry & { bonus: number })[] = entries.flatMap((e) => {
     const tok = tokenFor(t, e.token)
     const name = e.name ?? tok?.name
     if (!name) throw new TableError('Each initiative entry needs a name or a token.')
+    // One place each, also when the GM lists everybody again.
+    if (tok && taken.has(tok.id)) {
+      t.refillNotes.push(`${name} is in the order already and keeps its place (initiative_set changes a number).`)
+      return []
+    }
+    if (tok) taken.add(tok.id)
     return {
       id: newId(),
       name,
@@ -85,11 +95,22 @@ export async function initiativeStart(
     need.forEach((b, i) => (b.init = rolls[i].total))
   }
   await closeEidolons(t)
-  if (!keepExisting) newFight(t)
+  if (!keepExisting) {
+    newFight(t)
+    reactionBack(t, undefined)
+  }
   // House rule: before anyone acts, everyone may drop to a lower number for free. The player is asked with a card.
-  const free = houseRule(t, 'initiativeAtRoll') !== null && !(keepExisting && t.combat.current?.active)
+  const free = houseRule(t, 'initiativeAtRoll') !== null && !joining
   const party = free ? await playersParty(t) : []
+  const first = t.combat.current?.entries[0]?.id
   const started = await t.combat.update((c) => {
+    if (joining) {
+      const now = c.entries[c.turn]
+      // 2e: the newcomers have their reaction, like everyone at the start.
+      const entries = sortEntries([...c.entries, ...built.map(({ bonus: _b, ...e }) => ({ ...e, ...(t.family() === 'pf2e' ? { reaction: true } : {}) }))])
+      const next = { ...c, entries, turn: c.fresh ? 0 : Math.max(0, entries.indexOf(now)) }
+      return { next, result: next }
+    }
     const all = [...(keepExisting ? c.entries : []), ...built.map(({ bonus: _b, ...e }) => e)]
     const next: Combat = { schemaVersion: 1, active: true, round: 1, turn: 0, entries: sortEntries(all) }
     if (free) {
@@ -98,6 +119,11 @@ export async function initiativeStart(
     }
     return { next, result: next }
   })
+  if (joining) {
+    await t.refillResources(started.entries.filter((e) => built.some((b) => b.id === e.id)), 'combat')
+    await restartFresh(t, first, started)
+    return t.combat.current ?? started
+  }
   // Everyone in the fight gets their "start of combat" uses back, and the first one starts their turn.
   await t.refillResources(started.entries, 'combat')
   await t.refillResources(started.entries.slice(started.turn, started.turn + 1), 'turn')
@@ -239,12 +265,21 @@ export async function refillResources(t: Table, entries: InitiativeEntry[], rese
 /** The turn changed: the new current creature gets its "start of turn" uses back. */
 export async function turnStarted(t: Table, c: Combat, log = true): Promise<{ all: string[]; visible: string[] }> {
   const now = c.entries[c.turn]
+  reactionBack(t, now?.tokenId ?? '-')
   const r = now ? await t.refillResources([now], 'turn', log) : { all: [], visible: [] }
   const au = await aurasOnTurn(t, c)
   if (log) t.refillNotes.push(...au.all)
   // 2e: the new creature's actions (less Slowed and Stunned) and its reaction back.
   const pf = t.family() === 'pf2e' ? await pf2eTurnStart(t) : { all: [], visible: [] }
   return { all: [...r.all, ...au.all, ...pf.all], visible: [...r.visible, ...au.visible, ...pf.visible] }
+}
+
+/** Is this the creature whose turn it is, with others after it? Taken out of the order, it must hand the turn on. */
+export function leavesOnItsTurn(t: Table, ref: string): string | null {
+  const c = t.combat.current
+  if (!c?.active || c.fresh || c.entries.length < 2) return null
+  const e = findEntry(c, ref)
+  return c.entries[c.turn] === e ? e.id : null
 }
 
 export async function initiativeSet(t: Table, ref: string, patch: { init?: number; hidden?: boolean; remove?: boolean; name?: string; actions?: number; reaction?: boolean }): Promise<Combat> {
@@ -276,8 +311,10 @@ export async function initiativeSet(t: Table, ref: string, patch: { init?: numbe
     if (patch.remove) {
       const entries = c.entries.filter((e) => e !== entry)
       let turn = current === entry ? c.turn : entries.indexOf(current)
+      // The last in the order leaves on its own turn: the next one starts a new round.
+      const wraps = turn >= entries.length && entries.length > 0
       if (turn >= entries.length) turn = 0
-      const next = { ...c, entries, turn: Math.max(0, turn) }
+      const next = { ...c, entries, turn: Math.max(0, turn), ...(wraps ? { round: c.round + 1 } : {}) }
       return { next, result: next }
     }
     const updated = {

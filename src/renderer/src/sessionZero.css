@@ -1,0 +1,278 @@
+/* The session zero form (SessionZero.tsx). */
+.dialog.wide:has(.sz) {
+  width: min(1040px, calc(100vw - 40px));
+  height: min(760px, calc(100vh - 60px));
+  max-height: none;
+}
+.dialog-body:has(.sz) {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.sz {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.sz-rail {
+  padding: 12px 8px;
+  overflow: auto;
+  border-right: 1px solid #b8995f;
+  background: rgba(120, 80, 30, 0.1);
+}
+.dialog .sz-rail button {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+  font-size: 15px;
+}
+.dialog .sz-rail button:hover {
+  background: rgba(255, 250, 235, 0.6);
+}
+.dialog .sz-rail button.active {
+  background: linear-gradient(180deg, #9a3a24, #6e2414);
+  color: #fbe9c6;
+}
+.sz-rail i {
+  width: 16px;
+  text-align: center;
+  font-style: normal;
+}
+.sz-page {
+  overflow: auto;
+  padding: 16px 22px 20px;
+}
+.sz-page h2 {
+  margin: 0 0 4px;
+  font-family: var(--display);
+  font-size: 23px;
+  color: var(--oxblood);
+}
+.sz-page h3 {
+  margin: 20px 0 7px;
+  font-size: 16.5px;
+}
+.sz-page h3 small {
+  font-weight: 400;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.sz-page p {
+  margin: 0 0 6px;
+  line-height: 1.45;
+}
+.sz-note {
+  padding: 6px 10px;
+  border-left: 3px solid var(--oxblood);
+  background: var(--panel-2);
+}
+.sz-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 8px;
+}
+.dialog .sz-cards button {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  white-space: normal;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.35;
+  background: rgba(255, 250, 235, 0.6);
+}
+.sz-cards button span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.dialog .sz-cards button.on {
+  border-color: var(--oxblood);
+  background: rgba(255, 244, 214, 0.95);
+  box-shadow: 0 0 0 2px var(--oxblood);
+}
+.sz-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.sz-cards + .sz-chips,
+section + .sz-chips {
+  margin-top: 9px;
+}
+.dialog .sz-chips button {
+  padding: 6px 13px;
+  border-radius: 16px;
+  font-size: 14.5px;
+  background: rgba(255, 250, 235, 0.6);
+}
+.sz-chips b {
+  font-weight: 400;
+}
+.dialog .sz-chips button.on,
+.dialog .sz-limit .seg button.active {
+  background: linear-gradient(180deg, #9a3a24, #6e2414);
+  border-color: #5a1c0f;
+  color: #fbe9c6;
+}
+.dialog .sz-page section > input[type='text'],
+.dialog .sz-page section > textarea,
+.dialog .sz-page > textarea {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 9px;
+  padding: 8px 10px;
+  border: 1px solid #b8995f;
+  border-radius: 6px;
+  background: rgba(255, 252, 240, 0.75);
+  color: var(--ink);
+  font: 15px/1.4 var(--serif);
+  resize: vertical;
+}
+.dialog .sz-page ::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+.sz-mixbar {
+  display: flex;
+  height: 24px;
+  margin: 14px 0 8px;
+  overflow: hidden;
+  border: 1px solid #a8864a;
+  border-radius: 6px;
+}
+/* Same in every theme: four colours that only have to differ from each other, under pale words. */
+.sz-mixbar span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #fff6df;
+}
+/* Same in every theme */
+.sz-mixbar .m0 {
+  background: #7a4b8c;
+}
+/* Same in every theme */
+.sz-mixbar .m1 {
+  background: #4d7a3a;
+}
+/* Same in every theme */
+.sz-mixbar .m2 {
+  background: #8c2f1c;
+}
+/* Same in every theme */
+.sz-mixbar .m3 {
+  background: #2f5f86;
+}
+.sz-mix label {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 46px;
+  gap: 14px;
+  align-items: center;
+  min-height: 34px;
+}
+.dialog .sz-mix input {
+  width: 100%;
+  border: none !important;
+  background: none !important;
+  accent-color: var(--oxblood);
+}
+.sz-mix b {
+  text-align: right;
+}
+.sz-limits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+  margin-top: 10px;
+}
+.sz-limit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  line-height: 1.25;
+  border-top: 1px solid rgba(184, 153, 95, 0.4);
+}
+.sz-limit .seg {
+  flex: none;
+}
+.sz-limit .seg button {
+  padding: 3px 9px;
+  font-size: 13px;
+}
+.sz-sum > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 14px;
+  padding: 8px 0;
+  line-height: 1.4;
+  border-top: 1px solid rgba(184, 153, 95, 0.45);
+}
+.sz-sum span {
+  overflow-wrap: anywhere;
+}
+.sz-sum .unanswered {
+  font-style: italic;
+  color: var(--muted);
+}
+.dialog .sz-sum .link-btn {
+  align-self: start;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  color: var(--oxblood);
+  text-decoration: underline;
+}
+.sz-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 10px 16px;
+  border-top: 1px solid #b8995f;
+}
+.sz-foot button {
+  padding: 7px 16px;
+  font-size: 15px;
+}
+.sz-grow {
+  flex: 1;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.sz-grow.error {
+  color: var(--oxblood);
+  font-weight: 700;
+}
+/* Above the GM console while the form waits. */
+.sz-waiting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--brass-dark);
+  background: var(--panel-2);
+}
+.sz-waiting span {
+  flex: 1;
+}
+@media (max-width: 900px) {
+  .sz-limits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

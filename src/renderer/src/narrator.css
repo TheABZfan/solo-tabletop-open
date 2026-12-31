@@ -151,3 +151,25 @@
 .pron-fix-lookalike .narrator-buttons {
   flex-wrap: wrap;
 }
+
+.narr-word.narr-lookalike {
+  text-decoration: underline dotted rgba(150, 110, 50, 0.7);
+  text-underline-offset: 3px;
+}
+.pron-sound.chosen {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+  font-weight: 600;
+}
+.pron-fix-done {
+  color: var(--accent);
+  margin: 6px 0 0;
+}
+/* Light letters on the dark buttons (the box's own ink is dark, for the parchment). */
+.pron-fix button {
+  color: #f1e2bf;
+}
+.pron-fix button .muted {
+  color: inherit;
+  opacity: 0.75;
+}

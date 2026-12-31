@@ -2,10 +2,10 @@ import * as Tone from 'tone'
 import { FADE, SFX, type AudioView, type Playing, type SoundPlay, type SoundRecipe, type SoundSource } from '../../../shared/audio'
 import { playSfx, setOffline, startAmbience, startFile, startMusic, type Sends, type Voice } from './synth'
 import type { DiceThrowSegment } from '../../../shared/ipc'
-import { soundOf, type DiceLook, type DiceTray } from '../../../shared/diceLook'
+import { soundOf, wetness, type DiceLook, type DiceTray } from '../../../shared/diceLook'
 import type { DieKind } from '../../../shared/polyhedra'
 import { diceView } from '../diceStore'
-import { DICE_WEIGHT, clack, loadDiceBank, playThrow, smallRoom, type DiceBank } from './diceSounds'
+import { DICE_WEIGHT, clack, loadDiceBank, playThrow, slosh, smallRoom, type DiceBank } from './diceSounds'
 import { recordedSetOf } from '../../../shared/recordedMusic'
 import { normaliseGain, type LibraryGroup, type LibraryView } from '../../../shared/sfxLibrary'
 
@@ -272,7 +272,7 @@ export class AudioEngine {
       .then((bank) => {
         const ctx = Tone.getContext().rawContext as AudioContext
         note('sound: dice')
-        playThrow(ctx, this.diceIn, bank, ctx.currentTime - (performance.now() - at) / 1000, t.segments, dice.map((d) => ({ sound: soundOf(d.look), size: DICE_WEIGHT[d.kind] })), tray, { fps: t.fps, speed })
+        playThrow(ctx, this.diceIn, bank, ctx.currentTime - (performance.now() - at) / 1000, t.segments, dice.map((d) => ({ sound: soundOf(d.look), size: DICE_WEIGHT[d.kind], wet: diceView().slosh ? wetness(d.look) : 0 })), tray, { fps: t.fps, speed })
       })
       .catch(() => this.onProblem("Couldn't play the dice."))
   }
@@ -283,6 +283,7 @@ export class AudioEngine {
     const bank = await this.dice()
     const ctx = Tone.getContext().rawContext as AudioContext
     for (const [at, speed, onDie] of [[0.02, 130, 0], [0.17, 70, 0], [0.24, 60, 1], [0.33, 38, 0], [0.39, 20, 0]]) clack(ctx, this.diceIn, bank, ctx.currentTime + at, { sound: soundOf(look), speed, tray, onDie: !!onDie })
+    if (diceView().slosh) for (const [at, k] of [[0.05, 1], [0.42, 0.6]]) slosh(ctx, this.diceIn, bank, ctx.currentTime + at, wetness(look) * k)
   }
 
   private panned(pan: number): Tone.ToneAudioNode {
@@ -322,6 +323,12 @@ export class AudioEngine {
     const url = e.urls[Math.floor(Math.random() * e.urls.length)]
     this.playBuffer(url, e.group, volume, pan, e.group === 'menu' ? this.menuOut : this.ch.effects)
     return true
+  }
+
+  /** One of the app's own small recordings (a data address), at a fixed level. */
+  playOwn(url: string, volume: number): void {
+    if (!this.built) void this.start()
+    if (this.built) this.playBuffer(url, 'doors', volume, undefined, this.ch.effects)
   }
 
   /** A click or tick for the menus, at the player's Menu sounds level (silent without the library). */

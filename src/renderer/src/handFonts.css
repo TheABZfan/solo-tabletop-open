@@ -95,3 +95,34 @@
   font-family: 'Hand kristi';
   src: url('./fonts/hands/kristi.woff2') format('woff2');
 }
+/* Titles and print in books (src/shared/book.ts). */
+@font-face {
+  font-family: 'Cinzel Decorative';
+  src: url('./fonts/titles/cinzel-decorative.woff2') format('woff2');
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('./fonts/titles/eb-garamond.woff2') format('woff2');
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: 'Almendra';
+  src: url('./fonts/titles/almendra.woff2') format('woff2');
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: 'UnifrakturCook';
+  src: url('./fonts/titles/unifrakturcook.woff2') format('woff2');
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: 'Pirata One';
+  src: url('./fonts/titles/pirata-one.woff2') format('woff2');
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: 'Metamorphous';
+  src: url('./fonts/titles/metamorphous.woff2') format('woff2');
+  font-weight: 100 900;
+}

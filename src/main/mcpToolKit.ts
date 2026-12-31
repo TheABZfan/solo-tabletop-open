@@ -35,8 +35,8 @@ export interface ToolDeps {
   probeDurations?: (paths: string[]) => Promise<Record<string, number>>
   /** PNG of an SVG (scene card and map previews), drawn by the window. */
   renderSvg?: (svg: string, width: number, height: number) => Promise<Buffer | null>
-  /** PNG of a letter or paper, drawn by the window. */
-  renderPaper?: (paper: HandoutView) => Promise<Buffer | null>
+  /** PNG of a letter or paper, drawn by the window; of a book, its covers and these of its pages. */
+  renderPaper?: (paper: HandoutView, pages?: number[]) => Promise<Buffer | null>
   /** Stills of a signature move, drawn by the window. */
   filmMove?: (req: Omit<MoveFilmRequest, 'id'>) => Promise<Buffer | null>
   /** Back the campaign up into the player's backup folder; returns what happened, throws when it can't. */

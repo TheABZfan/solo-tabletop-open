@@ -1,3 +1,4 @@
+import { limitLines } from '../shared/sessionZero'
 import path from 'node:path'
 import { ConsoleService } from './consoleService'
 import { consoleEnv } from './launchConfig'
@@ -152,7 +153,7 @@ export class AiPlayerService {
   private async brief(party: PartyMember[]): Promise<string> {
     const template = await readText(path.join(this.deps.systemsDir(), 'shared', 'player', 'brief.md'))
     const t = this.deps.table()
-    return composePlayerBrief(template, { system: this.deps.systemName(), campaign: t?.campaign.current?.name ?? path.basename(this.deps.campaignDir()), party })
+    return composePlayerBrief(template, { system: this.deps.systemName(), campaign: t?.campaign.current?.name ?? path.basename(this.deps.campaignDir()), party, limits: limitLines(t?.campaign.current?.sessionZero) })
   }
 
   async view(): Promise<AiPlayerView> {

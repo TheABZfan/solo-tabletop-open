@@ -3,7 +3,7 @@ import { floorCell, floorOf, hasFloor } from '../shared/floors'
 import { noFloor } from './floorRefs'
 import { squareSeen } from './fog'
 import { FloorChangeShape, FloorLevel, changeFloorStep, planFloorChange, showFloorStep } from './tableFloors'
-import { degreeOfSuccess } from '../shared/gameSystems'
+import { conditionValue, degreeOfSuccess } from '../shared/gameSystems'
 import { pf2eTurnEnd } from './pf2eTurns'
 import { z } from 'zod'
 import { applyHpChange, hpMode, type Token } from '../shared/scene'
@@ -43,6 +43,7 @@ import { OracleStepShape, TableStepShape, checkTableStep, gmAskOracle, gmRollTab
 import { conditionOutcome, sheetVisible } from './tableConditions'
 import { StatusAddShape, addStatus, buildStatus, concentrationAfter, endStatusFull, findStatus, freeTargetFull, resolveWho, statusesAtTurn, statusList, type StatusAdd } from './tableStatuses'
 import { ABILITIES, UNTIL, whoKey } from '../shared/statuses'
+import { coverSkillNote } from './coverSkills'
 import { checkTarget, sightReport, spotOf, targetNote } from './tableCover'
 import { turnKitReport } from './tableKit'
 import { narrationVoice, narrator } from './narrator'
@@ -51,6 +52,8 @@ import { AttackShape, CastSpellShape, DamageShape, SpellActionShape, TeleportSha
 import { checkAttack, runAttack } from './tableAttack'
 import { facing } from './faceMe'
 import { HeldError, firstTime } from './tableDamage'
+import { holdForStrikes } from './opportunity'
+import { countMove, heldInPlace } from './tableTurn'
 import { checkDamage, runDamage } from './tableDamage'
 import { castSpell, checkCast, checkSpellAction, planTeleport, spellAction, teleportStep } from './tableSpells'
 
@@ -62,6 +65,12 @@ const ThroughWalls = z
   .optional()
   .describe('Only for a creature that truly passes walls and closed doors (incorporeal, Etherealness) or climbs over one: it walks the straight line')
 
+export const SafeFrom = z
+  .array(z.string().min(1).max(80))
+  .max(12)
+  .optional()
+  .describe('Who makes no opportunity attack as it passes; ["all"]: it Disengaged, or was pushed')
+
 const CritSide = z
   .enum(['party', 'enemy'])
   .optional()
@@ -70,11 +79,11 @@ const Melee = z.boolean().optional().describe('With attacker and target: false f
 
 /** One step of a GM turn. Every step that the player can see plays on its own, after the one before has finished. */
 export const StepSchema = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('move'), token: Ref, to: Cell, via: z.array(Cell).max(50).optional(), through_walls: ThroughWalls }),
+  z.object({ type: z.literal('move'), token: Ref, to: Cell, via: z.array(Cell).max(50).optional(), through_walls: ThroughWalls, safe_from: SafeFrom }),
   z.object({
     type: z.literal('move_together'),
     moves: z
-      .array(z.object({ token: Ref, to: Cell, via: z.array(Cell).max(50).optional(), through_walls: ThroughWalls }))
+      .array(z.object({ token: Ref, to: Cell, via: z.array(Cell).max(50).optional(), through_walls: ThroughWalls, safe_from: SafeFrom }))
       .min(2)
       .max(12)
       .describe('Tokens that walk at the same time (a group moving as one); each is a move {token, to, via?}')
@@ -215,7 +224,7 @@ function fitsCheck(table: Table, tok: Token, cells: string[]): void {
 }
 
 /** Check a step before anything plays, so a bad sequence is refused as a whole. */
-export function checkStep(table: Table, step: Step): void {
+export function checkStep(table: Table, step: Step, moved = false): void {
   const scene = table.scene
   const needScene = (): void => {
     if (!scene) throw new TableError('No scene is loaded.')
@@ -336,13 +345,13 @@ export function checkStep(table: Table, step: Step): void {
       break
     case 'cast_spell': {
       const { type: _t, ...a } = step
-      checkCast(table, a)
+      checkCast(table, a, moved)
       break
     }
     case 'teleport': {
       const { type: _t, ...a } = step
       needScene()
-      planTeleport(table, a)
+      if (!moved) planTeleport(table, a)
       break
     }
     case 'change_floor':
@@ -385,9 +394,12 @@ export function checkStep(table: Table, step: Step): void {
 
 const isAudio = (step: Step): step is Step & AudioStep => (AUDIO_STEP_TYPES as readonly string[]).includes(step.type)
 
+/** Steps after which others may stand elsewhere, or a way may be open. */
+export const changesPlaces = (step: Step): boolean => ['move', 'move_together', 'teleport', 'door', 'change_floor', 'cast_spell', 'spell_action'].includes(step.type)
+
 /** checkStep plus the checks that read files (sounds, cue lists, saved effects). */
-export async function checkStepFull(table: Table, step: Step): Promise<void> {
-  checkStep(table, step)
+export async function checkStepFull(table: Table, step: Step, moved = false): Promise<void> {
+  checkStep(table, step, moved)
   if (isAudio(step)) await checkAudioStep(table, step)
   if (step.type === 'view' && step.view === 'battlemap' && step.id) {
     const ids = (await table.listScenes()).map((x) => x.id)
@@ -553,13 +565,22 @@ export async function runStep(table: Table, step: Step, cueId: string): Promise<
 
 async function runStepInner(table: Table, step: Step, cueId: string): Promise<StepOutcome<string>> {
   switch (step.type) {
-    case 'move':
-      return moveOutcome(table, step.token, step.to, step.via ?? [], { throughWalls: !!step.through_walls })
+    case 'move': {
+      const held = step.through_walls ? null : heldInPlace(table, table.scenes.findToken(step.token))
+      if (held) throw new HeldError(held)
+      holdForStrikes(table, [step])
+      const before = table.scene
+      // Their own walk, finished by the GM after a blow on the way, counts against their feet.
+      return moveOutcome(table, step.token, step.to, step.via ?? [], { throughWalls: !!step.through_walls }, (r) => {
+        if (r.token.owner === 'player') countMove(table, before, r)
+      })
+    }
     case 'move_together': {
       // Every token goes now, one after another in the order given (so the log reads in that order); the
       // window then walks them all at the same time. The step is done when the last has arrived. The first
       // listed leads: each route counts where those before it ended, and the ones behind wait their turn
       // where the way narrows (single file), so nobody walks through anybody.
+      holdForStrikes(table, step.moves)
       const group = new Set(step.moves.map((m) => table.scenes.findToken(m.token).id))
       const taken: { cell: string; size: string; floor?: number }[] = []
       const walks: { path: string[]; size: string }[] = []
@@ -626,7 +647,8 @@ async function runStepInner(table: Table, step: Step, cueId: string): Promise<St
         if (step.mode) formula = withMode(formula, step.mode)
       }
       // An attack at a creature: refused behind total cover; cover and darkness are told to the GM.
-      const aim = step.attacker && step.target ? targetNote(checkTarget(table, step.attacker, step.target, step.ignore_cover)) : ''
+      const line = step.attacker && step.target ? checkTarget(table, step.attacker, step.target, step.ignore_cover) : null
+      const aim = targetNote(line, null, coverSkillNote(table, line?.from.token))
       let cancelled = false
       const [striker, struck] = step.attacker && step.target && /^\s*[12]?d20\b/i.test(formula) ? [spotOf(table, step.attacker).token, spotOf(table, step.target).token] : []
       const faces = striker && struck ? facing(table, striker, struck) : null
@@ -755,7 +777,12 @@ async function runStepInner(table: Table, step: Step, cueId: string): Promise<St
       // Its whole kit (attacks, spells it can still cast, features, resources, items, tactics) and the reactions
       // the GM's other creatures have ready, so every option is weighed before it acts.
       const kit = turnKitReport(table, table.combat.current ?? c)
-      const gm = `${gaveUp}${ending.length ? `${ending.join(' ')} ` : ''}${round}Now it's ${now.name}'s turn${now.hidden ? ' (hidden from the player)' : ''}.${back}${sight ? `\n${sight}` : ''}${kit ? `\n${kit}` : ''}`
+      // A body in the order costs everyone a turn change each round.
+      const hp = tok ? table.tokenState(tok).hp : undefined
+      const kin = tok ? table.linkedSheet(tok)?.kind : undefined
+      const party = kin === 'pc' || kin === 'companion'
+      const zero = !hp || hp.current > 0 ? '' : party ? ` It is at 0 HP${table.family() === 'pf2e' ? ': a recovery check is due if it is dying' : ': a death save is due unless it is stable'}.` : ` It is at 0 HP: if it is dead, take it out of the order with initiative_set {entry: "${now.id}", remove: true}, which goes on to the next turn.`
+      const gm = `${gaveUp}${ending.length ? `${ending.join(' ')} ` : ''}${round}Now it's ${now.name}'s turn${now.hidden ? ' (hidden from the player)' : ''}.${zero}${back}${sight ? `\n${sight}` : ''}${kit ? `\n${kit}` : ''}`
       if (now.hidden && prev?.hidden) return { result: gm, secret: true, after }
       const shownBack = c.refilled.visible.length ? ` ${c.refilled.visible.map((l) => l.replace(/^Start of [^:]*: /, '')).join(' ')}` : ''
       const endShown = pfEnd.visible.length ? `${pfEnd.visible.join(' ')} ` : ''
@@ -875,8 +902,24 @@ function sheetHpText(sheet: Sheet, token: Token | undefined): string {
   return ''
 }
 
+/** For the GM: what 0 HP means for one of the party, or for what is left of a blow on somebody already down. */
+function atZero(table: Table, s: Sheet, was: Sheet['hp'], change: number): string {
+  if (change >= 0 || s.hp.current > 0 || (s.kind !== 'pc' && s.kind !== 'companion') || s.eidolon) return ''
+  if (table.family() === 'pf2e') {
+    const up = (n: number): string => `dying ${n}${n < 4 ? ` (${n + 1} from a critical hit)` : ''}`
+    const wounded = conditionValue(s.conditions, 'Wounded')
+    if (was.current > 0) return ` (${s.name} is down: Unconscious and ${up(1 + wounded)}${wounded ? `, wounded ${wounded} counted` : ''}.)`
+    return ` (${s.name} was dying already: ${up(Math.max(1, conditionValue(s.conditions, 'Dying')) + 1)}.)`
+  }
+  const left = -change - was.current - (was.temp ?? 0)
+  if (left >= s.hp.max) return ` (The ${left} damage left over is as much as ${s.name}'s whole HP: that kills outright.)`
+  if (was.current > 0) return ` (${s.name} is down: Unconscious, with a death save at the start of each turn.)`
+  return ` (${s.name} was at 0 HP already: a failed death save, two from a critical hit.)`
+}
+
 async function sheetHpStep(table: Table, sheet: Sheet, token: Token | undefined, change: number, damageType?: string): Promise<StepOutcome<string>> {
   let dc: number | undefined
+  const was = sheet.hp
   const ch = await table.sheets.update(sheet.id, (s) => {
     const r = applyHp(s, change, table.sheets.system, damageType)
     dc = r.concentrationDc
@@ -892,7 +935,7 @@ async function sheetHpStep(table: Table, sheet: Sheet, token: Token | undefined,
   const conc = dc
     ? ` ${after.name} is concentrating on ${after.concentration}: Constitution save DC ${dc}${playerRuns(after) ? ' (the player has a button for it)' : ''}.`
     : ''
-  const gm = `${text.replace(/\.$/, '')} ${exact}.${playerRuns(after) ? conc : ''}`
+  const gm = `${text.replace(/\.$/, '')} ${exact}.${playerRuns(after) ? conc : ''}${atZero(table, after, was, change)}`
   const then = concentrationAfter(table, { ...(token ? { token: token.id } : {}), sheet: after.id, name }, { damage: change, hp: after.hp.current })
   if (!sheetVisible(table, after, token)) return { result: `${gm} (hidden from the player)`, secret: true, after: then }
   if (token && table.canSee(token)) {

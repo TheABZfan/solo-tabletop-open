@@ -119,7 +119,7 @@ describe('at the table', () => {
     const seen = new Set<unknown>()
     const look = (): void => void seen.add(shown('mira'))
     table.on('change', look)
-    await play({ ...sword, weapon: 'Javelin' } as Step)
+    await play({ ...sword, weapon: 'Javelin', ranged: true } as Step)
     table.off('change', look)
     expect([...seen]).toContain('javelin')
     expect(shown('mira')).toBe('shortsword')

@@ -17,7 +17,7 @@ export function registerSpellTools(server: McpServer, guard: Guard): void {
         'rolls each target\'s save when you give save_dc (the player\'s own saves: ask them, then give saved); then ' +
         'teleports (the token vanishes and appears, it never slides), pulls, the lasting look on the tokens (a status ' +
         'that ends with the spell), auras (Wall of Fire, Tiny Hut, Spirit Guardians) and creations (Arcane ' +
-        'Hand, Mage Hand, Arcane Eye: a token that stays until the spell ends). It does NOT change HP: roll ' +
+        'Hand, Mage Hand, Arcane Eye: a token that stays until the spell ends). With `damage` the app settles HP too. Without it HP stays as it is: roll ' +
         'damage and apply hp steps after it. again: a later use without a new slot (a glyph going ' +
         `off). Spells it knows: EVERY 5e cantrip and spell in the rules library (the SRD 5.2, up to 9th level), plus ${spellNames('dnd5e', { core: true }).join(', ')}. In 5e it also plays every showy class feature by name (Rage, Action Surge, Sneak Attack, Turn Undead, Wild Shape with beast, Metamagic...: gm_guide class-features). ` +
         `In a 2e campaign it also ` +

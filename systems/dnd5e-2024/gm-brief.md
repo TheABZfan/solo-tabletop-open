@@ -106,6 +106,8 @@ give `save_dc` (the player rolls their own: ask them, then give `saved`; an area
 {{shared:fog-and-sight}}
 {{shared:sight-and-cover}}
 - **Cover in 5e** (the DMG grid rule): half is +2 AC and Dex saves, three-quarters +5.
+  The app knows Sharpshooter, Spell Sniper and any feature on the sheet that says it ignores cover, and says so in
+  its answer. If a creature has one that isn't on its sheet, put it there.
 - **Can't see it** (darkness, Fog Cloud): disadvantage, and the attacker must guess the square.
 
 {{shared:rules-lookups}}

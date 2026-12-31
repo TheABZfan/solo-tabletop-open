@@ -192,7 +192,7 @@ export class WorkshopStage {
       this.floor.position.y = 0
       const t = Math.max(0, now - p.from)
       poseDice(p.dice, p.segments, p.starts, t, p.fps)
-      for (const d of p.dice) d.look.time(now)
+      for (const d of p.dice) d.look.time(now, d.group)
       if (t > p.end) {
         p.onRest?.()
         p.onRest = null
@@ -211,7 +211,7 @@ export class WorkshopStage {
         if (!this.still) s.group.position.y += Math.sin(drift * 0.9 + i) * 0.08
         sway.setFromEuler(new THREE.Euler(0.14 + Math.sin(drift * 0.5 + i * 1.3) * 0.16, Math.sin(drift * 0.42 + i) * 0.42, 0))
         s.group.quaternion.copy(this.spin).multiply(sway).multiply(s.rest)
-        s.look.time(now)
+        s.look.time(now, s.group)
       })
     }
     this.renderer.render(this.scene, cam)
@@ -280,7 +280,7 @@ function openStudio(): NonNullable<typeof studio> {
         scene.add(die.group)
       }
       die.look.set(l)
-      die.look.time(1.2)
+      die.look.time(1.2, die.group)
       renderer.render(scene, camera)
       return renderer.domElement.toDataURL()
     },

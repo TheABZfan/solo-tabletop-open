@@ -6,11 +6,12 @@ whatever gives the big picture) and the lore for the region where the story will
 for yourself in `gm-secrets/world-primer.md` (the main powers, the year and current events, tone, naming style)
 so later sessions start quickly; the lore files stay the source of truth.
 
-Then run a session zero, as described under "Session zero" above, but the world already exists: instead of asking
-what world the player wants, ask where in {{WORLD}} they want to start (offer two or three places from the lore that would
-make good beginnings), who their character is in this world (their people, homeland, faith, why they adventure), and
-the tone and mix of play they want. Use the world's own peoples, faiths, places and customs for their options, and
-check the lore for anything that changes the usual rules (magic, races, gods).
+Then run a session zero, as described under "Session zero" above, but the world already exists, and their answers on
+the app's form are in `session-zero.md`. Settle what it leaves open: where in {{WORLD}} they start (offer two or
+three places from the lore that would make good beginnings, unless they named one or want a surprise), who their
+character is in this world (their people, homeland, faith, why they adventure), and the tone and mix of play they
+want. Use the world's own peoples, faiths, places and customs for their options, and check the lore for anything that
+changes the usual rules (magic, races, gods).
 
 - Their sheet is `sheets/pc.json` (sheet id `pc`). Fill it in with `update_sheet`. Rename the token `pc` to match,
   and give it a picture with `make_svg_token`.

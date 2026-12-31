@@ -1,3 +1,4 @@
+import { spellTaken } from './opportunity'
 import { beastSquares } from '../shared/wildShape'
 import { z } from 'zod'
 import { formatCell, parseCell, type Cell } from '../shared/grid'
@@ -13,26 +14,29 @@ import { floorCell, floorField, floorHeight, floorName, floorOf, onFloor } from 
 import { isSquare, squareRef, type SquareRef } from './floorRefs'
 import { fallIfOver } from './tableFloors'
 import { cuts } from '../shared/cover'
+import { hasTrait } from '../shared/weaponTraits'
 import type { CreationAction, Join } from '../shared/stage'
 import { isBodily } from '../shared/reactions'
 import { naturalsCount } from './houseRules'
 import { passes } from '../shared/houseRules'
 import { withFlanking } from './flanking'
 import { withChallenge } from './challenged'
-import { plus, stageRoll } from './stageDice'
-import { acAgainst, attackPenalty, countAttack, guards, stopText } from './tableAttack'
+import { luckyRoll, plus, stageRoll } from './stageDice'
+import { critExtras, critFrom, floors, ignoresResistance, rerollsOnes, ridesAlong, saveSkill } from './attackSkills'
+import { pastCover, type Shot } from './coverSkills'
+import { acAgainst, attackPenalty, circumstances, countAttack, flatCheck, guards, stopText, type Circumstances } from './tableAttack'
 import { faceMe, turnedNote } from './faceMe'
-import { HeldError, ask, critParts, flavour, keepAnswer, land, lasting, playersPc, party, pick as at, rollDamage, rollSave, saveName, saveQuestions, saveShare, targetQuestions } from './tableDamage'
+import { HeldError, ask, boons, conditionsOf, critParts, firstTime, getsPast, has, playersOwn, flavour, keepAnswer, land, lasting, playersPc, party, pick as at, rollDamage, rollSave, saveBonusQuestion, saveName, saveQuestions, saveShare, targetQuestions } from './tableDamage'
 import { immuneTo, parseDamage, weaponTags, type DicePart } from '../shared/defences'
 import { defencesOf } from './defences'
 import { drawForAttack } from './tableHands'
-import { checkTarget, sightLine, tokenSpot } from './tableCover'
+import { checkTarget, sightLine, spotOf, tokenSpot, type Spot } from './tableCover'
 import type { Table } from './table'
 import type { StepOutcome } from './stage'
 import { TableError } from './jsonStore'
 import { effectStep, type EffectPlay } from './effectsRun'
 import { ARCANE_OUTWARD_FORMS, EffectParamsSchema, INFUSION_SHAPES, PRESETS, weaponEffectFor } from '../shared/effects'
-import { degreeOfSuccess, type Degree } from '../shared/gameSystems'
+import { conditionValue, degreeOfSuccess, type Degree } from '../shared/gameSystems'
 import { KINETIC_LOOK } from '../shared/pf2eMoves'
 import { formKind } from './effectsRun'
 import { addAuraStep, endAuraStep, insideChanges, insideNow, sceneAuras, type AuraAdd } from './tableAuras'
@@ -273,7 +277,8 @@ const castEntry = (t: Table, a: CastSpellInput): SpellEntry => {
 }
 
 /** Check a cast before anything plays (play_sequence checks every step first). */
-export function checkCast(t: Table, a: CastSpellInput): void {
+/** `moved`: earlier steps of the same turn may still change who stands where, so places are checked when it is cast. */
+export function checkCast(t: Table, a: CastSpellInput, moved = false): void {
   if (!t.scene) throw new TableError('No scene is loaded.')
   const e = castEntry(t, a)
   // Every animation must be valid before the first one plays, or half a spell shows and the GM casts it again.
@@ -286,7 +291,7 @@ export function checkCast(t: Table, a: CastSpellInput): void {
   for (const r of [a.target, ...(a.targets ?? [])]) if (r) refSpot(t, r, by)
   if (a.at) refSpot(t, a.at, by)
   if (e.teleport && !a.again && !a.at && !a.target) throw new TableError(`${e.name}: give at (the square ${a.caster} appears on).`)
-  if (e.teleport && !a.again) planTeleport(t, { token: a.caster, to: (a.at ?? a.target)!, feet: e.teleport.feet, style: e.teleport.style, with: a.with })
+  if (e.teleport && !a.again && !moved) planTeleport(t, { token: a.caster, to: (a.at ?? a.target)!, feet: e.teleport.feet, style: e.teleport.style, with: a.with })
   if (e.creation && !a.again && !a.at && !a.target) throw new TableError(`${e.name}: give at (the square it appears on).`)
   if (e.jet && !a.again && !a.at) throw new TableError(`${e.name}: give at (the square ${a.caster} rushes to, in a straight line).`)
   if (e.dash && !a.again && !a.at) throw new TableError(`${e.name}: give at (the square ${a.caster} charges to) and target (the foe).`)
@@ -296,7 +301,7 @@ export function checkCast(t: Table, a: CastSpellInput): void {
   if ((e.aim === 'creature' || e.parts.some((p) => !p.at || p.at === 'target')) && e.aim !== 'self' && !e.teleport && !e.creation && !e.aura && !a.target && !a.targets?.length && !a.at) {
     throw new TableError(`${e.name}: give target (or targets).`)
   }
-  if (a.damage !== undefined) ask(damageQuestions(t, e, a, by))
+  ask([...(a.damage !== undefined ? damageQuestions(t, e, a, by, moved) : []), ...rollQuestions(t, e, a, by)])
 }
 
 /** The save a spell asks for, in this game's words. */
@@ -310,21 +315,33 @@ function saveOf(t: Table, e: SpellEntry, by: Token): string | undefined {
 /** Whoever the spell is aimed at, in the order given. */
 const aimedAt = (t: Table, a: CastSpellInput, by: Token): Token[] => [...(a.target ? [a.target] : []), ...(a.targets ?? [])].flatMap((r) => refSpot(t, r, by).token ?? [])
 
+/** What a spell's own rolls need: the AC it is thrown against, and a save bonus for a creature without a sheet. */
+function rollQuestions(t: Table, e: SpellEntry, a: CastSpellInput, by: Token): string[] {
+  if (a.again) return []
+  const targets = aimedAt(t, a, by)
+  if (e.attack && e.attack !== 'skill') return (e.rays ? targets : targets.slice(0, 1)).filter((tok, i) => at(a.hit, i) === undefined && acOf(t, tok, a.ac) === undefined).map((tok) => `What is ${tok.name}'s AC? Set it with update_token ac.`)
+  const save = a.damage === undefined && a.save_dc !== undefined && (e.save || e.pfSave) ? saveOf(t, e, by) : undefined
+  return save ? targets.flatMap((tok, i) => (tok.id === by.id || at(a.saved, i) !== undefined || at(a.degree, i) !== undefined ? [] : saveBonusQuestion(t, tok, save, a.save_bonus))) : []
+}
+
+/** A spell, not a class feature: Magic Resistance helps against it. */
+const isMagic = (e: SpellEntry): boolean => !e.feature
+
 /** What the app must be told before it settles a spell's damage. */
-function damageQuestions(t: Table, e: SpellEntry, a: CastSpellInput, by: Token): string[] {
+function damageQuestions(t: Table, e: SpellEntry, a: CastSpellInput, by: Token, moved: boolean): string[] {
   const parts = parseDamage(a.damage!)
   if (!parts.length) throw new TableError(`${e.name}: there is no damage in "${a.damage}". Write it like "8d6 fire".`)
   const targets = aimedAt(t, a, by)
   // A wall in the way shows itself before the dice, not after them.
-  if ((e.attack || e.darts) && !a.again) for (const tok of targets) if (tok.id !== by.id) checkTarget(t, by.id, tok.id)
+  if ((e.attack || e.darts) && !a.again && !moved) for (const tok of targets) if (tok.id !== by.id) checkTarget(t, by.id, tok.id)
   if (!targets.length) return ['Give targets: everyone caught in it (nobody? then leave damage out).']
   const save = saveOf(t, e, by)
   const one = new Set(targets.map((x) => x.id)).size === 1
   const q = targets.flatMap((tok, i) => {
-    const out = targetQuestions(t, tok, parts, a, one, ['magical'])
+    const out = targetQuestions(t, tok, parts, a, one, ['magical'], { by, name: a.weapon ?? e.name })
     if (!save || at(a.saved, i) !== undefined || at(a.degree, i) !== undefined) return out
     if (playersPc(t, tok)) return [...out, `${tok.name} is ${t.playerName}'s: ask them for a ${save} save first (ask_roll), then give ${e.pfSave ? 'degree' : 'saved'} with their result in its place and null for the others.`]
-    return [...out, ...(a.save_dc === undefined ? ['Give save_dc.'] : saveQuestions(t, tok, save))]
+    return [...out, ...(a.save_dc === undefined ? ['Give save_dc.'] : [...saveBonusQuestion(t, tok, save, a.save_bonus), ...saveQuestions(t, tok, isMagic(e))])]
   })
   return [...new Set(q)]
 }
@@ -377,6 +394,54 @@ function weaponAction(c: CastCtx): Sheet['actions'][number] | undefined {
   return attacks.find((x) => (x.kind ?? '').toLowerCase() !== 'ranged' && !/\bfist\b|unarmed/i.test(x.name)) ?? attacks[0]
 }
 
+/** Where a spell's danger comes from, for the cover it leaves: the square it bursts on, else its caster. Sacred Flame falls from above. */
+const originOf = (c: CastCtx): Spot | undefined => (c.e.id === 'sacred-flame' ? undefined : c.a.at && c.e.aim !== 'creature' ? refSpotAt(c.t, c.a.at, c.caster) : tokenSpot(c.caster))
+const refSpotAt = (t: Table, ref: string, by: Token): Spot => spotOf(t, ref, floorOf(by))
+
+/** A creature in this state takes no actions: asked once a round, for the rare one that can. */
+export function cantAct(t: Table, tok: Token): void {
+  if (!t.combat.current?.active) return
+  const cond = conditionsOf(t, tok)
+  const why = (t.tokenState(tok).hp?.current ?? 1) <= 0 ? 'at 0 HP' : cond.find((x) => has([x], 'paralyzed', 'petrified', 'unconscious', ...(t.family() === 'pf2e' ? [] : ['stunned', 'incapacitated'])))?.toLowerCase()
+  if (why && firstTime(t, `helpless:${tok.id}:${t.combat.current?.round ?? 0}`)) throw new HeldError(`${tok.name} is ${why} and can't act. Go on to the next turn, or send it again if something really lets it.`)
+}
+
+/** A spell delivered by touch, however the sheet words it. */
+const isTouch = (range: string | undefined): boolean => /^\s*(touch|melee|5\s*(ft|feet))/i.test(range ?? '')
+
+/** A target beyond the range on the sheet: asked about before the slot is gone. */
+function tooFar(t: Table, e: SpellEntry, a: CastSpellInput, caster: Token, sheet: Sheet | undefined): void {
+  // Only what is aimed at a foe; a result already given means it did reach.
+  if (e.attack === 'weapon' || e.attack === 'skill' || !(e.attack || e.darts || e.save || e.pfSave) || a.degree !== undefined || a.saved !== undefined) return
+  const range = sheet?.spells.find((s) => findSpellEntry(s.name, familyOfTable(t))?.id === e.id)?.range ?? ''
+  const most = isTouch(range) ? (e.attack && !a.at ? 5 : 0) : Number(/^\s*(\d+)\s*(?:ft|feet)/i.exec(range)?.[1] ?? 0)
+  if (!most) return
+  const refs = e.aim === 'point' && a.at ? [a.at] : [a.target, ...(a.targets ?? [])].filter((x): x is string => !!x)
+  for (const ref of a.at && e.aim !== 'point' ? [] : refs) {
+    const to = refSpotAt(t, ref, caster)
+    if (to.token?.id === caster.id || (e.aim === 'point' && !a.at)) continue
+    const feet = sightLine(t, tokenSpot(caster), to).feet
+    if (feet > most && firstTime(t, `far:${caster.id}:${caster.cell}:${ref}:${to.cell}:${e.id}`)) {
+      throw new HeldError(`${to.label} is ${feet} ft away and ${e.name} reaches ${most} ft. Move ${caster.name} first, or send it again as it is if something carries it further.`)
+    }
+  }
+}
+
+/** A burst reaches nobody behind a wall or beyond its edge: the GM's list of targets is held against the map before the dice. */
+function outOfBlast(t: Table, e: SpellEntry, a: CastSpellInput, caster: Token): void {
+  if (!a.at || e.aim !== 'point' || a.damage === undefined || !(e.save || e.pfSave)) return
+  const from = refSpotAt(t, a.at, caster)
+  const radius = Math.max(0, ...e.parts.map((p) => Number(p.radius ?? (p.preset ? (PRESETS as Record<string, { radius?: number }>)[p.preset]?.radius : 0) ?? 0)))
+  const bits = aimedAt(t, a, caster).flatMap((tok) => {
+    const line = sightLine(t, from, tokenSpot(tok))
+    return line.cover === 'total' ? [`${tok.name} is behind a wall from there`] : radius >= 10 && line.feet > radius ? [`${tok.name} is ${line.feet} ft from there`] : []
+  })
+  if (bits.length && firstTime(t, `blast:${e.id}:${from.cell}:${bits.join()}`)) throw new HeldError(`${e.name} at ${a.at} doesn't reach everyone named: ${bits.join('; ')}. Leave them out or pick another square, or send it again as it is if it really gets there.`)
+}
+
+/** Melee spell attacks, for a caster without a sheet that says so. */
+const MELEE_SPELL = /^(shocking grasp|chill touch|inflict wounds|vampiric touch|thorn whip|flame blade|spiritual weapon|contagion|primal savagery|harm|gouging claw|tangle vine|steel wind strike|arcane hand|blade of disaster)/i
+
 /** The attack roll (or skill check) for one target. Returns hit or miss, and whether it was a critical hit. */
 async function attackFor(c: CastCtx, target: Token, i: number): Promise<{ hit: boolean; crit: boolean }> {
   const { t, e, a, caster, sheet } = c
@@ -402,10 +467,12 @@ async function attackFor(c: CastCtx, target: Token, i: number): Promise<{ hit: b
     const strikes = (e.skill ?? 'Athletics') === 'Athletics'
     const map = strikes ? attackPenalty(t, caster, false) : { penalty: 0, note: '' }
     const reason = `${caster.name}: ${e.name} (${e.skill}) against ${target.name}${map.note ? ` (${map.note})` : ''}`
-    const r = await stageRoll(t, `${formula}${plus(map.penalty)}`, reason, caster.hidden)
+    const cond = conditionsOf(t, caster)
+    const worse = Math.max(...['Frightened', 'Sickened', strikes ? 'Enfeebled' : 'Stupefied'].map((x) => conditionValue(cond, x)))
+    const r = await stageRoll(t, `${formula}${plus(map.penalty)}${plus(-worse)}`, reason, caster.hidden)
     if (strikes) await countAttack(t, caster)
     const d = degreeOfSuccess(r.total, dc, r.nat ?? undefined)
-    c.lines.push(`${reason}: ${r.breakdown} vs DC ${dc}: a ${d}.`)
+    c.lines.push(`${reason}: ${r.breakdown} vs DC ${dc}${worse ? ` (conditions -${worse})` : ''}: a ${d}.`)
     return { hit: d === 'success' || d === 'critical success', crit: d === 'critical success' }
   }
   const base = acOf(t, target, a.ac)
@@ -414,6 +481,7 @@ async function attackFor(c: CastCtx, target: Token, i: number): Promise<{ hit: b
   }
   let formula: string
   let label: string
+  const bare = `1d20${plus(a.attack_bonus ?? 0)}`
   const sys = t.sheets.system
   if (sheet && sys) {
     let what
@@ -434,38 +502,52 @@ async function attackFor(c: CastCtx, target: Token, i: number): Promise<{ hit: b
       } else what = { kind: 'spellAttack' as const, id: any.id }
       label = e.name
     }
-    formula = what ? withMode(rollSpec(sheet, sys, what).formula, a.mode) : withMode(`1d20+${a.attack_bonus}`, a.mode)
+    formula = what ? rollSpec(sheet, sys, what).formula : bare
   } else {
     if (a.attack_bonus === undefined) throw new TableError(`${caster.name} has no sheet: give attack_bonus (or roll and give hit).`)
-    formula = withMode(`1d20${a.attack_bonus >= 0 ? '+' : ''}${a.attack_bonus}`, a.mode)
+    formula = bare
     label = e.name
   }
   const w = e.attack === 'weapon' ? weaponAction(c) : undefined
-  const ranged = e.attack === 'weapon' ? isRanged(w) : !/^touch/i.test(sheet?.spells.find((s) => findSpellEntry(s.name, familyOfTable(t))?.id === e.id)?.range ?? '')
+  const own = sheet?.spells.find((s) => findSpellEntry(s.name, familyOfTable(t))?.id === e.id)
+  const ranged = e.attack === 'weapon' ? isRanged(w) : !c.from && !isTouch(own?.range) && !MELEE_SPELL.test(e.name)
   // A conjured hand strikes from where it is, not from its caster.
   const from = c.from ?? caster
-  const { ac, notes } = acAgainst(t, from, target, ranged, from.id === target.id ? null : sightLine(t, tokenSpot(from), tokenSpot(target)), base)
-  const map = attackPenalty(t, caster, /\bagile\b/i.test(w?.notes ?? ''))
+  const line = from.id === target.id ? null : sightLine(t, tokenSpot(from), tokenSpot(target))
+  const past = pastCover(t, sheet, { kind: e.attack === 'weapon' ? 'weapon' : 'spell', ranged, name: w?.name, notes: w?.notes }, line)
+  const { ac, notes } = acAgainst(t, from, target, ranged, line, base, past)
+  const shot: Shot = { kind: e.attack === 'weapon' ? 'weapon' : 'spell', ranged, name: w?.name, notes: w?.notes }
+  const map = attackPenalty(t, caster, !!w && hasTrait(w, 'agile'), target)
+  // How they stand counts as in any attack; a conjured hand has neither its caster's place nor its state.
+  const stand: Circumstances = c.from
+    ? { mode: a.mode ?? 'normal', mod: 0, notes: [], critOnHit: false, spent: [] }
+    : circumstances(t, { by: caster, target, weapon: { name: w?.name ?? e.name, ranged, notes: w?.notes ?? '', range: w?.range ?? '', kind: shot.kind, ...(w ? { action: w } : {}), ...(sheet ? { sheet } : {}) } }, a, line, ranged, line?.feet ?? 5)
+  const plain = withMode(formula, stand.mode)
+  const dare = c.from && a.mode !== 'normal' ? withChallenge(t, plain, caster, target) : { formula: plain, note: '', cancelled: !!stand.cancelled }
   // House rule: a melee weapon attack with an ally on the far side of the target.
-  // Challenged by somebody else: disadvantage, unless the GM ruled it a normal roll.
-  const dare = a.mode === 'normal' ? { formula, note: '', cancelled: false } : withChallenge(t, formula, caster, target)
   const flank = e.attack === 'weapon' && !ranged ? withFlanking(t, dare.formula, caster, target, dare.cancelled) : { formula: dare.formula, note: '' }
-  const how = [map.note, dare.note, flank.note].filter(Boolean).join(', ')
+  const how = [stand.mode === 'normal' ? '' : `with ${stand.mode}`, stand.challenge ?? '', map.note, dare.note, flank.note].filter(Boolean).join(', ')
   const reason = `${caster.name}: ${label} at ${target.name}${how ? ` (${how})` : ''}`
-  const r = await stageRoll(t, `${flank.formula}${plus(map.penalty)}`, reason, caster.hidden, flavour(parseDamage(a.damage ?? '')))
+  const blessed = boons(t, caster, 'attack')
+  stand.notes.push(...blessed.map((b) => `${b.name} ${b.dice}`))
+  const flat = c.from ? null : await flatCheck(t, caster, target, line, a.mode)
+  if (flat) c.lines.push(flat.text)
+  const r = await luckyRoll(t, `${flank.formula}${plus(map.penalty)}${plus(stand.mod)}${blessed.map((b) => b.dice).join('')}`, reason, caster.hidden, flavour(parseDamage(a.damage ?? '')), rerollsOnes(t, sheet))
   await countAttack(t, caster)
   const vs = `vs AC ${ac}${notes.length ? ` (${notes.join(', ')})` : ''}`
+  if (stand.notes.length) c.lines.push(`[${stand.notes.join('; ')}.]`)
+  for (const s of stand.spent) if (s.targets.length === 1) c.lines.push(await endStatusFull(t, s.id, ' (used)'))
   if (pf) {
     // 2e: a critical hit at AC + 10 or more; a natural 20 or 1 shifts it one step.
     const d = degreeOfSuccess(r.total, ac, r.nat ?? undefined)
-    const hit = d === 'success' || d === 'critical success'
-    const crit = d === 'critical success'
+    const hit = flat?.ok !== false && (d === 'success' || d === 'critical success')
+    const crit = hit && d === 'critical success'
     c.lines.push(`${reason}: ${r.breakdown} ${vs}: ${crit ? 'a critical hit' : hit ? 'a hit' : d === 'critical failure' ? 'a critical miss' : 'a miss'}.`)
     return { hit, crit }
   }
-  const crit = r.nat === 20
   const fumble = r.nat === 1
-  const hit = crit || (!fumble && r.total >= ac)
+  const hit = r.nat === 20 || (!fumble && r.total >= ac)
+  const crit = hit && ((r.nat ?? 0) >= critFrom(t, sheet, shot, target) || stand.critOnHit)
   c.lines.push(`${reason}: ${r.breakdown} ${vs}: ${crit ? 'a critical hit' : fumble ? 'a natural 1, a miss' : hit ? 'a hit' : 'a miss'}.`)
   return { hit, crit }
 }
@@ -478,7 +560,7 @@ async function pfSaveFor(c: CastCtx, target: Token, i: number): Promise<Degree |
   const given = at(a.saved, i)
   if (given !== undefined) return given ? 'success' : 'failure'
   if (!e.pfSave || a.save_dc === undefined) return undefined
-  const r = await rollSave(t, target, e.pfSave, a.save_dc, e.name, a.save_bonus)
+  const r = await rollSave(t, target, e.pfSave, a.save_dc, e.name, a.save_bonus, { origin: originOf(c), magic: isMagic(e) })
   c.lines.push(r.text)
   return r.degree
 }
@@ -489,7 +571,7 @@ async function saveFor(c: CastCtx, target: Token, i: number): Promise<boolean | 
   const given = at(a.saved, i)
   if (given !== undefined) return given
   if (!e.save || a.save_dc === undefined) return undefined
-  const r = await rollSave(t, target, ABILITY_NAMES[e.save as Ability], a.save_dc, e.name, a.save_bonus)
+  const r = await rollSave(t, target, ABILITY_NAMES[e.save as Ability], a.save_dc, e.name, a.save_bonus, { origin: originOf(c), magic: isMagic(e) })
   c.lines.push(r.text)
   return r.ok
 }
@@ -670,6 +752,11 @@ async function castWith(t: Table, a: CastSpellInput, hands: { done?: () => void 
   if (e.look?.look === 'challenged') caster = challengerFor(t, caster)
   const sheet = sheetOfToken(t, caster)
   const c: CastCtx = { t, e, a, caster, sheet, lines: [] }
+  if (!a.again && !playersOwn(t, caster) && a.hit === undefined) {
+    cantAct(t, caster)
+    tooFar(t, e, a, caster, sheet)
+    outOfBlast(t, e, a, caster)
+  }
   const point = a.at ? refSpot(t, a.at, caster).cell : undefined
   const targetRefs = [...(a.target ? [a.target] : []), ...(a.targets ?? [])]
   let targets = targetRefs.map((r) => refSpot(t, r, caster)).filter((s) => s.token).map((s) => s.token!) as Token[]
@@ -681,6 +768,7 @@ async function castWith(t: Table, a: CastSpellInput, hands: { done?: () => void 
   const areaPoint = point ?? (a.target && !refSpot(t, a.target, caster).token ? refSpot(t, a.target, caster).cell : undefined) ?? (bead?.cell ? squareRef(t.scene!, `${bead.cell}@${bead.floor ?? 0}`).ref : undefined)
   if (e.aim === 'self' && !targets.length) targets = [caster]
   if (!e.attack) c.others = targets
+  if (!a.again && targets.length === 1) await spellTaken(t, caster, targets[0])
   // Weapon Infusion: an infused blast takes the shape chosen (given now, or left on the kineticist by Weapon Infusion).
   const infusedStatus = e.infusable && !a.again ? statusList(t).find((st) => st.caster?.token === caster.id && /^weapon infusion\b/i.test(st.name)) : undefined
   const shape = e.infusable ? (a.infusion ?? /\(([a-z]+)\)/i.exec(infusedStatus?.name ?? '')?.[1]?.toLowerCase()) : undefined
@@ -702,15 +790,18 @@ async function castWith(t: Table, a: CastSpellInput, hands: { done?: () => void 
   const list = a.again ? (e.again ?? e.parts) : e.parts
   const outcomes: Outcome[] = []
   // Damage the app settles: the dice (and the saves) come before the last animation, so the numbers land with it.
-  const tags = ['magical', ...(e.attack === 'weapon' ? weaponTags(`${weaponAction(c)?.name ?? ''} ${weaponAction(c)?.notes ?? ''}`) : []), ...(a.gets_past ?? [])]
+  const tags = ['magical', ...(e.attack === 'weapon' ? weaponTags(`${weaponAction(c)?.name ?? ''} ${weaponAction(c)?.notes ?? ''}`) : [])]
+  const past = (tok: Token): string[] => getsPast(t, tok, settled ?? [], { by: caster, name: a.weapon ?? e.name }, a.gets_past) ?? []
   const last = then
+  const kind: Shot['kind'] = e.attack === 'weapon' ? 'weapon' : 'spell'
+  const arms = { name: weaponAction(c)?.name ?? e.name, notes: weaponAction(c)?.notes }
   const roll = async (parts: DicePart[], crit = false): Promise<Awaited<ReturnType<typeof rollDamage>>> => {
     const r = await rollDamage(t, parts, `${caster.name}: ${e.name} damage${crit ? ', critical' : ''}`, caster.hidden)
     c.lines.push(`Damage: ${r.text}.`)
     return r
   }
   const landOn = async (hit: { tok: Token; part?: number }[], r: Awaited<ReturnType<typeof rollDamage>>, parts: DicePart[]): Promise<void> => {
-    for (const [i, h] of hit.entries()) c.lines.push(`${await land(t, h.tok, r.rolled, { part: h.part, tags, join: i < hit.length - 1 ? 'blow' : last })}${lasting(parts, h.tok.name)}`)
+    for (const [i, h] of hit.entries()) c.lines.push(`${await land(t, h.tok, r.rolled, { part: h.part, tags: [...tags, ...past(h.tok)], attack: !!e.attack, pierce: ignoresResistance(t, sheet, kind), join: i < hit.length - 1 ? 'blow' : last })}${lasting(parts, h.tok.name, h.part)}`)
   }
   let wave: { hit: { tok: Token; part: number }[]; r: Awaited<ReturnType<typeof rollDamage>> } | null = null
   if (settled) {
@@ -723,20 +814,20 @@ async function castWith(t: Table, a: CastSpellInput, hands: { done?: () => void 
       for (const [i, tok] of targets.entries()) {
         let o: Outcome = { tok, saved: at(a.saved, i), degree: at(a.degree, i) }
         if (save && o.saved === undefined && !o.degree) {
-          const r = await rollSave(t, tok, save, a.save_dc!, e.name, a.save_bonus)
+          const r = await rollSave(t, tok, save, a.save_dc!, e.name, a.save_bonus, { origin: originOf(c), magic: isMagic(e) })
           c.lines.push(r.text)
           o = { tok, saved: r.ok, ...(e.pfSave ? { degree: r.degree } : {}) }
         }
         saved.push(o.saved ?? null)
         degree.push(o.degree ?? null)
-        const part = e.attack && at(a.hit, i) === false ? 0 : saveShare(!!e.pfSave, o.degree ? o : { ...o, degree: e.pfSave && o.saved !== undefined ? (o.saved ? 'success' : 'failure') : undefined }, a.on_save)
+        const part = e.attack && at(a.hit, i) === false ? 0 : saveShare(!!e.pfSave, o.degree ? o : { ...o, degree: e.pfSave && o.saved !== undefined ? (o.saved ? 'success' : 'failure') : undefined }, a.on_save, !!save && saveSkill(t, tok, save, false).evasion)
         if (part) hit.push({ tok, part })
         else c.lines.push(`${tok.name} takes none of it.`)
       }
       a = { ...a, saved, degree }
       c.a = a
       if (hit.length) {
-        wave = { hit, r: await roll(settled) }
+        wave = { hit, r: await roll(floors(t, sheet, arms, kind, true, settled).parts) }
         then = 'blow'
       }
     }
@@ -783,7 +874,7 @@ async function castWith(t: Table, a: CastSpellInput, hands: { done?: () => void 
     for (const [i, aimed] of rays.entries()) {
       let tg = aimed
       // A challenged caster is struck first, and a hit turns this attack on the Eidolon.
-      const touch = e.attack === 'weapon' ? !isRanged(weaponAction(c)) : /^touch/i.test(sheet?.spells.find((s) => findSpellEntry(s.name, familyOfTable(t))?.id === e.id)?.range ?? '')
+      const touch = e.attack === 'weapon' ? !isRanged(weaponAction(c)) : isTouch(sheet?.spells.find((s) => findSpellEntry(s.name, familyOfTable(t))?.id === e.id)?.range)
       const faced = at(a.hit, i) === undefined ? await faceMe(t, caster, tg, touch ? 5 : Infinity) : null
       if (faced) c.lines.push(faced.text)
       if (faced?.to) {
@@ -802,7 +893,12 @@ async function castWith(t: Table, a: CastSpellInput, hands: { done?: () => void 
         )
       }
       const noCrit = crit && immuneTo(defencesOf(t, t.scenes.findToken(tg.id)) ?? [], 'critical hits')
-      const own = settled && hit ? (crit && !noCrit ? critParts(t, settled, party(t, caster), e.attack === 'weapon' ? weaponAction(c)?.notes : undefined) : settled) : null
+      // A mark its caster keeps on the target (Hex) counts by itself; for the rest what the GM gave is all of it.
+      const more = settled && hit && kind === 'spell' ? ridesAlong(t, { by: caster, target: tg, sheet, weapon: arms, kind, ranged: true, mode: 'normal', offGuard: false, said: a.damage }, settled).parts : []
+      const given = settled && [...settled, ...more]
+      const far = kind === 'spell' || isRanged(weaponAction(c))
+      const big = given && hit && crit ? critParts(t, given, party(t, caster), kind === 'weapon' ? arms.notes : undefined, { hero: !!sheet && sheet.kind !== 'npc', whole: noCrit }) : given
+      const own = big && hit ? floors(t, sheet, arms, kind, far, crit && !noCrit ? [...big, ...critExtras(t, sheet, kind, far, settled!)] : big).parts : null
       const blow = own ? await roll(own, crit && !noCrit) : null
       // Swipe: the one arc sweeps on through the second foe.
       if (p0Swipe(list) && targets.length > 1) for (const [j, other] of targets.slice(1).entries()) outcomes.push({ tok: other, hit: at(a.hit, j + 1) ?? hit, crit: at(a.crit, j + 1) ?? crit })

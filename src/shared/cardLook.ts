@@ -1,6 +1,7 @@
 import type { CardAir, CardArt, CardFlavour, CardHouses, CardPart, CardWealth } from './places'
 import { houseColours } from './cardHouses'
 import { GROWING, growing, type Named } from './cardFarm'
+import { sizeInWords } from './cardSize'
 import { ROOFS, WALLS, mix, rng } from './cardDraw'
 
 /**
@@ -128,13 +129,18 @@ const AIR_WORDS: [CardAir, RegExp][] = [
   ['wild', /\b(wilds?|wilderness|tundra|glacier|moors?|peaks?|summit)\b/i]
 ]
 
-/** The recipe with a wealth, a flavour and the air read from the place's name where the GM gave none. */
+/** Layouts that are rooms. */
+export const ROOMS = new Set<string>(['tavern-inside', 'shop-inside', 'temple-inside', 'hall', 'house-inside', 'cellar', 'cave-inside'])
+
+/** The recipe with a wealth, a flavour, a size and the air read from the place's name where the GM gave none. */
 export function lookFromWords(art: CardArt, words: string): CardArt {
   const wealth = art.wealth ?? WEALTH_WORDS.find(([, re]) => re.test(words))?.[0]
   const flavour = art.flavour ?? FLAVOUR_WORDS.find(([, re]) => re.test(words))?.[0]
   const air = art.air ?? AIR_WORDS.find(([, re]) => re.test(words))?.[0]
   const grown = GROWING.has(art.layout ?? '') ? { grown: words } : {}
-  return { ...art, ...grown, ...(wealth ? { wealth } : {}), ...(flavour ? { flavour } : {}), ...(air ? { air } : {}) }
+  // Only what the name says of a room; a place without a word of its size keeps the one it has.
+  const size = art.size ?? (ROOMS.has(art.layout ?? '') ? sizeInWords(words) : undefined)
+  return { ...art, ...grown, ...(size ? { size } : {}), ...(wealth ? { wealth } : {}), ...(flavour ? { flavour } : {}), ...(air ? { air } : {}) }
 }
 
 export function cardLook(art: CardArt, seed: number): CardLook {

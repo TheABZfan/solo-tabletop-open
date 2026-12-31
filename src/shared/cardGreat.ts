@@ -844,6 +844,19 @@ export const GREAT_BUILDS: Builds = {
         if (lit) light(c, ...k.m(0, 0.3), 1.4 * k.k, 0.45)
       }, 1.1)
     S.layer = 2
+    // Still going up: no cap on it yet, or only the ribs of one, and its sails come last.
+    const work = S.harm?.work
+    if (work && !['repairs', 'nearly-done'].includes(work)) {
+      if (work !== 'roofing') return
+      const wood = S.harm!.wood
+      for (const [r0, v0, r1, v1] of [[1.72, 8.45, 1.55, 9.4], [1.55, 9.4, 0.95, 10.15], [0.95, 10.15, 0.08, 10.5]]) for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * 2 * PI
+        const b = ((i + 1) / 10) * 2 * PI
+        S.beam([Math.sin(a) * r0, v0, Math.cos(a) * r0], [Math.sin(a) * r1, v1, Math.cos(a) * r1], 0.1, wood, 0.5, Math.cos(a) > 0 ? 2 : 3)
+        S.beam([Math.sin(a) * r0, v0, Math.cos(a) * r0], [Math.sin(b) * r0, v0, Math.cos(b) * r0], 0.09, wood, 0.5, Math.cos(a) > 0 ? 2 : 3)
+      }
+      return
+    }
     const roof = c.snow ? mix(cap, '#f2f5fb', 0.75) : cap
     S.turned(0, 0, [[1.72, 8.4], [1.55, 9.4], [0.95, 10.15], [0.1, 10.5]], roof, { top: roof, lines: [[8.75, shade(cap, 0.7), 0.035], [9.2, shade(cap, 0.7), 0.035], [9.7, shade(cap, 0.7), 0.035]] })
     const front = S.sees([0, 0, -1], [0, 9.2, -2.1])
@@ -1037,16 +1050,17 @@ export const GREAT_BUILDS: Builds = {
       return
     }
     const top = s.kind === 'room' ? s.ceil : 6
+    const w = it.thick ?? 1
     const [stone, base] = [col ?? '#cfc6b4', col ?? '#b8b0a0']
-    S.box(-0.45, 0.45, 0, 0.3, -0.45, 0.45, base)
+    S.box(-0.45 * w, 0.45 * w, 0, 0.3 * w, -0.45 * w, 0.45 * w, base)
     S.layer = 1
-    S.tube([0, 0.3, 0], [0, 0.42, 0], 0.4, 0.38, base, { plain: true })
+    S.tube([0, 0.3 * w, 0], [0, 0.42 * w, 0], 0.4 * w, 0.38 * w, base, { plain: true })
     S.layer = 2
-    S.tube([0, 0.42, 0], [0, top - 0.4, 0], 0.33, 0.3, stone, { staves: 12 })
+    S.tube([0, 0.42 * w, 0], [0, top - 0.4 * w, 0], 0.33 * w, 0.3 * w, stone, { staves: 12 })
     S.layer = 3
-    S.tube([0, top - 0.44, 0], [0, top - 0.3, 0], 0.32, 0.42, base, { plain: true })
+    S.tube([0, top - 0.44 * w, 0], [0, top - 0.3 * w, 0], 0.32 * w, 0.42 * w, base, { plain: true })
     S.layer = 4
-    S.box(-0.45, 0.45, top - 0.3, top, -0.45, 0.45, base)
+    S.box(-0.45 * w, 0.45 * w, top - 0.3 * w, top, -0.45 * w, 0.45 * w, base)
   },
 
   steps(S, { p }) {

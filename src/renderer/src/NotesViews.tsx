@@ -73,8 +73,9 @@ function writeDraft(scope: string, id: string, d: JournalDraft | null): void {
   }
 }
 
-/** Kept handouts, listed above the pages. */
+/** Handouts, listed above the pages: those they have, and those they put down. */
 const PAPERS = 'Letters and papers'
+const READ = 'Read, not kept'
 
 export function JournalView(props: {
   tabs: JournalTab[]
@@ -88,7 +89,8 @@ export function JournalView(props: {
   people: string[]
 }): JSX.Element {
   const { tabs } = props
-  const { kept: papers } = usePapers()
+  const { kept, read } = usePapers()
+  const papers = [...kept, ...read]
   const [paperId, setPaperId] = useKept<string | null>('journal:paper', null)
   const paper = papers.find((p) => p.id === paperId) ?? null
   // Opening a page (here or from a link) puts the letter away.
@@ -272,20 +274,26 @@ export function JournalView(props: {
             {allFolded ? 'Open all groups' : 'Fold all groups'}
           </button>
         )}
-        {shownPapers.length > 0 && (
-          <div className={`notes-group ${folded.has(PAPERS) && !q ? 'folded' : ''}`} data-testid="papers-group">
-            <button className="notes-group-title" onClick={() => toggleGroup(PAPERS)} aria-expanded={!folded.has(PAPERS)} data-testid="papers-title">
-              <span className="caret">{folded.has(PAPERS) && !q ? '▸' : '▾'}</span>
-              <span className="name">{PAPERS}</span>
-              <span className="count">{shownPapers.length}</span>
-            </button>
-            {(!folded.has(PAPERS) || q) &&
-              shownPapers.map((p) => (
-                <button key={p.id} className={`notes-item ${p.id === paper?.id ? 'active' : ''} ${p.gone ? 'gone' : ''}`} onClick={() => setPaperId(p.id)} data-testid="paper-item">
-                  {p.name}
+        {[
+          { title: PAPERS, id: 'papers', list: shownPapers.filter((p) => p.kept) },
+          { title: READ, id: 'papers-read', list: shownPapers.filter((p) => !p.kept) }
+        ].map(
+          ({ title, id, list }) =>
+            list.length > 0 && (
+              <div key={id} className={`notes-group ${folded.has(title) && !q ? 'folded' : ''}`} data-testid={`${id}-group`}>
+                <button className="notes-group-title" onClick={() => toggleGroup(title)} aria-expanded={!folded.has(title)} data-testid={`${id}-title`}>
+                  <span className="caret">{folded.has(title) && !q ? '▸' : '▾'}</span>
+                  <span className="name">{title}</span>
+                  <span className="count">{list.length}</span>
                 </button>
-              ))}
-          </div>
+                {(!folded.has(title) || q) &&
+                  list.map((p) => (
+                    <button key={p.id} className={`notes-item ${p.id === paper?.id ? 'active' : ''} ${p.gone ? 'gone' : ''}`} onClick={() => setPaperId(p.id)} data-testid="paper-item">
+                      {p.name}
+                    </button>
+                  ))}
+              </div>
+            )
         )}
         {groups.map((g) => {
           const isFolded = folded.has(g.group) && !q
@@ -325,7 +333,7 @@ export function JournalView(props: {
       </aside>
       <article className="notes-page">
         {paper ? (
-          <PaperPage paper={paper} kept={papers} people={props.people} onError={props.onError} />
+          <PaperPage paper={paper} kept={kept} people={props.people} onError={props.onError} />
         ) : tab ? (
           <>
             <header className="page-head">

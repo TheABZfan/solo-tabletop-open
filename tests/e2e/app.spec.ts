@@ -259,6 +259,30 @@ test('a fight: the turn strip and action bar show, Dash gives more squares, and 
   await expect.poll(async () => (await events()).some((e) => e.startsWith(turnLine))).toBe(true)
 })
 
+test('walking out of a foe\'s reach asks first; Stay stays, Go anyway stops for the blow and tells the GM, and a Disengage walks on', async () => {
+  await tool('move_token', { token: 'Bandit', to: 'I9' })
+  await tool('initiative_start', { entries: [{ token: 'hero', init: 15 }, { token: 'Bandit', init: 12 }] })
+  await expect(page.getByTestId('action-bar')).toBeVisible()
+  // The map fits itself again round the action bar.
+  const world = (): Promise<string | null> => page.getByTestId('map-canvas').getAttribute('data-world')
+  await expect.poll(async () => { const was = await world(); await page.waitForTimeout(200); return was === (await world()) }).toBe(true)
+  await drag(page, 'J10', 'F10')
+  await expect(page.getByTestId('passing-ask')).toContainText('leaves the reach of Bandit: it may strike')
+  await page.getByTestId('passing-stay').click()
+  await expect(token(page, 'hero')).toHaveAttribute('data-cell', 'J10')
+  await drag(page, 'J10', 'F10')
+  await page.getByTestId('passing-go').click()
+  await expect(token(page, 'hero')).toHaveAttribute('data-cell', 'H10')
+  await expect(page.getByTestId('terminal')).toContainText('Hero moves on towards F10')
+  await expect.poll(async () => (await events()).some((e) => /stands at H10, where Bandit may strike/.test(e))).toBe(true)
+  await tool('initiative_next')
+  await tool('initiative_next')
+  await drag(page, 'H10', 'F10')
+  await page.getByTestId('passing-safe').click()
+  await expect(token(page, 'hero')).toHaveAttribute('data-cell', 'F10')
+  await expect(page.getByTestId('passing-ask')).toHaveCount(0)
+})
+
 // ---------------------------------------------------------------- Phase 3
 
 const tableLogLines = async (): Promise<string[]> => {

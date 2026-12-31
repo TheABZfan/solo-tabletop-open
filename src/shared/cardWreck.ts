@@ -229,7 +229,10 @@ export function wreckedMast(c: Ctx, s: Setting, z: number, draw: () => void): vo
 /** A room after it: soot on its walls, plaster fallen, a hole in the ceiling with the sky in it, flames up its walls. */
 export function wreckedRoom(c: Ctx, s: Setting, wallCol: string, woodCol: string, lamps: number[] = []): void {
   const is = s.damage
-  if (!is) return
+  if (!is) {
+    if (s.roof) hole(c, s, 'ruined', woodCol, s.ceiling === 'vault' || s.ceiling === 'barrel', lamps)
+    return
+  }
   const { r } = c
   const [H, D, C] = [s.half, s.deep, s.ceil]
   const burnt = is === 'burning' || is === 'burnt' || is === 'burnt-long-ago'
@@ -277,7 +280,8 @@ export function wreckedRoom(c: Ctx, s: Setting, wallCol: string, woodCol: string
   // A hole in the ceiling: not in a vault of stone unless it is a ruin, and not while it only burns.
   const vault = s.ceiling === 'vault' || s.ceiling === 'barrel'
   const chance = is === 'burning' ? 0.25 : is === 'damaged' ? 0.5 : 1
-  if (r() < chance && !(vault && (is === 'damaged' || is === 'burning'))) hole(c, s, is, woodCol, vault, lamps)
+  if (s.roof) hole(c, s, is, woodCol, vault, lamps)
+  else if (r() < chance && !(vault && (is === 'damaged' || is === 'burning'))) hole(c, s, is, woodCol, vault, lamps)
   if (is === 'burning') {
     const high = Math.min(2.4, C * 0.6)
     for (const [X0, X1] of [[-H * 0.95, -H * (0.35 + r() * 0.25)], [H * (0.3 + r() * 0.3), H * 0.95]]) blaze(c, along(c, back(X0, 0.02), back(X1, 0.02), high * K(c, D), high * 0.6 * K(c, D)), { glow: 1.1 })
@@ -292,10 +296,10 @@ function hole(c: Ctx, s: Setting, is: Damage, woodCol: string, vault: boolean, l
   const { r } = c
   const [H, D, C] = [s.half, s.deep, s.ceil]
   const wood = is === 'burnt' || is === 'burning' ? '#1d1613' : is === 'burnt-long-ago' ? '#4a433d' : shade(woodCol, 0.9)
-  const w = H * (is === 'damaged' ? 0.26 : 0.42)
+  const w = H * (s.roof === 'gone' ? 0.94 : s.roof === 'half' ? 0.5 : is === 'damaged' ? 0.26 : 0.42)
   // Where no lamp hangs.
   const free = (X: number): number => Math.min(9, ...lamps.map((l) => Math.abs(l - X)))
-  const Xm = Array.from({ length: 6 }, () => (r() * 2 - 1) * H * 0.42).reduce((a, b) => (free(b) > Math.max(free(a), 0) && free(a) < w + 0.3 ? b : a))
+  const Xm = s.roof === 'gone' ? 0 : s.roof === 'half' ? (s.look.mirror ? -1 : 1) * H * 0.47 : Array.from({ length: 6 }, () => (r() * 2 - 1) * H * 0.42).reduce((a, b) => (free(b) > Math.max(free(a), 0) && free(a) < w + 0.3 ? b : a))
   const y = vault ? C + 1.1 : C
   // Only the far half of a ceiling is in the picture.
   const seen = Math.max(1.6, ((C - c.cam.CH) * c.cam.F) / (c.cam.HZ + 4))

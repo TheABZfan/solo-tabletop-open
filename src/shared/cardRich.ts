@@ -297,10 +297,10 @@ export function richWalls(
   kind: string,
   wood: string,
   opts: { panel?: boolean; timber?: boolean; patchy?: number },
-  hangsAt: (X: number, z: number) => boolean
+  hangsAt: (X: number, z: number) => boolean,
+  zn = 1.4
 ): void {
   const r = c.r
-  const zn = 1.4
 
   const quadBack = (x0: number, x1: number, y0: number, y1: number, col: string, o: number) =>
     raw(c, `<path d="${path([P(c, x0, y0, D), P(c, x1, y0, D), P(c, x1, y1, D), P(c, x0, y1, D)])}" fill="${col}" opacity="${o.toFixed(3)}"/>`)
@@ -526,7 +526,8 @@ export function houseEnd(c: Ctx, e: { X: number; Xu: number; sign: number; z0: n
   const zm = e.zm ?? z0 + 2
   const sw = inkW(c, zm)
   const [eave, back, far] = [Xu - sign * 0.45, X + sign * 2.8, X + sign * 6]
-  poly(c, [P(c, Xu, 2, z0), P(c, Xu, h, z0), P(c, back, h + rise - 0.05, z0), P(c, far, h, z0), P(c, far, 2, z0)], shade(tint(c, e.wall, zm), 0.72), zm, { sw: sw * 0.8 })
+  const foot = c.endBare ? 0 : 2
+  poly(c, [P(c, Xu, foot, z0), P(c, Xu, h, z0), P(c, back, h + rise - 0.05, z0), P(c, far, h, z0), P(c, far, foot, z0)], shade(tint(c, e.wall, zm), 0.72), zm, { sw: sw * 0.8 })
   if (e.beam) for (const y of [3.1, h - 0.1]) line(c, [P(c, Xu, y, z0), P(c, far, y, z0)], zm, { sw: sw * 2, ink: shade(tint(c, e.beam, zm), 0.8) })
   poly(c, [P(c, eave, h - 0.3, z0 - 0.1), P(c, back, h + rise - 0.15, z0 - 0.1), P(c, far + sign * 0.45, h - 0.3, z0 - 0.1), P(c, far + sign * 0.45, h - 0.05, z0 - 0.1), P(c, back, h + rise + 0.15, z0 - 0.1), P(c, eave, h - 0.05, z0 - 0.1)], e.roof, zm, { sw: sw * 0.6 })
 }

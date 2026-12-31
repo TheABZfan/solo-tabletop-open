@@ -48,7 +48,7 @@ test.afterEach(async () => {
 
 test('The player makes his own dice, keeps them, and takes them from another campaign', async () => {
   // Without a graphics card (the cloud) the 3D view is slow.
-  test.setTimeout(120000)
+  test.setTimeout(180000)
   const mine = async (): Promise<any> => json('userData', 'dice.json').catch(() => null)
   await page.getByTestId('dice-workshop-open').click()
   const shop = page.getByTestId('dice-workshop')
@@ -68,6 +68,18 @@ test('The player makes his own dice, keeps them, and takes them from another cam
   await expect(shop.getByTestId('dice-warn')).toBeVisible()
   await shop.getByTestId('dice-fix').click()
   await expect(shop.getByTestId('dice-warn')).toBeHidden()
+
+  // A ball of liquid in it: the pattern makes room for the liquid's own controls, and comes back without it.
+  await shop.locator('[data-value="liquid"]').click()
+  await expect(shop.getByTestId('dice-liquid')).toBeVisible()
+  await shop.getByTestId('dice-colour-deep').fill('#003344')
+  await expect.poll(async () => (await mine()).box.die.d20?.core?.deep).toBe('#003344')
+  await shop.getByTestId('dice-slosh').uncheck()
+  await expect.poll(async () => (await mine()).slosh).toBe(false)
+  await shop.getByTestId('dice-throw').click()
+  await expect(shop.getByTestId('dice-say')).toContainText(/d20: \d+/, { timeout: 30000 })
+  await shop.locator('[data-value="metal"]').click()
+  await expect(shop.getByTestId('dice-liquid')).toBeHidden()
 
   // A pattern he paints himself.
   await shop.getByTestId('dice-draw').click()
@@ -90,4 +102,21 @@ test('The player makes his own dice, keeps them, and takes them from another cam
   expect((await mine()).box.all.pattern).toBe('stars')
   await shop.getByTestId('dice-saved').getByRole('button', { name: /My best/ }).first().click()
   await expect.poll(async () => (await json('Campaigns', 'Here', 'dice.json')).box.all.pattern).toBe('stars')
+
+  // A companion's own dice stay with the campaign, whoever's dice the rest are; undo takes them back.
+  const party = async (): Promise<any> => (await json('Campaigns', 'Here', 'dice.json')).companions
+  await shop.getByTestId('dice-mode-companion').click()
+  await expect(shop.getByTestId('dice-say')).toContainText("Mira's dice")
+  await shop.getByTestId('dice-set-moonwell').click()
+  await shop.locator('[data-value="d20"]').click()
+  await shop.getByTestId('dice-set-gold').click()
+  await expect.poll(async () => [(await party())?.mira?.all?.core?.deep, (await party())?.mira?.die.d20?.material]).toEqual(['#081f73', 'metal'])
+  await shop.getByTestId('dice-undo').click()
+  await expect.poll(async () => (await party())?.mira?.die.d20).toBeUndefined()
+  await shop.getByTestId('dice-mode-die').click()
+  await shop.getByTestId('dice-for').selectOption('all')
+  await expect.poll(async () => (await json('Campaigns', 'Here', 'dice.json')).on).toBe(false)
+  expect((await party()).mira.all.core.deep).toBe('#081f73')
+  await shop.getByTestId('dice-mode-companion').click()
+  if (process.env.DICE_SHOT) await page.waitForTimeout(3000).then(() => page.screenshot({ path: process.env.DICE_SHOT }))
 })

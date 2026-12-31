@@ -7,6 +7,8 @@ import type { Scene, Token } from '../shared/scene'
 import { feetToSquares } from '../shared/sight'
 import { footprint } from '../shared/geometry'
 import { tokenInAura, tokenWhollyInAura } from '../shared/auras'
+import { sensesPast } from './attackSkills'
+import { coverSkillNote } from './coverSkills'
 import { TableError } from './jsonStore'
 import { tokenCentre } from './fog'
 import { FloorLines } from './floorSight'
@@ -34,6 +36,8 @@ export interface SightLine {
   feet: number
   /** Why the attacker can't see the target although a line reaches it (darkness, fog cloud). */
   unseen?: string
+  /** What that means for an attack in this game. */
+  unseenHow?: string
   /** Total cover, but only from glass: it is seen through a shut window. */
   glass?: boolean
 }
@@ -78,6 +82,21 @@ export function sightContext(scene: Scene): SightContext {
     light,
     lit: (level, x, y) => (lines ??= new FloorLines(scene)).lit(level, { x, y })
   }
+}
+
+/** Feet between two creatures, however the walls stand. */
+export function feetBetween(t: Table, a: Token, b: Token): number {
+  const scene = t.scene!
+  const z = (x: Token): number => floorHeight(scene, floorOf(x)) + standingHeight(onFloor(scene, floorOf(x)), { cell: x.cell, size: x.size, elevation: x.elevation })
+  return nearestFeet(t, { cell: a.cell, size: a.size, z: z(a) }, { cell: b.cell, size: b.size, z: z(b) })
+}
+
+/** Is it within this reach? 2e: a reach of 10 feet also takes in the second square on the diagonal, though that measures 15. */
+export function inReach(t: Table, a: Token, b: Token, reach: number): boolean {
+  const feet = feetBetween(t, a, b)
+  if (feet <= reach) return true
+  if (t.family() !== 'pf2e' || reach !== 10 || feet > 15) return false
+  return footprint(parseCell(a.cell), a.size as TokenSize).some((p) => footprint(parseCell(b.cell), b.size as TokenSize).some((q) => Math.abs(p.col - q.col) === 2 && Math.abs(p.row - q.row) === 2))
 }
 
 function nearestFeet(t: Table, a: Space, b: Space): number {
@@ -128,6 +147,9 @@ function obscured(ctx: SightContext, from: Spot, to: Spot): string | undefined {
 }
 
 /** Cover, distance and whether it can be seen, from one creature (or square) to another. */
+/** Attacking what you can't see: 5e's disadvantage, 2e's flat check against a hidden creature. */
+const unseenHow = (t: Table): string => (t.family() === 'pf2e' ? 'a DC 11 flat check, or the attack misses' : 'disadvantage')
+
 export function sightLine(t: Table, from0: Spot, to0: Spot, ctx: SightContext = sightContext(t.scene!)): SightLine {
   // How high each stands: raised ground (a tower top) plus its own elevation (flying).
   const height = (level: number, x: Parameters<typeof standingHeight>[1]): number => floorHeight(ctx.scene, level) + standingHeight(onFloor(ctx.scene, level), x)
@@ -154,15 +176,21 @@ export function sightLine(t: Table, from0: Spot, to0: Spot, ctx: SightContext = 
   const line: SightLine = { from, to, cover, behind, feet: nearestFeet(t, from, to) }
   if (cover === 'total' && ctx.eyes && coverFrom(ctx.eyes, from, to, ctx.slabs) !== 'total') line.glass = true
   if (cover !== 'total') {
-    const why = obscured(ctx, from, to) ?? (ctx.light(to.floor) === 'dark' && !seenInDark(ctx, from, to) ? 'it is in darkness, with no light on it and no darkvision reaching it' : undefined)
-    if (why) line.unseen = why
+    const fog = obscured(ctx, from, to)
+    const why = fog
+      ? sensesPast(t, from.token, line.feet, 'fog') ? undefined : fog
+      : ctx.light(to.floor) === 'dark' && !seenInDark(ctx, from, to) && !sensesPast(t, from.token, line.feet, 'dark') ? 'it is in darkness, with no light on it and no darkvision reaching it' : undefined
+    if (why) {
+      line.unseen = why
+      line.unseenHow = unseenHow(t)
+    }
   }
   return line
 }
 
 export function lineText(l: SightLine): string {
   const cover = `${COVER_TEXT[l.cover]}${l.behind.length ? ` behind ${l.behind.join(', ')}` : ''}`
-  const unseen = l.unseen ? `; can't see it: ${l.unseen} (attacks at disadvantage, and it must guess the square)` : ''
+  const unseen = l.unseen ? `; can't see it: ${l.unseen} (attacks: ${l.unseenHow}; it must guess the square)` : ''
   const glass = l.glass ? '; seen through a shut glass window, which has to be opened or broken first' : ''
   return `${l.from.label} → ${l.to.label}: ${cover}, ${l.feet} ft${glass}${unseen}.`
 }
@@ -187,13 +215,17 @@ export function checkTarget(t: Table, fromRef: string, toRef: string, ignore = f
   return l
 }
 
-/** A short note for a roll or an effect: cover and sight, or nothing when the shot is clear. */
-export function targetNote(l: SightLine | null): string {
+/** A short note for a roll or an effect: cover and sight, or nothing when the shot is clear. `past`: what ignores the cover. */
+export function targetNote(l: SightLine | null, past: string | null = null, extra = ''): string {
   if (!l) return ''
   const bits: string[] = []
-  if (l.cover !== 'none' && l.cover !== 'total') bits.push(`${l.to.label} has ${COVER_TEXT[l.cover]}${l.behind.length ? ` behind ${l.behind.join(', ')}` : ''}`)
+  if (l.cover !== 'none' && l.cover !== 'total') {
+    const behind = l.behind.length ? ` behind ${l.behind.join(', ')}` : ''
+    if (past) bits.push(`${l.to.label} has ${l.cover === 'half' ? 'half' : 'three-quarters'} cover${behind}, which doesn't count: ${past} ignores it`)
+    else bits.push(`${l.to.label} has ${COVER_TEXT[l.cover]}${behind}${extra ? `; ${extra}` : ''}`)
+  }
   if (l.cover === 'total') bits.push(`${l.to.label} has total cover (ignore_cover was given)`)
-  if (l.unseen) bits.push(`${l.from.label} can't see ${l.to.label}: ${l.unseen}, so the attack has disadvantage`)
+  if (l.unseen) bits.push(`${l.from.label} can't see ${l.to.label}: ${l.unseen}. Attacks: ${l.unseenHow}`)
   return bits.length ? ` [Sight: ${bits.join('; ')}.]` : ` [Sight: clear line, ${l.feet} ft.]`
 }
 
@@ -217,7 +249,9 @@ export function sightReport(t: Table, tok: Token, targets?: Token[]): string {
   }
   const lines = [`Sight from ${tok.name} at ${tok.cell}:`]
   if (clear.length) lines.push(`- Can see and target: ${clear.join('; ')}.`)
-  if (dark.length) lines.push(`- In line but can't see (attacks at disadvantage, it must guess the square): ${dark.join('; ')}.`)
+  if (dark.length) lines.push(`- In line but can't see (attacks: ${unseenHow(t)}; it must guess the square): ${dark.join('; ')}.`)
+  const skill = coverSkillNote(t, tok)
+  if (skill) lines.push(`- ${skill}`)
   if (blocked.length) lines.push(`- Total cover, can't be seen or targeted: ${blocked.join(', ')}.`)
   return lines.join('\n')
 }

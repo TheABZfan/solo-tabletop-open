@@ -15,7 +15,7 @@ const when = (ms: number): string => {
 const size = (b: number): string => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`)
 
 /** Per-campaign switches (carrying weight, and later others). Off unless turned on. */
-function CampaignOptions(props: { onChanged?: (key: string, on: boolean) => void }): JSX.Element {
+export function CampaignOptions(props: { onChanged?: (key: string, on: boolean) => void; title?: string }): JSX.Element {
   const [on, setOn] = useState<Record<string, boolean> | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [companies, setCompanies] = useState(false)
@@ -24,7 +24,7 @@ function CampaignOptions(props: { onChanged?: (key: string, on: boolean) => void
   }, [])
   return (
     <>
-      <h3>Rules options</h3>
+      <h3>{props.title ?? 'Rules options'}</h3>
       {CAMPAIGN_OPTIONS.filter((o) => !on || o.key in on).map((o) => {
         return (
         <label key={o.key} className="campaign-option" data-testid={`option-${o.key}`}>
@@ -52,11 +52,15 @@ function CampaignOptions(props: { onChanged?: (key: string, on: boolean) => void
         )
       })}
       {error && <p className="campaign-message error">{error}</p>}
-      <h3>Company colours</h3>
-      <p className="muted small">One token look for a whole company, with a symbol for each squad.</p>
-      <button onClick={() => setCompanies(true)} data-testid="campaign-companies">
-        Company colours…
-      </button>
+      {!props.title && (
+        <>
+          <h3>Company colours</h3>
+          <p className="muted small">One token look for a whole company, with a symbol for each squad.</p>
+          <button onClick={() => setCompanies(true)} data-testid="campaign-companies">
+            Company colours…
+          </button>
+        </>
+      )}
       {companies && <CompanyDialog onClose={() => setCompanies(false)} onError={setError} />}
     </>
   )
@@ -107,7 +111,7 @@ function CampaignAgents(): JSX.Element {
 }
 
 /** The Campaigns dialog: your campaigns, a new one, importing, and this campaign's backups and GM instructions. */
-export function CampaignsDialog(props: { tab: CampaignsTab; onTab: (t: CampaignsTab) => void; onClose: (message?: string) => void; onRestartConsole: () => void }): JSX.Element {
+export function CampaignsDialog(props: { tab: CampaignsTab; onTab: (t: CampaignsTab) => void; onClose: (message?: string) => void; onRestartConsole: () => void; onSessionZero: () => void }): JSX.Element {
   const [view, setView] = useState<CampaignsView | null>(null)
   const [busy, setBusy] = useState(false)
   const [allSaves, setAllSaves] = useState(false)
@@ -389,6 +393,12 @@ export function CampaignsDialog(props: { tab: CampaignsTab; onTab: (t: Campaigns
             Worlds live in <code>{view.worldsDir}</code>, one folder each. Put a file or folder whose name starts with "GM only" in a world to keep it secret
             from you: the GM uses it, but never shows it.
           </p>
+
+          <h3>Session zero</h3>
+          <p className="muted small">Tone, the mix of play, how dangerous it is, how the GM runs it, and your limits. The GM keeps to them for the whole campaign.</p>
+          <button onClick={props.onSessionZero} data-testid="session-zero-answers">
+            Session zero answers…
+          </button>
 
           <h3>Backups</h3>
           {view.backupDir ? (

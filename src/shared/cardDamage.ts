@@ -6,6 +6,7 @@ import type { Ruin } from './cardScenery'
 import { solid } from './cardSolid'
 import { scree } from './cardCommon'
 import { hashSeed, type CardArt, type CardPart, type Damage } from './places'
+import { workSlope } from './cardWorks'
 
 /**
  * Places that have burnt, are burning or lie in pieces (2026-12-26). `damage` on a whole card or on one part (or the same
@@ -113,6 +114,7 @@ const spread = (pts: Pt[]): [number, number, number, number] => [Math.min(...pts
  * was. Returns false when nothing of it is left but the rafters.
  */
 export function wreckSlope(c: Ctx, w: Wreck, q: [Pt, Pt, Pt, Pt], col: string, z: number, whole: () => void): void {
+  if (w.work) return workSlope(c, w, q, col, z, whole)
   const at = (u: number, v: number): Pt => lerp(lerp(q[0], q[1], u), lerp(q[3], q[2], u), v)
   const { r } = w
   const k = K(c, z)

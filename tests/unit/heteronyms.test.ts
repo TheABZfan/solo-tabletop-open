@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { applyHeteronyms, heteronymGuideLines, heteronymReadings, heteronymWords, occurrenceAt } from '../../src/shared/heteronyms'
+import { applyHeteronyms, heteronymGuideLines, heteronymReadings, heteronymWords, lookalikeChoices, occurrenceAt } from '../../src/shared/heteronyms'
+import { tagWords } from '../../src/main/wordTags'
 
 /** The sound picked for the first look-alike word in a line ('-' when left to the engine). */
 function sound(line: string, hints = []): string {
-  const m = /⟦([^⟧]*)⟧/.exec(applyHeteronyms(line, hints))
+  const m = /⟦([^⟧]*)⟧/.exec(applyHeteronyms(line, hints, new Set(), tagWords))
   return m ? m[1] : '-'
 }
 
@@ -13,6 +14,8 @@ describe('look-alike words: guesses from the nearby words', () => {
   const cases: [string, string][] = [
     ['The pipes were made of lead.', 'lˈɛd'],
     ['A lead weight hung from the line.', 'lˈɛd'],
+    ['They carried it past the lead coffins.', 'lˈɛd'],
+    ['The lead ingots were stacked high.', 'lˈɛd'],
     ['The coffin was lined with lead.', 'lˈɛd'],
     ['She will lead them home.', 'lˈiːd'],
     ['He took the lead.', 'lˈiːd'],
@@ -72,14 +75,49 @@ describe('look-alike words: guesses from the nearby words', () => {
     ['I object to this.', 'əbdʒˈɛkt'],
     ['The object glinted.', 'ˈɒbdʒɛkt'],
     ['They present the sword to the king.', 'pɹɪzˈɛnt'],
-    ['It was a present from her father.', 'pɹˈɛzənt']
+    ['It was a present from her father.', 'pɹˈɛzənt'],
+    // Harder ones, where the whole sentence matters.
+    ['She read the runes as the sun set.', 'ɹˈɛd'],
+    ['Corin read them the riot act.', 'ɹˈɛd'],
+    ['The lead goblin raised its spear.', 'lˈiːd'],
+    ['Berno takes the lead and the others follow.', 'lˈiːd'],
+    ['They lead the horses down to the water.', 'lˈiːd'],
+    ['The old road wound between the barrows.', 'wˈaʊnd'],
+    ['She binds the wound with clean linen.', 'wˈuːnd'],
+    ['The winds of change are blowing.', 'wˈɪndz'],
+    ['The stair winds up into darkness.', 'wˈaɪndz'],
+    ['A tear in the canvas let the rain in.', 'tˈeə'],
+    ['He bows his head.', 'bˈaʊz'],
+    ['Rangers with long bows stood on the wall.', 'bˈəʊz'],
+    ['The cave mouth is close now.', 'klˈəʊs'],
+    ['The shops close at dusk.', 'klˈəʊz'],
+    ['The live coals still glowed.', 'lˈaɪv'],
+    ['Where do the elves live?', 'lˈɪv'],
+    ['The hermit lives alone.', 'lˈɪvz'],
+    ['Their lives depend on it.', 'lˈaɪvz'],
+    ['They row across the lake.', 'ɹˈəʊ'],
+    ['The merchants desert the town at night.', 'dɪzˈɜːt'],
+    ['They refuse the offer.', 'ɹɪfjˈuːz'],
+    ['He rebels against the crown.', '-'],
+    ['The guards object to the search.', 'əbdʒˈɛkt'],
+    ['I suspect the steward.', 'səspˈɛkt'],
+    ['The steward is the prime suspect.', 'sˈʌspɛkt'],
+    ['Excuse me, good sir.', 'ɛkskjˈuːz'],
+    ['That is a poor excuse.', 'ɛkskjˈuːs'],
+    // From real campaign text.
+    ['Its earlier pages were never read.', 'ɹˈɛd'],
+    ['Most choose not to; some live whole lives that way.', 'lˈɪv'],
+    ['A flat-bottomed boat with a painted eye on the bow.', 'bˈaʊ'],
+    ['The archer on the boat raised his bow.', 'bˈəʊ'],
+    ['The smith by the chandler\'s does not.', 'dˈʌz'],
+    ['Pista\'s grey lead bitch waits by the kennel.', 'lˈiːd']
   ]
   it('picks the right sound for each line (and 4 more)', () => {
     // picks the right sound for each line
     for (const [line, ipa] of cases) expect.soft(sound(line), line).toBe(ipa)
 
-    // leaves the stress pairs to the engine when the words around say nothing
-    expect(sound('She was present.')).toBe('-')
+    // without the tagger, leaves the stress pairs to the engine when the words around say nothing
+    expect(applyHeteronyms('She was present.')).toBe('She was present.')
 
     // leaves ordinary lines untouched
     expect(applyHeteronyms('The lanterns gutter in the dark.')).toBe('The lanterns gutter in the dark.')
@@ -120,6 +158,19 @@ describe('look-alike words: hints', () => {
 
     // rows adds its /z/
     expect(sound('They had rows', [{ word: 'rows', as: 'rao' }] as never)).toBe('ɹˈaʊz')
+  })
+})
+
+describe('look-alike words: who decided', () => {
+  it('reports each word, its sound and where it came from', () => {
+    const line = 'Lead them past the lead pipes.'
+    const c = lookalikeChoices(line, [{ word: 'lead', as: 'led', nth: 1 }], new Set(), tagWords)
+    expect(c.map((x) => [x.nth, x.reading?.say, x.from])).toEqual([
+      [0, 'leed', 'guess'],
+      [1, 'led', 'you']
+    ])
+    expect(lookalikeChoices('She will lead.', [{ word: 'lead', as: 'leed' }])[0].from).toBe('gm')
+    expect(lookalikeChoices('Made of lead.', [], new Set(['lead']))[0].from).toBe('list')
   })
 })
 

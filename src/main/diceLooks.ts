@@ -3,6 +3,7 @@ import { promises as fs } from 'node:fs'
 import { z } from 'zod'
 import { CREATURE_LOOKS, campaignDiceSchema, diceFileSchema, diceLookSchema, type DiceLook } from '../shared/diceLook'
 import type { Token } from '../shared/scene'
+import { isShown } from '../shared/sheet'
 import { typeFromName } from '../shared/spriteRules'
 import { kindOfType, type FoeKind } from '../shared/variety'
 import { JsonStore } from './jsonStore'
@@ -39,7 +40,7 @@ export class DiceLooks {
   }
 
   /** What the window may know about the one who rolls. Reasons start with their name ("Ulric: longsword at Torvin"). */
-  roller(t: Table, reason: string | undefined): { creature?: string; look?: DiceLook } {
+  roller(t: Table, reason: string | undefined): { companion?: string; creature?: string; look?: DiceLook } {
     const said = (reason ?? '').toLowerCase()
     const begins = (name: string): boolean => !!name && said.startsWith(name.toLowerCase()) && !/^[a-z0-9]/.test(said.slice(name.length))
     const longest = <T extends { name: string }>(list: T[]): T | undefined => list.filter((x) => begins(x.name)).sort((a, b) => b.name.length - a.name.length)[0]
@@ -48,7 +49,10 @@ export class DiceLooks {
     // "Ulric's Wolf" is not Ulric.
     const look = npc && (!tok || npc.name.length >= tok.name.length) ? npc.look : undefined
     const creature = tok && knownCreature(t, tok)
-    return { ...(creature ? { creature } : {}), ...(look ? { look } : {}) }
+    const company = t.sheets.list().filter((s) => s.kind === 'companion' && isShown(s))
+    const named = longest(company)
+    const companion = named && (!tok || named.name.length >= tok.name.length) ? named.id : company.find((s) => tok && s.id === t.linkedSheet(tok)?.id)?.id
+    return { ...(companion ? { companion } : {}), ...(creature ? { creature } : {}), ...(look ? { look } : {}) }
   }
 }
 

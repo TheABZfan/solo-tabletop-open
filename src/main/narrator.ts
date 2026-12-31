@@ -21,7 +21,8 @@ import type { Table } from './table'
 import { IPA_OPEN, applyPronunciations, ipaParts, upsertPronunciation, type Pronunciation } from '../shared/pronunciations'
 import { lexicon } from './pronunciations'
 import { ensurePhonemizer, hasPhonemizer } from './phonemizer'
-import { applyHeteronyms, type SoundHint } from '../shared/heteronyms'
+import { applyHeteronyms, lookalikeChoices, type LookalikeChoice, type SoundHint } from '../shared/heteronyms'
+import { tagWords } from './wordTags'
 
 /**
  * The narrator voice in the main process: a text-to-speech engine (Kokoro-82M through kokoro-js,
@@ -303,7 +304,15 @@ export function spokenFor(t: Table, text: string, trying?: Pronunciation): strin
   if (!spoken) return ''
   const list: Pronunciation[] = trying ? upsertPronunciation(lexicon(t), trying) : lexicon(t)
   const listed = new Set(list.map((p) => p.word.trim().toLowerCase()))
-  return calmCapitals(applyPronunciations(applyHeteronyms(soundNoises(spoken, listed), soundsFor(text), listed), list))
+  return calmCapitals(applyPronunciations(applyHeteronyms(soundNoises(spoken, listed), soundsFor(text), listed, tagWords), list))
+}
+
+/** How each look-alike word in a line is being said now, and who decided (for the click-a-word box). */
+export function lookalikesFor(t: Table, text: string): LookalikeChoice[] {
+  const spoken = spokenText(text)
+  if (!spoken) return []
+  const listed = new Set(lexicon(t).map((p) => p.word.trim().toLowerCase()))
+  return lookalikeChoices(soundNoises(spoken, listed), soundsFor(text), listed, tagWords)
 }
 
 /** A sequence is about to play: start making its spoken lines (narration and speech), in order. */

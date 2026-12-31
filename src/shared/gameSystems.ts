@@ -100,6 +100,33 @@ export function setConditionValue(list: string[], name: string, value: number): 
   return out
 }
 
+/**
+ * Add and remove conditions. One with a value is one condition whatever its number: adding keeps the higher value
+ * (Frightened 2 over Frightened 1), and taking away what a spell put on also takes what is left of it.
+ */
+export function mergeConditions(list: string[], add: string[], rm: string[]): { now: string[]; added: string[]; removed: string[] } {
+  const same = (a: string, b: string): boolean => {
+    const [x, y] = [parseCondition(a), parseCondition(b)]
+    return a.toLowerCase() === b.toLowerCase() || ((x.value !== undefined || y.value !== undefined) && x.name.toLowerCase() === y.name.toLowerCase())
+  }
+  const worth = (c: string): number => parseCondition(c).value ?? 1
+  const removed: string[] = []
+  // "Frightened" takes any value off, "Frightened 2" a 2 or what it has gone down to.
+  let now = list.filter((c) => {
+    const gone = rm.some((r) => same(c, r) && (parseCondition(r).value === undefined || worth(c) <= worth(r)))
+    if (gone) removed.push(c)
+    return !gone
+  })
+  const added: string[] = []
+  for (const c of add) {
+    const i = now.findIndex((x) => same(x, c))
+    if (i >= 0 && worth(now[i]) >= worth(c)) continue
+    now = i >= 0 ? now.map((x, n) => (n === i ? c : x)) : [...now, c]
+    added.push(c)
+  }
+  return { now, added, removed }
+}
+
 /** Does the list hold this condition (any value)? */
 export function hasCondition(list: string[], name: string): boolean {
   return conditionValue(list, name) > 0

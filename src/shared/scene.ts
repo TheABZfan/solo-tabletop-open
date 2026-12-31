@@ -13,6 +13,7 @@ import { vehicleKind } from './vehicleRides'
 import { standingHeight } from './cover'
 import { CampaignAgentsSchema } from './agents'
 import { HouseRulesSchema } from './houseRules'
+import { SessionZeroFileSchema } from './sessionZero'
 import { floorHeight, floorOf, onFloor } from './floors'
 import { DOOR_STYLES, TRAPDOOR_STYLES, WINDOW_STYLES, spanOf } from './openings'
 
@@ -433,6 +434,8 @@ export const CampaignSchema = z.object({
   options: z.record(z.string(), z.boolean()).optional(),
   /** House rules switched on, and the player's own (missing: none). Read through src/main/houseRules.ts. */
   houseRules: HouseRulesSchema.optional(),
+  /** The session zero form and its answers (missing: a campaign that never had one). Read through src/main/sessionZero.ts. */
+  sessionZero: SessionZeroFileSchema.optional().catch(undefined),
   /** Which coding agent runs the GM and the AI player (missing: Claude Code). Read through src/main/agentChoice.ts. */
   agents: CampaignAgentsSchema.optional()
 })

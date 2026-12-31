@@ -1,4 +1,5 @@
-import { CARD_PARTS, type CardPart, type Damage } from './places'
+import type { CardRoof, CardSize } from './places'
+import { CARD_PARTS, type CardPart, type Damage, type Works } from './places'
 import type { Camera } from './cardDraw'
 import type { CardLook } from './cardLook'
 import type { Fort, Knoll } from './cardFort'
@@ -24,6 +25,13 @@ export interface Setting {
   deep: number
   /** room ceiling height */
   ceil: number
+  /** a room of a size of its own (cardSize.ts): where it begins, where the first things stand, metres from pier to pier */
+  size?: CardSize
+  open?: number
+  near?: number
+  bay?: number
+  /** how much of a room's roof is gone */
+  roof?: CardRoof
   end: 'row' | 'gate' | 'water'
   /** the gatehouse at the end of a street: the GM's own words for it, and the guard room on top of it */
   gate?: { p?: CardPart; top?: CardPart }
@@ -40,6 +48,8 @@ export interface Setting {
   ruined?: boolean
   /** what happened to the whole place */
   damage?: Damage
+  /** builders are at work on the whole place */
+  works?: Works
   backdrop: 'hills' | 'forest' | 'mountains'
   /** a famous place drawn by hand, with a strip of ground in front (cardLandmark.ts) */
   view?: Landmark
@@ -74,6 +84,8 @@ export interface Item {
   ruined?: boolean
   /** what happened to it (cardDamage.ts) */
   harm?: Damage
+  /** how far builders have come with it (cardWorks.ts) */
+  work?: Works
   /** water: its shape */
   body?: Body
   /** a boat on open water */
@@ -82,6 +94,8 @@ export interface Item {
   gone?: boolean
   /** drawn smaller or larger than life (a street tree) */
   scale?: number
+  /** a pillar of a big room: how thick, and it stands just where it is */
+  thick?: number
   /** what it stands on or hangs on */
   host?: Item
   /** the thing it is tied to, by its own words (`at`) */

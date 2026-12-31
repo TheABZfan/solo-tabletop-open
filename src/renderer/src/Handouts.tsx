@@ -1,13 +1,16 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { drawnWords, type HandoutsState, type HandoutView } from '../../shared/handouts'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { bookText } from '../../shared/book'
+import { drawnWords, NO_HANDOUTS, type HandoutsState, type HandoutView } from '../../shared/handouts'
 import { markedParts } from '../../shared/handwriting'
 import { paperClass, paperHtml, paragraphs } from '../../shared/paperHtml'
 import type { SheetsState } from '../../shared/sheet'
 import type { TableState } from '../../shared/ipc'
 
+const BookView = lazy(() => import('./BookView').then((m) => ({ default: m.BookView })))
+
 /** Letters and papers, live, in whichever window asks. */
 export function usePapers(): HandoutsState {
-  const [papers, setPapers] = useState<HandoutsState>({ open: null, kept: [] })
+  const [papers, setPapers] = useState<HandoutsState>(NO_HANDOUTS)
   useEffect(() => {
     let live = true
     let pushed = false
@@ -90,10 +93,36 @@ export function Paper({ paper, plain, where = 'paper' }: { paper: HandoutView; p
   )
 }
 
+/** A book to leaf through, or all its words in easy type. */
+function BookPages({ paper, plain, onError }: { paper: HandoutView; plain: boolean; onError: (m: string) => void }): JSX.Element {
+  const [cannot, setCannot] = useState(false)
+  if (!plain && !cannot)
+    return (
+      <Suspense fallback={<div className="book-view" />}>
+        <BookView paper={paper} onFail={() => setCannot(true)} onError={onError} />
+      </Suspense>
+    )
+  return (
+    <div className="handout-scroll book-plain">
+      <div className="paper plainly" data-testid="paper">
+        {paper.book!.cover.title && <h2>{paper.book!.cover.title}</h2>}
+        {bookText(paper.book!).map((p, i) => (
+          <section key={i}>
+            {p.number && <h3>Page {p.number}</h3>}
+            {paragraphs(p.words).map((t, k) => (
+              <p key={k}>{t}</p>
+            ))}
+          </section>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 /** Pick another paper they have, to lay beside this one. */
 function CompareWith(props: { paper: HandoutView; kept: HandoutView[]; value: string; onPick: (id: string) => void }): JSX.Element | null {
-  const others = props.kept.filter((p) => p.id !== props.paper.id && !p.gone)
-  if (!others.length) return null
+  const others = props.kept.filter((p) => p.id !== props.paper.id && !p.gone && !p.book)
+  if (props.paper.book || !others.length) return null
   return (
     <select className="compare-with" value={props.value} onChange={(e) => props.onPick(e.target.value)} aria-label="Lay another paper beside it" data-testid="paper-compare">
       <option value="">{props.value ? 'Only this paper' : 'Compare with…'}</option>
@@ -143,9 +172,11 @@ function ShowTo(props: { paper: HandoutView; people: string[]; onError: (m: stri
   )
 }
 
-/** A paper the GM has just put in their hands, over whatever tab they are on. */
+/** The papers the GM has put in their hands, one at a time, over whatever tab they are on. */
 export function HandoutOverlay(props: { state: TableState | null; sheets: SheetsState; onError: (m: string) => void }): JSX.Element | null {
-  const { open: paper, kept } = usePapers()
+  const { open, kept } = usePapers()
+  const [topId, setTopId] = useState('')
+  const paper = open.find((p) => p.id === topId) ?? open[0]
   const [plain, setPlain] = useState(false)
   const [besideId, setBesideId] = useState('')
   useEffect(() => {
@@ -160,10 +191,14 @@ export function HandoutOverlay(props: { state: TableState | null; sheets: Sheets
     })
   }
   return (
-    <div className={`handout-back ${beside ? 'two' : ''}`} data-testid="handout">
-      <div className="handout-scroll">
-        <Paper paper={paper} plain={plain} where="open" />
-      </div>
+    <div className={`handout-back ${beside ? 'two' : ''} ${paper.book ? 'book' : ''}`} data-testid="handout">
+      {paper.book ? (
+        <BookPages paper={paper} plain={plain} onError={props.onError} />
+      ) : (
+        <div className="handout-scroll">
+          <Paper paper={paper} plain={plain} where="open" />
+        </div>
+      )}
       {beside && (
         <div className="handout-scroll">
           <Paper paper={beside} plain={plain} where="beside" />
@@ -172,12 +207,17 @@ export function HandoutOverlay(props: { state: TableState | null; sheets: Sheets
       <aside className="handout-side">
         <h4>{paper.name}</h4>
         {paper.look && <p>{paper.look}</p>}
+        {open.length > 1 && (
+          <button onClick={() => setTopId(open[(open.indexOf(paper) + 1) % open.length].id)} data-testid="paper-next">
+            Paper {open.indexOf(paper) + 1} of {open.length}: see the next
+          </button>
+        )}
         <button className="primary" onClick={() => act('keep')} data-testid="paper-keep">
           {paper.kept ? 'Put it away' : 'Keep it'}
         </button>
         <ShowTo paper={paper} people={peopleHere(props.state, props.sheets)} onError={props.onError} onDone={() => act('keep')} />
         <button onClick={() => setPlain((p) => !p)} aria-pressed={plain} data-testid="paper-plain">
-          {plain ? 'Show the paper' : 'Plain text'}
+          {plain ? `Show the ${paper.book ? 'book' : 'paper'}` : 'Plain text'}
         </button>
         <CompareWith paper={paper} kept={kept} value={beside?.id ?? ''} onPick={setBesideId} />
         {!paper.kept && (
@@ -185,13 +225,13 @@ export function HandoutOverlay(props: { state: TableState | null; sheets: Sheets
             Put it down
           </button>
         )}
-        <p className="muted hint">Kept papers stay in the Journal, under Letters and papers.</p>
+        <p className="muted hint">You can read them all again in the Journal, also those you put down.</p>
       </aside>
     </div>
   )
 }
 
-/** One kept paper as a journal page. */
+/** One paper they have or has read, as a journal page. */
 export function PaperPage(props: { paper: HandoutView; kept: HandoutView[]; people: string[]; onError: (m: string) => void }): JSX.Element {
   const { paper } = props
   const [plain, setPlain] = useState(false)
@@ -204,14 +244,14 @@ export function PaperPage(props: { paper: HandoutView; kept: HandoutView[]; peop
         <h1 data-testid="journal-title">{paper.name}</h1>
         <span className="muted small">
           {paper.day ? `Day ${paper.day}` : ''}
-          {paper.gone ? ` · you no longer have it: ${paper.gone}` : ''}
+          {paper.gone ? ` · you no longer have it: ${paper.gone}` : paper.kept ? '' : " · you read it and didn't keep it"}
         </span>
         <span className="spacer" />
         <button onClick={() => setPlain((p) => !p)} aria-pressed={plain}>
-          {plain ? 'Show the paper' : 'Plain text'}
+          {plain ? `Show the ${paper.book ? 'book' : 'paper'}` : 'Plain text'}
         </button>
         <CompareWith paper={paper} kept={props.kept} value={beside?.id ?? ''} onPick={setBesideId} />
-        {!paper.gone && <ShowTo paper={paper} people={props.people} onError={props.onError} />}
+        {paper.kept && !paper.gone && <ShowTo paper={paper} people={props.people} onError={props.onError} />}
       </header>
       {paper.look && <p className="muted">{paper.look}</p>}
       {beside ? (
@@ -225,6 +265,8 @@ export function PaperPage(props: { paper: HandoutView; kept: HandoutView[]; peop
             <Paper paper={beside} plain={plain} where="beside" />
           </section>
         </div>
+      ) : paper.book ? (
+        <BookPages paper={paper} plain={plain} onError={props.onError} />
       ) : (
         <Paper paper={paper} plain={plain} where="page" />
       )}

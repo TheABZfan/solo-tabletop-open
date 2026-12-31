@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { DICE_LETTERS, MOVING, PATTERN_IDS, numeral, type DiceLook, type DiceMaterial } from '../../shared/diceLook'
+import { Liquid, LIQUID_HEAD } from './diceLiquid'
 import { polyhedron, type DieKind, type V3 } from '../../shared/polyhedra'
 
 /**
@@ -108,7 +109,7 @@ const sheets = new Map<string, THREE.CanvasTexture>()
 
 /** The painted sheet: red is the numbers, blue the edge round them, green the border. */
 function numberSheet(kind: DieKind, variant: 'tens' | undefined, l: DiceLook): THREE.CanvasTexture {
-  const noTop = l.picture && l.pictureOn === 'top' && l.pattern !== 'picture'
+  const noTop = !l.core && l.picture && l.pictureOn === 'top' && l.pattern !== 'picture'
   const key = [kind, variant, l.letters, l.numerals, l.border, noTop].join()
   const hit = sheets.get(key)
   if (hit) return hit
@@ -246,13 +247,15 @@ const FINISH: Record<DiceMaterial, Finish> = {
   pearl: { rough: 0.2, metal: 0.1, solid: 1, coat: 1, sheen: 1, env: 0.95 }
 }
 
+const LIQUID_SHELL: Finish = { rough: 0.2, metal: 0, solid: 0.5, coat: 0.7, env: 0.55 }
+
 const HEAD = /* glsl */ `
 uniform sampler2D uSheet, uPic;
 uniform vec3 uBody, uSecond, uAccent, uInk, uLine;
 uniform float uScale, uStrength, uInkGlow, uGlow, uTime, uSolid, uOutline, uPicMode, uPearl, uWorn, uFade, uDark;
 uniform int uPattern;
 varying vec3 vIn; varying vec2 vSheet; varying vec2 vSide;
-float dGlow; float dInk; float dRough; float dMetal;
+vec3 dWet; float dGlow; float dInk; float dRough; float dMetal;
 float h1(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.x+p.y)*p.z); }
 vec3 h3(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.xxy+p.yxx)*p.zyx); }
 float vn(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
@@ -286,12 +289,15 @@ vec3 pat(vec3 p, vec2 s, float t){
   if(uPattern==19){ vec2 q=(s-.5)*mat2(.7071,-.7071,.7071,.7071)*6.; n=mod(floor(q.x)+floor(q.y),2.); vec2 e=abs(fract(q)-.5); return vec3(n,smoothstep(.45,.48,max(e.x,e.y))*.7,0.); }
   return vec3(0.);
 }
+#ifdef WET
+${LIQUID_HEAD}#endif
 `
 
 export interface DieMaterial {
   mats: THREE.MeshPhysicalMaterial[]
   set(look: DiceLook): void
-  time(seconds: number): void
+  /** The clock, and the die itself: a liquid inside follows how it moves. */
+  time(seconds: number, die: THREE.Object3D): void
   fade(a: number): void
   dispose(): void
 }
@@ -336,15 +342,17 @@ export function dieMaterial(kind: DieKind, variant: 'tens' | undefined, first: D
     uScale: { value: 1 }, uStrength: { value: 1 }, uInkGlow: { value: 0 }, uGlow: { value: 0 }, uTime: { value: 0 }, uSolid: { value: 1 }, uOutline: { value: 0 },
     uPicMode: { value: 0 }, uPearl: { value: 0 }, uWorn: { value: 0 }, uFade: { value: 1 }, uPattern: { value: 0 }
   }
+  const shape = polyhedron(kind)
+  const liquid = new Liquid(Math.min(...shape.normals.map((n, i) => dot(n, shape.vertices[shape.faces[i][0]]) / Math.hypot(...n))))
   let moves = true
   const make = (back: boolean): THREE.MeshPhysicalMaterial => {
     const m = new THREE.MeshPhysicalMaterial({ side: back ? THREE.BackSide : THREE.FrontSide, transparent: true, clearcoatRoughness: 0.12 })
     m.depthWrite = !back
     m.onBeforeCompile = (s) => {
-      Object.assign(s.uniforms, u, { uDark: { value: back ? 0.55 : 1 } })
+      Object.assign(s.uniforms, u, liquid.u, { uDark: { value: back ? 0.55 : 1 } })
       s.vertexShader = s.vertexShader
-        .replace('#include <common>', '#include <common>\nattribute vec2 aSheet; attribute vec2 aSide; varying vec3 vIn; varying vec2 vSheet; varying vec2 vSide;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvIn=position/1.9; vSheet=aSheet; vSide=aSide;')
+        .replace('#include <common>', '#include <common>\nattribute vec2 aSheet; attribute vec2 aSide; varying vec3 vIn; varying vec2 vSheet; varying vec2 vSide; varying vec3 vWorld;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvIn=position/1.9; vWorld=(modelMatrix*vec4(position,1.)).xyz; vSheet=aSheet; vSide=aSide;')
       s.fragmentShader = s.fragmentShader
         .replace('void main() {', `${HEAD}\nvoid main() {`)
         .replace(
@@ -360,11 +368,28 @@ export function dieMaterial(kind: DieKind, variant: 'tens' | undefined, first: D
             on*=step(.003,vSheet.x); col=mix(col,pic.rgb,on); solid=mix(solid,1.,on); }
           if(uWorn>0.){ float w=fbm(vIn*4.); col*=.72+w*.55; }
           if(uPearl>0.){ float f=dot(normalize(vViewPosition),normalize(vNormal)); col=mix(col,col*(.75+.5*cos(6.283*(f*1.4+vIn.y*.4+vec3(0.,.33,.67)))),.45*uPearl); }
+          dWet=vec3(0.);
+          #ifdef WET
+          vec4 wet=vec4(0.);
+          { col=uBody; solid=uShell; k=vec3(0.);
+            if(uDark>.9){ vec3 sight=normalize(vWorld-cameraPosition), out1=inverseTransformDirection(normalize(vNormal),viewMatrix);
+              wet=liquidIn((vWorld-uMid)/uCore,refract(sight,out1,.8));
+              /* The liquid is dimmer (or lighter) round the numbers, so that they read from across the table. */
+              wet.rgb=mix(wet.rgb,uLine*wet.a,smoothstep(.02,.4,texture2D(uSheet,vSheet,2.5).b)*.7*uOutline); solid=mix(solid,1.,wet.a); col*=1.-wet.a; } }
+          #endif
           col=mix(col,uAccent,sh.g);
           dInk=sh.r; float edge=sh.b*(1.-sh.r)*uOutline;
+          #ifdef WET
+          edge=min(1.,edge*2.2);
+          #endif
           col=mix(mix(col,uLine,edge),uInk,dInk);
           diffuseColor.rgb=col*uDark;
-          diffuseColor.a=mix(solid,1.,max(max(dInk,edge),sh.g))*uFade;
+          float paint=max(max(dInk,edge),sh.g); float cover=mix(solid,1.,paint); diffuseColor.a=cover*uFade;
+          
+          #ifdef WET
+          dWet=wet.rgb*(1.-paint)/max(cover,.05);
+          #endif
+
           dGlow=clamp(k.z,0.,1.5)*(1.-max(dInk,edge));
           dRough=k.x; dMetal=max(dInk,edge);`
         )
@@ -378,7 +403,7 @@ export function dieMaterial(kind: DieKind, variant: 'tens' | undefined, first: D
             vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition); vec3 r1=cross(sy,normal),r2=cross(normal,sx); float det=dot(sx,r1);
             vec3 gr=sign(det)*((h0-hx)*r1+(h0-hy)*r2)*.045*ok; normal=normalize(abs(det)*normal-gr); }`
         )
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=mix(uSecond,uAccent,clamp(k.y+.15,0.,1.))*dGlow*uGlow*1.5+uInk*dInk*uInkGlow*1.3;')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=mix(uSecond,uAccent,clamp(k.y+.15,0.,1.))*dGlow*uGlow*1.5+uInk*dInk*uInkGlow*1.3+dWet;')
         .replace('uniform int uPattern;', 'uniform int uPattern; uniform float uTopFace;')
       s.uniforms.uTopFace = { value: polyhedron(kind).faceValues.indexOf(polyhedron(kind).sides) }
     }
@@ -387,7 +412,8 @@ export function dieMaterial(kind: DieKind, variant: 'tens' | undefined, first: D
   }
   const mats = [make(true), make(false)]
   const set = (l: DiceLook): void => {
-    const f = FINISH[l.material]
+    const f = l.core ? LIQUID_SHELL : FINISH[l.material]
+    liquid.set(l)
     u.uSheet.value = numberSheet(kind, variant, l)
     u.uBody.value.set(l.body)
     u.uSecond.value.set(l.second)
@@ -402,13 +428,18 @@ export function dieMaterial(kind: DieKind, variant: 'tens' | undefined, first: D
     u.uSolid.value = f.solid
     u.uPattern.value = PATTERN_IDS.indexOf(l.pattern)
     u.uPearl.value = f.sheen ?? 0
-    u.uWorn.value = l.material === 'worn' ? 1 : 0
-    const pic = l.picture && (l.pattern === 'picture' || l.pictureOn === 'top')
+    u.uWorn.value = !l.core && l.material === 'worn' ? 1 : 0
+    const pic = !l.core && l.picture && (l.pattern === 'picture' || l.pictureOn === 'top')
     u.uPic.value = pic ? pictureOf(l.picture!) : blank
     u.uPicMode.value = !pic ? 0 : l.pattern === 'picture' ? (l.pictureOn === 'sides' ? 2 : 1) : 3
     moves = l.moves && MOVING.includes(l.pattern)
     mats[0].visible = f.solid < 1
     for (const m of mats) {
+      if (!!m.defines?.WET !== !!l.core) {
+        const { WET: _, ...rest } = m.defines ?? {}
+        m.defines = l.core ? { ...rest, WET: 1 } : rest
+        m.needsUpdate = true
+      }
       m.roughness = f.rough
       m.metalness = f.metal
       m.clearcoat = f.coat
@@ -419,7 +450,10 @@ export function dieMaterial(kind: DieKind, variant: 'tens' | undefined, first: D
   return {
     mats,
     set,
-    time: (t) => void (u.uTime.value = moves ? t : 0.7),
+    time: (t, die) => {
+      u.uTime.value = moves ? t : 0.7
+      liquid.step(die, t)
+    },
     fade: (a) => void (u.uFade.value = a),
     dispose: () => mats.forEach((m) => m.dispose())
   }

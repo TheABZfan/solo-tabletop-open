@@ -13,8 +13,8 @@ export const DICE_SLOT = 0.6
 
 /** Bigger dice sound lower. */
 export const DICE_WEIGHT: Record<DieKind, number> = { d4: 0.82, d6: 0.95, d8: 0.95, d10: 1, d12: 1.1, d20: 1.18 }
-type Take = Exclude<DiceSound, 'silent'> | `on-${DiceTray}`
-export const DICE_TAKES: Take[] = ['plastic', 'metal', 'wood', 'glass', 'stone', 'bone', 'on-felt', 'on-wood', 'on-stone']
+type Take = Exclude<DiceSound, 'silent'> | `on-${DiceTray}` | 'slosh'
+export const DICE_TAKES: Take[] = ['plastic', 'metal', 'wood', 'glass', 'stone', 'bone', 'on-felt', 'on-wood', 'on-stone', 'slosh']
 
 /** How much of the die itself is heard on each table, and how loud the table is. */
 const TRAY: Record<DiceTray, { die: number; table: number; bright: number }> = {
@@ -77,12 +77,37 @@ export function clack(ctx: BaseAudioContext, out: AudioNode, bank: DiceBank, at:
   if (!c.onDie) play(`on-${c.tray}`, loud * tray.table, 1.5, rate ** 0.5)
 }
 
+/** The liquid in a die, stirred: soft, and duller when it is only just moving. */
+export function slosh(ctx: BaseAudioContext, out: AudioNode, bank: DiceBank, at: number, gain: number, size = 1, x = 0): void {
+  if (!bank.slosh || gain < 0.02) return
+  const src = ctx.createBufferSource()
+  src.buffer = bank.slosh
+  src.playbackRate.value = (0.9 + Math.random() * 0.25) / size
+  const low = ctx.createBiquadFilter()
+  low.type = 'lowpass'
+  low.frequency.value = 1500 + 5500 * Math.min(1, gain)
+  const g = ctx.createGain()
+  g.gain.value = gain * 0.3
+  const pan = ctx.createStereoPanner()
+  pan.pan.value = x
+  src.connect(low).connect(g).connect(pan).connect(out)
+  src.start(at, take() * DICE_SLOT, DICE_SLOT - 0.05)
+}
+
 /** All the knocks of one throw, starting at `t0` on the sound clock. `speed` is how fast the throw is shown. */
-export function playThrow(ctx: BaseAudioContext, out: AudioNode, bank: DiceBank, t0: number, segments: DiceThrowSegment[], dice: { sound: DiceSound; size: number }[], tray: DiceTray, opts: { fps?: number; speed?: number } = {}): void {
+export function playThrow(ctx: BaseAudioContext, out: AudioNode, bank: DiceBank, t0: number, segments: DiceThrowSegment[], dice: { sound: DiceSound; size: number; wet?: number }[], tray: DiceTray, opts: { fps?: number; speed?: number } = {}): void {
   const fps = opts.fps ?? 30
   // Many dice are louder than few, but not by as many times.
   const gain = 0.72 * Math.min(1, (6 / Math.max(1, dice.length)) ** 0.4)
   let start = 0
+  const stirred = dice.map(() => -9)
+  /** A knock stirs the liquid, but not again while it is still being heard. */
+  const stir = (die: number, when: number, force: number, x: number): void => {
+    const { wet = 0, size } = dice[die]
+    if (!wet || when - stirred[die] < 0.3) return
+    stirred[die] = when
+    slosh(ctx, out, bank, when + 0.03, wet * force * gain, size, x)
+  }
   for (const s of segments) {
     for (const [at, die, speed, other] of s.knocks) {
       const f = s.frames[Math.min(s.frames.length - 1, Math.round(at * fps))]
@@ -93,8 +118,12 @@ export function playThrow(ctx: BaseAudioContext, out: AudioNode, bank: DiceBank,
       const more = { speed, tray, gain, pan: Math.max(-0.6, Math.min(0.6, x * 0.6)), onDie: other >= 0 }
       clack(ctx, out, bank, when, { ...dice[die], ...more })
       if (other >= 0) clack(ctx, out, bank, when + 0.001, { ...dice[other], ...more, gain: gain * 0.7 })
+      if (speed > 25) for (const d of [die, other]) if (d >= 0) stir(d, when, Math.min(1, speed / 110), more.pan)
     }
     start += (s.frames.length - 1) / fps
+    // It comes to rest a moment after the die.
+    const rest = t0 + start / (opts.speed ?? 1)
+    if (rest > ctx.currentTime) for (const d of s.dice) stir(d, rest, 0.35, 0)
   }
 }
 

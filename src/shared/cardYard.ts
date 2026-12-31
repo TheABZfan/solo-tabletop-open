@@ -201,7 +201,7 @@ export const YARD_BUILDS: Partial<Record<Item['p']['part'], Build>> = {
     })
     S.layer = 1
     // Its bowls may have come down into the basin.
-    const stump = dry && c.r() < 0.75
+    const stump = dry && !S.harm?.work && c.r() < 0.75
     const low = stump && c.r() < 0.6
     if (low) {
       S.turned(0, 0, [[0.24, 0.45], [0.12, 0.7], [0.11, 0.95]], stone, { top: shade(stone, 1.12) })
@@ -225,7 +225,7 @@ export const YARD_BUILDS: Partial<Record<Item['p']['part'], Build>> = {
       }, 0.3)
     } else round(7, 0.76, (_i, u, w) => S.put([u, 1.05, w], (k) => k.shape([[-0.035, 0.38], [0.035, 0.38], [0, 0]], '#dcecf6', 0.4), S.sees([u, 0, w], [u, 1, w]) ? 4 : 0.5))
     const gaps = Array.from({ length: 8 }, (_, i) => i).filter((i) => S.sees(way(i), out1[i]))
-    const gap = dry ? gaps[Math.floor(c.r() * gaps.length)] : -1
+    const gap = dry && !S.harm?.work ? gaps[Math.floor(c.r() * gaps.length)] : -1
     S.add([0, 0, -0.1], () => {
       for (const near of [false, true])
         for (let i = 0; i < 8; i++) {
@@ -297,7 +297,9 @@ export const YARD_BUILDS: Partial<Record<Item['p']['part'], Build>> = {
     S.sheet([[0.9, 0.55, -0.1], [0.9, 0.55, 0.1], [1.35, 0.85, 0.28], [1.35, 0.85, -0.28]], '#6a4426', 0.7, { snow: false })
     S.sheet([[0.9, 0.5, -0.1], [0.9, 0.5, 0.1], [1.35, 0.4, 0.28], [1.35, 0.4, -0.28]], '#5a3820', 0.7, { snow: false })
     S.sheet([[1.35, 0.4, -0.28], [1.35, 0.85, -0.28], [1.35, 0.85, 0.28], [1.35, 0.4, 0.28]], '#7a5232', 0.7, { snow: false })
-    S.put([0, 0.92, 0], (q) => {
+    // A fire that burns is there however knocked about the forge is.
+    S.add([0, 0.92, 0], () => {
+      const q = S.here([0, 0.92, 0])
       q.oval(0, 0, 0.58, 0.11, lit ? '#ff8a2a' : '#3a3030', 0.6)
       if (!lit) return
       q.oval(0, 0.01, 0.35, 0.06, '#ffe08a', 0)

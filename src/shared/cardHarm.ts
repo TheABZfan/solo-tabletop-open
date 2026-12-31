@@ -2,6 +2,7 @@ import { mix, shade, type Pt } from './cardDraw'
 import { wreckSlope } from './cardDamage'
 import type { Kit } from './cardKit'
 import type { P3, Solid } from './cardSolid'
+import type { Works } from './places'
 
 /**
  * What breakage does to a thing that is built of boxes, beams and sheets (cardSolid.ts), whatever thing it is (2026-12-26):
@@ -26,6 +27,8 @@ export interface Harm {
   soft?: boolean
   /** Its goods are scattered. */
   empty: boolean
+  /** Not broken at all: builders are at its roof. */
+  work?: Works
 }
 
 const between = (a: P3, b: P3, t: number): P3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
@@ -115,7 +118,7 @@ export function crack(k: Kit, h: Harm, a: Pt, b: Pt): void {
 
 /** A slope of its roof, by its corners on the picture. */
 export function holedRoof(S: Solid, h: Harm, q: [Pt, Pt, Pt, Pt], col: string, z: number, whole: () => void): void {
-  wreckSlope(S.c, { r: h.r, roof: h.roof, timber: h.wood, openings: [], faces: [], vents: [] }, q, col, z, whole)
+  wreckSlope(S.c, { r: h.r, roof: h.roof, timber: h.wood, openings: [], faces: [], vents: [], work: h.work }, q, col, z, whole)
 }
 
 /** Round things: a gap between the staves, or a crack down a jar or a stone. `at` is the middle of the side we see. */

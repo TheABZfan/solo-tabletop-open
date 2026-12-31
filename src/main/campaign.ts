@@ -10,6 +10,7 @@ import { walkFolder } from './zip'
 import type { BriefStatus, CampaignSummary, SystemSummary } from '../shared/campaigns'
 import { MODULES, activeModules, type ModuleName } from '../shared/downtime'
 import { houseRulesText } from '../shared/houseRules'
+import { sessionZeroText } from '../shared/sessionZero'
 
 export { scenePath } from './table'
 
@@ -175,6 +176,16 @@ export async function readHouseRules(dir: string): Promise<unknown> {
   }
 }
 
+/** campaign.json "sessionZero" as written (missing: null). Read raw, like the options. */
+export async function readSessionZero(dir: string): Promise<unknown> {
+  try {
+    return (JSON.parse(await readText(path.join(dir, 'campaign.json'))) as { sessionZero?: unknown }).sessionZero ?? null
+  } catch {
+    return null
+  }
+}
+
+const TABLE_RE = /<!-- solo-tabletop:gm-brief begin [^>]*?\btable=([0-9a-f]+)/
 const HOUSE_RE = /<!-- solo-tabletop:gm-brief begin [^>]*?\bhouse=([0-9a-f]+)/
 const houseHash = (text: string): string => createHash('sha256').update(text).digest('hex').slice(0, 10)
 
@@ -200,10 +211,10 @@ export function briefModules(text: string): string[] {
 /**
  * The app-made part of the GM's instructions: the system's GM brief plus the library notes, between markers. The optional
  * modules that are on (Downtime) add their own sections and are named in the begin marker; with none
- * on, the text is exactly the core brief. So it is with the house rules the player switched on: a section of their own, and a
- * mark in the begin marker that changes with them.
+ * on, the text is exactly the core brief. So it is with the house rules the player switched on and with what they chose at session
+ * zero: a section of their own, and a mark in the begin marker that changes with them.
  */
-export async function composeBrief(system: GameSystem, baseRulesDir: string | null | undefined, worldsDir?: string | null, modules: ModuleName[] = [], houseRules: unknown = null): Promise<string> {
+export async function composeBrief(system: GameSystem, baseRulesDir: string | null | undefined, worldsDir?: string | null, modules: ModuleName[] = [], houseRules: unknown = null, sessionZero: unknown = null): Promise<string> {
   const rulesDir = systemRulesDir(system, baseRulesDir)
   if (!system.gmBrief) throw new CampaignError(`The ${system.name} system has no GM brief.`)
   const brief = (await expandShared(system, (await readText(path.join(system.dir, system.gmBrief))).replace(/\r\n/g, '\n'))).trim()
@@ -211,8 +222,9 @@ export async function composeBrief(system: GameSystem, baseRulesDir: string | nu
   const notes = await readRulesNotes(rulesDir)
   const mods = await moduleTexts(system, modules)
   const house = houseRulesText(houseRules, system.family)
+  const chosen = sessionZeroText(sessionZero, system.family)
   const parts = [
-    `<!-- solo-tabletop:gm-brief begin system=${system.id} version=${system.briefVersion}${mods.length ? ` modules=${mods.map((m) => m.name).join(',')}` : ''}${house ? ` house=${houseHash(house)}` : ''} · Made by Solo Tabletop. "Update GM instructions" in the app rewrites everything down to the end marker; keep your own notes under "Campaign notes". -->`,
+    `<!-- solo-tabletop:gm-brief begin system=${system.id} version=${system.briefVersion}${mods.length ? ` modules=${mods.map((m) => m.name).join(',')}` : ''}${house ? ` house=${houseHash(house)}` : ''}${chosen ? ` table=${houseHash(chosen)}` : ''} · Made by Solo Tabletop. "Update GM instructions" in the app rewrites everything down to the end marker; keep your own notes under "Campaign notes". -->`,
     '',
     brief
       .split('{{PLAYER}}')
@@ -236,6 +248,7 @@ export async function composeBrief(system: GameSystem, baseRulesDir: string | nu
   }
   for (const m of mods) parts.push(m.text.split('{{RULES_DIR}}').join(rulesPath), '')
   if (house) parts.push(house, '')
+  if (chosen) parts.push(chosen, '')
   parts.push(END)
   return parts.join('\n')
 }
@@ -272,6 +285,8 @@ export async function briefStatus(dir: string, systems: GameSystem[]): Promise<B
   // So must the house rules.
   const house = houseRulesText(await readHouseRules(dir), sys.family)
   if ((house ? houseHash(house) : undefined) !== HOUSE_RE.exec(text)?.[1]) return { state: 'modules', version: split.version, want: [...want, 'house rules'], have }
+  const chosen = sessionZeroText(await readSessionZero(dir), sys.family)
+  if ((chosen ? houseHash(chosen) : undefined) !== TABLE_RE.exec(text)?.[1]) return { state: 'modules', version: split.version, want: [...want, 'session zero answers'], have }
   return { state: 'current', version: split.version }
 }
 
@@ -308,7 +323,7 @@ export async function refreshGmInstructions(
     old = null
   }
   const savedAs = old !== null ? await keepOldInstructions(dir, GM_FILE, old, now) : null
-  const brief = await composeBrief(sys, rulesDir, worldsDir, activeModules(await readCampaignOptions(dir)), await readHouseRules(dir))
+  const brief = await composeBrief(sys, rulesDir, worldsDir, activeModules(await readCampaignOptions(dir)), await readHouseRules(dir), await readSessionZero(dir))
   const split = old !== null ? splitClaudeMd(old) : null
   let text: string
   if (split) {
@@ -432,6 +447,40 @@ export interface NewCampaign {
   world?: string | null
 }
 
+/** The campaign notes a template starts with: its own, or the ones for a campaign set in a world. */
+async function startingNotes(sys: GameSystem, tpl: CampaignTemplate, world: string | null, worldRoot: string | null): Promise<string> {
+  const own = tpl.notes ? await readText(path.join(sys.dir, tpl.notes)).catch(() => '') : ''
+  if (!world || !worldRoot || !sys.worldNotes || tpl.id === 'starter') return own
+  return (await readText(path.join(sys.dir, sys.worldNotes)).catch(() => own)).split('{{WORLD}}').join(world).split('{{WORLD_DIR}}').join(worldRoot)
+}
+
+/**
+ * A campaign nobody has played yet moves to another of the player's worlds (or to none): the old world's untouched maps go, the
+ * new one's come, and the campaign notes it started with are swapped (notes somebody has changed stay). campaign.json is the
+ * caller's to change.
+ */
+export async function moveNewCampaign(dir: string, systems: GameSystem[], worldsDir: string, from: string | null, to: string | null): Promise<void> {
+  const root = to ? await worldFolder(worldsDir, to) : null
+  const oldRoot = from ? await worldFolder(worldsDir, from).catch(() => null) : null
+  if (oldRoot) {
+    for (const m of await worldMaps(oldRoot)) {
+      const file = path.join(dir, 'maps', `${m.id}.json`)
+      if ((await readText(file).catch(() => null)) === m.text) await fs.rm(file, { force: true })
+    }
+  }
+  if (root) await installWorldMaps(dir, root)
+  const sys = await campaignSystem(dir, systems)
+  const made = (JSON.parse(await readText(path.join(dir, 'campaign.json'))) as { template?: string }).template
+  const tpl = sys.templates.find((t) => t.id === made)
+  if (!tpl) return
+  const plain = (s: string): string => s.replace(/\r\n/g, '\n').trim()
+  const file = path.join(dir, GM_FILE)
+  const now = await readText(file).catch(() => null)
+  const split = now === null ? null : splitClaudeMd(now)
+  if (now === null || !split || plain(split.rest) !== plain(`${CAMPAIGN_NOTES}\n\n${await startingNotes(sys, tpl, from, oldRoot)}`)) return
+  await atomicWriteText(file, composeClaudeMd(now.slice(0, now.indexOf(END) + END.length), await startingNotes(sys, tpl, to, root)))
+}
+
 /** Make a campaign from a system template. */
 export async function createCampaign(systems: GameSystem[], o: NewCampaign): Promise<void> {
   const sys = systems.find((s) => s.id === o.systemId)
@@ -448,12 +497,11 @@ export async function createCampaign(systems: GameSystem[], o: NewCampaign): Pro
     c.system = sys.id
     c.template = o.templateLabel ?? tpl.id
     if (o.world) c.world = o.world
+    // The session zero form waits in a campaign with nothing in it yet; the starter and imports have a story already.
+    if (tpl.id !== 'starter' && !o.notes) c.sessionZero = { state: 'open', answers: {} }
   })
   if (o.characterName?.trim()) await nameCharacter(o.dir, o.characterName.trim().slice(0, 60))
-  let notes = o.notes ?? (tpl.notes ? await readText(path.join(sys.dir, tpl.notes)).catch(() => '') : '')
-  if (o.world && worldRoot && !o.notes && sys.worldNotes && tpl.id !== 'starter') {
-    notes = (await readText(path.join(sys.dir, sys.worldNotes)).catch(() => notes)).split('{{WORLD}}').join(o.world).split('{{WORLD_DIR}}').join(worldRoot)
-  }
+  const notes = o.notes ?? (await startingNotes(sys, tpl, o.world ?? null, worldRoot))
   await atomicWriteText(path.join(o.dir, GM_FILE), composeClaudeMd(await composeBrief(sys, o.rulesDir, o.worldsDir, activeModules(await readCampaignOptions(o.dir)), await readHouseRules(o.dir)), notes))
   if (worldRoot) await installWorldMaps(o.dir, worldRoot)
 }
@@ -479,16 +527,27 @@ export async function worldFolder(worldsDir: string | null | undefined, name: st
  * the map file become "world:<path in the world folder>". Returns the ids copied.
  */
 export async function installWorldMaps(campaignDir: string, worldRoot: string): Promise<string[]> {
+  const out: string[] = []
+  for (const m of await worldMaps(worldRoot)) {
+    const target = path.join(campaignDir, 'maps', `${m.id}.json`)
+    if (await exists(target)) continue
+    await fs.mkdir(path.dirname(target), { recursive: true })
+    await atomicWriteText(target, m.text)
+    out.push(m.id)
+  }
+  return out
+}
+
+/** A world's ready-made maps as a campaign gets them. Broken ones are left out. */
+async function worldMaps(worldRoot: string): Promise<{ id: string; text: string }[]> {
   const { RegionMapSchema, checkMap } = await import('../shared/places')
   const { walkFolder } = await import('./zip')
   const walk = await walkFolder(worldRoot, { skip: (rel) => rel.startsWith('.') })
-  const out: string[] = []
+  const out: { id: string; text: string }[] = []
   for (const f of walk.files) {
     if (!f.source || !f.name.toLowerCase().endsWith('.map.json')) continue
     const id = path.basename(f.name).slice(0, -'.map.json'.length).toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64)
-    if (!id) continue
-    const target = path.join(campaignDir, 'maps', `${id}.json`)
-    if (await exists(target)) continue
+    if (!id || out.some((m) => m.id === id)) continue
     let map
     try {
       const raw = JSON.parse(await readText(f.source)) as Record<string, unknown>
@@ -502,9 +561,7 @@ export async function installWorldMaps(campaignDir: string, worldRoot: string): 
     } catch {
       continue
     }
-    await fs.mkdir(path.dirname(target), { recursive: true })
-    await atomicWriteText(target, JSON.stringify(map, null, 2) + '\n')
-    out.push(id)
+    out.push({ id, text: JSON.stringify(map, null, 2) + '\n' })
   }
   return out
 }

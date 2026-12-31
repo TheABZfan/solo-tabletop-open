@@ -17,6 +17,15 @@ export interface Reading {
   ipa: string
 }
 
+/** What part of speech a word is in its sentence, from a tagger (main process: src/main/wordTags.ts). */
+export interface WordTag {
+  pos: 'noun' | 'verb' | 'adj' | 'adv' | 'other'
+  /** A past-tense or participle verb ("she read", "had wound"). */
+  past: boolean
+}
+/** Tags every word of a text, given in order (undefined where it can't tell). */
+export type WordTagger = (text: string, words: string[]) => (WordTag | undefined)[]
+
 interface Ctx {
   /** Words before and after in the same clause (lower case, no punctuation crossed), nearest first. */
   prev: string[]
@@ -25,7 +34,13 @@ interface Ctx {
   sentence: string[]
   /** The word starts its sentence. */
   first: boolean
+  /** Its part of speech in the sentence, when a tagger was given, and the word before's. */
+  tag?: WordTag
+  prevTag?: WordTag
 }
+
+/** For each part of speech, the reading it means, or 'rules' to look closer at the nearby words. */
+type ByTag = Partial<Record<WordTag['pos'] | 'past', 'a' | 'b' | 'rules'>>
 
 interface Heteronym {
   /** Spellings this entry covers (lower case). */
@@ -34,6 +49,8 @@ interface Heteronym {
   b: Reading
   /** Which reading the nearby words point to; null leaves it to the engine. */
   guess(c: Ctx): 'a' | 'b' | null
+  /** Which reading each part of speech means (checked before the nearby-word rules). */
+  byTag?: ByTag
 }
 
 const set = (s: string): Set<string> => new Set(s.split(/\s+/).filter(Boolean))
@@ -64,6 +81,7 @@ function stressPair(word: string, noun: string, verb: string, nounMeans: string,
     words: [word],
     a: { say: noun, means: nounMeans, ipa: '' },
     b: { say: verb, means: verbMeans, ipa: '' },
+    byTag: { noun: 'a', adj: 'a', verb: 'b' },
     guess: (c) => {
       if (afterDet(c)) return 'a'
       if (isModal(c) || (SUBJ.has(p0(c)) && !DET.has(p0(c))) || after.has(n0(c))) return 'b'
@@ -83,11 +101,11 @@ const HETERONYMS: Heteronym[] = [
     a: ['led', 'the metal', 'lˈɛd'],
     b: ['leed', 'to guide, or in front', 'lˈiːd'],
     guess: (c) => {
-      const metalBefore = set('of molten solid heavy cold grey gray dull poured cast melted sheet sheets lump lumps')
+      const metalBefore = set('of molten solid heavy cold poured cast melted sheet sheets lump lumps')
       const metalAfter = set(
-        'pipe pipes shot weight weights ball balls lined sheet sheets coffin roof roofs seal seals box soldier soldiers paint poisoning mine mines ore slug slugs pencil pencils sinker sinkers shielding casket crystal glass came cames bullet bullets plate plates foil'
+        'pipe pipes shot weight weights ball balls lined sheet sheets coffin casket urn tank cistern gutter flashing ingot ingots bar bars roof roofs seal seals box soldier soldiers paint poisoning mine mines ore slug slugs pencil pencils sinker sinkers shielding casket crystal glass came cames bullet bullets plate plates foil'
       )
-      if (metalBefore.has(p0(c)) || metalAfter.has(n0(c))) return 'a'
+      if (metalBefore.has(p0(c)) || metalAfter.has(n0(c)) || metalAfter.has(n0(c).replace(/e?s$/, ''))) return 'a'
       if (p0(c) === 'with' && set('lined filled weighted heavy plated coated sealed').has(c.prev[1] ?? '')) return 'a'
       if (p0(c) === 'in' && set('cast sealed wrapped encased').has(c.prev[1] ?? '')) return 'a'
       return 'b'
@@ -98,12 +116,13 @@ const HETERONYMS: Heteronym[] = [
     a: ['red', 'already read, in the past', 'ɹˈɛd'],
     b: ['reed', 'to read, now', 'ɹˈiːd'],
     guess: (c) => {
-      if (isModal(c) || c.first) return 'b'
       const w = p0(c)
+      if (HAVE_BE.has(c.prev[1] ?? '') && set('never already just not ever once also all often rarely seldom been').has(w)) return 'a'
+      if (isModal(c) || c.first) return 'b'
       if (HAVE_BE.has(w) || set('well widely already once just badly misread').has(w)) return 'a'
       if (!w) return 'b'
       // "I/you/we/they read", "the guards read", "and read": tense from the rest of the sentence.
-      if (set('i you we they and then or but also both all').has(w) || /s$/.test(w)) return pastSentence(c) ? 'a' : 'b'
+      if (set('i you we they and then or but also both all who which that few many some people men women never').has(w) || /s$/.test(w)) return pastSentence(c) ? 'a' : 'b'
       // He, she, a name, "the guard": now would be "reads", so it's the past.
       return 'a'
     }
@@ -195,7 +214,7 @@ const HETERONYMS: Heteronym[] = [
     a: ['cloce', 'near', 'klˈəʊs'],
     b: ['cloze', 'to shut, or the end', 'klˈəʊz'],
     guess: (c) => {
-      const near = set('very so too come came comes coming stay stayed stays stand stood draw drew draws drawn get got keep kept hold held quite is was were are be been being am uncomfortably dangerously fairly pretty perilously')
+      const near = set('very so too come came comes coming stay stayed stays stand stood draw drew draws drawn get got keep kept hold held worn wore pressed packed huddled sat sit quite is was were are be been being am uncomfortably dangerously fairly pretty perilously')
       if (near.has(p0(c))) return 'a'
       if (DET.has(p0(c)) && n0(c) === 'of') return 'b'
       if (isModal(c)) return 'b'
@@ -369,9 +388,89 @@ const STRESS_IPA: Record<string, [string, string]> = {
   conduct: ['kˈɒndʌkt', 'kəndˈʌkt'],
   permit: ['pˈɜːmɪt', 'pəmˈɪt']
 }
+// What each part of speech means, word by word. 'rules': the nearby words decide (a noun "lead" can be the metal
+// or the front, so "made of lead" vs "took the lead" is up to the rules).
+const BY_TAG: Record<string, ByTag> = {
+  lead: { verb: 'b', noun: 'rules', adj: 'rules' },
+  read: { past: 'a' },
+  wind: { noun: 'a', verb: 'b' },
+  winds: { noun: 'a', verb: 'b' },
+  wound: { noun: 'a', verb: 'b', adj: 'b' },
+  tear: { verb: 'b', noun: 'rules' },
+  tears: { verb: 'b', noun: 'rules' },
+  bow: { verb: 'b', noun: 'rules' },
+  bows: { verb: 'b', noun: 'rules' },
+  close: { verb: 'b', adj: 'a', adv: 'a', noun: 'rules' },
+  live: { verb: 'a', adj: 'b' },
+  lives: { verb: 'b', noun: 'a' },
+  row: { verb: 'a', noun: 'rules' },
+  dove: { verb: 'b', noun: 'rules' },
+  does: { noun: 'rules', verb: 'rules' },
+  minute: { adj: 'b' },
+  desert: { verb: 'b', noun: 'a', adj: 'a' },
+  deserts: { verb: 'b', noun: 'rules' },
+  refuse: { noun: 'b', verb: 'a' },
+  sow: { noun: 'b', verb: 'a' },
+  excuse: { verb: 'b', noun: 'a' },
+  content: { adj: 'b', verb: 'b', noun: 'a' },
+  entrance: { verb: 'b', noun: 'a' }
+}
 for (const h of HETERONYMS) {
   const ipa = STRESS_IPA[h.words[0]]
   if (ipa) [h.a.ipa, h.b.ipa] = ipa
+  h.byTag ??= BY_TAG[h.words[0]]
+}
+
+/**
+ * The nearby-word rules that are surer than any tagger (a tagger calls the bow in "a deep bow" a noun, and so it
+ * is, but it is the bending one). Checked first; anything else goes by the tag, then the rules.
+ */
+function sureRule(h: Heteronym, c: Ctx): 'a' | 'b' | null {
+  const w = h.words[0]
+  if (w === 'read' && (isModal(c) || HAVE_BE.has(p0(c)))) return null
+  if (w === 'tear' && set('a the').has(p0(c)) && n0(c) === 'in') return 'b'
+  if (w === 'does' && set("not n't it he she they so too that this what").has(n0(c))) return 'a'
+  if (w === 'live' && !set('a an the').has(p0(c)) && set('as in at on among with by near here there longest long together off out through under beside alone like apart').has(n0(c))) return 'a'
+  if (w === 'live' && set('some they we i you people who men women families folk many most few all').has(p0(c))) return 'a'
+  if (
+    (w === 'bow' || w === 'bows') &&
+    !set('arrow arrows string strung shot shoot shoots shooting crossbow quiver archer archers nocked drew draw fletcher bowyer').has(n0(c)) &&
+    c.sentence.some((x) => set('boat boats ship ships barge barges keel stern deck hull punt raft sail sails oar oars coaster tiller prow mast galley').has(x)) &&
+    !c.sentence.some((x) => set('arrow arrows string shot shoot crossbow quiver archer nocked fletcher').has(x))
+  )
+    return 'b'
+  if (w === 'bow' && n0(c) === 'from' && set('short small quick slight low little').has(p0(c))) return 'b'
+  if (
+    w === 'wound' &&
+    set('road path river stream trail track lane stair stairs staircase corridor passage tunnel').has(p0(c)) &&
+    set('up down around round through along between into past back away toward towards').has(n0(c))
+  )
+    return 'b'
+  return null
+}
+
+/**
+ * The tag, mended where taggers slip: right after "the"/"a" (or "the old") a word isn't a verb, and "the X of"
+ * is a noun ("the content of", "the close of day").
+ */
+function mendedTag(c: Ctx): WordTag | undefined {
+  const t = c.tag
+  if (!t) return t
+  if (DET.has(p0(c)) && n0(c) === 'of') return { pos: 'noun', past: false }
+  if (t.pos === 'verb' && (DET.has(p0(c)) || (c.prevTag?.pos === 'adj' && (DET.has(c.prev[1] ?? '') || /['’]s$/.test(c.prev[1] ?? ''))))) return { pos: 'noun', past: false }
+  return t
+}
+
+function decideGuess(h: Heteronym, c: Ctx): 'a' | 'b' | null {
+  const sure = sureRule(h, c)
+  if (sure) return sure
+  const t = mendedTag(c)
+  if (t && h.byTag) {
+    const byPast = t.pos === 'verb' && t.past ? h.byTag.past : undefined
+    const pick = byPast ?? h.byTag[t.pos]
+    if (pick === 'a' || pick === 'b') return pick
+  }
+  return h.guess(c)
 }
 
 const BY_WORD = new Map<string, Heteronym>()
@@ -416,21 +515,36 @@ function readingFor(h: Heteronym, as: string): Reading | null {
   return null
 }
 
+/** How one look-alike word in a line is said, and who decided it. */
+export interface LookalikeChoice {
+  word: string
+  /** Which time this word comes up in the line, from 0. */
+  nth: number
+  /** Where it starts in the text. */
+  at: number
+  /** The reading used, or null when the voice is left to say it its own way. */
+  reading: Reading | null
+  /** A plain respelling the GM gave instead of one of the readings. */
+  respelled?: string
+  /** you: the player clicked it; gm: the GM marked it; guess: the app worked it out; list: the player's pronunciation list. */
+  from: 'you' | 'gm' | 'guess' | 'list'
+}
+
 /**
- * Give every look-alike word in a spoken line its sound: exact sounds (⟦…⟧) the engine reads as written.
- * Hints win (a hint with `nth` for that one time, else hints for that word in order, the last one carrying on),
- * then the guess from the nearby words. `skip`: words the pronunciation list already covers (the player's choice wins).
+ * How every look-alike word in a spoken line is said. The player's click for that one time wins, then the GM's mark (for
+ * that word in order, the last one carrying on), then the app's guess from the sentence (the tagger's part of
+ * speech, then the nearby words). `skip`: words the pronunciation list already covers (the player's choice wins).
  */
-export function applyHeteronyms(text: string, hints: SoundHint[] = [], skip: Set<string> = new Set()): string {
-  if (!text) return text
+export function lookalikeChoices(text: string, hints: SoundHint[] = [], skip: Set<string> = new Set(), tagger?: WordTagger): LookalikeChoice[] {
+  if (!text) return []
   const matches = [...text.matchAll(WORD_RE)]
-  if (!matches.some((m) => BY_WORD.has(m[0].toLowerCase()))) return text
+  if (!matches.some((m) => BY_WORD.has(m[0].toLowerCase()))) return []
   const lower = matches.map((m) => m[0].toLowerCase())
+  const tags = tagger ? tagger(text, matches.map((m) => m[0])) : []
   // Words in the same clause: no sentence or clause punctuation between them.
   const gap = (i: number, j: number): boolean => CUT.test(text.slice(matches[i].index! + matches[i][0].length, matches[j].index!))
   const seen = new Map<string, number>()
-  let out = ''
-  let at = 0
+  const out: LookalikeChoice[] = []
   for (let i = 0; i < matches.length; i++) {
     const m = matches[i]
     const w = lower[i]
@@ -438,36 +552,50 @@ export function applyHeteronyms(text: string, hints: SoundHint[] = [], skip: Set
     if (!h) continue
     const nth = seen.get(w) ?? 0
     seen.set(w, nth + 1)
-    if (skip.has(w)) continue
+    const base = { word: w, nth, at: m.index! }
+    if (skip.has(w)) {
+      out.push({ ...base, reading: null, from: 'list' })
+      continue
+    }
     // Hyphenated ("lead-lined") is left as it is.
     const before = text[m.index! - 1] ?? ''
     const after = text[m.index! + m[0].length] ?? ''
     if (/[-‐]/.test(before) || /[-‐]/.test(after)) continue
     const mine = hints.filter((x) => x.word.trim().toLowerCase() === w)
-    const hint = mine.find((x) => x.nth === nth) ?? (() => {
-      const ordered = mine.filter((x) => x.nth === undefined)
-      return ordered.length ? ordered[Math.min(nth, ordered.length - 1)] : undefined
-    })()
-    let sound: string | null = null
+    const picked = mine.find((x) => x.nth === nth)
+    const ordered = mine.filter((x) => x.nth === undefined)
+    const marked = ordered.length ? ordered[Math.min(nth, ordered.length - 1)] : undefined
+    const hint = picked ?? marked
     if (hint) {
       const r = readingFor(h, hint.as)
-      sound = r ? `${IPA_OPEN}${ipaFor(h, w, r)}${IPA_CLOSE}` : hint.as
-    } else {
-      const prev: string[] = []
-      for (let j = i - 1; j >= 0 && prev.length < 3 && !gap(j, j + 1); j--) prev.push(lower[j])
-      const next: string[] = []
-      for (let j = i + 1; j < matches.length && next.length < 3 && !gap(j - 1, j); j++) next.push(lower[j])
-      // The sentence around it.
-      let s0 = i
-      while (s0 > 0 && !/[.!?]/.test(text.slice(matches[s0 - 1].index! + matches[s0 - 1][0].length, matches[s0].index!))) s0--
-      let s1 = i
-      while (s1 < matches.length - 1 && !/[.!?]/.test(text.slice(matches[s1].index! + matches[s1][0].length, matches[s1 + 1].index!))) s1++
-      const pick = h.guess({ prev, next, sentence: lower.slice(s0, s1 + 1), first: s0 === i })
-      if (pick) sound = `${IPA_OPEN}${ipaFor(h, w, pick === 'a' ? h.a : h.b)}${IPA_CLOSE}`
+      out.push({ ...base, reading: r, ...(r ? {} : { respelled: hint.as }), from: picked ? 'you' : 'gm' })
+      continue
     }
+    const prev: string[] = []
+    for (let j = i - 1; j >= 0 && prev.length < 3 && !gap(j, j + 1); j--) prev.push(lower[j])
+    const next: string[] = []
+    for (let j = i + 1; j < matches.length && next.length < 3 && !gap(j - 1, j); j++) next.push(lower[j])
+    // The sentence around it.
+    let s0 = i
+    while (s0 > 0 && !/[.!?]/.test(text.slice(matches[s0 - 1].index! + matches[s0 - 1][0].length, matches[s0].index!))) s0--
+    let s1 = i
+    while (s1 < matches.length - 1 && !/[.!?]/.test(text.slice(matches[s1].index! + matches[s1][0].length, matches[s1 + 1].index!))) s1++
+    const pick = decideGuess(h, { prev, next, sentence: lower.slice(s0, s1 + 1), first: s0 === i, tag: tags[i], prevTag: i > 0 && !gap(i - 1, i) ? tags[i - 1] : undefined })
+    out.push({ ...base, reading: pick ? (pick === 'a' ? h.a : h.b) : null, from: 'guess' })
+  }
+  return out
+}
+
+/** A spoken line with every look-alike word given its sound (exact sounds, ⟦…⟧, that the engine reads as written). */
+export function applyHeteronyms(text: string, hints: SoundHint[] = [], skip: Set<string> = new Set(), tagger?: WordTagger): string {
+  const choices = lookalikeChoices(text, hints, skip, tagger)
+  let out = ''
+  let at = 0
+  for (const c of choices) {
+    const sound = c.respelled ?? (c.reading ? `${IPA_OPEN}${ipaFor(BY_WORD.get(c.word)!, c.word, c.reading)}${IPA_CLOSE}` : null)
     if (sound === null) continue
-    out += text.slice(at, m.index) + sound
-    at = m.index! + m[0].length
+    out += text.slice(at, c.at) + sound
+    at = c.at + c.word.length
   }
   return out + text.slice(at)
 }

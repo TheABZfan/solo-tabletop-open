@@ -2,9 +2,11 @@ import { z } from 'zod'
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { drawnWords, HANDOUT_HANDS, HANDOUT_KINDS, HANDOUT_WEAR, NOTE_SPOTS, PAPER_STOCK, SEAL_COLORS } from '../shared/handouts'
 import { HAND_STYLES, MOODS, PenChoiceSchema } from '../shared/handwriting'
+import { CoverShape, LININGS, LooseShape, NoteShape, PageShape, PAPER_AGES } from '../shared/book'
+import { openBookAt, writeBook, type BookInput } from './books'
 import { DrawingSchema } from '../shared/penStrokes'
 import { paperPicture } from './mcpLookTools'
-import { loseHandout, showHandout, writeHandout, type HandoutInput } from './handouts'
+import { loseHandout, showHandout, whereShown, writeHandout, type HandoutInput } from './handouts'
 import { fail, text, type Guard, type ToolDeps } from './mcpToolKit'
 import { PLACE_ID_RE } from '../shared/places'
 import { askRoll, clearRollAsk } from './rollAsk'
@@ -80,29 +82,65 @@ export function registerAskTools(server: McpServer, guard: Guard, deps: ToolDeps
     },
     guard(async (t, a: HandoutInput) => {
       const r = await writeHandout(t, a)
-      const out = text(`${r.created ? 'Written' : 'Changed'}: handouts/${r.id}.json. ${r.shown ? 'It is on their screen now; let them read it before you go on.' : `Not shown yet: handout {action: "show", id: "${r.id}"}.`}${r.say.length ? `\n${r.say.join('\n')}` : ''}`)
+      const out = text(`${r.created ? 'Written' : 'Changed'}: handouts/${r.id}.json. ${r.shown ? `It is ${whereShown(t, r.id)}; let them read before you go on.` : `Not shown yet: handout {action: "show", id: "${r.id}"}.`}${r.say.length ? `\n${r.say.join('\n')}` : ''}`)
       if (a.drawings?.length) out.content.push({ type: 'text', text: 'Check the drawing: would they see what it is meant to be?' }, await paperPicture(t, r.id, deps))
+      return out
+    })
+  )
+  server.registerTool(
+    'write_book',
+    {
+      title: 'Put a book in their hands',
+      description:
+        'A book the player opens and leafs through on screen: covers you design, turning pages, print or handwriting, drawings, stains, notes in other hands, a loose letter. For a diary, ledger, spellbook, bestiary or log they can really read. Read gm_guide books before the first one. ' +
+        'Write only the pages that matter (three to eight, under about 90 words each): a jump in number is pages they leaf past. When they look something up later, give id and the new pages: they join the others, and one with the same number replaces it. ' +
+        'All of it is theirs to read; your secrets about it go in gm-secrets. With new drawings it waits for you to check the picture, then handout {action: "show"}.',
+      inputSchema: {
+        id: z.string().regex(PLACE_ID_RE).optional().describe('To change or add to a book: what you leave out stays'),
+        name: z.string().min(1).max(80).optional().describe('What they would call it'),
+        cover: z.object(CoverShape).strict().optional(),
+        age: z.enum(PAPER_AGES).optional(),
+        print: z.enum(['fine', 'old']).optional().describe('A printed book. Written by hand: give writer instead'),
+        ...WRITING,
+        length: z.number().int().min(1).max(2000).optional().describe('Pages in all, written or not: how thick it is'),
+        empty: z.boolean().optional().describe('The pages you don\'t write are clean, for the player to write in: a journal or logbook of their own'),
+        lining: z.enum(LININGS).optional(),
+        gilt_edges: z.boolean().optional(),
+        inside: z.array(z.object({ ...NoteShape, ...WRITING }).strict()).max(3).optional().describe('Written inside the front cover'),
+        pages: z.array(z.object({ ...PageShape, ...WRITING, notes: z.array(z.object({ ...NoteShape, ...WRITING }).strict()).max(5).optional() }).strict()).min(1).max(24).optional(),
+        take_out: z.array(z.number().int()).max(40).optional().describe('Numbers of pages to remove'),
+        loose: z.object({ ...LooseShape, ...WRITING }).strict().optional().describe('A paper lying between its pages'),
+        open_at: z.number().int().min(1).max(2000).optional().describe('It falls open at this page'),
+        look: z.string().max(200).optional().describe('One line about the thing itself'),
+        show: z.boolean().optional()
+      }
+    },
+    guard(async (t, a: BookInput) => {
+      const r = await writeBook(t, a)
+      const out = text(`${r.created ? 'Written' : 'Changed'}: handouts/${r.id}.json. ${r.shown ? `It is ${whereShown(t, r.id)}; let them read before you go on.` : `Not shown yet: handout {action: "show", id: "${r.id}"}.`}${r.say.length ? `\n${r.say.join('\n')}` : ''}`)
+      out.content.push({ type: 'text', text: 'The covers and the pages you wrote, as they see them. Check the drawings, and that notes and stains hide no words they need:' }, await paperPicture(t, r.id, deps, r.wrote))
       return out
     })
   )
   server.registerTool(
     'handout',
     {
-      title: 'Letters and papers',
+      title: 'Letters, papers and books',
       description:
-        'The papers written so far. list: all of them, and which they kept. read: the words of one (before you write anything that answers it). show: put one in front of them again. ' +
+        'The papers and books written so far. list: all of them, and which they kept. read: the words of one (before you write anything that answers it). show: put one in front of them again. ' +
         'lose: they no longer has it (burned, handed over, stolen), with why; their Journal keeps what it said. hands: whose handwriting you have used. forget_hand: start one over (id: the person).',
       inputSchema: {
         action: z.enum(ACTIONS),
         id: z.string().max(80).optional(),
+        page: z.number().int().min(1).max(2000).optional().describe('show, for a book: the page it falls open at'),
         why: z.string().max(120).optional().describe('lose: a few words they will see: "handed to the magistrate"')
       }
     },
-    guard(async (t, a: { action: (typeof ACTIONS)[number]; id?: string; why?: string }) => {
+    guard(async (t, a: { action: (typeof ACTIONS)[number]; id?: string; page?: number; why?: string }) => {
       if (a.action === 'list') {
         const all = t.handouts.entries()
         if (!all.length) return text('No letters or papers yet (write_handout makes one).')
-        return text(all.map(([id, h]) => `- ${id}: "${h.name}" (${h.kind}, day ${h.day ?? '?'}; ${h.gone ? `gone: ${h.gone}` : h.kept ? 'they have it' : t.handoutOpen === id ? 'on their screen now' : 'not kept'})`).join('\n'))
+        return text(all.map(([id, h]) => `- ${id}: "${h.name}" (${h.kind}, day ${h.day ?? '?'}; ${h.gone ? `gone: ${h.gone}` : h.kept ? 'they have it' : t.handoutPile.includes(id) ? 'on their screen now' : h.seen ? 'read, not kept' : 'not shown yet, or not kept'})`).join('\n'))
       }
       if (a.action === 'hands') return text(t.hands.list().map((h) => `- ${h.name}: ${h.style} (${HAND_STYLES[h.style].who})`).join('\n') || 'Nobody has a handwriting yet (writer in write_handout gives them one).')
       if (a.action === 'forget_hand') return a.id ? text((await t.hands.forget(a.id)) ? `${a.id} gets a new handwriting with the next paper. Papers already written stay as they are.` : `${a.id} had no handwriting on file.`) : fail('Give id: the person.')
@@ -111,7 +149,11 @@ export function registerAskTools(server: McpServer, guard: Guard, deps: ToolDeps
         const { id, item: h } = t.handouts.find(a.id)
         return text([`${h.name} (${id}, ${h.kind})`, h.look, h.heading, h.text, h.sign && `Signed: ${h.sign}`, drawnWords(h)].filter(Boolean).join('\n\n'))
       }
-      if (a.action === 'show') return text(`"${(await showHandout(t, a.id)).name}" is on their screen.`)
+      if (a.action === 'show') {
+        if (a.page) await openBookAt(t, a.id, a.page)
+        const { name } = await showHandout(t, a.id)
+        return text(`"${name}" is ${whereShown(t, t.handouts.find(a.id).id)}.`)
+      }
       if (!a.why) return fail('Say why in a few words they will see.')
       return text(`"${(await loseHandout(t, a.id, a.why)).name}" is no longer theirs: ${a.why}.`)
     })

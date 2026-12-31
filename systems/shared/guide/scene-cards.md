@@ -33,6 +33,25 @@ The picture is a recipe in words, not code. The app draws it: you never give pos
   It works on every layout, indoors too: a room gets sooty walls and a hole in its ceiling, a ship a burning or ragged sail,
   a wood burns or stands black. No two houses suffer alike. The same card keeps its houses, so give a place its `damage`
   when it happens, and later change `burning` to `burnt`. Lamps are out and the app's crowds are gone: add what the words need.
+  In a place that is only `damaged`, a forge, hearth, brazier, oven or campfire of yours still burns; `lit: false` puts it out.
+- **How big a room is.** `size` for every indoor layout: `tiny` (a cell, a closet: 10 ft), `small` (a study, a bedroom, a guard
+  room: 17 ft), `medium` (the layout's usual size: leave it out), `large` (a great hall, 60 x 90 ft, 33 ft high; a tavern or a shop
+  less) or `huge` (a cathedral, a dwarven hall, 105 x 190 ft). When you know the room, give feet: `"40 x 80 ft"` (width x length) or
+  `"40 x 80 x 30 ft"` (and height). Whenever the words call a room cramped, big or vast, or the map or the book gives its measures,
+  say it here: otherwise it is drawn at its usual size. Things keep their real size, so a huge room needs more of them (`count`, `row`)
+  and shows them small; a tiny one holds a bed and a bucket. The app reads "The Great Hall" in a card's name, not in its mood.
+- **Building and mending.** `works` says how far builders have come with the whole place, or on one part how far with that one
+  building. Every kind of building shows it in its own way: houses of every region, towers, churches, the great buildings of the
+  east, barns, mills, gatehouses, wells, castle walls, bridges and rooms.
+  - `foundations`: trenches, low footings, pegs and lines. `half-built`: a timber frame or rising walls in scaffolding.
+  - `roofing`: walls up, rafters half tiled, empty window frames. `nearly-done`: a last patch of roof, a little scaffolding.
+  - `repairs`: an old building being mended: new tiles and stones, boarded windows, props, scaffolding on one side.
+  - `abandoned`: begun and given up years ago, grey timber and weeds.
+  In a whole place the houses are not all as far along. With `damage` as well it is a place being rebuilt: some houses still lie as
+  the fire left them. Move it on by a stage as the campaign's weeks go by. `materials` (stone, brick, timber, tiles, sand, mortar,
+  poles) is a builder's heap; `crane`, `scaffold` and `barrow` go well with it.
+- **An open roof.** `roof` in a room: `hole`, `half` (one half gone) or `gone` (open to the sky). `damage` alone opens a roof only sometimes,
+  so give `roof` whenever the words say so. It goes with any `damage`, or with none.
 - **One thing only**: a part can have its own `damage` (or the word in its `style`: `"burning thatch"`, `"broken"`), such as one house on
   fire in a whole street, or one smashed cart. A fallen statue loses its head, a cart its wheel, a tent comes down. Stone does not burn, only blackens.
   A `destroyed` bridge has lost its middle, so nobody crosses it and nothing stands on it.
@@ -94,7 +113,7 @@ The picture is a recipe in words, not code. The app draws it: you never give pos
   Leave `palette.sky` out as a rule: a blue or grey one only tints the sky, a strange one (green, blood red) rules it.
 - `crowd`: none, thin, busy or packed. **Individual people are never drawn** (the player's choice): the NPCs present go in
   `npcs`, and a crowd shows as soft, faceless shapes. A `crowd` part puts a group in one spot (`count` people).
-- `parts`: `{part, side, depth, at, facing, arrange, color, color2, style, count, text, lit, edge, damage}`. `side` is left, centre or right; `depth`
+- `parts`: `{part, side, depth, at, facing, arrange, color, color2, style, count, text, lit, edge, damage, works}`. `side` is left, centre or right; `depth`
   is front, middle or back. Every part has its real size (a door is 2 m, a table 0.8 m), so things further back come
   out smaller by themselves.
 - **`at` ties a thing to another part of the picture**: `"on cart"`, `"beside building"`, `"behind tent"`, `"in front of
@@ -243,7 +262,7 @@ window, door, arch, pillar, candle, stall, fountain, boat, water, road, fence, t
 altar, moon, sun, stars, clouds, smoke, rug, cart, wall, floor, awning, rack, bench, well, sacks, steps, crowd,
 knoll, kiln, ditch, cliff, bridge, grave, crops, bed, chest, desk, throne, anvil, forge, cage, stairs, hallway, gallows,
 haystack, signpost, windmill, dummy, herd, gatehouse, ground, stone, flowers, tall-grass, mushrooms, ferns, bushes, orchard,
-fire, rubble, wreckage, chimney, broken-wall, crater, battle-remains, and the things of a town and of the country above.
+fire, rubble, wreckage, chimney, broken-wall, crater, battle-remains, materials, and the things of a town and of the country above.
 Styles: building/tower roof gable, flat, cone, dome, battlement; tree round, pine, bare (and frosted or snowy); stone loaf, knee-high, boulder; dummy straw, post, target; ground frost, snow, grass, mud, leaves, sand, ash, scorched, embers; plants thin, thick; shelf bottles, books, goods,
 weapons; rack weapons, spears, shields, nets, hides, fish; fence rail, palisade, stone, hedge; any part burning, burnt, burnt long ago, damaged, destroyed, ruined; building brick, townhouse, patterned, stone, church, abbey; window arched. `count` repeats a
 part in its spot (barrels, crates, trees, windows, lanterns, candles, tables...). `lit: false` puts out a lamp, fire

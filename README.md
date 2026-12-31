@@ -18,6 +18,7 @@ character sheet, with your own dice.
 - **Character sheets** that work out their own numbers, a character builder and a level-up helper.
 - **A GM with habits worth having:** two months of play went into its instructions. People remember what you did to them, bosses
   fight to win, good plans pay off, the dice are never fudged, and it never decides for your character.
+- **Books you open and leaf through**, with covers, stains and margin notes, and journals you can write and sketch in.
 - A journal, quests, letters, shops, loot, a calendar, random tables, an oracle, companions, music and sounds.
 - **An AI player**, if you would rather have company, or watch.
 
@@ -41,6 +42,8 @@ character sheet, with your own dice.
    *Blank campaign* starts with a talk about what you want to play.
 
 The [setup guide](docs/SETUP.md) has every step, the recorded music, the narrator's voice, and what to do when something doesn't work.
+
+What changed in each version is in the [changelog](CHANGELOG.md).
 
 ## Make it yours
 

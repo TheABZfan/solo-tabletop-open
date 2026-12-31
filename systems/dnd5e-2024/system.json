@@ -3,7 +3,7 @@
   "name": "5e (2024 rules)",
   "version": "0.2.0",
   "gmBrief": "gm-brief.md",
-  "briefVersion": 53,
+  "briefVersion": 54,
   "templates": [
     {
       "id": "starter",
@@ -15,7 +15,7 @@
     {
       "id": "blank",
       "name": "Blank campaign",
-      "description": "An empty table. The GM starts with a short session zero: what you want to play, building your character with you, then the first scene.",
+      "description": "An empty table. A short form asks how you like to play, then the GM carries on with a short session zero: what you want to play, building your character with you, then the first scene.",
       "dir": "template-blank",
       "notes": "blank-notes.md"
     }

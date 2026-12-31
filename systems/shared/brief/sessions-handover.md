@@ -8,7 +8,7 @@ earlier ones: the campaign files are your memory.
 2. `list_journal`, then read the pinned "Story so far" tab (id `story-so-far`), the "Continuity" tab (id
    `continuity`) if there is one, to its very end, and the two newest session digests (group "Session digests").
 3. `recent_log` for the last moments at the table. Don't read whole session-log tabs: they get very long.
-4. Read `gm-secrets/handover.md` if it exists. Read what the app says is due on the calendar (`calendar` for more).
+4. Read `gm-secrets/handover.md` (`secret_read`) if it exists. Read what the app says is due on the calendar (`calendar` for more).
 5. Read the NPC cards of everyone in the current scene or about to be (companions first).
 6. If the campaign is set in a world, `world_overview`, and read its calendar, coin and speech document if it has one.
 7. The app gives you the living world's roster with your first message: `world_turn` if it says the world needs to

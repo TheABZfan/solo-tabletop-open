@@ -158,6 +158,14 @@ describe('initiative', () => {
     expect(table.combat.current!.turn).toBe(1)
     await table.initiativeNext()
     expect(table.combat.current!).toMatchObject({ turn: 0, round: 2 })
+    // Reinforcements join: the round and the turn go on, and nobody gets a second place.
+    await table.initiativeNext()
+    await table.initiativeStart([{ token: 'bandit-1', init: 9 }, { token: 'bandit-1', init: 5 }], true)
+    const c = table.combat.current!
+    expect([c.round, c.entries[c.turn].name, c.entries.map((e) => e.name)]).toEqual([2, 'B', ['Bandit', 'A', 'B']])
+    // The last in the order leaves on its own turn: a new round begins.
+    await table.initiativeSet('B', { remove: true })
+    expect(table.combat.current!).toMatchObject({ turn: 0, round: 3 })
   })
 
   it("logs the player's Next turn and actions, and he can't see or change hidden entries", async () => {

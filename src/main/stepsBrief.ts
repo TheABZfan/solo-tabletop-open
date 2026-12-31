@@ -84,7 +84,7 @@ const HINTS: Record<string, Record<string, string>> = {
     damage: '"2d6+4 slashing + 1d6 fire"',
     mode: 'Leave out: worked out from conditions, sight and range',
     to_hit: '"+1d4" (Bless). Not cover, flanking or the multiple attack penalty',
-    extra_damage: '"3d6" (Sneak Attack)',
+    extra_damage: '"2d8 radiant" (smite)',
     defences: 'When the app asks: "resist fire 5; immune poison" or "none"',
     gets_past: '["silver"], ["magical"] or []',
     no_reaction: "Don't stop on a hit for reactions",
@@ -98,6 +98,7 @@ const HINTS: Record<string, Record<string, string>> = {
     saved: "One per target; null: the app rolls. The player's own first, from them",
     on_save: 'Default half'
   },
+  move_together: { moves: 'Tokens that walk at the same time (a group moving as one); each takes the fields of a move step' },
   change_floor: { floor: 'Not needed for a fall', cell: 'Where they arrive' },
   teleport: { feet: 'Range: a farther square is refused' },
   spell_action: { token: "The spell's creation, or the caster for pop_image", save_dc: 'shove, grasp: the app rolls the save' },

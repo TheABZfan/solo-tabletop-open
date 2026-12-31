@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
-import { deleteSecret, editSecret, secretPath, writeSecret } from '../../src/main/secretNotes'
+import { deleteSecret, editSecret, MAX_READ, readSecret, secretPath, writeSecret } from '../../src/main/secretNotes'
 import { campaignIsolation, launchSettings, rulePath } from '../../src/main/launchConfig'
 
 let dir: string | null = null
@@ -66,6 +66,32 @@ describe('secret notes are written through the app, out of the player\'s sight',
     await editSecret(d, { file: 'handover.md', old_text: 'waits', new_text: 'sleeps', replace_all: true })
     expect(await note(d, 'handover.md')).toBe('Line 1\r\nThe giant sleeps.\r\nThe ram sleeps.\r\n')
     await expect(editSecret(d, { file: 'missing.md', old_text: 'a', new_text: 'b' })).rejects.toThrow(/secret_write creates/)
+  })
+
+  it('reads a whole note, one section or some lines, and lists the notes', async () => {
+    const d = await campaign()
+    const body = '# Tower\n\n## First floor\nA rat.\n\n**The door** is stuck.\n\n### Loot\nA coin.\n\n## Second floor\nA cat.'
+    await writeFile(path.join(d, 'gm-secrets', 'tower.md'), body.replace(/\n/g, '\r\n'))
+    expect(await readSecret(d, { file: 'gm-secrets/tower.md' })).toBe(`gm-secrets/tower.md, lines 1-12 of 12 (GM ONLY)\n\n${body}`)
+    // A section holds its smaller headings and stops at the next one of its size.
+    const first = await readSecret(d, { file: 'tower.md', section: '## first FLOOR' })
+    expect(first).toContain('A coin.')
+    expect(first).not.toContain('Second floor')
+    expect(await readSecret(d, { file: 'tower.md', section: 'the door' })).toMatch(/lines 6-7 of 12/)
+    expect(await readSecret(d, { file: 'tower.md', from_line: 12, to_line: 40 })).toMatch(/lines 12-12 of 12 \(GM ONLY\)\n\nA cat\.$/)
+    // Never thrown: the console prints errors, and headings are secrets.
+    expect(await readSecret(d, { file: 'tower.md', section: 'attic' })).toMatch(/No heading[^]*11: ## Second floor/)
+    await expect(readSecret(d, { file: 'tower.md', from_line: 99 })).rejects.toThrow(/12 lines/)
+    await expect(readSecret(d, { file: '../sheets/x.json' })).rejects.toThrow(/isn't a path/)
+    // The app's own files may be read, not written.
+    await writeFile(path.join(d, 'gm-secrets', 'powers.json'), '{}')
+    expect(await readSecret(d, { file: 'powers.json' })).toContain('{}')
+    expect(await readSecret(d, {})).toBe('Notes in gm-secrets/:\n- powers.json (1 lines)\n- tower.md (12 lines)')
+    // A very long note comes in pieces, with where to go on.
+    await writeSecret(d, { file: 'long.md', text: `${'x'.repeat(MAX_READ - 10)}\nsecond\nthird line here` })
+    const long = await readSecret(d, { file: 'long.md' })
+    expect(long).toMatch(/go on with from_line 3\.\]$/)
+    expect(await readSecret(d, { file: 'long.md', from_line: 3 })).toMatch(/third line here$/)
   })
 
   it('deletes a note', async () => {

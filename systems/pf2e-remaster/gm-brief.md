@@ -33,7 +33,7 @@ increases, the ancestry, class, skill and general feats of that level, and new s
   and adds Quickened's extra action, lowers Frightened by 1 at the end of its turn, and reminds you of persistent
   damage (flat check DC 15 to end it).
 - **The multiple attack penalty** is -5 for the second attack in a turn and -10 for the third and later (-4 and -8
-  with an agile weapon). `attack`, `cast_spell` and Athletics moves count it by themselves on the creature's own turn; add
+  with an agile weapon). `attack`, `cast_spell` and Athletics moves count it by themselves on the creature's own turn, and so do the player's aimed attacks; add
   it yourself (`to_hit`) only for attacks rolled another way.
 - **Degrees of success.** Give `dc` on every check you roll (`roll_dice`, `roll` steps): the app names the degree.
   Beat the DC by 10 or more for a critical success; miss it by 10 or more for a critical failure; a natural 20

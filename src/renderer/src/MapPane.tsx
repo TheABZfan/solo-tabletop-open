@@ -37,6 +37,9 @@ function doorClick(scene: SceneView | null | undefined, ref: string, side: 'n' |
   })
 }
 
+const GM_OFF = "The GM console isn't running. The GM will see that a foe may strike with your next message."
+const listOf = (names: string[]): string => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`)
+
 /** What covers the edges of the map: the toolbar and turn strip above, the action bar below, the side panels at the right, the floor buttons at the left. */
 function mapInsets(host: HTMLElement | null): { top: number; right: number; bottom: number; left: number } {
   const area = host?.closest('.stage-area')
@@ -95,6 +98,17 @@ export const MapPane = forwardRef<
   const [pointed, setPointed] = useState<{ name: MapName; x: number; y: number } | null>(null)
   /** Stairs the player clicked: asked before the party goes. */
   const [stairs, setStairs] = useState<{ cell: string; label: string; trapdoor?: boolean } | null>(null)
+  /** Their walk would let these strike: they say what they do before anything moves. */
+  const [passing, setPassing] = useState<{ id: string; steps: string[]; foes: string[] } | null>(null)
+  const pass = (how: 'go' | 'safe'): void => {
+    if (!passing) return
+    setPassing(null)
+    view.current?.clearRuler()
+    void window.tabletop.table.moveToken(passing.id, passing.steps, how).then((r) => {
+      if (!r.ok && r.error) onError(r.error)
+      if (r.stopped && r.gm === 'off') onError(GM_OFF)
+    })
+  }
   const takeStairs = (cell: string): void => {
     setStairs(null)
     void window.tabletop.table.stairs(cell).then((r) => {
@@ -170,6 +184,9 @@ export const MapPane = forwardRef<
     }
   }))
 
+  // The question is about this moment: it goes when the turn, the map or the GM moves on.
+  useEffect(() => setPassing(null), [state?.combat.currentId, state?.scene?.id, state?.stage.busy])
+
   useEffect(() => {
     void ready.current?.then(() => view.current?.setEffects(effects))
   }, [effects])
@@ -195,7 +212,12 @@ export const MapPane = forwardRef<
       onMove: async (id, steps) => {
         const r = await window.tabletop.table.moveToken(id, steps)
         if (!r.ok && r.error) errorRef.current(r.error)
-        return r.ok
+        if (r.provokes) setPassing({ id, steps, foes: r.provokes })
+        if (r.stopped) {
+          view.current?.clearRuler()
+          if (r.gm === 'off') errorRef.current(GM_OFF)
+        }
+        return r.ok && !r.provokes && !r.stopped
       },
       onPoint: (name, at) => setPointed(name && { name, x: at.x, y: at.y }),
       onSelect: setSelected,
@@ -494,6 +516,22 @@ export const MapPane = forwardRef<
       <div className="sr-only" data-testid="move-range" data-cells={range.cells.join(',')} />
       {scene?.fog && (
         <div className="sr-only" data-testid="fog-state" data-light={scene.fog.light} data-explored={scene.fog.cells.join('/')} />
+      )}
+      {passing && (
+        <div className="stairs-ask passing-ask" role="alertdialog" aria-label="Opportunity attack" data-testid="passing-ask">
+          <span>
+            That way leaves the reach of {listOf(passing.foes)}: {passing.foes.length > 1 ? 'they' : 'it'} may strike.
+          </span>
+          <button onClick={() => pass('go')} data-testid="passing-go">
+            Go anyway
+          </button>
+          <button onClick={() => pass('safe')} data-testid="passing-safe" title="No opportunity attacks for the rest of this turn">
+            I Disengaged
+          </button>
+          <button onClick={() => setPassing(null)} data-testid="passing-stay">
+            Stay
+          </button>
+        </div>
       )}
       {stairs && (
         <div className="stairs-ask" data-testid="stairs-ask">

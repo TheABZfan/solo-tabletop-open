@@ -1,7 +1,7 @@
 import path from 'node:path'
 import { app, ipcMain } from 'electron'
 import { act, str, type IpcContext } from './context'
-import { KokoroEngine, StubEngine, narrator, narratorOn, pickLineSound, setNarratorOn, spokenFor } from '../narrator'
+import { KokoroEngine, StubEngine, narrator, narratorOn, lookalikesFor, pickLineSound, setNarratorOn, spokenFor } from '../narrator'
 import type { NarratorPrefs } from '../../shared/narrator'
 import { PronunciationSchema, type Pronunciation, type PronunciationsView } from '../../shared/pronunciations'
 import { deletePronunciation, lexicon, setPronunciation, setPronunciationWorldsDir, worldPronunciationFile } from '../pronunciations'
@@ -51,6 +51,11 @@ export function registerNarratorIpc(ctx: IpcContext): void {
       return { ok: false, error: 'Bad request.' }
     pickLineSound(text, word, nth, as)
     return { ok: true }
+  })
+  ipcMain.handle('narrator:lookalikes', (_e, text: unknown) => {
+    const t = ctx.table()
+    if (!t || !str(text, 4000)) return []
+    return lookalikesFor(t, text)
   })
   ipcMain.handle('narrator:setPronunciation', async (_e, p: unknown, world: unknown) => {
     const r = await act(ctx, (t) => setPronunciation(t, p as Pronunciation, { world: world === true }))

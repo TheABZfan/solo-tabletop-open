@@ -72,6 +72,23 @@ export type DiceNumerals = keyof typeof DICE_NUMERALS
 export const DICE_BORDERS = { none: 'None', line: 'Line', double: 'Double line', studs: 'Studs', corners: 'Corner leaves' } as const
 export type DiceBorder = keyof typeof DICE_BORDERS
 
+/** A ball of liquid inside a clear die. The look's colours are then the shell, the liquid, and its flakes and swirls. */
+export interface LiquidCore {
+  /** The liquid's darker colour, in its depths. */
+  deep: string
+  /** All from 0 to 1. Of the room in the die, and of the ball. */
+  size: number
+  fill: number
+  /** Water to syrup: how long it goes on moving. */
+  thick: number
+  /** How milky the liquid is, and how clear the shell. */
+  cloud: number
+  clear: number
+  swirl: number
+  flakes: number
+  bubbles: number
+}
+
 export interface DiceLook {
   material: DiceMaterial
   pattern: DicePattern
@@ -93,6 +110,8 @@ export interface DiceLook {
   inkGlow: number
   glow: number
   moves: boolean
+  /** Takes the place of the material and the pattern. */
+  core?: LiquidCore
   /** Not set: what the material sounds like. */
   sound?: DiceSound
   /** A picture of their own: a data URL here, a file in the app. */
@@ -117,7 +136,7 @@ const contrast = (a: string, b: string): number => (Math.max(lum(a), lum(b)) + 0
 
 /** Can the numbers be read on this die? An edge round them counts. */
 export function readable(l: DiceLook): boolean {
-  const against = l.outline ? [l.outline] : l.pattern === 'plain' || l.strength < 0.3 ? [l.body] : [l.body, l.second]
+  const against = l.outline ? [l.outline] : l.core ? [l.second, l.core.deep] : l.pattern === 'plain' || l.strength < 0.3 ? [l.body] : [l.body, l.second]
   return against.every((c) => contrast(l.ink, c) >= 2.6)
 }
 /** Black or white, whichever shows best. */
@@ -129,6 +148,22 @@ export const diceLook = (material: DiceMaterial, pattern: DicePattern, colours: 
   return readable(look) ? look : { ...look, outline: outlineFor(ink) }
 }
 const L = diceLook
+
+const blend = (a: string, b: string, k: number): string => `#${[1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('')}`
+export const darker = (c: string): string => blend(c, '#000000', 0.65)
+const core = (deep: string, more: Partial<LiquidCore> = {}): { core: LiquidCore } => ({ core: { deep, size: 0.94, fill: 1, thick: 0.4, cloud: 0.5, clear: 0.8, swirl: 0.6, flakes: 0.3, bubbles: 0, ...more } })
+const LIQUIDS: { id: string; name: string; look: DiceLook }[] = [
+  { id: 'healing', name: 'Healing draught', look: L('resin', 'plain', '#ffd9d9 #e81c38 #ffc46b #fff3d6 #4a0510', core('#6d0214', { fill: 0.78, bubbles: 0.5, swirl: 0.35, thick: 0.25 })) },
+  { id: 'moonwell', name: 'Moonwell', look: L('resin', 'plain', '#d6e6ff #2f7df0 #dff2ff #ffffff #06163e', core('#081f73', { swirl: 0.8, flakes: 0.35 })) },
+  { id: 'kettle', name: 'Hag’s kettle', look: L('resin', 'plain', '#e2f5d0 #7ed321 #c05cf0 #fbffe0 #14240a', core('#1d4a12', { fill: 0.7, bubbles: 0.9, swirl: 0.55, flakes: 0.1, cloud: 0.7, thick: 0.6 })) },
+  { id: 'starfall', name: 'Starfall', look: L('resin', 'plain', '#d9d2ff #7a2fc4 #ffe9c2 #fff1c4 #0b0524', core('#0a0630', { swirl: 0.3, flakes: 0.95, cloud: 0.6 })) },
+  { id: 'wyrm', name: 'Wyrm’s blood', look: L('resin', 'plain', '#ffcfc0 #8f0c10 #ff9a2e #ffe2a8 #1c0202', core('#1f0204', { swirl: 1, flakes: 0.15, thick: 0.8, cloud: 0.85 })) },
+  { id: 'spring', name: 'Blessed spring', look: L('resin', 'plain', '#ffffff #cfeaf5 #ffd257 #7a4a00 #fffdf0', core('#8fc3dc', { fill: 0.82, cloud: 0.12, swirl: 0.3, flakes: 0.6, bubbles: 0.25, thick: 0.15 })) },
+  { id: 'blacktide', name: 'Black tide', look: L('resin', 'plain', '#cfd6dc #1c2430 #b9d2dc #ffffff #05070a', core('#040508', { swirl: 0.95, flakes: 0.1, thick: 0.65, cloud: 0.95 })) },
+  { id: 'greenhour', name: 'The green hour', look: L('resin', 'plain', '#efffd9 #b8f03c #f6ffd0 #10300a #f4ffdc', core('#3f9a1e', { fill: 0.62, cloud: 0.25, swirl: 0.45, flakes: 0, thick: 0.2 })) },
+  { id: 'quicksilver', name: 'Quicksilver', look: L('resin', 'plain', '#eef2f6 #aab4be #ffffff #ffffff #15191e', core('#39424c', { fill: 0.55, cloud: 1, swirl: 0.9, flakes: 0, thick: 0.1 })) },
+  { id: 'sunset', name: 'Two suns', look: L('resin', 'plain', '#ffe8dc #ff7a2a #ffd84a #fff6e0 #3c0a30', core('#b01470', { swirl: 0.7, flakes: 0.4, thick: 0.5, cloud: 0.6 })) }
+]
 
 export const DICE_PRESETS: { id: string; name: string; group: string; look: DiceLook }[] = [
   { id: 'brass', group: 'Classic', name: 'Brass and ink', look: L('plastic', 'plain', '#c9a227 #e8cf74 #fff2c0 #1a1405') },
@@ -154,9 +189,16 @@ export const DICE_PRESETS: { id: string; name: string; group: string; look: Dice
   { id: 'embers', group: 'Wondrous', name: 'Ember heart', look: L('stone', 'cracks', '#1d1614 #ff5a12 #ffc04a #ffd98a #3a0c00', { glow: 0.9, inkGlow: 0.5 }) },
   { id: 'fey', group: 'Wondrous', name: 'Fey glade', look: L('resin', 'glitter', '#2f9a6a #c06adf #fff0a0 #fffbe4 #0f3b2a', { letters: 'cormorant' }) },
   { id: 'storm', group: 'Wondrous', name: 'Storm glass', look: L('resin', 'lightning', '#1b2c5c #8fd0ff #ffffff #ffffff #0b1230', { glow: 0.9 }) },
-  { id: 'honey', group: 'Wondrous', name: 'Honeycomb', look: L('resin', 'honeycomb', '#e29a1c #7a3d06 #ffe08a #3b1a00 #ffd67a') }
+  { id: 'honey', group: 'Wondrous', name: 'Honeycomb', look: L('resin', 'honeycomb', '#e29a1c #7a3d06 #ffe08a #3b1a00 #ffd67a') },
+  ...LIQUIDS.map((p) => ({ ...p, group: 'Liquid' }))
 ]
 export const preset = (id: string): DiceLook => DICE_PRESETS.find((p) => p.id === id)!.look
+
+/** Any look with a liquid of its colour in a clear shell; its pattern waits until the liquid is taken out. */
+export const pour = (l: DiceLook): DiceLook => (l.core ? l : { ...l, material: 'resin', sound: undefined, body: blend(l.body, '#ffffff', 0.8), second: l.body, ...core(darker(l.body)), outline: l.outline || outlineFor(l.ink) })
+export const drain = (l: DiceLook): DiceLook => (l.core ? { ...l, core: undefined, body: l.second, second: l.core.deep } : l)
+/** How much a die sloshes, 0 to 1: thin liquid with room to move is heard best. */
+export const wetness = (l: DiceLook): number => (l.core && soundOf(l) !== 'silent' ? (1 - l.core.thick * 0.6) * (l.core.fill > 0.95 ? 0.5 : 1) : 0)
 
 /** Dice for each kind of damage, both games' words. "Weapon" is bludgeoning, piercing and slashing alike. */
 export const DAMAGE_LOOKS: Record<string, { name: string; look: DiceLook }> = {
@@ -213,6 +255,10 @@ export const diceLookSchema = z.object({
   inkGlow: between(0, 1.5, 0),
   glow: between(0, 1.5, 0),
   moves: z.boolean().catch(true),
+  core: z
+    .object({ deep: hue('#101010'), size: between(0.5, 1, 0.94), fill: between(0.2, 1, 1), thick: between(0, 1, 0.4), cloud: between(0, 1, 0.5), clear: between(0, 1, 0.8), swirl: between(0, 1, 0.6), flakes: between(0, 1, 0.3), bubbles: between(0, 1, 0) })
+    .optional()
+    .catch(undefined),
   sound: z.enum(keysOf(DICE_SOUNDS)).optional().catch(undefined),
   picture: z.string().max(900_000).regex(/^data:image\/(png|webp|jpeg);base64,[\w+/=]+$/).optional().catch(undefined),
   pictureOn: z.enum(['tiled', 'sides', 'top']).optional().catch(undefined)
@@ -260,12 +306,20 @@ export const diceFileSchema = z.object({
   saved: z.array(z.object({ id: z.string().max(40), name: z.string().min(1).max(40), look: diceLookSchema.optional(), box: diceBoxSchema.optional() })).max(200).default([]),
   /** Off: nobody's dice change with the damage. */
   damageOn: z.boolean().default(true),
+  /** Dice with liquid in them are heard to slosh. */
+  slosh: z.boolean().default(true),
   /** What the dice sound like they fall on. */
   tray: z.enum(keysOf(DICE_TRAYS)).catch('wood')
 })
 export type DiceFile = z.infer<typeof diceFileSchema>
-/** A campaign's own dice. Off, they are kept for when they want them again. No box: it never had any. */
-export const campaignDiceSchema = z.object({ on: z.boolean(), box: diceBoxSchema.optional() })
+const companionDiceSchema = z.object({ all: diceLookSchema.optional(), die: z.partialRecord(z.enum(DIE_SIZES), diceLookSchema).default({}) })
+/** Each companion's own dice, by sheet. A companion that isn't here rolls the ordinary dice. */
+export type CompanionDice = Record<string, z.infer<typeof companionDiceSchema>>
+/**
+ * A campaign's own dice. Off, they are kept for when they want them again. No box: it never had any. The companions belong
+ * to the campaign, so their dice count whether it is on or off.
+ */
+export const campaignDiceSchema = z.object({ on: z.boolean(), box: diceBoxSchema.optional(), companions: z.record(z.string().max(80), companionDiceSchema).optional() })
 export type CampaignDice = z.infer<typeof campaignDiceSchema>
 export type SavedDice = DiceFile['saved'][number]
 export interface DiceView extends DiceFile {
@@ -278,6 +332,8 @@ export interface DieContext {
   variant?: 'tens'
   /** "fire", for a damage die (or the attack's d20). */
   damage?: string
+  /** The sheet of the companion who rolls. */
+  companion?: string
   /** "undead", for a creature the player knows to be one. */
   creature?: string
   /** An NPC's own dice. */
@@ -292,10 +348,13 @@ const chosen = (mine: Record<string, DiceLook | null>, stock: Record<string, { l
 export const damageLook = (box: DiceBox, damage: string): DiceLook | undefined => chosen(box.damage, DAMAGE_LOOKS, damageKey(damage))
 export const creatureLook = (box: DiceBox, creature: string): DiceLook | undefined => chosen(box.creature, CREATURE_LOOKS, creature)
 
-/** The most particular look wins: the damage, then who rolls (an NPC's own dice, its kind), then the size of die, then the usual one. */
-export function dieLookFor(box: DiceBox, who: 'player' | 'gm', c: DieContext, usual: DiceLook, damageOn = true): DiceLook {
+/** The most particular look wins: the damage, then who rolls (a companion, an NPC's own dice, its kind), then the size of die, then the usual one. */
+export function dieLookFor(box: DiceBox, who: 'player' | 'gm', c: DieContext, usual: DiceLook, damageOn = true, companions: CompanionDice = {}): DiceLook {
   const hurt = damageOn && c.damage && (c.kind !== 'd20' || box.d20Damage) ? damageLook(box, c.damage) : undefined
   if (hurt) return hurt
+  const theirs = c.companion ? companions[c.companion] : undefined
+  const own = theirs && ((c.variant === 'tens' ? theirs.die.d100 : undefined) ?? theirs.die[c.kind] ?? theirs.all)
+  if (own) return own
   if (who === 'gm') return c.look ?? (c.creature && c.creature !== 'humanoid' ? creatureLook(box, c.creature) : undefined) ?? box.gm ?? usual
   return (c.variant === 'tens' ? box.die.d100 : undefined) ?? box.die[c.kind] ?? box.all ?? usual
 }

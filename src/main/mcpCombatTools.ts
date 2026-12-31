@@ -8,13 +8,14 @@ import type { Table } from './table'
 import { playOne, text, type Guard } from './mcpToolKit'
 import { statusesAfterFight, statusesFor } from './tableStatuses'
 import { TableError } from './jsonStore'
+import { coverSkillNote } from './coverSkills'
 import { lineText, sightContext, sightLine, sightReport, spotOf } from './tableCover'
 import { kitForEntry, turnKitReport } from './tableKit'
 import { fightGaps } from './tableAttack'
 import { kitCard } from '../shared/kitCard'
 import { heroCheckAfter } from './heroPoints'
 import { fightRuleLabels } from '../shared/houseRules'
-import { freshNote } from './tableCombat'
+import { freshNote, leavesOnItsTurn } from './tableCombat'
 
 /** Dice and initiative. */
 export function registerCombatTools(server: McpServer, guard: Guard, rules: () => RulesLibrary | null = () => null): void {
@@ -85,7 +86,7 @@ export function registerCombatTools(server: McpServer, guard: Guard, rules: () =
         a.targets = t.scene.tokens.map((x) => x.id)
       }
       const ctx = sightContext(t.scene)
-      return text(a.targets.map((ref) => lineText(sightLine(t, from, spotOf(t, ref, from.floor), ctx))).join('\n') || 'No tokens to check.')
+      return text([...a.targets.map((ref) => lineText(sightLine(t, from, spotOf(t, ref, from.floor), ctx))), coverSkillNote(t, from.token)].filter(Boolean).join('\n') || 'No tokens to check.')
     })
   )
 
@@ -213,8 +214,11 @@ export function registerCombatTools(server: McpServer, guard: Guard, rules: () =
       }
     },
     guard(async (t, a) => {
-      await t.initiativeSet(a.entry, { init: a.init, hidden: a.hidden, remove: a.remove, name: a.name, actions: a.actions, reaction: a.reaction })
-      return text(describeCombat(t))
+      // Whoever leaves on its own turn hands it on first, so the next one's turn starts as it should.
+      const leaves = a.remove ? leavesOnItsTurn(t, a.entry) : null
+      const due = leaves ? await playOne(t, { type: 'next_turn' }) : ''
+      await t.initiativeSet(leaves ?? a.entry, { init: a.init, hidden: a.hidden, remove: a.remove, name: a.name, actions: a.actions, reaction: a.reaction })
+      return text(`${describeCombat(t)}${due ? `\nDue now: ${due}` : ''}`)
     })
   )
 

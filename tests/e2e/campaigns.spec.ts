@@ -82,6 +82,8 @@ test('makes a new blank campaign from the Campaigns dialog and opens it', async 
   await expect(page.locator('[data-testid="brief-warning"]')).toHaveCount(0)
   const md = await readFile(path.join(campaigns, 'The Ember Road', 'AGENTS.md'), 'utf8')
   expect(md).toContain('session zero')
+  // The session zero form opens with it (sessionZero.spec.ts); out of the way here.
+  await page.locator('[data-testid="session-zero"]').getByLabel('Close').click()
   // Both campaigns are listed now, and the old one opens again.
   await page.click('[data-testid="campaigns-button"]')
   await expect(dialog.locator('[data-testid="campaign-row"]')).toHaveCount(2)

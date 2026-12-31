@@ -50,6 +50,8 @@ export interface AppSettings {
   worldsDir?: string
   /** Tabs popped out into windows of their own, and where each window was (see shared/popouts.ts). */
   popouts?: unknown
+  /** What the session zero form fills in from last time. */
+  sessionZero?: import('../../shared/sessionZero').Remembered
 }
 
 /** What the IPC handlers need from the app (index.ts owns the state; these read it live). */
@@ -91,6 +93,10 @@ export interface IpcContext {
   gmView(): GmSessionView
   currentState(): TableState
   pushState(): void
+  /** Bring the open campaign's GM instructions up to date, after any change already on its way. */
+  keepBriefCurrent(): Promise<void>
+  /** The player has said something in the GM conversation that is open now (or it was reopened from before). */
+  gmHasTalked(): boolean
   setBrief(state: BriefStatus['state']): void
   rendererReady(): boolean
   setRendererReady(ready: boolean): void

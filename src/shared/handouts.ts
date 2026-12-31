@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { BookSchema } from './book'
 import { PenSchema, readWords } from './handwriting'
 import { DrawingSchema } from './penStrokes'
 
@@ -9,7 +10,7 @@ import { DrawingSchema } from './penStrokes'
  */
 
 export const HANDOUT_KINDS = ['letter', 'note', 'poster', 'contract', 'page'] as const
-export type HandoutKind = (typeof HANDOUT_KINDS)[number]
+export type HandoutKind = (typeof HANDOUT_KINDS)[number] | 'book'
 export const HANDOUT_HANDS = ['handwriting', 'print', 'plain'] as const
 export const HANDOUT_WEAR = ['clean', 'creased', 'stained', 'burnt', 'bloody', 'folded', 'torn', 'damp'] as const
 export type HandoutWear = (typeof HANDOUT_WEAR)[number]
@@ -21,9 +22,11 @@ export const SEAL_COLORS = ['red', 'black', 'green', 'blue', 'gold', 'white'] as
 export const HandoutSchema = z.object({
   schemaVersion: z.literal(1),
   name: z.string().min(1).max(80),
-  kind: z.enum(HANDOUT_KINDS),
+  kind: z.enum([...HANDOUT_KINDS, 'book']),
   /** The words on the paper. A blank line starts a new paragraph; ~~struck~~, __underlined__, ^put in above^, ##blotted out##. */
-  text: z.string().min(1).max(8000),
+  text: z.string().min(1).max(400_000),
+  /** Kind "book": its covers and pages. text is then all its words together, kept by the app. */
+  book: BookSchema.optional(),
   heading: z.string().max(120).optional(),
   sign: z.string().max(120).optional(),
   hand: z.enum(HANDOUT_HANDS).optional(),
@@ -41,6 +44,8 @@ export const HandoutSchema = z.object({
   day: z.number().int().min(1).optional(),
   /** The player kept it: it is in their Journal under Letters and papers. */
   kept: z.boolean().optional(),
+  /** It has been on their screen: one they didn't keep can still be read again in the Journal. */
+  seen: z.boolean().optional(),
   /** Why they no longer has it ("burned", "handed to the magistrate"). The Journal still shows what it said. */
   gone: z.string().max(120).optional()
 })
@@ -48,13 +53,17 @@ export type Handout = z.infer<typeof HandoutSchema>
 export type HandoutView = Omit<Handout, 'schemaVersion'> & { id: string }
 
 export interface HandoutsState {
-  /** The one on the table now, waiting for the player to keep it or put it down. */
-  open: HandoutView | null
+  /** On the table now, first come first: each waits until the player keeps it or puts it down. */
+  open: HandoutView[]
   /** Kept ones, newest first. */
   kept: HandoutView[]
+  /** Those they have read and put down, newest first. */
+  read: HandoutView[]
 }
 
-export type HandoutAction = { type: 'keep' } | { type: 'leave' } | { type: 'show'; to: string }
+export const NO_HANDOUTS: HandoutsState = { open: [], kept: [], read: [] }
+
+export type HandoutAction = { type: 'keep' } | { type: 'leave' } | { type: 'show'; to: string } | { type: 'rub'; page: string } | { type: 'write'; page: string; text?: string; at?: [number, number]; lines?: number[][]; tell?: boolean }
 
 /** The lettering a paper gets when the GM doesn't say. */
 export function handOf(h: Pick<Handout, 'hand' | 'kind'>): (typeof HANDOUT_HANDS)[number] {

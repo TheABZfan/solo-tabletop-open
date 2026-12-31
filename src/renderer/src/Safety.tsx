@@ -120,7 +120,7 @@ export function MainWindow(): JSX.Element | null {
     <>
       {trouble && !trouble.open ? <div className="app safety-empty" /> : <App />}
       {trouble && !choosing && <TroubleDialog key={trouble.dir} trouble={trouble} onChoose={() => setChoosing('list')} />}
-      {trouble && choosing && <CampaignsDialog tab={choosing} onTab={setChoosing} onClose={() => setChoosing(null)} onRestartConsole={() => undefined} />}
+      {trouble && choosing && <CampaignsDialog tab={choosing} onTab={setChoosing} onClose={() => setChoosing(null)} onRestartConsole={() => undefined} onSessionZero={() => undefined} />}
       {safety.warnings.length > 0 && (
         <div className="safety-warnings">
           {safety.warnings.map((w) => (

@@ -144,6 +144,27 @@ test('click a word in the narration to fix how the narrator says it; it lands in
   await expect(pop).toHaveCount(0)
 })
 
+test('a look-alike word shows which sound the narrator uses and why; a pick changes that line and says so', async () => {
+  test.setTimeout(120000)
+  expect((await tool('say', { text: 'She will lead them past the lead coffins.' })).isError).toBeFalsy()
+  const line = page.locator('[data-testid="narration-line"]').last()
+  await expect(line).toContainText('lead coffins')
+  const words = line.locator('[data-testid="narration-word"]', { hasText: /^lead$/ })
+  await expect(words.first()).toHaveClass(/narr-lookalike/)
+  // The second "lead": the app worked out it's the metal.
+  await words.nth(1).click()
+  const pop = page.locator('[data-testid="pron-fix"]')
+  await expect(pop.locator('[data-testid="pron-fix-now"]')).toContainText('“led” (the metal) here: worked out from the sentence')
+  await expect(pop.locator('[data-testid="pron-fix-sound"][aria-pressed="true"]')).toContainText('led')
+  // The player picks the other one: it says so, marks it, and the line is read again with it.
+  await pop.locator('[data-testid="pron-fix-sound"]', { hasText: 'leed' }).click()
+  await expect(pop.locator('[data-testid="pron-fix-done"]')).toContainText('This line now says “leed”')
+  await expect(pop.locator('[data-testid="pron-fix-now"]')).toContainText('you picked it')
+  await expect(pop.locator('[data-testid="pron-fix-sound"][aria-pressed="true"]')).toContainText('leed')
+  await expect.poll(() => engineLog(page)).toContain('She will ⟦lˈiːd⟧ them past the ⟦lˈiːd⟧ coffins.')
+  await page.keyboard.press('Escape')
+})
+
 test('double-click a word in the narration to see what the table knows about it, in a window of its own', async () => {
   test.setTimeout(120000)
   // Named people: the GM's continuity check holds the line once; sent again, it plays.

@@ -23,7 +23,7 @@ const deg = (d: number): number => (d / 180) * PI
 type Way = 'home' | 'line' | 'round' | 'loose' | 'box' | 'front' | 'show' | 'goes' | 'long' | 'still'
 export const TURNING: Partial<Record<Part, Way>> = {
   barrel: 'round', well: 'loose', fountain: 'round', haystack: 'round', campfire: 'round', brazier: 'round', candelabra: 'round', crystal: 'round', cauldron: 'round', basket: 'round', dovecote: 'round', sundial: 'round', bollard: 'loose', lantern: 'loose', pillar: 'loose',
-  sacks: 'loose', rocks: 'loose', rubbish: 'loose', pottery: 'loose', anvil: 'loose', grindstone: 'loose', seating: 'loose', chair: 'loose', anchor: 'loose', pet: 'loose', grate: 'loose',
+  materials: 'loose', sacks: 'loose', rocks: 'loose', rubbish: 'loose', pottery: 'loose', anvil: 'loose', grindstone: 'loose', seating: 'loose', chair: 'loose', anchor: 'loose', pet: 'loose', grate: 'loose',
   crate: 'box', chest: 'box', table: 'box', desk: 'front', cage: 'box', planter: 'box', rug: 'box', pillory: 'front', gallows: 'front', scaffold: 'front', barricade: 'front', bell: 'front', portal: 'show', windmill: 'front', tent: 'front',
   counter: 'long', bench: 'long', bed: 'long', stall: 'long', workbench: 'long', trough: 'long', 'hitching-post': 'long', woodpile: 'long', kegs: 'long', beehive: 'long', rack: 'long', vat: 'long', loom: 'long',
   'armour-stand': 'front', curio: 'front', dummy: 'front', pump: 'front', statue: 'front', 'guard-house': 'front', gatehouse: 'home', 'notice-board': 'show', signpost: 'show', shrine: 'show', stage: 'show', throne: 'show', lectern: 'front', altar: 'show', grave: 'show', banner: 'show', forge: 'show', oven: 'show', kiln: 'show',

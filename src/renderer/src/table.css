@@ -754,6 +754,122 @@ kbd {
   gap: 8px;
   padding: 16px;
 }
+/* A book: drawn without anything behind it, over whatever is there. */
+.book-view {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.notes-page .book-view {
+  height: min(78vh, 760px);
+}
+.book-room {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  outline: none;
+}
+.book-room canvas {
+  display: block;
+}
+.book-tools {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding-top: 6px;
+}
+.book-tools .small {
+  min-width: 150px;
+  text-align: center;
+}
+.book-tools select {
+  max-width: 220px;
+}
+/* The words in sight, for a screen reader. */
+.book-words {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: pre-line;
+}
+.book-plain h3 {
+  margin: 1.2em 0 0.3em;
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+/* It has the whole width; what they can do with it stands under it. */
+.handout-back.book {
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 16px 12px;
+}
+.handout-back.book .book-view {
+  align-self: stretch;
+}
+.handout-back.book .handout-side {
+  width: auto;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 8px 14px;
+}
+.handout-back.book .hint {
+  display: none;
+}
+.book-writing {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+.book-view:has(.book-writing) > :is(.book-room, .book-tools) {
+  visibility: hidden;
+}
+.book-sheet-room {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.book-sheet {
+  position: relative;
+  width: min(100cqw, 100cqh * 5 / 7);
+  aspect-ratio: 5 / 7;
+  container-type: inline-size;
+  cursor: text;
+  touch-action: none;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6));
+}
+.book-sheet.draw {
+  cursor: crosshair;
+}
+.book-ground canvas,
+.book-sheet > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.book-sheet textarea {
+  position: absolute;
+  resize: none;
+  border: 1px dashed #8a6a3a;
+  background: rgba(255, 250, 235, 0.55);
+  font: 4.4cqw/1.4 var(--serif);
+}
 /* Two papers side by side, to compare the hands. */
 .handout-back.two .handout-scroll {
   flex: 1 1 0;

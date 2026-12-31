@@ -29,11 +29,11 @@ const LOOK_HELP =
   "leaves the fog off, \"player\" shows the player's fog; area: squares to zoom in on, e.g. \"C4:H12\"). The current scene is " +
   "the live map with every sprite and light, drawn off screen (the player's view does not move); another scene is drawn on its " +
   'own, tokens as plain discs. Hidden tokens are never drawn (they are listed). "token" a token picture (id: a picture id ' +
-  'from tokens/, or a token on the current scene by name or id: the sprite it really wears). "image" a picture from the player\'s Images folder (id: its name; no id lists them). "paper" a letter or paper (id: its id or name). "screen" a screenshot of ' +
+  'from tokens/, or a token on the current scene by name or id: the sprite it really wears). "image" a picture from the player\'s Images folder (id: its name; no id lists them). "paper" a letter, paper or book (id: its id or name). "screen" a screenshot of ' +
   "what the player's screen shows now (like look_at_table). Look after you build something and whenever the player says a picture " +
   'looks wrong: look, fix, look again. Each picture costs some memory, so look to check or fix, not every turn.'
 
-type LookArgs = { what: (typeof WHATS)[number]; id?: string; view?: 'player' | 'gm'; area?: string; floor?: number }
+type LookArgs = { what: (typeof WHATS)[number]; id?: string; view?: 'player' | 'gm'; area?: string; floor?: number; page?: number }
 
 const image = (data: Buffer, mimeType = 'image/png'): Content => ({ type: 'image', data: data.toString('base64'), mimeType })
 const fromDataUrl = (url: string): Content => {
@@ -53,6 +53,7 @@ export function registerLookTools(server: McpServer, guard: Guard, deps: ToolDep
         id: z.string().max(80).optional(),
         view: z.enum(['player', 'gm']).optional(),
         area: z.string().max(20).optional().describe('battlemap only: squares to zoom in on, e.g. "C4:H12"'),
+        page: z.number().int().min(1).max(2000).optional().describe('paper only, for a book: the page to start from'),
         floor: FloorLevel.optional().describe('battlemap only: which floor of a map with several (default 0, the ground floor)')
       }
     },
@@ -234,18 +235,20 @@ async function lookImage(t: Table, a: LookArgs, deps: ToolDeps): Promise<ToolRes
 }
 
 async function lookPaper(t: Table, a: LookArgs, deps: ToolDeps): Promise<ToolResult> {
-  const ref = a.id ?? t.handoutOpen
+  const ref = a.id ?? t.handoutPile[0]
   if (!ref) return fail('Give the id of the paper (handout {action: "list"} shows them).')
   const { id, item } = t.handouts.find(ref)
-  const r = text(`"${item.name}" (${id})${t.handoutOpen === id ? ', on their screen now' : ''}. Fix it with write_handout and this id: what you leave out stays as it is, drawings and notes are replaced whole.`)
-  r.content.push(await paperPicture(t, id, deps))
+  const r = text(`"${item.name}" (${id})${t.handoutPile.includes(id) ? ', on their screen now' : ''}. ${item.book ? 'Fix it with write_book and this id: a page you give replaces the one with that number.' : 'Fix it with write_handout and this id: what you leave out stays as it is, drawings and notes are replaced whole.'}`)
+  const { page } = a
+  r.content.push(await paperPicture(t, id, deps, page ? item.book?.pages.flatMap((p, i) => ((p.number ?? 0) >= page ? [i] : [])) : undefined))
   return r
 }
 
-/** The paper as the player sees it. */
-export async function paperPicture(t: Table, id: string, deps: ToolDeps): Promise<Content> {
-  const png = await deps.renderPaper?.(handoutView(id, t.handouts.find(id).item)).catch(() => null)
-  return png?.length ? image(png) : { type: 'text', text: NO_WINDOW }
+/** The paper as the player sees it; of a book the covers and these of its pages. */
+export async function paperPicture(t: Table, id: string, deps: ToolDeps, pages?: number[]): Promise<Content> {
+  const png = await deps.renderPaper?.(handoutView(id, t.handouts.find(id).item), pages).catch(() => null)
+  // Books come as JPEG.
+  return png?.length ? image(png, png[0] === 0xff ? 'image/jpeg' : 'image/png') : { type: 'text', text: NO_WINDOW }
 }
 
 async function lookScreen(deps: ToolDeps): Promise<ToolResult> {

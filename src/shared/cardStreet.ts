@@ -1,10 +1,11 @@
 import { greatOf, isEast } from './cardEast'
 import { PLAIN_FRONT, groundWindows, houseColours, houseKind, holyRoom, isHoly } from './cardHouses'
-import type { CardHouses, CardPart } from './places'
+import type { CardHouses, CardPart, Works } from './places'
 import { ravage, type Ravage } from './cardDamage'
 import { rng } from './cardDraw'
 import { wallHeight, wallSpan, type Box } from './cardSpace'
 import type { Item, Setting } from './cardTypes'
+import { stageOf } from './cardWorks'
 
 /**
  * The houses of a street, the walls of a courtyard, and what is on their ground floors: planned before anything is drawn,
@@ -31,6 +32,8 @@ export interface HousePlan {
   yardWall?: boolean
   /** It burns, or has fallen in. */
   harm?: Ravage
+  /** It is going up, or being mended. */
+  work?: Works
 }
 export interface EndHousePlan {
   x0: number
@@ -49,6 +52,7 @@ export interface EndHousePlan {
   /** What hangs in front of its upper windows. */
   busy: Span[]
   harm?: Ravage
+  work?: Works
 }
 /** A window by its middle; one the GM asked for is lit as they said, or whenever the house has lamps. */
 export interface FarWindow {
@@ -58,6 +62,9 @@ export interface FarWindow {
 }
 
 type Span = [number, number]
+/** What the GM hung on a house needs a wall to hang on: that house is further along than its footings. */
+const hangs = (items: Item[], on: Item['on'], [a, b]: Span, work: Works | undefined): Works | undefined =>
+  (work === 'foundations' || work === 'half-built') && items.some((i) => i.own >= 0 && i.on === on && !i.gone && i.span[1] > a && i.span[0] < b) ? 'roofing' : work
 export const DOOR_W = 1.1
 export const WINDOW_W = 0.95
 /** A shutter's width, and the frame round a door. */
@@ -130,8 +137,10 @@ export function planStreet(s: Setting, items: Item[], wallCol?: string): { sides
       const kind = own && (isHoly(own.p) ? (greatOf(own.p.style)?.kind ?? 'stone') : houseKind(own.p.style))
       const [walls, tops] = kind ? houseColours(kind) : [null, null]
       const house: HousePlan = { sign, z0: z, z1, h: own?.p.part === 'tower' ? 14 : main.h, wall: own?.p.color ?? (walls ? pick(walls, roll.wall) : main.wall), roof: own?.p.color2 ?? (tops ? pick(tops, roll.roof) : main.roof), seed: roll.seed, ...(kind ? { kind } : {}) }
+      const work = own ? own.work : hangs(items, sign < 0 ? 'left' : 'right', [z, z1], stageOf(s.works, false, roll.seed))
+      if (work) house.work = work
       const is = own?.harm ?? s.damage
-      if (is) house.harm = ravage(is, roll.seed, own?.p.damage !== undefined)
+      if (is && !work) house.harm = ravage(is, roll.seed, own?.p.damage !== undefined)
       if (walled === sign) house.yardWall = true
       else {
         const q = rng(roll.seed ^ 0x1b873593)
@@ -185,7 +194,8 @@ export function planStreet(s: Setting, items: Item[], wallCol?: string): { sides
       const [walls, tops] = kind ? houseColours(kind) : [look.fronts, look.roofs]
       const tall = own ? own.p.part === 'tower' : !s.yard && Math.abs(x + w / 2) < 2.5 && roll.tall < 0.6 && !(look.houses !== 'timber' && end.some((h) => h.h === 13))
       const mid = x + w / 2
-      const harm = ravage(own?.harm ?? s.damage, roll.seed, own?.p.damage !== undefined, !!own && isHoly(own.p))
+      const work = own ? own.work : hangs(items, 'back', [x, x + w], stageOf(s.works, false, roll.seed))
+      const harm = ravage(work ? undefined : (own?.harm ?? s.damage), roll.seed, own?.p.damage !== undefined, !!own && isHoly(own.p))
       const style = harm?.fate.shell ? 'ruined' : ((kind ? undefined : own?.p.style) ?? (tall ? 'cone' : s.yard || roll.turned < 0.4 ? 'turned' : 'gable'))
       const plain = tall || PLAIN_FRONT.has(style) || (!!own && isHoly(own.p))
       const house: Omit<EndHousePlan, 'busy'> = {
@@ -199,6 +209,7 @@ export function planStreet(s: Setting, items: Item[], wallCol?: string): { sides
         style,
         ...(own ? { own: own.p } : {}),
         ...(harm ? { harm } : {}),
+        ...(work ? { work } : {}),
         seed: roll.seed,
         door: Math.abs(mid) < s.half && (plain ? low : firm).every((b) => apart(b, [mid - 0.7, mid + 0.7], 0.1))
       }

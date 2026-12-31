@@ -5,7 +5,7 @@
   "family": "pf2e",
   "rulesFolder": "pf2e",
   "gmBrief": "gm-brief.md",
-  "briefVersion": 12,
+  "briefVersion": 13,
   "templates": [
     {
       "id": "starter",
@@ -17,7 +17,7 @@
     {
       "id": "blank",
       "name": "Blank campaign",
-      "description": "An empty table. The GM starts with a session zero: what you want to play, building your character with you (ancestry, background, class, boosts, feats), then the first scene.",
+      "description": "An empty table. A short form asks how you like to play, then the GM carries on with a session zero: what you want to play, building your character with you (ancestry, background, class, boosts, feats), then the first scene.",
       "dir": "template-blank",
       "notes": "blank-notes.md"
     }

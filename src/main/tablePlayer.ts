@@ -2,6 +2,7 @@ import { sideOfFacts } from '../shared/spriteRules'
 import { elevationLabel, elevationView, type Token } from '../shared/scene'
 import { diceFrom, findIn, isShown, makeCalc, playerRuns } from '../shared/sheet'
 import { formatCell, parseCell } from '../shared/grid'
+import { turnsOf } from '../shared/movement'
 import { SvgArtSchema } from '../shared/tokenArt'
 import { floorName, floorOf, landing, onFloor } from '../shared/floors'
 import { squareRef } from './floorRefs'
@@ -12,7 +13,11 @@ import { weaponEffectFor } from '../shared/effects'
 import { insideChanges, insideNow } from './tableAuras'
 import type { Table } from './table'
 import { drawForRoll } from './tableHands'
+import { chancesAgainstHim, guardianNote, halts, letAllPass, stoppedText, strikeLanded, strikeTaken, type Chance } from './opportunity'
 import { countMove } from './tableTurn'
+import { critFrom, rememberStrike } from './attackSkills'
+import { pastCover, shotKind, type Shot } from './coverSkills'
+import { conditionsOf, has } from './tableDamage'
 import { sightLine, tokenSpot } from './tableCover'
 import { findSpellEntry, moveForAction, type SpellEntry } from '../shared/spellBook'
 import { degreeOfSuccess } from '../shared/gameSystems'
@@ -20,15 +25,14 @@ import { acOf, castSpell } from './tableSpells'
 import type { CastSpellInput } from './spellShapes'
 import { isVehicle, ridersOf } from '../shared/vehicleRides'
 import { featurePlays, ridersFor } from '../shared/featureOptions'
-import { isRanged } from '../shared/sheetRolls'
-import { acAgainst, rememberHit } from './tableAttack'
+import { acAgainst, countAttack, critUpClose, goesFar, isWrestling, playerBearing, playerGraze, rememberHit, saveDcOf, skillAgainst } from './tableAttack'
 import { CHALLENGE, challenges, challengeOnHit } from './eidolonChallenge'
-import type { AttackOutcome, RiderOffer } from '../shared/ipc'
+import type { AttackOutcome, MoveAnswer, RiderOffer } from '../shared/ipc'
 
 // What the player does with their own tokens: moving them, aiming effects, and changing their look.
 
 /** The player's token for a sheet (linked to it), or their first token. */
-function playerTokenFor(t: Table, sheetId?: string): Token | undefined {
+export function playerTokenFor(t: Table, sheetId?: string): Token | undefined {
   // Their Eidolon acts from its own token, whoever moves it.
   if (sheetId && t.sheets.find(sheetId)?.eidolon) return t.scene?.tokens.find((x) => !x.hidden && x.sheet?.toLowerCase() === sheetId.toLowerCase())
   const mine = (t.scene?.tokens ?? []).filter((x) => x.owner === 'player' && !x.hidden)
@@ -177,11 +181,20 @@ async function attackRolled(t: Table, sheetId: string, roll: { item?: string; to
   const from = t.scene?.tokens.find((x) => x.id === p.from)
   if (!it || !from) return
   const tok = t.scene?.tokens.find((x) => x.id === p.target)
-  const base = tok ? acOf(t, tok) : undefined
   const act = findIn(t.sheets.require(p.sheetId).actions, p.item)
-  const far = act ? isRanged(act) : !/^touch/i.test(findIn(t.sheets.require(p.sheetId).spells, p.item)?.range ?? '')
+  // 2e's Demoralize and its like go against a save, not against the armour.
+  const skill = skillAgainst(t, act)
+  const base = !tok ? undefined : skill ? saveDcOf(t, tok, skill) : acOf(t, tok)
   // Cover, and in 2e an off-guard or frightened target, count for them as for anybody.
-  const against = tok && base !== undefined ? acAgainst(t, from, tok, far, tok.id === from.id ? null : sightLine(t, tokenSpot(from), tokenSpot(tok)), base) : undefined
+  const line = tok && tok.id !== from.id ? sightLine(t, tokenSpot(from), tokenSpot(tok)) : null
+  const mine = t.sheets.require(p.sheetId)
+  const feet = line?.feet ?? 5
+  const w = playerBearing(mine, p.item)
+  // A dagger at someone out of reach is thrown.
+  const { ranged: far, near } = w ? goesFar(t, from, w, feet) : { ranged: false, near: 5 }
+  const shot: Shot = { kind: act ? shotKind(mine, act) : 'spell', ranged: far, name: act?.name, notes: act?.notes }
+  const past = pastCover(t, mine, shot, line)
+  const against = tok && base !== undefined ? skill ? { ac: base, notes: [] as string[] } : acAgainst(t, from, tok, far, line, base, past, near) : undefined
   const ac = against?.ac
   let hit: boolean | undefined
   // A natural 20 is a critical hit: weapon hits play their bigger, bloodier version. In 2e a critical hit
@@ -197,14 +210,24 @@ async function attackRolled(t: Table, sheetId: string, roll: { item?: string; to
   } else if (roll.nat === 20) hit = true
   else if (roll.nat === 1) hit = false
   else if (ac !== undefined) hit = roll.total >= ac
-  rememberHit(t, p.sheetId, hit && tok ? { item: it.id, target: tok.id, crit } : null)
+  // Some fighters score a critical hit on a 19, and any hit is one on a helpless creature right beside them.
+  if (!pf && hit && tok) crit = (roll.nat ?? 0) >= critFrom(t, mine, shot, tok) || critUpClose(t, tok, feet)
+  // In 2e each attack makes the next one harder.
+  if (!skill || isWrestling(act)) await countAttack(t, from)
+  if (tok && !skill && !far) await strikeTaken(t, from, tok)
+  if (tok && act && !skill) rememberStrike(t, from, tok, act.name, !!hit)
+  if (tok && !skill && hit) {
+    const told = [far ? '' : strikeLanded(t, from, tok), guardianNote(t, from, tok)].filter(Boolean).join(' ')
+    if (told) await t.events.append('effect', told)
+  }
+  rememberHit(t, p.sheetId, hit && tok && !skill ? { item: it.id, target: tok.id, crit } : null)
   attackLanded(t, p.sheetId, { ...roll, item: p.item }, hit === undefined ? 'unknown' : hit ? (crit ? 'crit' : 'hit') : 'miss', tok ? { ref: tok.id, name: tok.name } : { ref: p.target, name: p.target })
   if (hit === undefined) {
     // The app can't tell: the GM decides and shows it.
     const show = it.entry
       ? `cast_spell {spell: "${it.entry.name}", caster: "${from.id}", target: "${p.target}", hit: true|false, crit: true|false, spend: false${p.element ? `, element: "${p.element}"` : ''}${p.actions ? `, actions: ${p.actions}` : ''}}`
       : `play_effect {preset: "${typeof it.effect === 'string' ? it.effect : ''}", from: "${from.id}", to: "${p.target}", miss: true|false${crit ? ', crit: true' : ''}}`
-    await t.events.append('effect', `${t.playerName}'s ${it.name} at ${tok?.name ?? p.target}: rolled ${roll.total}, and the app doesn't know its AC. Say if it hits, then show it with ${show}.`)
+    await t.events.append('effect', `${t.playerName}'s ${it.name} at ${tok?.name ?? p.target}: rolled ${roll.total}, and the app doesn't know its ${skill ? `${skill} DC` : 'AC'}. Say if it hits, then show it with ${show}.`)
     return
   }
   const entry = it.entry
@@ -218,8 +241,9 @@ async function attackRolled(t: Table, sheetId: string, roll: { item?: string; to
     const play: EffectPlay = typeof it.effect === 'string' ? { preset: it.effect } : { ...(it.effect as EffectPlay) }
     return t.stage.single(() => effectStep(t, { ...play, from: from.id, to: p.target, ignore_cover: true, ...(hit ? (crit ? { crit: true } : {}) : { miss: true }) }, { fromToken: from }), { anyTab: true })
   }
-  await t.events.append('effect', `${t.playerName}'s ${it.name} ${hit ? (crit ? 'critically hits' : 'hits') : 'misses'}${tok ? ` ${tok.name}` : ''} (${roll.total}${ac !== undefined ? ` vs AC ${ac}${against!.notes.length ? `: ${against!.notes.join(', ')}` : ''}` : ''}${roll.nat === 20 ? ', a natural 20' : roll.nat === 1 ? ', a natural 1' : ''}).`)
+  await t.events.append('effect', `${t.playerName}'s ${it.name} ${skill ? (hit ? (crit ? 'is a critical success on' : 'succeeds on') : 'fails on') : hit ? (crit ? 'critically hits' : 'hits') : 'misses'}${tok ? ` ${tok.name}` : ''} (${roll.total}${ac !== undefined ? ` vs ${skill ? `${skill} DC` : 'AC'} ${ac}${against!.notes.length ? `: ${against!.notes.join(', ')}` : ''}` : ''}${roll.nat === 20 ? ', a natural 20' : roll.nat === 1 ? ', a natural 1' : ''}).`)
   await run()
+  if (!hit && tok && act && !far && !skill) await playerGraze(t, mine, act, tok)
   if (hit && tok && act && challenges(t, from)) await t.stage.section(() => challengeOnHit(t, from, tok), 0, { anyTab: true })
   // 5e: the class features they can add now (Sneak Attack, a maneuver, Stunning Strike, their weapon's mastery).
   if (!pf && !it.isSpell) offerRiders(t, p.sheetId, p.item, p.target, hit ? 'hit' : 'miss')
@@ -376,26 +400,54 @@ export interface MoveAs {
   allow: (tok: Token) => boolean
 }
 
-/** The player moves one of their own tokens (or the AI player one of its characters'). The rule is enforced here, not in the window. */
-export async function playerMove(t: Table, tokenId: string, steps: string[], as?: MoveAs): Promise<void> {
+/** What they say about foes their walk would let strike: "go" risks it, "safe": they Disengaged. */
+export type PastFoes = 'go' | 'safe'
+
+/** The player moves one of their own tokens (or the AI player one of its characters'). The rule is enforced here, not in the window.
+ * In a fight, a walk that lets foes strike is asked about first (5e), then stops where they do, for the GM to play it.
+ */
+export async function playerMove(t: Table, tokenId: string, steps: string[], as?: MoveAs, past?: PastFoes): Promise<MoveAnswer> {
   if (t.stage.busy) throw new TableError(as ? "The GM's turn is still playing on the table. Wait for it to finish, then move." : "The GM's turn is playing. Your tokens unlock when it's done (or press Skip).")
   const mover = as?.name ?? t.playerName
   const before = t.scene
   const auraBefore = t.scene ? insideNow(t.scene) : new Map<string, Set<string>>()
-  const r = await t.scenes.moveToken(tokenId, steps, {
-    rule: t.rule,
-    check: (x) => {
-      // Their own tokens, and a vehicle one of them rides on (they drive the cart or poles the punt).
-      const drives = isVehicle(x) && ridersOf(t.scene?.tokens ?? [], x.id).some((r) => r.owner === 'player' && !r.hidden)
-      if (as) {
-        if (x.hidden || !as.allow(x)) throw new TableError(`${x.name} isn't yours to move.`)
-        return
-      }
-      if ((x.owner !== 'player' && !drives) || x.hidden) throw new TableError(`${x.name} isn't yours to move.`)
-    },
-    // Same rule as the GM's moves (the player's choice, 2026-12-11): round walls, through open doors, onto free squares.
-    route: { sideOf: (id) => sideOfFacts(t.spriteFacts(id)) }
-  })
+  // Same rule as the GM's moves (the player's choice, 2026-12-11): round walls, through open doors, onto free squares.
+  const route = { sideOf: (id: string) => sideOfFacts(t.spriteFacts(id)) }
+  const check = (x: Token): void => {
+    // Their own tokens, and a vehicle one of them rides on (they drive the cart or poles the punt).
+    const drives = isVehicle(x) && ridersOf(t.scene?.tokens ?? [], x.id).some((r) => r.owner === 'player' && !r.hidden)
+    if (as) {
+      if (x.hidden || !as.allow(x)) throw new TableError(`${x.name} isn't yours to move.`)
+      return
+    }
+    if ((x.owner !== 'player' && !drives) || x.hidden) throw new TableError(`${x.name} isn't yours to move.`)
+  }
+  const tok = t.scene?.tokens.find((x) => x.id === tokenId)
+  const way = tok && t.combat.current?.active ? t.scenes.wayOf(tok, steps, { ...route, rule: t.rule }) : null
+  let foes: Chance[] = []
+  let at = 0
+  if (tok && way) {
+    check(tok)
+    if (halts(t, tok)) throw new TableError(`The blow stopped ${tok.name}: Speed 0 for the rest of this turn. If something else moves ${tok.name}, drag again.`)
+    if (past === 'safe') {
+      letAllPass(t, tok)
+      await t.events.append('move', `${mover} says ${tok.name} Disengaged: no opportunity attacks against it this turn.`)
+    }
+    foes = chancesAgainstHim(t, tok, way, (cell) => !!t.scenes.wayOf(tok, [cell], { ...route, rule: t.rule }))
+    // Only what anybody may do in 5e is asked about: for the rest the question would give away who can.
+    const plain = foes.filter((c) => c.kind === 'leave')
+    if (plain.length && !past && t.family() !== 'pf2e') return { provokes: plain.map((c) => c.by.name) }
+    at = Math.min(...foes.map((c) => c.stop ?? 0))
+  }
+  const stopped = async (): Promise<MoveAnswer> => {
+    const names = foes.filter((c) => (c.stop ?? 0) <= at).map((c) => c.by.name).join(' and ')
+    await t.events.append('move', stoppedText(t, t.scenes.findToken(tokenId), way!, at, foes))
+    await t.logLine('player', 'move', `${tok!.name} stops at ${way![at]}: ${names} may strike.`)
+    return { stopped: { name: tok!.name, by: names, to: way![way!.length - 1] } }
+  }
+  // Struck before the first step.
+  if (foes.length && at === 0) return stopped()
+  const r = await t.scenes.moveToken(tokenId, foes.length ? turnsOf(way!.slice(0, at + 1)).slice(1) : steps, { rule: t.rule, check, route })
   const via = r.turns.slice(1, -1)
   const riders = r.riders.filter((x) => !x.token.hidden).map((x) => x.token.name)
   const carrying = riders.length ? ` with ${riders.join(', ')} aboard` : ''
@@ -408,4 +460,5 @@ export async function playerMove(t: Table, tokenId: string, steps: string[], as?
   await t.events.append('move', auraLines.length ? `${text} ${auraLines.join(' ')}` : text)
   countMove(t, before, r)
   await t.logLine('player', 'move', `${r.token.name} moves ${r.turns.join(' → ')} (${r.feet} ft${riders.length ? `, carrying ${riders.join(', ')}` : ''}).`)
+  return foes.length ? stopped() : {}
 }

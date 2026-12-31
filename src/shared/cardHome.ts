@@ -7,6 +7,7 @@ import { GROUND, WAYS, dormer, groundWindows, overhang, wall, type WallKind } fr
 import { dressFront, roofSlope, snowCap, sunSide } from './cardRich'
 import { rubble, ruinWall, type Ruin } from './cardScenery'
 import { wreckSlope } from './cardDamage'
+import { bareSpire } from './cardWorks'
 import type { CardHouses, CardWealth } from './places'
 
 /**
@@ -245,7 +246,8 @@ function tower(c: Ctx, o: Home, seen: Side[]): void {
     if (eyeOf(on)[1] >= on.on.z0) continue
     const quad = [P(c, p[0], h, p[1]), P(c, q[0], h, q[1]), top]
     const tone = shade(roof, 0.8 + 0.2 * Math.max(0, on.on.cs) + 0.05 * on.on.sn * sunSide(c))
-    roofSlope(c, [quad[0], quad[1], top, top], tone, z)
+    if (c.wreck?.work === 'roofing') bareSpire(c, c.wreck.timber, [[quad[0], quad[1]]], top, z)
+    else roofSlope(c, [quad[0], quad[1], top, top], tone, z)
   }
 }
 

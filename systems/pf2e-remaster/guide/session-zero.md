@@ -2,12 +2,13 @@
 
 ## 2e fantasy (ORC): building the character
 
-In step 1, ask how well the player knows 2e specifically; a 5e player needs the three-action turn, degrees of
-success, proficiency ranks and the multiple attack penalty explained once, briefly.
+In step 1, how well they know 2e is what counts (the form asks it); a 5e player needs the three-action
+turn, degrees of success, proficiency ranks and the multiple attack penalty explained once, briefly.
 
-In step 3, offer the optional rules from GM Core that change character building: **Free Archetype** (an extra
+In step 3, the optional rules from GM Core that change character building are on the form's House rules page (offer them
+yourself only if they skipped it): **Free Archetype** (an extra
 archetype feat at every even level), **Automatic Bonus Progression** (no need for +1 weapons and armor to keep up),
-and **ancestry paragon**. Write what they pick on the "Campaign" page.
+and **ancestry paragon**. What they ticked is in your instructions.
 
 Then build the character in this order, and **ask about each choice** (offer two or three that fit their idea,
 looked up with `browse_rules` and `lookup_rules`, unless they asked you to choose):

@@ -22,5 +22,19 @@ export async function stageRolls(t: Table, reqs: { formula: string; reason: stri
 
 export const stageRoll = async (t: Table, formula: string, reason: string, secret: boolean, damage?: string): Promise<StageRoll> => (await stageRolls(t, [{ formula, reason, damage }], secret))[0]
 
+/** A d20 roll of somebody who throws a 1 again (Halfling Luck), when `lucky`. */
+export async function luckyRoll(t: Table, formula: string, reason: string, secret: boolean, damage: string | undefined, lucky: boolean): Promise<StageRoll> {
+  const r = await stageRoll(t, formula, reason, secret, damage)
+  if (!lucky || r.nat !== 1) return r
+  const again = await stageRoll(t, '1d20', `${reason}: a 1, thrown again (Luck)`, secret, damage)
+  // With advantage or disadvantage the other die still counts.
+  const m = /d20(k[hl])?\S* \[([^\]]*)\]/i.exec(r.breakdown)
+  const all = (m?.[2].match(/\d+/g) ?? []).map(Number)
+  all.splice(all.indexOf(1), 1)
+  const nat = m?.[1] ? (/h/i.test(m[1]) ? Math.max : Math.min)(again.total, ...all) : again.total
+  const total = r.total - 1 + nat
+  return { total, nat, breakdown: `${r.breakdown}, the 1 thrown again: ${again.total}, so ${total}` }
+}
+
 /** "+3", "-1", "". */
 export const plus = (n: number): string => (n ? (n > 0 ? `+${n}` : `${n}`) : '')

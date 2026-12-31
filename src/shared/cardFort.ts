@@ -1,3 +1,4 @@
+import { onCurtain } from './cardWorks'
 import { solid } from './cardSolid'
 import type { EastKind } from './cardEast'
 import { gateHall } from './cardEastYard'
@@ -7,7 +8,7 @@ import { kit } from './cardKit'
 import { charOf } from './cardBroken'
 import { debris, smokeOf } from './cardDamage'
 import { along, blaze, burn } from './cardFire'
-import type { CardPart, Damage } from './places'
+import type { CardPart, Damage, Works } from './places'
 import { CARD_W, INK, K, P, clamp, f, fade, flat, inkC, inkW, line, mix, moves, poly, raw, shade, tint, type Ctx, type Pt } from './cardDraw'
 
 /**
@@ -227,6 +228,8 @@ export interface Fort {
   top?: CardPart
   /** broken walls and towers, no roofs or banners */
   ruined?: boolean
+  /** masons are at it; one that is no more than half built is drawn as `ruined` */
+  work?: Works
   /** what happened to it; `ruined` goes with the worst of these */
   harm?: Damage
 }
@@ -526,6 +529,19 @@ export function fortDraws(c: Ctx, f: Fort): { key: number; run: () => void }[] {
     if (!f.harm || f.harm === 'burning') return
     const n = f.harm === 'damaged' || f.harm === 'burnt' ? 3 : 6
     add(z, () => debris(c, Array.from({ length: n }, (_, i) => [X0 + ((i + 0.2 + c.r() * 0.6) / n) * (X1 - X0), z - c.r()]), { col: f.col, much: 1.5, char: charOf(f.harm) }))
+  }
+  if (f.work) {
+    const front = f.ring ? -f.D / 2 : 0
+    const [u0, u1] = f.ring ? [-f.W / 2 + 3.6, f.W / 2 - 3.6] : [f.u0, f.u1]
+    const mid = f.gatehouse || f.gate ? 6 : 0
+    const spans = ([[u0, -mid], [mid, u1]] as const).filter(([a, b]) => b - a > 3)
+    spans.forEach(([a, b], i) => {
+      const long = Math.min(b - a, f.work === 'repairs' || f.work === 'nearly-done' ? 5 : 13)
+      if (f.work === 'nearly-done' && i) return
+      // As near the gate as there is room, where the picture is.
+      const [p, q] = i ? [a, a + long] : [b - long, b]
+      add(world(f, 0, front)[1] - 0.6, () => onCurtain(c, world(f, 0, front), -f.th, f.work!, [p, q], 0, f.Hw + 0.6))
+    })
   }
   if (f.ring) {
     const hw = f.W / 2

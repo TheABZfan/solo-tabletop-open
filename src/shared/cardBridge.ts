@@ -1,3 +1,4 @@
+import { falsework, gangway, scaffolding } from './cardWorks'
 import { P, clamp, f, flat, inkW, line, mix, raw, shade, tint, K, type Ctx, type Pt } from './cardDraw'
 import type { Build } from './cardFurniture'
 import { UNDERSIDE, type P3, type Solid } from './cardSolid'
@@ -76,7 +77,18 @@ const lot = (i: number, salt: number): number => {
   const v = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453
   return v - Math.floor(v)
 }
+/** Going up: how far it reaches from each bank yet, and what is there of its walls. */
+function worksOf(it: Item): Wear {
+  const { long, water } = sizeOf(it)
+  const none = it.work === 'foundations'
+  const middle = Math.max(1.1, ...archesOf(it).filter((a) => Math.abs(a.u) < 0.1).map((a) => a.half * 0.86))
+  const gap = none ? Math.min(long - 1, water * 0.5 + 0.4) : it.work === 'half-built' || it.work === 'abandoned' ? (kindOf(it) === 'stone' ? middle : water * 0.42) : 0
+  // Its walls come last, a stretch at a time from one end.
+  const from = it.work === 'nearly-done' ? long * 0.35 : -long
+  return { high: (u) => (it.work === 'repairs' ? (Math.abs(u - long * 0.3) < 1.4 ? 0.08 : HIGH) : u < from ? HIGH : 0.04), gap, lost: (_i, part) => part > 0.9 && it.work !== 'repairs' }
+}
 function wearOf(it: Item): Wear {
+  if (it.work) return worksOf(it)
   const is = it.harm
   if (!is || is === 'burning') return WHOLE
   const salt = Math.round(it.X * 7 + it.z * 3) + 5
@@ -414,8 +426,29 @@ const timberBridge: Build = (S, it) => {
   for (const side of near ? [-near] : [-1, 1]) rail(S, it, side, wood)
 }
 
-export const bridge: Build = (S, it, s, style) => (kindOf(it) === 'stone' ? stoneBridge : timberBridge)(S, it, s, style)
+/** The builders' timber: posts under the gap, or scaffolding where a whole one is being mended. */
+function sitework(S: Solid, it: Item, side: number): void {
+  const { gap } = wearOf(it)
+  const { long } = sizeOf(it)
+  if (it.work === 'repairs' && side === seenSide(S)) scaffolding(S, [0, side], HALF, [long * 0.3 - 1.7, long * 0.3 + 1.7], deck(it)(long * 0.3) + 0.5, { r: S.c.r, wood: '#b48a56' })
+  if (gap && it.work && kindOf(it) !== 'rope') falsework(S, it.work, gap, HALF, deck(it), side)
+}
+export const bridge: Build = (S, it, s, style) => {
+  if (it.work) {
+    const { gap } = wearOf(it)
+    sitework(S, it, -(seenSide(S) || 1))
+    if (gap && it.work === 'half-built' && kindOf(it) === 'stone') gangway(S, it.work, gap, HALF, deck(it))
+  }
+  ;(kindOf(it) === 'stone' ? stoneBridge : timberBridge)(S, it, s, style)
+}
 export const bridgeSide: Build = (S, it, s, style) => {
+  if (it.work) {
+    sideWhole(S, it, s, style)
+    return sitework(S, it, seenSide(S) || -1)
+  }
+  sideWhole(S, it, s, style)
+}
+const sideWhole: Build = (S, it, s, style) => {
   if (kindOf(it) === 'stone') return stoneSide(S, it, s, style)
   const near = seenSide(S)
   if (near) rail(S, it, near, it.p.color ?? '#7d5636')

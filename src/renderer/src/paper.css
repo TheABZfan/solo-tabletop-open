@@ -70,7 +70,12 @@
   display: inline-block;
   font-weight: inherit;
 }
+.paper .mk,
+.paper .put-in {
+  text-indent: 0;
+}
 .paper .w {
+  text-indent: 0;
   white-space: nowrap;
   transform-origin: 0 70%;
 }

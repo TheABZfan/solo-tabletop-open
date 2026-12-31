@@ -49,6 +49,7 @@ import type { ExplainOpen } from '../../shared/explain'
 import { SoundPanel } from './SoundPanel'
 import { ImagesDialog } from './Images'
 import { CampaignsDialog, type CampaignsTab } from './CampaignsDialog'
+import { SessionZeroDialog } from './SessionZero'
 import type { EffectsLevel } from './MapView'
 import { RegionMapPanel, SceneCardPage, type RegionMapHandle } from './PlacesViews'
 import type { SoundRecipe } from '../../shared/audio'
@@ -157,6 +158,13 @@ export function App(): JSX.Element {
   const isOut = useCallback((v: View) => v !== 'map' && poppedRef.current.includes(v as PopoutView), [])
   const tabsRef = useRef<HTMLElement>(null)
   const [campaigns, setCampaigns] = useState<CampaignsTab | null>(null)
+  /** The session zero form: opens by itself with a new campaign; `later` is for changing the answers afterwards. */
+  const [sessionZero, setSessionZero] = useState<{ dir: string; later: boolean } | null>(null)
+  const zero = state?.sessionZero
+  const zeroWaits = zero === 'open' || zero === 'later'
+  useEffect(() => {
+    if (state && zero === 'open') setSessionZero({ dir: state.campaignDir, later: false })
+  }, [state?.campaignDir, zero])
   const [backingUp, setBackingUp] = useState(false)
   const [journalId, setJournalId] = useState<string | null>(null)
   const [npcId, setNpcId] = useState<string | null>(null)
@@ -288,7 +296,7 @@ export function App(): JSX.Element {
       void svgPng(req.svg, req.width, req.height).then((png) => window.tabletop.art.rendered(req.id, png))
     })
     const offPaper = window.tabletop.art.onPaper((req) => {
-      void import('./paperPicture').then((m) => m.paperPng(req.paper)).catch(() => null).then((png) => window.tabletop.art.rendered(req.id, png))
+      void (req.paper.book ? import('./bookPicture').then((m) => m.bookPng(req.paper, req.pages)) : import('./paperPicture').then((m) => m.paperPng(req.paper))).catch(() => null).then((png) => window.tabletop.art.rendered(req.id, png))
     })
     const offFilm = window.tabletop.art.onFilm((req) => {
       void (mapRef.current?.film(req) ?? Promise.resolve(null)).catch(() => null).then((png) => window.tabletop.art.rendered(req.id, png))
@@ -1158,6 +1166,20 @@ export function App(): JSX.Element {
                   if (m) setToast(m)
                 }}
                 onRestartConsole={() => consoleRef.current?.restart()}
+                onSessionZero={() => {
+                  setCampaigns(null)
+                  if (state) setSessionZero({ dir: state.campaignDir, later: !zeroWaits })
+                }}
+              />
+            )}
+            {sessionZero && !campaigns && sessionZero.dir === state?.campaignDir && (
+              <SessionZeroDialog
+                key={sessionZero.dir}
+                later={sessionZero.later}
+                onClose={(m) => {
+                  setSessionZero(null)
+                  if (m) setToast(m)
+                }}
               />
             )}
             {settings && (
@@ -1178,7 +1200,7 @@ export function App(): JSX.Element {
                 }}
               />
             )}
-            {workshop && <DiceWorkshop key={state?.campaignDir} campaign={state?.campaignName ?? ''} onClose={() => setWorkshop(false)} />}
+            {workshop && <DiceWorkshop key={state?.campaignDir} campaign={state?.campaignName ?? ''} sheets={sheets.sheets} onClose={() => setWorkshop(false)} />}
             {images && <ImagesDialog key={state?.campaignDir} campaign={state?.campaignName ?? ''} sheets={sheets.sheets} onClose={() => setImages(false)} />}
             {newSession && <NewSessionDialog onClose={() => setNewSession(false)} />}
             {whoPlays && <WhoPlaysDialog view={aiPlayer} onClose={() => setWhoPlays(false)} />}
@@ -1193,6 +1215,14 @@ export function App(): JSX.Element {
         <section className="pane console-pane">
           <div className="console-dock">
             <AiPlayerBar view={aiPlayer} tab={consoleTab} onTab={setConsoleTab} onWhoPlays={() => setWhoPlays(true)} />
+            {zeroWaits && !sessionZero && (
+              <div className="sz-waiting" data-testid="sz-waiting">
+                <span>Session zero isn’t finished yet.</span>
+                <button className="primary" onClick={() => state && setSessionZero({ dir: state.campaignDir, later: false })}>
+                  Finish session zero
+                </button>
+              </div>
+            )}
             <div className="console-stack">
               <div className={`console-layer${consoleTab === 'gm' ? '' : ' back'}`}>
                 <ConsolePane ref={consoleRef} campaignDir={state?.campaignDir ?? ''} />

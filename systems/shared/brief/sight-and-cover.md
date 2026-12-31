@@ -7,7 +7,8 @@ and creatures in the way give cover.
   and distance), what is in line but unseen, and what has total cover. Plan the turn from it. `check_sight {from,
   targets?, as_if_at?}` answers the same at any other time.
 - Shut glass stops arrows and spells but not eyes: the target has total cover until the window is open or broken.
-- **Total cover** can't be targeted. Lesser cover changes the numbers (below); add it yourself.
+- **Total cover** can't be targeted. Lesser cover changes the numbers (below): an `attack`, a
+  `cast_spell` and the player's own aimed attacks count it by themselves; on a bare `roll` add it yourself.
 - **The app enforces it:** an attack `roll` or a projectile, ray or chain effect at a target with total cover is
   **refused** and the steps after it don't play. Move first, pick another target, ready an action, or put an
   area spell where nothing stands between its centre and them. `ignore_cover: true` only where a rule truly allows it.

@@ -54,6 +54,8 @@ export function applyHp(sheet: Sheet, change: number, sys: SystemSheet | null, d
   } else {
     current = Math.min(s.hp.max, current + change)
   }
+  // Back on its feet: old death saves are wiped.
+  if (change > 0 && s.hp.current === 0 && current > 0) for (const k of ['death_success', 'death_fail']) if (s.values[k]) s.values[k] = 0
   s.hp = { ...s.hp, current, temp }
   const amount = Math.abs(change)
   const hpNow = `${current}/${s.hp.max} HP${temp ? `, ${temp} temp` : ''}`

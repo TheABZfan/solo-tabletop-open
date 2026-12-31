@@ -1,6 +1,7 @@
 import { ipcMain } from 'electron'
-import type { HandoutAction } from '../../shared/handouts'
+import { NO_HANDOUTS, type HandoutAction } from '../../shared/handouts'
 import type { RollAskAction, RollMode } from '../../shared/rollAsk'
+import { markBook } from '../books'
 import { handoutsView, playerHandout } from '../handouts'
 import { answerRollAsk } from '../rollAsk'
 import { act, str, type IpcContext } from './context'
@@ -23,14 +24,14 @@ export function registerAskIpc(ctx: IpcContext): void {
   })
   ipcMain.handle('handouts:get', () => {
     const t = ctx.table()
-    return t ? handoutsView(t) : { open: null, kept: [] }
+    return t ? handoutsView(t) : NO_HANDOUTS
   })
   ipcMain.handle('handouts:act', async (_e, id: unknown, action: unknown) => {
     const a = action as HandoutAction | null
-    if (!str(id, 64) || !a || !(a.type === 'keep' || a.type === 'leave' || (a.type === 'show' && str(a.to, 80) && a.to.trim()))) return { ok: false, error: 'Bad request.' }
+    if (!str(id, 64) || !a || !(a.type === 'keep' || a.type === 'leave' || (a.type === 'show' && str(a.to, 80) && a.to.trim()) || (a.type === 'rub' && str(a.page, 12)) || (a.type === 'write' && str(a.page, 12) && (a.text === undefined || str(a.text, 600))))) return { ok: false, error: 'Bad request.' }
     let gm: Told = null
     const r = await act(ctx, async (t) => {
-      const { say } = await playerHandout(t, id, a)
+      const { say } = await (a.type === 'write' || a.type === 'rub' ? markBook(t, id, a) : playerHandout(t, id, a))
       if (say) gm = ctx.aiPlayer.relay.tableSend(say)
     })
     return { ...r, gm }

@@ -91,6 +91,64 @@ test('a roll card and a pointed-at square answer the GM; a kept letter is in the
   await id('paper-keep').click()
   await id('paper-compare').selectOption({ label: 'A map' })
   await expect(id('paper').nth(1)).toContainText('here')
+
+  // Two in a row: the second waits, and one he puts down can be read again.
+  await tool('write_handout', { name: 'First note', kind: 'note', text: 'Number one.' })
+  await tool('write_handout', { name: 'Second note', kind: 'note', text: 'Number two.' })
+  await expect(id('handout')).toContainText('Number one.')
+  await expect(id('paper-next')).toContainText('1 of 2')
+  await id('paper-leave').click()
+  await expect(id('handout')).toContainText('Number two.')
+  await id('paper-leave').click()
+  await expect(id('handout')).toHaveCount(0)
+  await id('papers-read-group').getByText('First note').click()
+  await expect(id('paper').first()).toContainText('Number one.')
+})
+
+test('a book: opened, leafed through, kept, found again in the Journal and written in', async () => {
+  // Drawn without a graphics card here; and without the slow turning.
+  test.setTimeout(120_000)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const r = (await client.callTool({
+    name: 'write_book',
+    arguments: {
+      name: 'The log',
+      writer: 'Osric',
+      length: 120,
+      cover: { kind: 'calf', title: 'Log', font: 'blackletter', corners: true },
+      pages: [{ number: 1, text: 'Calm sea.', stains: [{ kind: 'cup' }] }, { number: 60, find: 'The light', text: 'A light out on the water.' }]
+    }
+  })) as { content: { type: string; data?: string }[] }
+  expect(r.content.find((c) => c.type === 'image')?.data?.length ?? 0).toBeGreaterThan(50_000)
+  const book = id('book')
+  await expect(book).toHaveAttribute('data-ready', 'true')
+  await expect(book).toHaveAttribute('data-state', 'closed')
+  await book.locator('.book-room').press('ArrowRight')
+  await expect(id('book-text')).toHaveText('Calm sea.')
+  await id('book-find').selectOption({ label: '60: The light' })
+  await expect(id('book-text')).toHaveText('A light out on the water.')
+  await id('paper-keep').click()
+  await expect(id('handout')).toHaveCount(0)
+
+  // It opens where he left off, and he adds a line and a sketch.
+  await page.getByRole('tab', { name: /Journal/ }).click()
+  await id('paper-item').click()
+  await expect(book).toHaveAttribute('data-ready', 'true')
+  await id('book-next').click()
+  await expect(id('book-text')).toHaveText('A light out on the water.')
+  await id('book-write').click()
+  const sheet = (await id('book-sheet').boundingBox())!
+  await page.mouse.click(sheet.x + sheet.width * 0.2, sheet.y + sheet.height * 0.5)
+  await id('book-words-in').fill('I saw it too.')
+  await id('book-draw').click()
+  await page.mouse.move(sheet.x + sheet.width * 0.3, sheet.y + sheet.height * 0.7)
+  await page.mouse.down()
+  await page.mouse.move(sheet.x + sheet.width * 0.6, sheet.y + sheet.height * 0.8, { steps: 4 })
+  await page.mouse.up()
+  await id('book-written').click()
+  await expect(id('book-writing')).toHaveCount(0)
+  await expect(id('book-text')).toContainText('I saw it too.')
+  expect(await tool('handout', { action: 'read', id: 'the-log' })).toContain('Added by the reader: I saw it too.')
 })
 
 test('sell at a shop, look back at a place, and find people under where they live', async () => {

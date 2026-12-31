@@ -56,7 +56,7 @@ export function registerGuideTool(server: McpServer, guard: Guard): void {
       title: 'How-to guide',
       description:
         'Read one of the how-to guides that are kept out of your instructions to save room: session-zero, levelling, ' +
-        'token-art, boss-visuals (sprites and signature moves of your own), scene-cards (drawing a card\'s picture), papers (handwriting and drawings on letters), sound, random-tables, maps (drawing and generating battle maps), ' +
+        'token-art, boss-visuals (sprites and signature moves of your own), scene-cards (drawing a card\'s picture), papers (handwriting and drawings on letters), books (covers and pages they turn), sound, random-tables, maps (drawing and generating battle maps), ' +
         'region-maps, encounters (draw_encounter in depth), treasure, living-world, class-features (5e class features on the map), eidolons (5e). Your instructions say when to read each. ' +
         'step-<type> (step-effect, step-status, step-aura, step-cast_spell...) explains every field of a play_sequence step. ' +
         'Leave out topic to list them.',

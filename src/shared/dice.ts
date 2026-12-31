@@ -1,7 +1,7 @@
 import type { DieKind } from './polyhedra'
 
 /**
- * Dice notation: d20, 2d6+3, 4d6dl1, 2d20kh1, 2d20kl1, d%, 1d8+1d6+2.
+ * Dice notation: d20, 2d6+3, 4d6dl1, 2d20kh1, 2d20kl1, d%, 1d8+1d6+2, and 2d6min3 (no die counts as less than 3).
  * Parsing and scoring are pure; the physics decides each die's face.
  */
 export class DiceError extends Error {}
@@ -15,6 +15,8 @@ export interface DiceTerm {
   /** 4..20, or 100 for d% / d100. */
   sides: number
   keep?: KeepRule
+  /** Great Weapon Fighting, Elemental Adept: a die that shows less counts as this. */
+  min?: number
 }
 export interface ConstTerm {
   type: 'const'
@@ -43,7 +45,7 @@ export function parseFormula(input: string): ParsedFormula {
   const s = input.replace(/\s+/g, '').toLowerCase()
   if (!s) throw new DiceError('The formula is empty. Try something like "d20+5" or "2d6".')
   const terms: Term[] = []
-  const re = /([+-]?)(?:(\d*)d(\d+|%)((?:kh|kl|dh|dl|k)\d*)?|(\d+))/y
+  const re = /([+-]?)(?:(\d*)d(\d+|%)((?:kh|kl|dh|dl|k)\d*)?(?:min(\d+))?|(\d+))/y
   let pos = 0
   let total = 0
   while (pos < s.length) {
@@ -55,8 +57,8 @@ export function parseFormula(input: string): ParsedFormula {
       )
     }
     const sign: 1 | -1 = m[1] === '-' ? -1 : 1
-    if (m[5] !== undefined) {
-      terms.push({ type: 'const', sign, value: Number(m[5]) })
+    if (m[6] !== undefined) {
+      terms.push({ type: 'const', sign, value: Number(m[6]) })
     } else {
       const count = m[2] === '' ? 1 : Number(m[2])
       const sides = m[3] === '%' ? 100 : Number(m[3])
@@ -75,8 +77,10 @@ export function parseFormula(input: string): ParsedFormula {
         }
         keep = { kind, n }
       }
+      const min = m[5] === undefined ? undefined : Number(m[5])
+      if (min !== undefined && (min < 1 || min > sides)) throw new DiceError(`"${m[0]}": a d${sides} can't count as at least ${min}.`)
       total += count * (sides === 100 ? 2 : 1)
-      terms.push({ type: 'dice', sign, count, sides, keep })
+      terms.push({ type: 'dice', sign, count, sides, keep, ...(min ? { min } : {}) })
     }
     pos = re.lastIndex
   }
@@ -88,7 +92,7 @@ export function parseFormula(input: string): ParsedFormula {
 function termText(t: Term): string {
   if (t.type === 'const') return String(t.value)
   const sides = t.sides === 100 ? '%' : String(t.sides)
-  return `${t.count}d${sides}${t.keep ? t.keep.kind + t.keep.n : ''}`
+  return `${t.count}d${sides}${t.keep ? t.keep.kind + t.keep.n : ''}${t.min ? `min${t.min}` : ''}`
 }
 
 function formatTerms(terms: Term[]): string {
@@ -112,6 +116,8 @@ export interface RolledDie {
   sides: number
   value: number
   kept: boolean
+  /** What the die really shows, when it counts as more. */
+  face?: number
   /** For d%: the two d10 faces, tens first. */
   parts?: [number, number]
 }
@@ -153,7 +159,8 @@ export function scoreFormula(f: ParsedFormula, faces: number[]): RollOutcome {
         const b = faces[k++]
         dice.push({ sides: 100, value: percentile(a, b), kept: true, parts: [a, b] })
       } else {
-        dice.push({ sides: t.sides, value: faces[k++], kept: true })
+        const face = faces[k++]
+        dice.push(t.min && face < t.min ? { sides: t.sides, value: t.min, kept: true, face } : { sides: t.sides, value: face, kept: true })
       }
     }
     if (dice.some((d) => d.value === undefined || Number.isNaN(d.value))) throw new DiceError('Missing die results.')
@@ -174,7 +181,10 @@ export function scoreFormula(f: ParsedFormula, faces: number[]): RollOutcome {
   const parts = terms.map((t, i) => {
     const op = i === 0 ? (t.sign < 0 ? '-' : '') : t.sign < 0 ? ' - ' : ' + '
     const body = t.dice.length
-      ? `${t.text} [${t.dice.map((d) => (d.kept ? String(d.value) : `(${d.value})`)).join(', ')}]`
+      ? `${t.text} [${t.dice.map((d) => {
+          const v = d.face === undefined ? String(d.value) : `${d.face}→${d.value}`
+          return d.kept ? v : `(${v})`
+        }).join(', ')}]`
       : t.text
     return op + body
   })

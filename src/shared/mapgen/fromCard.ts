@@ -150,7 +150,7 @@ const SMALL = new Set(['shop-inside', 'house-inside', 'cellar'])
 export function mapFromCard(card: Pick<SceneCard, 'name' | 'subtitle'>, art: CardArt, id: string): Pick<GenerateOptions, 'style' | 'building' | 'size' | 'features' | 'time' | 'snow' | 'seed' | 'entrance' | 'condition' | 'region'> {
   const layout = art.layout ?? 'blank'
   const words = `${card.name}. ${card.subtitle ?? ''}`
-  const kind = placeScene(art, id).set.kind
+  const { kind, size: room } = placeScene(art, id).set
   const by = (list: [RegExp, Place][]): Place | undefined => list.find(([re]) => re.test(words))?.[1]
   const place = (kind === 'room' ? (layout === 'tavern-inside' || layout === 'temple-inside' ? undefined : by(INSIDE)) : LOOSE_OUT.has(layout) ? (by(OUTSIDE) ?? (layout === 'blank' ? by(INSIDE) : undefined)) : undefined) ?? LAYOUT[layout] ?? { style: 'road' }
   // The same things on the same sides, each kind of thing on a side once, with how many there are.
@@ -166,7 +166,8 @@ export function mapFromCard(card: Pick<SceneCard, 'name' | 'subtitle'>, art: Car
   const time = art.time === 'night' ? 'night' : art.time === 'dusk' || art.time === 'dawn' ? 'dusk' : 'day'
   return {
     ...place,
-    ...(SMALL.has(layout) ? { size: 'small' as const } : {}),
+    // As big as the room in the picture.
+    ...(room === 'large' || room === 'huge' ? { size: 'large' as const } : room === 'tiny' || room === 'small' || (SMALL.has(layout) && !room) ? { size: 'small' as const } : {}),
     // The party comes in where the picture is seen from, so left and right on the map are left and right on the card.
     entrance: 's',
     time,

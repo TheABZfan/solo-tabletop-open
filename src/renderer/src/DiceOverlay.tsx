@@ -26,6 +26,8 @@ interface Playing {
   starts: number[]
   end: number
   speed: number
+  /** Liquid in the dice takes more drawing. */
+  wet: boolean
 }
 
 export function DiceOverlay(props: {
@@ -106,7 +108,7 @@ export function DiceOverlay(props: {
       for (const d of dice) d.group.visible = false
       // Faster when more throws are waiting.
       const speed = SPEED * (queue.length ? 2 : 1)
-      playing = { t, dice, start: performance.now(), rested: null, ...timesOf(t.segments, t.fps), speed }
+      playing = { t, dice, start: performance.now(), rested: null, ...timesOf(t.segments, t.fps), speed, wet: t.dice.some((d) => lookOnTable(t.who, d).core) }
       clatter(t, speed)
       frames = 0
       el.dataset.state = 'rolling'
@@ -142,7 +144,7 @@ export function DiceOverlay(props: {
     /** A very big throw on a slow PC: draw it a little coarser rather than let it stutter. */
     const keepUp = (p: Playing, now: number): void => {
       frames++
-      if (frames < 20 || p.dice.length < 12) return
+      if (frames < 20 || (p.dice.length < 12 && !p.wet)) return
       const ms = (now - p.start) / frames
       const ratio = renderer.getPixelRatio()
       if (ms > 28 && ratio > 0.8) {
@@ -161,7 +163,7 @@ export function DiceOverlay(props: {
       if (!p) return
       const t = (Math.max(0, now - p.start) * p.speed) / 1000
       poseDice(p.dice, p.t.segments, p.starts, t, p.t.fps)
-      for (const d of p.dice) d.look.time(now / 1000)
+      for (const d of p.dice) d.look.time(now / 1000, d.group)
       keepUp(p, now)
       if (p.rested === null && t >= p.end) {
         p.rested = now

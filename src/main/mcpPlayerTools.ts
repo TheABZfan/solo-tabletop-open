@@ -64,6 +64,9 @@ function searchWords(q: string): string[] {
     .split(/[^\p{L}\p{N}']+/u)
     .filter((w) => w.length > 1)
 }
+/** A long book is too much at once: the start, and where to find more. */
+const firstOf = (words: string): string => (words.length > 6000 ? `${words.slice(0, 6000)}\n(It goes on. Ask the GM to look something up in it.)` : words)
+
 const matchesAll = (line: string, words: string[]): boolean => {
   const l = line.toLowerCase()
   return words.every((w) => l.includes(w))
@@ -184,9 +187,9 @@ export function describeForPlayer(t: Table, mine: PartyMember[]): string {
   } else if (place.region && place.view.kind !== 'battlemap') {
     lines.push(`On show: the ${place.region.kind} map "${place.region.name}". Known places: ${place.region.places.map((p) => p.name).join(', ') || 'none yet'}.`)
   }
-  // Letters and papers the GM has put in the party's hands: the open one in full, the kept ones by name.
+  // Letters and papers the GM has put in the party's hands: the open ones in full, the kept ones by name.
   const papers = handoutsView(t)
-  if (papers.open) lines.push(`A paper in the party's hands, "${papers.open.name}":\n${[papers.open.heading, readWords(papers.open.text), papers.open.sign, drawnWords(papers.open)].filter(Boolean).join('\n\n')}`)
+  for (const p of papers.open.slice(-3)) lines.push(`A paper in the party's hands, "${p.name}":\n${[p.heading, p.book ? firstOf(p.text) : readWords(p.text), p.sign, drawnWords(p)].filter(Boolean).join('\n\n')}`)
   if (papers.kept.length) lines.push(`Papers the party keeps: ${papers.kept.map((p) => `${p.name}${p.gone ? ` (gone: ${p.gone})` : ''}`).join('; ')}.`)
   const s = v.scene
   if (s) {
@@ -300,19 +303,23 @@ export function registerPlayerTools(server: McpServer, deps: PlayerToolDeps): vo
         'character has the movement for it.',
       inputSchema: {
         character: z.string().max(80).optional().describe('Which of your characters (not needed when you play one)'),
-        path: z.array(z.string().min(2).max(6)).min(1).max(20)
+        path: z.array(z.string().min(2).max(6)).min(1).max(20),
+        past_foes: z.enum(['go', 'safe']).optional().describe('Only when told that foes may strike on the way: "go" risks it, "safe" when the character has Disengaged')
       }
     },
-    g(async (t, a: { character?: string; path: string[] }, mine) => {
+    g(async (t, a: { character?: string; path: string[]; past_foes?: 'go' | 'safe' }, mine) => {
       const m = pick(mine, a.character)
       const tok = tokenOf(t, m)
       if (!tok) return fail(`${m.name} has no token on this map.`)
       const yours = new Set(mine.map((x) => x.sheet.toLowerCase()))
-      await t.playerMove(
+      const did = await t.playerMove(
         tok.id,
         a.path.map((c) => c.trim().toUpperCase()),
-        { name: `${m.name} (AI player)`, allow: (x) => !!x.sheet && yours.has(x.sheet.toLowerCase()) }
+        { name: `${m.name} (AI player)`, allow: (x) => !!x.sheet && yours.has(x.sheet.toLowerCase()) },
+        a.past_foes
       )
+      if (did.provokes) return text(`Not moved yet: on that way ${m.name} leaves the reach of ${did.provokes.join(' and ')}, who may make an opportunity attack. Send it again with past_foes "go" to risk it, "safe" if ${m.name} has Disengaged, or take another way.`)
+      if (did.stopped) return text(`${m.name} is at ${floorCell(tokenOf(t, m)?.cell ?? tok.cell, tok.floor)}, where ${did.stopped.by} may strike. The GM plays that first and then finishes the walk to ${did.stopped.to}: end your message now.`)
       const now = tokenOf(t, m)
       return text(`${m.name} is now at ${now ? floorCell(now.cell, now.floor) : '?'}.`)
     })

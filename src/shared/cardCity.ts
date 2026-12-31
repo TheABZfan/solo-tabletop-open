@@ -269,7 +269,24 @@ export const CITY: Partial<Record<Part, CityPart>> = {
     map: 'rubble'
   },
   crater: { styles: [['middling', [-1.9, 1.9, -1.5, 1.5, 0.2]], ['small', [-1, 1, -0.8, 0.8, 0.2], /little/], ['great', [-2.9, 2.9, -2.3, 2.3, 0.2], /big|huge|large/]], outside: true, low: true, map: 'rubble' },
-  'battle-remains': { styles: [['weapons', [-1.6, 1.6, -0.85, 0.85, 2.1]], ['arrows', [-1.5, 1.5, -0.8, 0.8, 0.7], /arrow/]], many: true, outside: true, low: true, name: 'remains of a battle', map: 'rubble' }
+  'battle-remains': { styles: [['weapons', [-1.6, 1.6, -0.85, 0.85, 2.1]], ['arrows', [-1.5, 1.5, -0.8, 0.8, 0.7], /arrow/]], many: true, outside: true, low: true, name: 'remains of a battle', map: 'rubble' },
+  // A building site
+  materials: {
+    styles: [
+      ['mixed', [-1.9, 1.8, -0.8, 0.95, 1.1]],
+      ['stone', [-0.95, 0.95, -0.4, 0.4, 1.1], /block|marble/],
+      ['brick', [-0.95, 0.95, -0.4, 0.4, 0.95]],
+      ['timber', [-1.45, 1.45, -0.6, 0.6, 0.7], /plank|beam|wood|board|lumber/],
+      ['tiles', [-0.75, 0.8, -0.35, 0.35, 0.75], /slate|shingle/],
+      ['sand', [-1.1, 1.1, -0.5, 0.5, 0.75], /gravel|earth/],
+      ['mortar', [-0.7, 1.15, -0.45, 0.45, 0.6], /lime|plaster|cement/],
+      ['poles', [-1.55, 1.7, -0.45, 0.5, 0.4], /scaffold/]
+    ],
+    many: true,
+    low: true,
+    name: 'building materials',
+    map: 'crate'
+  }
 }
 
 /** Strung or built across a street from house to house, over people's heads: they take no ground. */

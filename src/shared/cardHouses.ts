@@ -138,6 +138,8 @@ function panel(c: Ctx, at: At, a: number, b: number, y0: number, y1: number, k: 
 
 /** Creeper up a wall from the ground, with leaves that thin out toward the top. */
 function creeper(c: Ctx, at: At, u: number, top: number, wide: number, z: number, keep: Span[]): void {
+  // Nothing has had time to grow up a new wall.
+  if (c.wreck?.work && c.wreck.work !== 'repairs') return
   const greens = ['#4e7a34', '#6a9440', '#3c6430'].map((g) => tint(c, g, z))
   const leaves: Pt[][][] = [[], [], []]
   for (let i = 0; i < 150; i++) {
@@ -197,7 +199,7 @@ function windowOf(c: Ctx, at: At, kind: WallKind, u: number, y0: number, wide: n
     rect(a + 0.06, b - 0.06, y0 + 0.06, y1 - 0.06, glass, 0.04)
     bars(2, 1, wood, 0.06)
     strokes(c, [[at(a, between(y0, y1, 0.66), 0.05), at(b, between(y0, y1, 0.66), 0.05)]], wood, Math.max(0.8, 0.06 * k))
-    if (q !== 'poor' && flowers < 0.6 && !c.snow) {
+    if (q !== 'poor' && flowers < 0.6 && !c.snow && (!c.wreck?.work || c.wreck.work === 'repairs')) {
       const blooms = ['#c8456a', '#d86a8a', '#c43a34', '#8a5aa8'].map((x) => tint(c, x, z))
       many(c, Array.from({ length: 12 }, (_, i) => {
         const [v, y, s] = [a + (i / 11) * wide, y0 - 0.02 + c.r() * 0.14, 0.1]
@@ -442,7 +444,8 @@ export function regionalSide(c: Ctx, X: number, plan: HousePlan, kind: WallKind,
     // Its gable to the street: the near slope of the roof shows above a lower neighbour.
     const far = X + sign * 6
     const slopeOf: [Pt, Pt, Pt, Pt] = [at(z0 - 0.2, h - 0.15, out + 0.35), P(c, far, h - 0.15, z0 - 0.2), P(c, far, h + rise, zm), at(zm, h + rise, out + 0.35)]
-    poly(c, [at(z0, 2), at(z0, h, out), P(c, far, h, z0), P(c, far, 2, z0)], shade(tint(c, plan.wall, z), 0.72), z, { sw: sw * 0.8 })
+    const foot = c.endBare ? 0 : 2
+    poly(c, [at(z0, foot), at(z0, h, out), P(c, far, h, z0), P(c, far, foot, z0)], shade(tint(c, plan.wall, z), 0.72), z, { sw: sw * 0.8 })
     roofSlope(c, slopeOf, roof, z)
   } else houseEnd(c, { X, Xu: X - sign * out, sign, z0, h, rise, wall: kind === 'townhouse' ? mix(plan.roof, '#5a2a22', 0.35) : plan.wall, roof, beam: kind === 'patterned' ? '#7a7066' : undefined })
   wall(c, kind, { at, u: [z0, z1], h, ...(gabled ? { gable: rise } : {}), z, door, windows: window ? [{ u: window.at + WINDOW_W / 2 }] : [], busy, ...lights }, plan.wall)

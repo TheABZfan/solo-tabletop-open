@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { TableError } from './jsonStore'
-import { checkStepFull, isMultiStep, runMultiStep, runStep, stepOnMap, strikesInto } from './steps'
+import { changesPlaces, checkStepFull, isMultiStep, runMultiStep, runStep, stepOnMap, strikesInto } from './steps'
 import { HeldError } from './tableDamage'
 import { stepsInput } from './stepsBrief'
 import { expected, playOne, text, type Guard, type ToolDeps } from './mcpToolKit'
@@ -58,8 +58,10 @@ export function registerTurnTools(server: McpServer, guard: Guard, speechCheck?:
     guard(async (t, a) => {
       for (const [i, st] of a.steps.entries()) {
         try {
-          await checkStepFull(t, st)
+          await checkStepFull(t, st, a.steps.slice(0, i).some(changesPlaces))
         } catch (err) {
+          // A question isn't a failed call.
+          if (err instanceof HeldError) return text(`Step ${i + 1} (${st.type}) waits for you: ${err.message} Nothing was played.`)
           if (expected(err)) {
             throw new TableError(`Step ${i + 1} (${st.type}): ${(err as Error).message} Nothing was played.`)
           }

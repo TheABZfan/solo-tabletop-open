@@ -18,6 +18,7 @@ import type { Table } from './table'
 import type { StepOutcome } from './stage'
 import { EFFECT_SOUNDS } from './audio'
 import { placedSound } from './audioSteps'
+import { coverSkillNote } from './coverSkills'
 import { checkTarget, targetNote } from './tableCover'
 
 const Ref = z.string().min(1).max(80)
@@ -268,7 +269,7 @@ export async function planEffect(table: Table, play: EffectPlay, opts: EffectOpt
       ? ''
       : ' Nobody is in the area.'
   const shieldText = shielded.length ? ` Behind a wall and not reached: ${shielded.map((t) => `${t.name} (${t.cell})`).join(', ')}.` : ''
-  const gm = `Played ${what} (${r}${form ? ` ${form}` : ''}${missed ? ', a miss' : fx.crit ? ', a critical hit' : ''}) ${where}.${missed ? '' : hitText}${shieldText}${unseen ? ' The player saw none of it.' : ''}${targetNote(aimed)}`
+  const gm = `Played ${what} (${r}${form ? ` ${form}` : ''}${missed ? ', a miss' : fx.crit ? ', a critical hit' : ''}) ${where}.${missed ? '' : hitText}${shieldText}${unseen ? ' The player saw none of it.' : ''}${targetNote(aimed, null, coverSkillNote(table, aimed?.from.token))}`
   const aimAt = aimedAt?.point ?? extra[0]?.point
   const turn = caster && aimAt && Math.hypot(aimAt.x - from!.point.x, aimAt.y - from!.point.y) > 0.3 ? { id: caster.id, facing: facingToward(from!.point, aimAt) } : undefined
   // Who lunges, flinches or steps aside. Something sent at one friend, with no hit or miss about it, is a kindness.

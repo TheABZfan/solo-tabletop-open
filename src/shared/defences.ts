@@ -149,8 +149,15 @@ export function unclear(types: (string | undefined)[], defs: Defence[], tags: st
 
 export const immuneTo = (defs: Defence[], what: string): boolean => defs.some((d) => d.kind === 'immune' && d.type === what)
 
+export interface SettleMore {
+  /** Kinds of damage whose resistance the attacker ignores (Elemental Adept). */
+  pierce?: string[]
+  /** What the target takes off an ordinary blow by itself, before its resistance (Heavy Armor Master). */
+  less?: { amount: number; name: string } | null
+}
+
 /** The damage that is left, and in words what was taken off or added. */
-export function settle(parts: DamagePart[], defs: Defence[], family: 'dnd5e' | 'pf2e', tags: string[] = []): { total: number; types: string[]; notes: string[] } {
+export function settle(parts: DamagePart[], defs: Defence[], family: 'dnd5e' | 'pf2e', tags: string[] = [], more: SettleMore = {}): { total: number; types: string[]; notes: string[] } {
   // Damage of one type counts as one lot.
   const lots = new Map<string, { type?: string; amount: number }>()
   const notes: string[] = []
@@ -170,6 +177,16 @@ export function settle(parts: DamagePart[], defs: Defence[], family: 'dnd5e' | '
       l.amount = 0
     }
   }
+  let less = more.less?.amount ?? 0
+  let off = 0
+  for (const l of list) {
+    if (!less || !l.type || !PHYSICAL.includes(l.type)) continue
+    const n = Math.min(less, l.amount)
+    l.amount -= n
+    less -= n
+    off += n
+  }
+  if (off) notes.push(`${more.less!.name} -${off}`)
   if (family === 'pf2e') {
     // Weaknesses first, each once, on the biggest lot it touches; then the highest resistance to each type.
     for (const d of defs.filter((x) => (x.kind === 'weak' || x.kind === 'vulnerable') && x.amount)) {
@@ -188,7 +205,8 @@ export function settle(parts: DamagePart[], defs: Defence[], family: 'dnd5e' | '
   } else {
     for (const l of list) {
       if (!l.amount) continue
-      if (defs.some((d) => d.kind === 'resist' && hits(d, l.type))) {
+      if (defs.some((d) => d.kind === 'resist' && hits(d, l.type)) && more.pierce?.includes(l.type ?? '')) notes.push(`its resistance to ${l.type} is ignored`)
+      else if (defs.some((d) => d.kind === 'resist' && hits(d, l.type))) {
         const now = Math.floor(l.amount / 2)
         notes.push(`resists ${l.type} (${l.amount} → ${now})`)
         l.amount = now
@@ -207,6 +225,8 @@ export interface DicePart {
   type?: string
   persistent?: boolean
   precision?: boolean
+  /** The feature or trait it comes from (Sneak Attack). */
+  from?: string
 }
 
 /** "1d6 fire + 2d4 persistent bleed", "2d6" (the weapon's own type): dice with their types. */
@@ -225,10 +245,14 @@ export function parseDamage(text: string, own?: string): DicePart[] {
   return out
 }
 
-/** 2e's deadly and fatal weapons on a critical hit: bigger dice, and dice that aren't doubled. */
-export function critTraits(notes: string, dice: string): { dice: string; more?: string } {
+/**
+ * 2e's deadly and fatal weapons on a critical hit: bigger dice, and dice that aren't doubled. `grows`: a hero's
+ * weapon, whose deadly dice grow with its striking rune (three dice: two, four dice: three).
+ */
+export function critTraits(notes: string, dice: string, grows = false): { dice: string; more?: string } {
   const fatal = /\bfatal\s+d(\d+)/i.exec(notes)
   if (fatal) return { dice: dice.replace(/d\d+/, `d${fatal[1]}`), more: `1d${fatal[1]}` }
   const deadly = /\bdeadly\s+(\d*)d(\d+)/i.exec(notes)
-  return { dice, ...(deadly ? { more: `${deadly[1] || 1}d${deadly[2]}` } : {}) }
+  const n = Number(/^(\d+)d/.exec(dice)?.[1] ?? 1)
+  return { dice, ...(deadly ? { more: `${deadly[1] || (grows ? Math.max(1, n - 1) : 1)}d${deadly[2]}` } : {}) }
 }

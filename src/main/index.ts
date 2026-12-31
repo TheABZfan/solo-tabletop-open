@@ -23,7 +23,7 @@ import { denyAnswer, guardTool, preToolInput, type Guard } from './agentGuard'
 import type { AgentId } from '../shared/agents'
 import { claudeVersion, ensureInstructionsLoad, moveToAgentsMd, readGmFile } from './gmFile'
 import { freshNote } from './tableCombat'
-import { briefStatus, campaignSystemOf, composeBrief, ensureCampaign, isCampaign, loadSystems, refreshGmInstructions, setBundledRules, setPlayerName, systemRulesDir, readHouseRules, readCampaignOptions, readCampaignWorld, type GameSystem } from './campaign'
+import { briefStatus, campaignSystemOf, composeBrief, ensureCampaign, isCampaign, loadSystems, refreshGmInstructions, setBundledRules, setPlayerName, systemRulesDir, readHouseRules, readCampaignOptions, readSessionZero, readCampaignWorld, type GameSystem } from './campaign'
 import { UpdateService, takeResume, writeResume } from './updates'
 import type { UpdateView } from '../shared/updates'
 import { BUILD } from './buildInfo'
@@ -74,6 +74,8 @@ import { rollAskNote } from './rollAsk'
 import { registerNotesIpc } from './ipc/notes'
 import { registerPlacesIpc } from './ipc/places'
 import { registerRenderIpc, windowRenderers } from './ipc/render'
+import { registerSessionZeroIpc } from './ipc/sessionZero'
+import { sessionZeroOf } from './sessionZero'
 import { registerSafetyIpc } from './ipc/safety'
 import { registerRulesIpc } from './ipc/rules'
 import { registerSheetsIpc } from './ipc/sheets'
@@ -290,6 +292,7 @@ function currentState(): TableState {
     loot: v?.loot ?? { piles: [], stash: { id: 'party-stash', name: 'Party stash', items: [], coins: {}, weight: 0 }, encumbrance: false, currency: [] },
     oracleWait: v?.oracleWait ?? null,
     rollAsk: v?.rollAsk ?? null,
+    sessionZero: table ? (sessionZeroOf(table)?.state ?? null) : null,
     brief
   }
 }
@@ -572,7 +575,7 @@ function keepBriefCurrent(dir: string, opts: { compareText?: boolean } = {}): Pr
     // A live update can change the brief's words without raising its version: compare the text itself then.
     const textChanged = async (): Promise<boolean> => {
       const sys = await campaignSystemOf(dir, systems)
-      const want = await composeBrief(sys, rulesDirPath(), worldsDir(), activeModules(await readCampaignOptions(dir)), await readHouseRules(dir))
+      const want = await composeBrief(sys, rulesDirPath(), worldsDir(), activeModules(await readCampaignOptions(dir)), await readHouseRules(dir), await readSessionZero(dir))
       return appMadePart(want) !== appMadePart(await readGmFile(dir))
     }
     const stale = status.state === 'outdated' || status.state === 'modules' || status.state === 'missing'
@@ -838,6 +841,8 @@ const ipc: IpcContext = {
   gmView,
   currentState: () => currentState(),
   pushState: () => pushState(),
+  keepBriefCurrent: () => keepBriefCurrent(campaignDir),
+  gmHasTalked: () => consoleService.state.running && (reopenedAt > 0 || (sessionNotes.startedAt() ?? 0) >= (consoleStartedAt ?? Infinity)),
   setBrief: (state) => (brief = state),
   rendererReady: () => rendererReady,
   setRendererReady: (ready) => (rendererReady = ready),
@@ -868,6 +873,7 @@ function registerIpc(): void {
   registerWorldIpc(ipc)
   registerRandomTablesIpc(ipc)
   registerCampaignsIpc(ipc)
+  registerSessionZeroIpc(ipc)
   registerDowntimeIpc(ipc)
   registerCalendarIpc(ipc)
   registerNarratorIpc(ipc)

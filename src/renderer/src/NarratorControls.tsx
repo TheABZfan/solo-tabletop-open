@@ -9,7 +9,7 @@ import {
   type Pronunciation,
   type PronunciationsView
 } from '../../shared/pronunciations'
-import { heteronymReadings, occurrenceAt } from '../../shared/heteronyms'
+import { heteronymReadings, occurrenceAt, type LookalikeChoice } from '../../shared/heteronyms'
 import { narratorPlayer, speakLine, useNarratorPrefs, useNarratorStatus } from './audio/narrator'
 import { openExplanation } from './ExplainPopup'
 import { markTired } from './TiredPhrases'
@@ -260,8 +260,12 @@ export function NarrationWords({ text }: { text: string }): JSX.Element {
         return t.word ? (
           <span
             key={i}
-            className="narr-word"
-            title="Click: how the narrator says it · Double-click: what is this?"
+            className={heteronymReadings(wordToFix(t.s)) ? 'narr-word narr-lookalike' : 'narr-word'}
+            title={
+              heteronymReadings(wordToFix(t.s))
+                ? 'A word with two sounds. Click: see which one the narrator uses here, or pick the other · Double-click: what is this?'
+                : 'Click: how the narrator says it · Double-click: what is this?'
+            }
             onMouseDown={(e) => {
               // No word-selection highlight on a double-click.
               if (e.detail > 1) e.preventDefault()
@@ -305,10 +309,21 @@ export function PronunciationFixHost(): JSX.Element | null {
   const [ipa, setIpa] = useState('')
   const [note, setNote] = useState<string | null>(null)
   const [from, setFrom] = useState<LexiconEntry | null>(null)
+  /** A look-alike word: how the narrator says it in this line now (undefined while asking). */
+  const [now, setNow] = useState<LookalikeChoice | null | undefined>(undefined)
+  const [done, setDone] = useState<string | null>(null)
   const status = useNarratorStatus(undefined)
   const prefs = useNarratorPrefs()
   const box = useRef<HTMLDivElement>(null)
   const sayInput = useRef<HTMLInputElement>(null)
+
+  const lookNow = async (t: FixTarget): Promise<LookalikeChoice | null> => {
+    const nth = occurrenceAt(t.line, t.word, t.at)
+    const all = await window.tabletop.narrator.lookalikes(t.line)
+    const mine = all.find((c) => c.word === t.word.toLowerCase() && c.nth === nth) ?? null
+    setNow(mine)
+    return mine
+  }
 
   useEffect(() => {
     showFix = (t) => {
@@ -318,6 +333,9 @@ export function PronunciationFixHost(): JSX.Element | null {
       setIpa('')
       setNote(null)
       setFrom(null)
+      setNow(undefined)
+      setDone(null)
+      if (heteronymReadings(t.word)) void lookNow(t)
       // Prefill from the list (the campaign's entry, or the world's).
       void window.tabletop.narrator.pronunciations().then((v) => {
         const hit = v.entries.find((e) => e.word.toLowerCase() === t.word.toLowerCase())
@@ -375,8 +393,24 @@ export function PronunciationFixHost(): JSX.Element | null {
   const pickSound = async (as: string): Promise<void> => {
     const nth = occurrenceAt(target.line, target.word, target.at)
     const r = await window.tabletop.narrator.lineSound(target.line, target.word, nth, as)
-    if (!r.ok) setNote(r.error ?? 'Could not change it.')
-    else if (canHear()) void speakLine(target.line)
+    if (!r.ok) {
+      setNote(r.error ?? 'Could not change it.')
+      return
+    }
+    const c = await lookNow(target)
+    const said = c?.reading?.say ?? as
+    if (canHear()) {
+      setDone(`✓ Done. This line now says “${said}”. Playing it…`)
+      void speakLine(target.line).then(() => setDone(`✓ This line now says “${said}”.`))
+    } else setDone(`✓ Done. This line now says “${said}”.`)
+  }
+  const nowLine = (c: LookalikeChoice | null | undefined): string => {
+    if (c === undefined) return 'Checking how the narrator says it here…'
+    if (!c || c.from === 'list') return 'Your pronunciation list says how to say this word (below), in every line.'
+    const sound = c.reading ? `“${c.reading.say}” (${c.reading.means})` : c.respelled ? `“${c.respelled}”` : null
+    if (!sound) return 'The sentence doesn’t say which one is meant, so the voice says it its own way. Pick one to be sure:'
+    const why = c.from === 'you' ? 'you picked it' : c.from === 'gm' ? 'the GM marked it' : 'worked out from the sentence'
+    return `The narrator says ${sound} here: ${why}.`
   }
   const save = async (): Promise<void> => {
     const r = await window.tabletop.narrator.setPronunciation(entry())
@@ -384,20 +418,37 @@ export function PronunciationFixHost(): JSX.Element | null {
     else setNote(r.error ?? 'Could not save it.')
   }
   const left = Math.max(8, Math.min(target.x - 20, window.innerWidth - 330))
-  const top = target.y + 260 > window.innerHeight ? Math.max(8, target.y - 250) : target.y + 14
+  const tall = readings ? 400 : 260
+  const top = target.y + tall > window.innerHeight ? Math.max(8, target.y - tall) : target.y + 14
   return (
     <div ref={box} className="pron-fix parchment" style={{ left, top }} role="dialog" aria-label="How the narrator says this" data-testid="pron-fix">
       <h4>How should the narrator say it?</h4>
       {readings && (
         <div className="pron-fix-lookalike" data-testid="pron-fix-lookalike">
-          <p className="muted small">“{target.word}” has two sounds. Pick the one this line means:</p>
+          <p className="small" data-testid="pron-fix-now">{nowLine(now)}</p>
           <div className="narrator-buttons">
-            {readings.map((r) => (
-              <button key={r.say} onClick={() => void pickSound(r.say)} title={`Say it as “${r.say}” in this line, and hear it`} data-testid="pron-fix-sound">
-                ▶ “{r.say}” <span className="muted small">({r.means})</span>
-              </button>
-            ))}
+            {readings.map((r) => {
+              const chosen = now?.reading?.say === r.say
+              return (
+                <button
+                  key={r.say}
+                  className={chosen ? 'pron-sound chosen' : 'pron-sound'}
+                  aria-pressed={chosen}
+                  onClick={() => void pickSound(r.say)}
+                  title={chosen ? `The narrator says “${r.say}” here. Click to hear it again` : `Say it as “${r.say}” in this line, and hear it`}
+                  data-testid="pron-fix-sound"
+                >
+                  {chosen ? '✓' : '▶'} “{r.say}” <span className="muted small">({r.means})</span>
+                </button>
+              )
+            })}
           </div>
+          {done && (
+            <p className="pron-fix-done small" role="status" data-testid="pron-fix-done">
+              {done}
+            </p>
+          )}
+          <p className="muted small">Only this line changes. To spell it one way in every line, use the boxes below.</p>
         </div>
       )}
       <label>

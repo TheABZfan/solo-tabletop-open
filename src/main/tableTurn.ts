@@ -5,6 +5,7 @@ import type { Scene, Token } from '../shared/scene'
 import { TableError } from './jsonStore'
 import type { MoveResult } from './sceneStore'
 import type { Table } from './table'
+import { firstTime } from './tableDamage'
 
 // How far the creature whose turn it is can still go: the blue squares on the player's map.
 
@@ -17,6 +18,14 @@ export interface TurnMove {
 
 /** Conditions that stop a creature walking, in either system. */
 const STUCK = /^(grappled|grabbed|restrained|immobilized|paralyzed|petrified|unconscious)\b/i
+
+/** Its own turn, and a condition holds it where it is: asked about once a round, since something else may carry it. */
+export function heldInPlace(t: Table, tok: Token): string | null {
+  const c = t.combat.current
+  const e = c?.active ? c.entries[c.turn] : undefined
+  const why = e?.tokenId === tok.id ? t.tokenState(tok).conditions.find((x) => STUCK.test(x)) : undefined
+  return why && firstTime(t, `stuck:${tok.id}:${c!.round}`) ? `${tok.name} is ${why.toLowerCase()}: its speed is 0. It must get free first; send the move again if something else moves it.` : null
+}
 
 /** The walking speed in feet, from "30 ft.", "25 feet, fly 60 feet" or a plain number. */
 export function walkingSpeed(speed: unknown): number | null {

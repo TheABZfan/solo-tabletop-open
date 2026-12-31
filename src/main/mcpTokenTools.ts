@@ -1,3 +1,4 @@
+import { mergeConditions } from '../shared/gameSystems'
 import { BLEEDS } from '../shared/bleed'
 import { floorCell, parseFloorCell } from '../shared/floors'
 import { squareRef } from './floorRefs'
@@ -28,6 +29,7 @@ import { parseCell } from '../shared/grid'
 import { suggestVehicle } from '../shared/creatures/vehicles'
 import { animalSize } from '../shared/creatures/animalNames'
 import { boatSize, suggestBoat } from '../shared/creatures/boats'
+import { SafeFrom } from './steps'
 
 const Cell = z.string().min(2).describe('A square in A1 notation, e.g. "C4"')
 const SizeEnum = z.enum(TOKEN_SIZES as [string, ...string[]])
@@ -358,13 +360,7 @@ export function registerTokenTools(server: McpServer, guard: Guard, deps: ToolDe
       const touchesHp = a.hp !== undefined || a.hp_change !== undefined
       const touchesCond = !!(a.conditions || a.add_conditions || a.remove_conditions)
       const editConditions = (list: string[]): string[] => {
-        let out = a.conditions ? [...a.conditions] : [...list]
-        if (a.add_conditions) out = [...new Set([...out, ...a.add_conditions])]
-        if (a.remove_conditions) {
-          const rm = a.remove_conditions.map((c) => c.toLowerCase())
-          out = out.filter((c) => !rm.includes(c.toLowerCase()))
-        }
-        return out
+        return mergeConditions(a.conditions ?? list, a.add_conditions ?? [], a.remove_conditions ?? []).now
       }
       const defences = a.defences !== undefined ? readDefences(a.defences) : undefined
       let lookNote = ''
@@ -464,10 +460,11 @@ export function registerTokenTools(server: McpServer, guard: Guard, deps: ToolDe
         token: z.string().min(1).describe('Token name or id, e.g. "Test Token" or "test-token"'),
         to: z.string().min(2).describe('Destination square, e.g. "C4"'),
         via: z.array(Cell).optional().describe('Squares to pass through on the way, in order'),
-        through_walls: z.boolean().optional().describe('Only for a creature that truly passes walls (incorporeal, Etherealness) or climbs over one')
+        through_walls: z.boolean().optional().describe('Only for a creature that truly passes walls (incorporeal, Etherealness) or climbs over one'),
+        safe_from: SafeFrom
       }
     },
-    guard(async (t, a) => text(await playOne(t, { type: 'move', token: a.token, to: a.to, via: a.via, through_walls: a.through_walls })))
+    guard(async (t, a) => text(await playOne(t, { type: 'move', token: a.token, to: a.to, via: a.via, through_walls: a.through_walls, safe_from: a.safe_from })))
   )
 
   server.registerTool(
@@ -487,7 +484,8 @@ export function registerTokenTools(server: McpServer, guard: Guard, deps: ToolDe
               token: z.string().min(1).describe('Token name or id'),
               to: z.string().min(2).describe('Destination square, e.g. "C4"'),
               via: z.array(Cell).optional().describe('Squares to pass through on the way, in order'),
-              through_walls: z.boolean().optional().describe('Only for a creature that truly passes walls (incorporeal, Etherealness) or climbs over one')
+              through_walls: z.boolean().optional().describe('Only for a creature that truly passes walls (incorporeal, Etherealness) or climbs over one'),
+              safe_from: SafeFrom
             })
           )
           .min(2)

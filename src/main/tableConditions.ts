@@ -1,3 +1,4 @@
+import { mergeConditions } from '../shared/gameSystems'
 import type { Token } from '../shared/scene'
 import { isShown, type Sheet } from '../shared/sheet'
 import type { StepOutcome } from './stage'
@@ -12,8 +13,6 @@ export function sheetVisible(table: Table, sheet: Sheet, token?: Token): boolean
   return isShown(sheet)
 }
 
-const has = (list: string[], c: string): boolean => list.some((x) => x.toLowerCase() === c.toLowerCase())
-
 /**
  * Add and remove conditions. With a sheet the sheet changes (and its linked token shows it);
  * otherwise the token. Returns the step outcome plus what really changed.
@@ -26,10 +25,8 @@ export async function conditionOutcome(
 ): Promise<StepOutcome<string> & { added: string[]; removed: string[]; now: string[] }> {
   const { token, sheet } = target
   const before = sheet ? sheet.conditions : (token?.conditions ?? [])
-  const add = [...new Set(add0)].filter((c) => !has(before, c))
-  const rm = rm0.filter((c) => has(before, c))
-  const lower = rm.map((c) => c.toLowerCase())
-  const change = (list: string[]): string[] => [...list.filter((c) => !lower.includes(c.toLowerCase())), ...add]
+  const { added: add, removed: rm } = mergeConditions(before, add0, rm0)
+  const change = (list: string[]): string[] => mergeConditions(list, add0, rm0).now
   let now: string[]
   let tok = token
   if (sheet) {

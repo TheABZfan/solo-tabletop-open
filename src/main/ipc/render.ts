@@ -23,7 +23,7 @@ export interface WindowRenderers {
   /** Draw an SVG to a PNG in the window (scene card and map previews for the GM). */
   renderSvg(svg: string, width: number, height: number): Promise<Buffer | null>
   /** Draw a letter or paper to a PNG in the window. */
-  renderPaper(paper: HandoutView): Promise<Buffer | null>
+  renderPaper(paper: HandoutView, pages?: number[]): Promise<Buffer | null>
   /** Stills of a signature move the GM made, on one sheet. */
   filmMove(req: Omit<MoveFilmRequest, 'id'>): Promise<Buffer | null>
   /** A picture of a battlemap for the GM (look tool), or why there is none. */
@@ -86,7 +86,7 @@ export function windowRenderers(ctx: IpcContext): WindowRenderers {
         win.webContents.send('svg:render', { id, svg, width, height })
       })
     },
-    renderPaper(paper) {
+    renderPaper(paper, pages) {
       const win = ctx.win()
       if (!win || !canDraw(ctx)) return Promise.resolve(null)
       const id = `h${++artSeq}`
@@ -94,12 +94,12 @@ export function windowRenderers(ctx: IpcContext): WindowRenderers {
         const timer = setTimeout(() => {
           artRequests.delete(id)
           resolve(null)
-        }, 8000)
+        }, paper.book ? 30_000 : 8000)
         artRequests.set(id, (png) => {
           clearTimeout(timer)
           resolve(png)
         })
-        win.webContents.send('paper:render', { id, paper })
+        win.webContents.send('paper:render', { id, paper, pages })
       })
     },
     filmMove(req) {
@@ -163,6 +163,6 @@ export function registerRenderIpc(): void {
     const done = artRequests.get(id)
     if (!done) return
     artRequests.delete(id)
-    done(typeof png === 'string' && png.startsWith('data:image/png;base64,') && png.length < 6_000_000 ? Buffer.from(png.slice(22), 'base64') : null)
+    done(typeof png === 'string' && /^data:image\/(png|jpeg);base64,/.test(png) && png.length < 6_000_000 ? Buffer.from(png.slice(png.indexOf(',') + 1), 'base64') : null)
   })
 }

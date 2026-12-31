@@ -124,7 +124,7 @@ export function playerDir(userData: string, campaignDir: string): string {
 }
 
 /** The Player's instructions (AGENTS.md), from systems/shared/player/brief.md and the campaign's characters. */
-export function composePlayerBrief(template: string, o: { system: string; campaign: string; party: PartyMember[] }): string {
+export function composePlayerBrief(template: string, o: { system: string; campaign: string; party: PartyMember[]; limits?: string[] }): string {
   const ai = aiMembers(o.party)
   const characters = ai.length
     ? ai
@@ -138,7 +138,9 @@ export function composePlayerBrief(template: string, o: { system: string; campai
   const othersText = others.length
     ? `Others in the party, who are not yours: ${others.map((m) => `${m.name} (played by ${m.who === 'player' ? 'The player' : 'the GM'})`).join(', ')}. Talk with them in character, but never speak or decide for them.`
     : 'You play the whole party.'
-  return template
+  // What the player ruled out at session zero binds the players too.
+  const limits = o.limits?.length ? `\n\n## What this table leaves out\n\nPlayer set these limits. They come before any character's wishes. Keep to them without mentioning them.\n\n${o.limits.join('\n')}\n` : ''
+  return (template.trimEnd() + (limits || '\n'))
     .replace(/\r\n/g, '\n')
     .replace('{{system}}', o.system)
     .replace('{{campaign}}', o.campaign)

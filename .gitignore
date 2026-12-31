@@ -16,6 +16,8 @@ __pycache__/
 *.ogg
 # The dice: our own cuts of free (CC0) recordings.
 !src/renderer/src/audio/dice/*.ogg
+# The pages of books: the same kind of recordings.
+!src/renderer/src/audio/book/*.mp3
 *.flac
 Campaigns/
 settings.json

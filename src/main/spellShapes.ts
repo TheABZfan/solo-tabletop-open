@@ -12,7 +12,7 @@ const CellRef = z.string().min(2).max(8).describe('A square, e.g. "F7"')
 const Yes = z.union([z.boolean(), z.array(z.boolean().nullable()).max(20)])
 const Degrees = z.enum(['critical failure', 'failure', 'success', 'critical success'])
 const DefencesOf = z.string().max(DEFENCES_MAX).optional().describe(`The answer when the app asks what the target resists; it is kept: ${DEFENCES_HOW}`)
-const GetsPast = z.array(z.string().max(30)).max(8).optional().describe('What it is, for defences with an exception: ["silver"], ["magical"], [] for nothing special')
+const GetsPast = z.array(z.string().max(30)).max(8).optional().describe('What it is, for defences with an exception: ["silver"], ["magical"], [] for nothing special. Kept for this weapon until the fight ends; give it again if that changes')
 
 export const AttackShape = {
   attacker: Ref,
@@ -23,7 +23,7 @@ export const AttackShape = {
   ranged: z.boolean().optional().describe('Only when the sheet does not make it clear'),
   mode: z.enum(['normal', 'advantage', 'disadvantage']).optional().describe('Leave out: the app works it out from conditions, sight, range. Given, yours counts'),
   to_hit: z.string().max(40).optional().describe('On top of this roll: "+1d4" (Bless). Not cover, flanking or the multiple attack penalty'),
-  extra_damage: z.string().max(200).optional().describe('On top if it hits: "3d6" (Sneak Attack), "1d8 radiant"'),
+  extra_damage: z.string().max(200).optional().describe('On top if it hits: "2d8 radiant" (a smite)'),
   ac: z.number().int().min(0).max(60).optional().describe('Only for this attack; else set it on the token'),
   defences: DefencesOf,
   gets_past: GetsPast,

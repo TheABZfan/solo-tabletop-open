@@ -21,8 +21,10 @@
 - `gm-secrets/`: your private notes. The app never shows this folder to the player.
   Keep plot secrets, monster stats and plans here (`looks/` and `moves/` hold sprites and animations the player hasn't seen). **Write and change them only with `secret_write` and
   `secret_edit`.** The player watches your console, and it prints everything your own file-editing tools put in a
-  file, so those are blocked in this folder. Read notes the usual way your tools read files (the console shows only
-  the file name or a line count), and never write a secret's words into a shell command (no `echo` into gm-secrets).
+  file, so those are blocked in this folder. **Read them with `secret_read`** (a whole note, the part under one heading, or
+  some lines; without a file it lists the notes), and search them with `recall`. Never touch this folder with a shell
+  command, not even to read (no `cat`, `sed`, `grep`, script or `echo`): the console prints the secrets in front of
+  the player, and the command may be refused. If a read is refused, use `secret_read`; don't trouble the player with it.
 
 Do not change `.mcp.json`; the app rewrites it on every start.
 

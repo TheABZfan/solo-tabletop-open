@@ -1,5 +1,5 @@
 import type { Sky } from './cardSky'
-import type { TimeOfDay } from './places'
+import type { TimeOfDay, Works } from './places'
 
 /**
  * Drawing kit for scene card pictures (2026-12-21 refined engine): a camera that turns metres into pixels, inked
@@ -92,6 +92,8 @@ export interface Ctx {
   stills?: string[]
   /** The building being drawn is a damaged one: its walls, windows and roofs tell where they are (cardDamage.ts). */
   wreck?: Wreck
+  /** The house in front of this one in its row is not there yet: its end wall shows down to the ground. */
+  endBare?: boolean
 }
 
 /** A damaged building as it is being drawn, and what its painters say of it. */
@@ -108,6 +110,8 @@ export interface Wreck {
   faces: { at: (u: number, v: number) => Pt; long: number; high: number; z: number; stone: string }[]
   /** Where fire comes out of the roof: a line on the picture, and pixels to the metre. */
   vents: { a: Pt; b: Pt; k: number }[]
+  /** It is no wreck: builders are at it, and this is how far they have come (cardWorks.ts). */
+  work?: Works
 }
 
 /** Something that moves in a living picture, in card pixels. */

@@ -29,5 +29,7 @@ Rules of thumb:
   them again, or marks one lost. Before you write a reply to one, read the first. Always give `writer`, the person who
   really wrote it: the app keeps everyone's handwriting, and the player can recognise a hand. Draw on it when the writer would
   (a map, a diagram, a child's dog): read `gm_guide papers` first.
+  **A book, diary, ledger or spellbook they open** is `write_book`: covers, pages they turn, stains, notes in the margin. Read
+  `gm_guide books` first. `empty: true` is a journal for them to fill; what they write in it you hear at your next turn.
 - For hidden creatures in initiative, use `hidden: true`; reveal them later with `initiative_set`.
 

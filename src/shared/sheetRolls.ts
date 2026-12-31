@@ -61,16 +61,17 @@ export function critDice(formula: string, how: CritStyle = {}): string {
           continue
         }
         const sides = t.sides === 100 ? '%' : t.sides
+        const min = t.min ? `min${t.min}` : ''
         if (t.keep) {
           // "Keep the best" can't simply be twice the dice: the same throw is added once more.
-          const one = `${sign}${t.count}d${sides}${t.keep.kind}${t.keep.n}`
+          const one = `${sign}${t.count}d${sides}${t.keep.kind}${t.keep.n}${min}`
           const kept = t.keep.kind.startsWith('k') ? t.keep.n : t.count - t.keep.n
           if (how.deadly && t.sign > 0) full += kept * t.sides
           out += how.deadly && t.sign > 0 ? one : `${one}${one}`
         } else if (how.deadly && t.sign > 0) {
           full += t.count * t.sides
-          out += `+${t.count}d${sides}`
-        } else out += `${sign}${t.count * 2}d${sides}`
+          out += `+${t.count}d${sides}${min}`
+        } else out += `${sign}${t.count * 2}d${sides}${min}`
       }
       return `${full || ''}${out}`.replace(/^\+/, '')
     } catch {

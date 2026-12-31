@@ -134,6 +134,9 @@ describe('spending, casting, HP and rests', () => {
       expect(r.concentrationDc).toBe(12)
       expect(applyHp(r.sheet, -3, sys).concentrationDc).toBe(10)
       expect(applyHp(r.sheet, 100, sys).sheet.hp.current).toBe(28)
+      // Healed from 0 HP: the death saves start afresh.
+      const down = { ...s, hp: { ...s.hp, current: 0, temp: 0 }, values: { ...s.values, death_fail: 2 } }
+      expect([applyHp(down, 3, sys), applyHp(down, -3, sys)].map((x) => x.sheet.values.death_fail)).toEqual([0, 2])
     }
 
     // a long rest brings back what the 2024 rules say

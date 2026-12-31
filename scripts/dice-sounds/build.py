@@ -97,14 +97,30 @@ sets = {
     'on-stone': lambda i: mix((trim(band(pitch(real[i], 1.7), 160, 1500), 60), 1), (trim(band(pitch(chips[i], 0.3), 300, 1800), 50), 0.4)),
 }
 
+# Liquid in a die: short swells cut from recordings of water being poured and stirred (OpenGameArt, CC0, in the same package).
+water = [('pour-1', 60, 1.1), ('pour-1', 300, 1.15), ('water_flow-1', 380, 1.5), ('pour-2', 1500, 1.45), ('pour-1', 420, 1.25), ('water_flow-1', 940, 1.4), ('pour-2', 1000, 1.7), ('water_flow-1', 1600, 1.6)]
+
+
+def swell(i):
+    name, at, k = water[i]
+    x = band(pitch(cut(f'opengameart/{name}', at, 520 * k), k), 380, 5200)
+    n = int(SR * 0.4)
+    y = np.zeros(n)
+    y[: min(n, len(x))] = x[:n]
+    t = np.linspace(0, 1, n)
+    return loud(y * np.minimum(1, t / 0.18) ** 1.5 * np.cos(t * np.pi / 2) ** 1.3)
+
+
+sets['slosh'] = swell
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    for name, make in sets.items():
+    for name, make in ((n, m) for n, m in sets.items() if n in (sys.argv[2:] or sets)):
         y = np.zeros(int(SR * SLOT * TAKES))
         for i in range(TAKES):
             x = make(i)
             # Alike in loudness as heard (energy over 30 ms), not in peak.
-            x = x * 0.16 / np.sqrt((x[: int(0.03 * SR)] ** 2).mean())
+            x = x * 0.16 / np.sqrt((x[: int((0.3 if name == 'slosh' else 0.03) * SR)] ** 2).mean())
             x = x * min(1, 0.95 / np.abs(x).max())
             a = int(i * SLOT * SR)
             y[a : a + len(x)] = x
